@@ -1,0 +1,13 @@
+/* Site motion, shared by every page. Turns off when the visitor's device asks for less motion. */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  /* Page turn between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page). The top bar stays put while the page under it turns. */
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:topbar}
+  ::view-transition-group(topbar){animation-duration:.5s}
+  ::view-transition-old(root){animation:pt-out .5s cubic-bezier(.45,0,.2,1) both;transform-origin:0 50%}
+  ::view-transition-new(root){animation:pt-in .5s cubic-bezier(.45,0,.2,1) both;transform-origin:100% 50%}
+  @keyframes pt-out{to{opacity:0;transform:perspective(1800px) rotateY(14deg) translateX(-10%)}}
+  @keyframes pt-in{from{opacity:0;transform:perspective(1800px) rotateY(-14deg) translateX(10%)}}
+}
+html{background:#000}
