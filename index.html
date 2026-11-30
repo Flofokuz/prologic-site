@@ -48,8 +48,15 @@ html.going body{visibility:hidden}
 .hint{font:300 .95rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf;opacity:0}
 
 /* the flo eye, on top until it slides off */
-.eye{position:fixed;inset:0;z-index:2;background:#000 url(/assets/flo-eye.jpg) center 38%/cover no-repeat;will-change:transform}
-.eye::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
+.eye{position:fixed;inset:0;z-index:2;background:#000;display:grid;place-items:center;will-change:transform}
+/* the whole flo eye, uncropped (it's the logo), edges melting into the black */
+.eye img{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media (orientation:portrait) and (max-aspect-ratio:3/4){
+  .eye img{width:100vw;height:100vh;object-position:63% 50%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 96%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 96%,transparent)}
+}
 .eye .edge{position:absolute;top:0;bottom:0;right:-6px;width:6px;background:var(--green);box-shadow:0 0 28px 6px rgba(81,191,87,.55)}
 .skip{position:fixed;z-index:3;top:16px;right:16px;font:300 1rem var(--font-display);letter-spacing:.08em;color:#fff;text-decoration:none;padding:8px 14px;border:1px solid rgba(254,252,143,.5);border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .skip:hover{color:#000;background:var(--yellow)}
@@ -90,7 +97,7 @@ html.going body{visibility:hidden}
     <a class="enter" href="/home/" id="enter">Step inside <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     <p class="hint">Tap or scroll to enter</p>
   </div>
-  <div class="eye" aria-hidden="true"><span class="edge"></span></div>
+  <div class="eye" aria-hidden="true"><img src="/assets/flo-eye.jpg" alt="" width="552" height="552"><span class="edge"></span></div>
 </main>
 <a class="skip" href="/home/">Skip intro</a>
 <script>
