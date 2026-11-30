@@ -2,8 +2,8 @@
    Edit the list here and every page follows. The page's own links stay as a fallback if this doesn't load. */
 (function(){
   "use strict";
-  var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/GroundLevel/","Join the team","hire"]];
-  var MORE=[["/internet/","Home internet"],["/#tools","Free tools"],["/about/","About"]];
+  var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
+  var MORE=[["/GroundLevel/","Join the team"],["/#tools","Free tools"],["/about/","About"]];
   var ACTION=["/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -16,6 +16,7 @@
   ".sitenav.sn2 button[aria-expanded=true] svg{transform:rotate(180deg)}",
   ".sitenav.sn2 a.act{color:#000;background:var(--yellow,#fefc8f);border-radius:999px;padding:5px 14px;border-bottom:0;font-weight:500}",
   ".sitenav.sn2 a.act:hover{color:#000;filter:brightness(1.08)}",
+  ".sitenav.sn2 a.netlink{color:var(--green,#51bf57)}",
   ".sn-drop{position:absolute;z-index:70;top:calc(100% + 10px);right:0;min-width:210px;display:grid;gap:2px;padding:8px;background:var(--panel,#0e0e0e);border:1px solid rgba(254,252,143,.38);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}",
   ".sn-drop.open{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}",
   ".sitenav.sn2 .sn-drop a{display:block;padding:10px 12px;border-radius:8px;border-bottom:0;white-space:nowrap}",
