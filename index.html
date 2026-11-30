@@ -37,7 +37,7 @@ html.going body{visibility:hidden}
 
 /* the reveal: falcon crest and the mark */
 .reveal{background:radial-gradient(closest-side,rgba(81,191,87,.14),rgba(0,0,0,0));display:grid;justify-items:center;gap:clamp(10px,2.2vh,22px);padding:24px;text-align:center}
-.crest{width:min(56vw,44vh,340px);height:auto;display:block;opacity:0;transform:scale(.86)}
+.crest{width:min(56vw,36vh,320px);height:auto;display:block;opacity:0;transform:scale(.86)}
 .mark{display:grid;justify-items:center;line-height:1;opacity:0;transform:translateY(14px)}
 .mark .ps{font:200 clamp(1.7rem,6vw,3.2rem)/1.05 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 .mark .by{font:200 clamp(1.1rem,3.6vw,1.8rem)/1.3 var(--font-display)}
@@ -64,11 +64,16 @@ html.going body{visibility:hidden}
   .splash.go .eye{animation:none;transform:translateX(-104%)}
 }
 @media (prefers-reduced-motion:reduce){
-  .eye{display:none}
-  .crest,.mark,.enter,.hint{opacity:1;transform:none}
+  /* no sliding: the eye holds, then fades to the falcon */
+  .eye{animation:fadeout .6s ease 1.4s forwards}
+  .eye .edge{display:none}
+  .crest,.mark,.enter,.hint{transform:none;animation:fade .6s ease 1.7s forwards}
+  .splash.go .eye{animation:none;opacity:0;visibility:hidden}
 }
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
 /* the person tapped early: finish the reveal now */
 .splash.go .crest,.splash.go .mark,.splash.go .enter,.splash.go .hint{animation:none;opacity:1;transform:none}
+@media (max-height:640px){.hint{display:none}.crest{width:min(56vw,32vh,320px)}}
 @keyframes stare{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes slide{to{transform:translateX(-104%)}}
 @keyframes crest{to{opacity:1;transform:none}}
@@ -93,7 +98,7 @@ html.going body{visibility:hidden}
   "use strict";
   var s=document.getElementById("splash"), revealed=false, leaving=false;
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var REVEAL_MS=reduce?0:2800;   // when the falcon is fully in
+  var REVEAL_MS=reduce?2000:2800;   // when the falcon is fully in
   setTimeout(function(){revealed=true;}, REVEAL_MS);
   function remember(){try{localStorage.setItem("ps-entered","1");}catch(e){}}
   function enter(){ if(leaving) return; leaving=true; remember(); location.href="/home/"; }
