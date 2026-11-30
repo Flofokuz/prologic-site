@@ -57,6 +57,8 @@
   ".snav-sheet ol{list-style:none;margin:0;padding:0}",
   ".snav-sheet a{padding:12px;font-size:16px}",
   "@media (max-width:"+(WIDE-1)+"px){.snav-rail{display:none}.snav-pill{display:inline-flex}}",
+  /* pages with a sticky bottom button (Home internet) lift the Quest Log; lift the pill with it */
+  "@media (max-width:640px){body.ql-lift .snav-pill{bottom:78px}body.ql-lift .snav-sheet{bottom:134px}}",
   "@media (min-width:"+WIDE+"px){.snav-pill,.snav-sheet{display:none!important}}",
   "@media (prefers-reduced-motion:reduce){.snav,.snav *{transition:none!important}}",
   "@media print{.snav{display:none!important}}"

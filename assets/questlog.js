@@ -156,7 +156,7 @@
       '<form class="ql-own" autocomplete="off"><label class="ql-sr" for="ql-own-input">Add your own quest</label>' +
       '<input id="ql-own-input" type="text" maxlength="120" placeholder="Add your own, like: set up my new phone">' +
       '<button type="submit">Add</button></form>' +
-      '<div class="ql-actions"><a class="ql-go" data-ql-go href="/#pullup">Send my Quest Log</a><button type="button" class="ql-clear" data-ql-clear>Clear all</button></div>';
+      '<div class="ql-actions"><a class="ql-go" data-ql-go href="/home/#pullup">Send my Quest Log</a><button type="button" class="ql-clear" data-ql-clear>Clear all</button></div>';
     freeEl = panel.querySelector('.ql-free');
     listEl = panel.querySelector('.ql-list');
     emptyEl = panel.querySelector('.ql-empty');

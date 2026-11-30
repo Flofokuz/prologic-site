@@ -15,8 +15,8 @@
 
   var topbar =
     '<div class="topbar"><div class="wrap"><header class="top">' +
-    '<div class="brand"><a href="/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>' +
-    '<nav class="sitenav" aria-label="Site"><a href="/">Home</a><a href="/xtrahype/">The show</a><a href="/about/">About</a><a href="/#tools">Free tools</a><a href="/quests/" class="qlink" aria-current="page">Quest Board</a><a href="/GroundLevel/" class="hire">Join the team</a><a href="/#pullup">Pull up</a></nav>' +
+    '<div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>' +
+    '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/xtrahype/">The show</a><a href="/about/">About</a><a href="/home/#tools">Free tools</a><a href="/quests/" class="qlink" aria-current="page">Quest Board</a><a href="/GroundLevel/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>' +
     '</header></div></div>';
 
   var wave = '<svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>';
@@ -76,7 +76,7 @@
     }).join('');
     cards += '<article class="quest" id="aff-you" data-ref="Joining the Extended Team"><p class="real">Open seat</p><h3 class="lore">Your Name Here</h3>' +
       '<p>Got a skill or a service people in the network need? Get your own page and booking link. Your clients stay yours.</p>' +
-      '<div class="btns"><a class="btn solid" href="/#pullup">Pull up and ask</a></div></article>';
+      '<div class="btns"><a class="btn solid" href="/home/#pullup">Pull up and ask</a></div></article>';
 
     root.innerHTML =
       topbar +

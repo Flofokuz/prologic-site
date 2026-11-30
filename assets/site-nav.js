@@ -3,12 +3,13 @@
 (function(){
   "use strict";
   var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/#tools","Free tools"],["/about/","About"]];
-  var ACTION=["/#pullup","Pull up"];
+  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/about/","About"]];
+  var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   var CSS=[
   ".sitenav.sn2{display:flex;align-items:center;flex-wrap:nowrap;gap:6px 18px;width:auto}",
+  ".sitenav.sn2 > a,.sitenav.sn2 button{white-space:nowrap}",
   ".sitenav.sn2 .sn-more{position:relative}",
   ".sitenav.sn2 button{font:inherit;letter-spacing:inherit;color:#fff;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}",
   ".sitenav.sn2 button:hover,.sitenav.sn2 button[aria-expanded=true]{color:var(--yellow,#fefc8f);border-bottom-color:var(--yellow,#fefc8f)}",
@@ -24,12 +25,19 @@
   ".sitenav.sn2 .sn-burger{display:none}",
   ".sitenav.sn2 .sn-drop .sn-phone{display:none}",
   "@media (max-width:760px){",
-  " header.top{flex-wrap:nowrap}",
+  /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
+  " .topbar header.top,header.top{flex-wrap:nowrap!important;gap:10px!important;padding:8px 0!important}",
+  " .topbar .brand{min-width:0;font-size:clamp(.8rem,3.5vw,1.05rem);letter-spacing:.08em}",
+  " .topbar .brand a{gap:7px}",
+  " .topbar .brand img{width:26px;height:26px;flex:none}",
+  " .sitenav.sn2{flex:none;font-size:.95rem}",
+  " .sitenav.sn2 a.act{padding:5px 12px}",
+  " html{scroll-padding-top:70px}",
   " .sitenav.sn2{width:auto;gap:10px;font-size:1rem}",
   " .sitenav.sn2 > a:not(.act),.sitenav.sn2 .sn-more > button.sn-label{display:none}",
   " .sitenav.sn2 .sn-burger{display:inline-flex}",
   " .sitenav.sn2 .sn-drop .sn-phone{display:block}",
-  " .sn-drop{position:fixed;top:64px;right:12px;left:12px;min-width:0}",
+  " .sn-drop{position:fixed;top:56px;right:12px;left:12px;min-width:0}",
   " .sitenav.sn2 .sn-drop a{padding:14px 12px;font-size:1.1rem}",
   "}",
   "@media (prefers-reduced-motion:reduce){.sn-drop,.sitenav.sn2 button svg{transition:none!important}}"
