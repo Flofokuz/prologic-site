@@ -13,6 +13,10 @@
        - the visitor's list, including quests they type in themselves
        - "Send my Quest Log", which goes to the Pull Up form
    • The log lives in this browser's storage, so it survives page changes.
+   • After a send, the log is only emptied once the thank-you page
+     (/home/#thanks) loads, so a failed send never loses anyone's list.
+   • Unsent-work gate: typing into a form that sends to us, then trying
+     to leave the page, asks "Stay and finish / Leave anyway" first.
    • On the home page's Pull Up form, the log fills a "From your Quest
      Log:" box with links, and a hidden field carries it in the message.
    ===================================================================== */
@@ -260,10 +264,108 @@
       var x = e.target.closest('[data-ql-remove]');
       if (x) { e.preventDefault(); remove(x.getAttribute('data-ql-remove')); }
     });
-    // after a real send, empty the log (runs after the form's own checks)
+    // On a real send, don't empty the log yet: mark it as sent and wait for
+    // the thank-you page. If the send never lands, the visitor keeps their log.
     f.addEventListener('submit', function (e) {
-      if (!e.defaultPrevented) { try { localStorage.removeItem(KEY); } catch (er) {} }
+      if (!e.defaultPrevented && load().length) {
+        try { sessionStorage.setItem(SENT, String(Date.now())); } catch (er) {}
+      }
     });
+  }
+  // Back on /home/#thanks after a send: now it's safe to empty the log.
+  var SENT = 'prologic.questlog.sent';
+  function confirmSent() {
+    if (location.hash !== '#thanks') return;
+    var at = 0;
+    try { at = +sessionStorage.getItem(SENT) || 0; } catch (e) {}
+    if (!at) return;
+    try { sessionStorage.removeItem(SENT); } catch (e) {}
+    if (Date.now() - at > 60 * 60 * 1000) return; // stale mark, leave the log alone
+    save([]);
+    var th = document.getElementById('thanks');
+    if (th && !th.querySelector('.ql-sent-note')) {
+      var p = document.createElement('p');
+      p.className = 'pu-note ql-sent-note';
+      p.textContent = 'Your Quest Log came through with it, so your list is cleared and ready for the next one.';
+      var a = th.querySelector('a');
+      th.insertBefore(p, a || null);
+    }
+    toast('Sent. Your Quest Log went through.');
+  }
+
+  /* ---------- unsent-work gate ----------
+     If a visitor has typed into a form that sends to us (or into "Add your
+     own quest") and tries to leave before sending, stop and ask first.
+     Links inside the site get a friendly pop-up; closing the tab or leaving
+     the site gets the browser's own "Leave site?" check. */
+  var dirty = new Set(), leaving = false, gate;
+  function sendsToUs(f) { return /formsubmit\.co/.test(f.getAttribute('action') || ''); }
+  function isUnsent() {
+    if (leaving) return false;
+    if (ownInput && clean(ownInput.value)) return true;
+    return dirty.size > 0;
+  }
+  function watchForms() {
+    Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) {
+      if (!sendsToUs(f) || f.__qlGate) return;
+      f.__qlGate = true;
+      function mark(e) {
+        var t = e.target;
+        if (!t || !t.name || t.type === 'hidden' || /^_/.test(t.name)) return; // skip honeypot etc.
+        dirty.add(f);
+      }
+      f.addEventListener('input', mark);
+      f.addEventListener('change', mark);
+      f.addEventListener('submit', function (e) { if (!e.defaultPrevented) dirty.delete(f); });
+      f.addEventListener('reset', function () { dirty.delete(f); });
+    });
+    window.addEventListener('beforeunload', function (e) {
+      if (!isUnsent()) return;
+      e.preventDefault();
+      e.returnValue = '';
+    });
+    document.addEventListener('click', function (e) {
+      if (!isUnsent() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (er) { return; }
+      if (!/^https?:$/.test(url.protocol)) return; // tel:, sms:, mailto: don't leave the page
+      if (url.origin === location.origin && url.pathname === location.pathname) return; // same page, just a jump
+      e.preventDefault();
+      askLeave(url.href);
+    }, true);
+  }
+  function askLeave(href) {
+    if (!gate) {
+      gate = document.createElement('div');
+      gate.className = 'ql-gate';
+      gate.setAttribute('role', 'alertdialog');
+      gate.setAttribute('aria-modal', 'true');
+      gate.setAttribute('aria-labelledby', 'ql-gate-h');
+      gate.innerHTML =
+        '<div class="ql-gate-box">' +
+        '<b id="ql-gate-h">Hold up, this isn\'t sent yet.</b>' +
+        '<p>You started filling something in on this page. If you leave now, what you typed won\'t come through to us.</p>' +
+        '<div class="ql-gate-btns"><button type="button" class="ql-gate-stay">Stay and finish</button>' +
+        '<button type="button" class="ql-gate-go">Leave anyway</button></div></div>';
+      document.body.appendChild(gate);
+      gate.addEventListener('click', function (e) {
+        if (e.target.closest('.ql-gate-go')) { leaving = true; location.href = gate.__href; return; }
+        if (e.target.closest('.ql-gate-stay') || e.target === gate) shut();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gate.hidden) shut(); });
+    }
+    function shut() {
+      gate.hidden = true;
+      var f = Array.from(dirty)[0];
+      var spot = f || (ownInput && clean(ownInput.value) ? ownInput : null);
+      if (spot === ownInput && panel.hidden) { panel.hidden = false; tray.setAttribute('aria-expanded', 'true'); }
+      if (spot) { spot.scrollIntoView({ block: 'center' }); var first = f ? f.querySelector('input:not([type=hidden]):not(.pu-hp),textarea,select') : ownInput; if (first) first.focus({ preventScroll: true }); }
+    }
+    gate.__href = href;
+    gate.hidden = false;
+    gate.querySelector('.ql-gate-stay').focus();
   }
   function syncForm(items) {
     if (!box) return;
@@ -320,6 +422,12 @@
       '.ql-toast.on{opacity:1;transform:translate(-50%,0)}' +
       '.ql-about{border:2px solid #51bf57!important;background:rgba(81,191,87,.06)}.ql-about legend{color:#7be07f}.ql-about[hidden]{display:none}' +
       '.ql-flash{animation:qlFlash 2.2s ease}@keyframes qlFlash{0%,40%{box-shadow:0 0 0 4px #fefc8f}100%{box-shadow:0 0 0 0 transparent}}' +
+      '.ql-gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72)}.ql-gate[hidden]{display:none}' +
+      '.ql-gate-box{width:min(420px,100%);background:#0e0e0e;color:#fff;border:1px solid rgba(254,252,143,.6);border-radius:15px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-family:"Playfair Display",Georgia,serif;text-align:left}' +
+      '.ql-gate-box b{display:block;font:300 1.35rem "Oswald",sans-serif;color:#fefc8f;letter-spacing:.03em}.ql-gate-box p{color:#d2d2d2;margin:8px 0 14px}' +
+      '.ql-gate-btns{display:flex;gap:10px;flex-wrap:wrap}' +
+      '.ql-gate-stay{background:#fefc8f;color:#000;border:2px solid #000;box-shadow:0 0 0 2px #fefc8f;border-radius:10px;padding:10px 16px;font:600 15px system-ui,sans-serif;cursor:pointer}' +
+      '.ql-gate-go{background:none;border:1px solid #666;color:#d2d2d2;border-radius:10px;padding:10px 16px;font:600 15px system-ui,sans-serif;cursor:pointer}' +
       '@media (max-width:640px){body.ql-lift .ql-tray{bottom:78px}body.ql-lift .ql-panel{bottom:138px;max-height:calc(100vh - 170px)}body.ql-lift.ql-on{padding-bottom:146px}}' +
       '@media (prefers-reduced-motion:reduce){.ql-pin,.ql-tray,.ql-toast{transition:none}.ql-bump,.ql-flash{animation:none}}' +
       '@media print{.ql-pin,.ql-tray,.ql-panel,.ql-toast{display:none!important}}';
@@ -333,6 +441,8 @@
     hookForm();
     scan();
     refresh();
+    confirmSent();
+    watchForms();
     // highlight the spot a Quest Log link points to
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (target && target.classList.contains('ql-host')) { target.scrollIntoView({ block: 'center' }); target.classList.add('ql-flash'); }
