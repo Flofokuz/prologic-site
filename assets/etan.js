@@ -80,7 +80,8 @@
 
     root.innerHTML =
       topbar +
-      '<div class="page-head parch"><div class="wrap"><div class="title">' +
+      '<div class="page-head parch lb" style="--banner:url(/assets/banners/hall-of-allies.webp)"><div class="wrap"><div class="title">' +
+      '<p class="lore-sign"><i>The Hall of Allies</i>Your circle starts with you.</p>' +
       '<h1 class="amark"><span class="ps">The Extended</span><span class="ff">TEAM</span></h1>' +
       '<p class="qlead">The Extended Team Affiliates Network: people in our circle you can book directly. Each one has their own page, their own calendar and their own way to get paid.</p>' +
       '</div></div>' + wave + '</div>' +
