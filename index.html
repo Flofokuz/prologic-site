@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prologic Strategies by FloFokuz</title>
 <script>
-/* Return visitors and deep links skip the splash. ?intro always shows it. */
+/* Returns within the same visit and deep links skip the splash; every new visit plays it. ?intro always shows it. */
 (function(){
   var q=location.search, h=location.hash, seen=false;
-  try{seen=localStorage.getItem("ps-entered")==="1";}catch(e){}
+  try{seen=sessionStorage.getItem("ps-entered")==="1";}catch(e){}
   if(/[?&]intro\b/.test(q)) return;
   if(h || seen){ location.replace("/home/"+q+h); document.documentElement.className+=" going"; }
 })();
@@ -107,7 +107,7 @@ html.going body{visibility:hidden}
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   var REVEAL_MS=reduce?2000:2800;   // when the falcon is fully in
   setTimeout(function(){revealed=true;}, REVEAL_MS);
-  function remember(){try{localStorage.setItem("ps-entered","1");}catch(e){}}
+  function remember(){try{sessionStorage.setItem("ps-entered","1");}catch(e){}}
   function enter(){ if(leaving) return; leaving=true; remember(); location.href="/home/"; }
   /* first tap during the eye: skip ahead to the falcon. Next tap (or any tap once revealed): go in. */
   function act(e){
