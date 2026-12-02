@@ -40,7 +40,7 @@
     var offers = (a.offers || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
     var hasPay = !!safeUrl(a.payLink);
     root.innerHTML =
-      topbar +
+      topbar + '<main id="main">' +
       '<div class="page-head parch"><div class="wrap"><div class="title">' +
       '<p class="etan-kicker"><a href="/etan/">&larr; The Extended Team</a></p>' +
       '<h1 class="amark"><span class="ps">' + esc(a.lore) + '</span><span class="ff">' + esc(a.name.toUpperCase()) + '</span></h1>' +
@@ -62,7 +62,7 @@
       '<li data-ref="' + esc(a.name + ': paying') + '" id="step-pay">' + (hasPay ? 'Pay ' + esc(a.name) + ' directly. The money goes straight to them.' : 'Settle up with ' + esc(a.name) + ' directly. The money goes straight to them.') + '</li>' +
       '</ol></section>' +
       '<p class="etan-keep">Your page, your clients, yours to keep.</p>' +
-      foot + '</div>';
+      foot + '</div></main>';
   }
 
   /* ---------- the hub ---------- */
@@ -79,7 +79,7 @@
       '<div class="btns"><a class="btn solid" href="/home/#pullup">Pull up and ask</a></div></article>';
 
     root.innerHTML =
-      topbar +
+      topbar + '<main id="main">' +
       '<div class="page-head parch lb" style="--banner:url(/assets/banners/hall-of-allies.webp)"><div class="wrap"><div class="title">' +
       '<p class="lore-sign"><i>The Hall of Allies</i>Your circle starts with you.</p>' +
       '<h1 class="amark"><span class="ps">The Extended</span><span class="ff">TEAM</span></h1>' +
@@ -87,14 +87,14 @@
       '</div></div>' + wave + '</div>' +
       '<div class="wrap"><section aria-labelledby="h-aff"><h2 class="crier-h" id="h-aff">Affiliates</h2>' +
       '<div class="board">' + cards + '</div></section>' +
-      '<p class="etan-keep">Your page, your clients, yours to keep.</p>' + foot + '</div>';
+      '<p class="etan-keep">Your page, your clients, yours to keep.</p>' + foot + '</div></main>';
   }
 
   var id = document.body.dataset.affiliate;
   if (id) {
     var a = list.filter(function (x) { return x.id === id; })[0];
     if (a) renderAffiliate(a);
-    else root.innerHTML = topbar + '<div class="wrap"><section><h2>Page not found</h2><p class="lead">This affiliate page has not been set up yet. <a href="/etan/">See the Extended Team</a>.</p></section>' + foot + '</div>';
+    else root.innerHTML = topbar + '<main id="main"><div class="wrap"><section><h2>Page not found</h2><p class="lead">This affiliate page has not been set up yet. <a href="/etan/">See the Extended Team</a>.</p></section>' + foot + '</div></main>';
   } else {
     renderHub();
   }

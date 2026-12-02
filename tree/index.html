@@ -15,7 +15,7 @@
   *{box-sizing:border-box;}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
   .wrap{max-width:1280px;margin:0 auto;padding:36px 28px 64px;}
-  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#8A6420;text-transform:uppercase;}
   h1{font-family:'Fraunces',serif;font-weight:600;font-size:34px;margin:6px 0 6px;color:var(--ink);}
   .sub{color:var(--ink-soft);font-size:14.5px;max-width:700px;line-height:1.5;margin-bottom:26px;}
 
@@ -46,7 +46,7 @@
 
   .module{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:22px;}
   .module h2{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px;}
-  .module .modnum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold);}
+  .module .modnum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A6420;}
   .module .hint{font-size:13px;color:var(--ink-soft);margin:0 0 18px;line-height:1.5;max-width:680px;}
 
   .module-body{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;}
@@ -56,7 +56,7 @@
   .sheet-row{display:grid;grid-template-columns:1fr 130px;align-items:center;border-bottom:1px solid var(--line);}
   .sheet-row:last-child{border-bottom:none;}
   .sheet-row:nth-child(odd){background:#FCFBF7;}
-  .sheet-label{padding:10px 14px;font-size:13px;color:var(--ink-soft);}
+  .sheet-label{display:block;padding:10px 14px;font-size:13px;color:var(--ink-soft);}
   .cell-wrap{display:flex;align-items:center;border-left:1px solid var(--line);background:var(--cell);}
   .cell-unit{padding:0 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
   .num-input{width:100%;border:none;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:13.5px;text-align:right;padding:10px 10px 10px 0;color:var(--ink);}
@@ -97,7 +97,7 @@
 </head>
 <body>
 <nav style="background:#121417;padding:10px 20px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative;z-index:50"><a href="/home/" style="color:#d9a441;text-decoration:none;letter-spacing:.06em">PROLOGIC STRATEGIES</a><a href="/home/#tools" style="color:#ece8df;text-decoration:none">Tools</a><a href="/home/#pullup" style="color:#ece8df;text-decoration:none">Pull up</a></nav>
-<div class="wrap">
+<div class="wrap" role="main" id="main">
 
   <div class="eyebrow">T.R.E.E. — Tactical Recovery Entrepreneur Engine</div>
   <h1>Type it in. Watch it recalculate.</h1>
@@ -137,12 +137,12 @@
     <p class="hint">Exact spend, against what the organizer's funding proposal was actually supposed to cover.</p>
     <div class="module-body">
       <div class="sheet">
-        <div class="sheet-row"><div class="sheet-label">Table / booth fee</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="booth" value="150.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Inventory / product cost</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="inv" value="300.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Travel & lodging</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="travel" value="100.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Staff / your time</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="staff" value="150.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Print / signage / misc</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="print" value="75.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Organizer's promised contribution</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="org" value="100.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="booth">Table / booth fee</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="booth" value="150.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="inv">Inventory / product cost</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="inv" value="300.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="travel">Travel & lodging</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="travel" value="100.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="staff">Staff / your time</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="staff" value="150.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="print">Print / signage / misc</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="print" value="75.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="org">Organizer's promised contribution</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="org" value="100.00"></div></div>
       </div>
       <div class="visuals">
         <div class="metrics">
@@ -159,8 +159,8 @@
     <p class="hint">What it actually takes to close the gap by selling at the table.</p>
     <div class="module-body">
       <div class="sheet">
-        <div class="sheet-row"><div class="sheet-label">Average sale price / commission</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="sale" value="25.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Promised foot traffic</div><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="promTraffic" value="200"><span class="cell-unit">ppl</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="sale">Average sale price / commission</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="sale" value="25.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="promTraffic">Promised foot traffic</label><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="promTraffic" value="200"><span class="cell-unit">ppl</span></div></div>
       </div>
       <div class="visuals">
         <div class="metrics">
@@ -180,9 +180,9 @@
     <p class="hint">Check in during the event. If you're behind pace, that's your signal to push marketing harder before the room empties out.</p>
     <div class="module-body">
       <div class="sheet">
-        <div class="sheet-row"><div class="sheet-label">Event time elapsed</div><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="elapsed" value="50.00"><span class="cell-unit">%</span></div></div>
-        <div class="sheet-row"><div class="sheet-label">Actual foot traffic so far</div><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="actTraffic" value="80"><span class="cell-unit">ppl</span></div></div>
-        <div class="sheet-row"><div class="sheet-label">Units sold so far</div><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" id="sold" value="6"><span class="cell-unit">u</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="elapsed">Event time elapsed</label><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="elapsed" value="50.00"><span class="cell-unit">%</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="actTraffic">Actual foot traffic so far</label><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="actTraffic" value="80"><span class="cell-unit">ppl</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="sold">Units sold so far</label><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" id="sold" value="6"><span class="cell-unit">u</span></div></div>
       </div>
       <div class="visuals">
         <div class="metrics">
@@ -199,8 +199,8 @@
     <p class="hint">Leads captured at the table converting after the fact, if you actually follow up.</p>
     <div class="module-body">
       <div class="sheet">
-        <div class="sheet-row"><div class="sheet-label">Leads / contacts captured</div><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="leads" value="40"><span class="cell-unit">ppl</span></div></div>
-        <div class="sheet-row"><div class="sheet-label">Post-event conversion rate</div><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="fuConv" value="10.00"><span class="cell-unit">%</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="leads">Leads / contacts captured</label><div class="cell-wrap"><input class="num-input" type="number" step="1" min="0" id="leads" value="40"><span class="cell-unit">ppl</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="fuConv">Post-event conversion rate</label><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="fuConv" value="10.00"><span class="cell-unit">%</span></div></div>
       </div>
       <div class="visuals">
         <div class="metrics">
@@ -216,9 +216,9 @@
     <p class="hint">Modeled as a separate, slower revenue line — never confused with recovering your table costs above.</p>
     <div class="module-body">
       <div class="sheet">
-        <div class="sheet-row"><div class="sheet-label">Leads who tap into network</div><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="netConv" value="8.00"><span class="cell-unit">%</span></div></div>
-        <div class="sheet-row"><div class="sheet-label">Membership price / mo</div><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="netPrice" value="25.00"></div></div>
-        <div class="sheet-row"><div class="sheet-label">Avg. months retained</div><div class="cell-wrap"><input class="num-input" type="number" step="0.1" min="0" id="netRet" value="4.0"><span class="cell-unit">mo</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="netConv">Leads who tap into network</label><div class="cell-wrap"><input class="num-input" type="number" step="0.01" min="0" max="100" id="netConv" value="8.00"><span class="cell-unit">%</span></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="netPrice">Membership price / mo</label><div class="cell-wrap"><span class="cell-unit">$</span><input class="num-input" type="number" step="0.01" min="0" id="netPrice" value="25.00"></div></div>
+        <div class="sheet-row"><label class="sheet-label" for="netRet">Avg. months retained</label><div class="cell-wrap"><input class="num-input" type="number" step="0.1" min="0" id="netRet" value="4.0"><span class="cell-unit">mo</span></div></div>
       </div>
       <div class="visuals">
         <div class="metrics">
