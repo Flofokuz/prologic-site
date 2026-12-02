@@ -207,3 +207,13 @@ html{scroll-padding-top:86px}
 .socials svg{width:24px;height:24px;fill:#fff}
 .socials .sc:hover .ic{transform:translateY(-3px) scale(1.06)}
 .socials .sc:hover .nm{color:var(--yellow)}
+/* Lore banners: 3:1 comic-strip art, whole image visible at every width */
+.page-head.lb{--bh:min(calc(100vw / 3.1),620px)}
+.page-head.lb::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bh);background:var(--banner) center top/cover no-repeat}
+.page-head.lb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--bh)*.66),rgba(0,0,0,.8) calc(var(--bh)*.9),#000 var(--bh))}
+.page-head.lb>.wrap{position:relative;z-index:1}
+.page-head.lb .wave{z-index:2}
+.page-head.lb .title{padding-top:calc(var(--bh)*.84)}
+.lore-sign{margin:0;font:600 .8rem/1.4 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:#e8c77a;text-shadow:0 1px 6px #000}
+.lore-sign i{font:italic 400 1.2rem/1 var(--font-serif);text-transform:none;letter-spacing:0;color:#fff;margin-right:.55em}
+@media (max-width:600px){.page-head.lb .title{padding-top:calc(var(--bh)*.98)}}
