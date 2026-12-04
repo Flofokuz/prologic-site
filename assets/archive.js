@@ -20,7 +20,8 @@
 
   var offices = W.offices.map(function(o){
     return '<article class="office" id="office-'+o.key+'">' +
-      '<img src="/assets/offices/'+o.icon+'.webp" alt="" width="96" height="96" loading="lazy">' +
+      '<img class="heal-word" src="/assets/offices/'+o.icon+'-light.jpg" alt="" width="96" height="115">' +
+      '<img class="feed-word" src="/assets/offices/'+o.icon+'-dark.jpg" alt="" width="96" height="115">' +
       '<div class="o-body">' +
         '<h3><span class="o-proper">'+esc(o.proper)+'</span> <span class="o-every">the '+esc(o.everyday)+'</span></h3>' +
         '<p class="o-meta"><span>Seat: '+esc(o.seat)+'</span><span>Home: '+esc(o.home)+'</span></p>' +
