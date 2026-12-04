@@ -192,7 +192,7 @@ html{scroll-padding-top:86px}
 }
 
 /* ---- lore banner behind the wordmark, like the old photo hero ---- */
-.stage{--bh:clamp(330px,56vw,1080px)}
+.stage{--bh:clamp(330px,34vw,760px)}
 .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bh);background:url(/assets/banner.webp) center top/cover no-repeat}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) calc(var(--bh)*.18),rgba(0,0,0,0) calc(var(--bh)*.5),rgba(0,0,0,.78) calc(var(--bh)*.8),#000 calc(var(--bh)*.98))}
 .stage .hero{padding:calc(var(--bh)*.56) 0 120px}
