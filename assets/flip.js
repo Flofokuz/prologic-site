@@ -71,17 +71,26 @@
   }
   function lightSound() {
     var c = audio(); if (!c) return;
-    var out = c.createGain(); out.gain.value = 0.22; out.connect(c.destination); echo(c, out);
-    var notes = [1318.5, 1568, 2093], t0 = c.currentTime + 0.02;
-    notes.forEach(function (f, i) {
-      var t = t0 + i * 0.2;
-      [[1, 0.6], [2.76, 0.18], [5.4, 0.06]].forEach(function (p) {
+    /* warm welcome back: soft major chimes (C, E, G) over a gentle glow */
+    var out = c.createGain(); out.gain.value = 0.2; out.connect(c.destination); echo(c, out);
+    var t0 = c.currentTime + 0.02;
+    [261.6, 392].forEach(function (f) {            // the glow underneath
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.2);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 2.3);
+    });
+    [523.3, 659.3, 784, 1046.5].forEach(function (f, i) {   // ling, ling, ling... ling
+      var t = t0 + i * 0.18;
+      [[1, 0.5], [2, 0.12], [3, 0.04]].forEach(function (p) {
         var o = c.createOscillator(), g = c.createGain();
         o.type = "sine"; o.frequency.value = f * p[0];
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(p[1], t + 0.005);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-        o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.3);
+        g.gain.exponentialRampToValueAtTime(p[1], t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.7);
       });
     });
   }
