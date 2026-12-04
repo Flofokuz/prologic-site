@@ -116,3 +116,6 @@ body.feeding .ms-knob::after{transform:translateX(22px);background:#c0291d}
 body.feeding .btn.solid{background:#c0291d;border-color:#c0291d;color:#fff}
 body.feeding .lore-sign{color:#ff8a78}
 body.feeding h2{color:#ff6b5a}
+
+/* Feeding side swaps to the dark-side hall */
+body.feeding .arch-head{--banner:url(/assets/banners/empty-throne-full.webp)!important}

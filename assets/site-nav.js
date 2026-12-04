@@ -77,7 +77,7 @@
 
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
-    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1204"; cs.defer=true; document.head.appendChild(cs);
+    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1204b"; cs.defer=true; document.head.appendChild(cs);
   }
 
   /* Games, tools, explainers and off-site links open in their own tab (list lives in newtab.js). */
