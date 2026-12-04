@@ -41,6 +41,8 @@
   .rotate .card{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);
     transition:opacity .6s ease,transform .6s ease;pointer-events:none}
   .rotate .pos-tr .card,.rotate .pos-tl .card{top:0;bottom:auto}
+  /* Every card takes the height of the tallest one, so the box never changes size */
+  .rotate .card{top:0;bottom:0}
   .rotate .card.on{opacity:1;transform:translateY(0);pointer-events:auto}
   .card:hover{border-color:var(--yellow)}
   .text{flex:1;min-width:0}
