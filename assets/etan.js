@@ -61,7 +61,7 @@
       '<li data-ref="' + esc(a.name + ': meet up') + '" id="step-meet">Meet by phone, video or in person, whatever you set up together.</li>' +
       '<li data-ref="' + esc(a.name + ': paying') + '" id="step-pay">' + (hasPay ? 'Pay ' + esc(a.name) + ' directly. The money goes straight to them.' : 'Settle up with ' + esc(a.name) + ' directly. The money goes straight to them.') + '</li>' +
       '</ol></section>' +
-      '<p class="etan-keep">Your page, your clients, yours to keep.</p>' +
+      '<p class="etan-keep">This is your Inner Circle, You can Count on Us. Trust and Believe.</p>' +
       foot + '</div></main>';
   }
 
@@ -75,7 +75,7 @@
         '<div class="btns"><a class="btn ghost" href="/etan/' + esc(a.id) + '/">See their page</a>' + bookBtn(a) + '</div></article>';
     }).join('');
     cards += '<article class="quest" id="aff-you" data-ref="Joining the Extended Team"><p class="real">Open seat</p><h3 class="lore">Your Name Here</h3>' +
-      '<p>Got a skill or a service people in the network need? Get your own page and booking link. Your clients stay yours.</p>' +
+      '<p>Your skill or service people in the network need. Get your own page and booking link. Your clients are always yours</p>' +
       '<div class="btns"><a class="btn solid" href="/home/#pullup">Pull up and ask</a></div></article>';
 
     root.innerHTML =
@@ -83,11 +83,11 @@
       '<div class="page-head parch lb" style="--banner:url(/assets/banners/hall-of-allies.webp)"><div class="wrap"><div class="title">' +
       '<p class="lore-sign"><i>The Hall of Allies</i>Your circle starts with you.</p>' +
       '<h1 class="amark"><span class="ps">The Extended</span><span class="ff">TEAM</span></h1>' +
-      '<p class="qlead">The Extended Team Affiliates Network: people in our circle you can book directly. Each one has their own page, their own calendar and their own way to get paid.</p>' +
+      '<p class="qlead">The Extended Team Affiliates Network: people in our circle, the ones you can count on. Each one has their strengths and expertise, some their own page, perhaps their own calendar and their own ways to offer their services to the network.</p>' +
       '</div></div>' + wave + '</div>' +
       '<div class="wrap"><section aria-labelledby="h-aff"><h2 class="crier-h" id="h-aff">Affiliates</h2>' +
       '<div class="board">' + cards + '</div></section>' +
-      '<p class="etan-keep">Your page, your clients, yours to keep.</p>' + foot + '</div></main>';
+      '<p class="etan-keep">This is your Inner Circle, You can Count on Us. Trust and Believe.</p>' + foot + '</div></main>';
   }
 
   var id = document.body.dataset.affiliate;
