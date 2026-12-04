@@ -14,7 +14,7 @@
 window.PROLOGIC_CARDS = [
   {
     tag: "Get on the line",
-    head: "Call or text <em>&ldquo;call me&rdquo;</em> to (520) 525-8633",
+    head: "Call or text <em>&ldquo;call me&rdquo;</em> to <span class=\"nw\">(520) 525-8633</span>",
     body: "Live from the Boogie Down / Brick City Virtual Studio, Mondays and Fridays at 6 PM ET.",
     cta: "Save your seat for the next show",
     url: "https://cal.com/flo-fokuz-yriw4c/xtra-hype-live",
