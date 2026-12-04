@@ -80,5 +80,10 @@
     var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1204"; cs.defer=true; document.head.appendChild(cs);
   }
 
+  /* Games, tools, explainers and off-site links open in their own tab (list lives in newtab.js). */
+  if(!window.__prologicNewTab&&!document.querySelector('script[src*="newtab.js"]')){
+    var nt=document.createElement("script"); nt.src="/assets/newtab.js?v=1204"; nt.defer=true; document.head.appendChild(nt);
+  }
+
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
 })();
