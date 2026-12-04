@@ -123,3 +123,5 @@ body.feeding h2{color:#ff6b5a}
 .switch-heart video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1a160f;box-shadow:0 10px 28px rgba(0,0,0,.55)}
 .switch-heart figcaption{font:1rem/1.5 var(--font-serif);text-align:center;color:inherit;opacity:.9}
 body.feeding .switch-heart video{box-shadow:0 10px 30px rgba(120,10,0,.55)}
+body.feeding .heal-word{display:none}
+body:not(.feeding) .feed-word{display:none}
