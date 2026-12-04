@@ -47,7 +47,11 @@
       '<p class="hint">The switch at the bottom of your screen flips the whole room. Want the definitions? <a href="#h-glossary">Jump to the glossary</a>.</p></section>' +
 
     '<section aria-labelledby="h-throne" data-nav-label="The throne"><h2 id="h-throne">The Empty Throne</h2>' +
-      '<p class="lead">'+pair(W.throne.heal, W.throne.feed)+'</p></section>' +
+      '<p class="lead">'+pair(W.throne.heal, W.throne.feed)+'</p>' +
+      '<figure class="switch-heart" id="switch-heart">' +
+        '<div class="sh-art"><video id="heart-vid" muted playsinline preload="auto" poster="/assets/hearts/heart-cultivated.webp" data-art="/assets/hearts/heart-cultivated.webp" aria-hidden="true"></video></div>' +
+        '<figcaption>'+pair(W.heart.heal, W.heart.feed)+'</figcaption>' +
+      '</figure></section>' +
 
     '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">The eight offices</h2>' +
       '<p class="lead">Every job, anywhere, is one of these hats or a mix of them. The spectrum is small, but the combinations multiply.</p>' +
@@ -118,12 +122,27 @@
   /* ---------- the switch ---------- */
   var body = document.body, btn = document.getElementById("mode-switch"), status = document.getElementById("mode-status");
   var busy = false;
-  function setMode(feed){
+  /* the heart: plays its change when the switch flips, then rests on the side you're on */
+  var heart = document.getElementById("heart-vid");
+  var HEART = { heal:{ still:"/assets/hearts/heart-cultivated.webp", clip:"/assets/hearts/heal.mp4", from:"/assets/hearts/heart-corrupted.webp" },
+                feed:{ still:"/assets/hearts/heart-corrupted.webp",  clip:"/assets/hearts/feed.mp4", from:"/assets/hearts/heart-cultivated.webp" } };
+  function heartRest(feed){ if(!heart) return; heart.removeAttribute("src"); heart.load(); heart.poster = HEART[feed?"feed":"heal"].still; }
+  function heartPlay(feed){
+    if(!heart) return;
+    var h = HEART[feed?"feed":"heal"];
+    if(reduce){ heartRest(feed); return; }
+    heart.poster = h.from; heart.src = h.clip;
+    setTimeout(function(){ var p = heart.play(); if(p && p.catch) p.catch(function(){ heartRest(feed); }); }, 450);
+  }
+  if(heart){ (new Image()).src = HEART.feed.still; heart.addEventListener("error", function(){ heartRest(body.classList.contains("feeding")); }); }
+
+  function setMode(feed, still){
     body.classList.toggle("feeding", feed);
+    if(still) heartRest(feed); else heartPlay(feed);
     btn.setAttribute("aria-checked", feed ? "true" : "false");
     try{ sessionStorage.setItem("ps-hall-mode", feed ? "feed" : "heal"); }catch(e){}
   }
-  try{ if(sessionStorage.getItem("ps-hall-mode")==="feed") setMode(true); }catch(e){}
+  try{ if(sessionStorage.getItem("ps-hall-mode")==="feed") setMode(true, true); }catch(e){}
 
   function announce(feed){
     status.textContent = feed ? "Feeding side. Each office now shows how it goes wrong."

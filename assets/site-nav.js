@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]];
+  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/archive/","The Empty Throne"],["/commissions/","Commissions"],["/about/","About"]];
   var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -77,7 +77,7 @@
 
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
-    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1204"; cs.defer=true; document.head.appendChild(cs);
+    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1204h"; cs.defer=true; document.head.appendChild(cs);
   }
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();

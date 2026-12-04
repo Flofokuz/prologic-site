@@ -116,3 +116,10 @@ body.feeding .ms-knob::after{transform:translateX(22px);background:#c0291d}
 body.feeding .btn.solid{background:#c0291d;border-color:#c0291d;color:#fff}
 body.feeding .lore-sign{color:#ff8a78}
 body.feeding h2{color:#ff6b5a}
+
+/* the switch heart: plays its change when the switch flips */
+.switch-heart{margin:22px auto 0;max-width:560px;display:grid;gap:10px}
+.switch-heart .sh-art{position:relative;border-radius:14px}
+.switch-heart video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1a160f;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.switch-heart figcaption{font:1rem/1.5 var(--font-serif);text-align:center;color:inherit;opacity:.9}
+body.feeding .switch-heart video{box-shadow:0 10px 30px rgba(120,10,0,.55)}

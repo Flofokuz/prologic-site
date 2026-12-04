@@ -35,7 +35,8 @@
     { id: 'crossroads',     file: '/assets/banners/crossroads.webp',      name: 'The Crossroads Inn',         where: '',              place: 'Crossroads, coming soon' },
     { id: 'criers-tower',   file: '/assets/banners/criers-tower.webp',    name: "The Crier's Tower",          where: '',              place: 'Broadcast wing, coming soon' },
     { id: 'criers-stage',   file: '/assets/banners/criers-tower-stage.webp', name: "The Crier's Tower Stage", where: '',              place: 'Broadcast wing, coming soon' },
-    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '',            place: 'Lore wing, coming soon' },
+    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '/archive/',   place: 'Hall of the Empty Throne banner' },
+    { id: 'switch-heart',   file: '/assets/hearts/heart-cultivated.webp', name: 'The Switch Heart (Cultivated / Corrupted)', where: '/archive/', place: 'Hall of the Empty Throne, plays when the switch flips' },
     { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'Lore wing, coming soon' },
     { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'Tools wing, coming soon' },
     { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' }
@@ -135,6 +136,16 @@
       el.setAttribute('data-cm', p.id);
       if (getComputedStyle(el).position === 'static') el.classList.add('cm-host');
       el.appendChild(pinFor(p, 'banner'));
+    });
+    // moving art (video) marks its piece with data-art
+    Array.prototype.forEach.call(document.querySelectorAll('[data-art]'), function (el) {
+      if (el.hasAttribute('data-cm')) return;
+      var p = findPiece(el.getAttribute('data-art'));
+      if (!p || p.status === 'done') return;
+      el.setAttribute('data-cm', p.id);
+      var host = el.parentElement;
+      if (getComputedStyle(host).position === 'static') host.classList.add('cm-host');
+      host.appendChild(pinFor(p, 'img'));
     });
     // art placed as an <img>
     Array.prototype.forEach.call(document.querySelectorAll('img'), function (img) {

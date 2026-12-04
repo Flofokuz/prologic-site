@@ -47,6 +47,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 section{padding:36px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--font-display);font-size:1.7rem;margin:0 0 6px;text-wrap:balance}
 .lead{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.next[hidden]{display:none!important}
 .next{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px 18px;display:grid;gap:4px}
 .next b{font-variant-numeric:tabular-nums}
 .next .when{color:var(--ember);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
@@ -270,7 +271,9 @@ html{scroll-padding-top:86px}
 
   <section aria-labelledby="h-next">
     <h2 id="h-next">Next show</h2>
-    <div class="next">
+    <!-- Featured episode: data-ep is its show date. It stays up until midnight Eastern that night,
+         then the page swaps in the placeholder below on its own. For a new episode, change data-ep and the details. -->
+    <div class="next" data-ep="2026-11-27">
       <img src="/assets/ep-giving-credit.webp" alt="Episode banner. Live tonight on the Xtra-Hype Connection, Cooler Talk: Giving Credit Where Credit Is Due, not to triggers, cliches and excuses. Tonight's three points: 1, Reality-Testing vs. Emotional Hijacking. 2, Spotlighting the Credit Thieves. 3, Auditing Your Support. Friday, November 27, 2026, 6:00 to 7:30 PM. Call or text CALL ME to (520) 525-8633. Your hosts FloFokuz and Marcus, broadcasting from the Boogie Down/Brick City Virtual Studio. Live listener giveaway: win 2 tickets to the NJPAC Comedy Expose, Saturday 8 PM." width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">
       <span class="when">Friday, November 27, 2026 &middot; 6:00 to 7:30 PM ET &middot; Cooler Talk</span>
       <b>Giving Credit Where Credit Is Due</b>
@@ -284,7 +287,39 @@ html{scroll-padding-top:86px}
       <span>Boogie Down/Brick City virtual studio. Call (520) 525-8633, or text &ldquo;call me&rdquo; to that number for access.</span>
       <span><a href="https://docs.google.com/document/d/1hAI2I2mdAKb_QId57sxkn9UfALU-1hCLJCFVdizf1XQ/edit?usp=drivesdk" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; <a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
     </div>
+    <!-- Placeholder: shows whenever no featured episode is current. It works out the next
+         Monday or Friday on its own (skipping the last Monday of the month) and rolls over at midnight Eastern. -->
+    <div class="next" id="next-generic" hidden>
+      <span class="when" id="ng-when">Mondays and Fridays &middot; 6:00 PM ET</span>
+      <b id="ng-name">Xtra Hype Connection</b>
+      <span>Doors open at 5:50 PM Eastern, and the line opens at 6:00.</span>
+      <span>Call (520) 525-8633, or text &ldquo;call me&rdquo; to that number for access.</span>
+      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
+    </div>
   </section>
+<script>/* Next show: featured episode until midnight ET that night, then the rolling placeholder */
+(function(){
+  var TZ="America/New_York";
+  function etParts(d){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d).forEach(function(p){o[p.type]=p.value;});return o.year+"-"+o.month+"-"+o.day;}
+  var today=etParts(new Date());
+  var ep=document.querySelector("[data-ep]");
+  if(ep && ep.getAttribute("data-ep")>=today) return;
+  if(ep) ep.hidden=true;
+  var g=document.getElementById("next-generic"); if(!g) return;
+  var y=+today.slice(0,4), m=+today.slice(5,7)-1, d=+today.slice(8,10);
+  for(var i=0;i<14;i++){
+    var c=new Date(Date.UTC(y,m,d+i,12)), dow=c.getUTCDay();
+    var lastMon = dow===1 && new Date(Date.UTC(c.getUTCFullYear(),c.getUTCMonth(),c.getUTCDate()+7,12)).getUTCMonth()!==c.getUTCMonth();
+    if(dow===5 || (dow===1 && !lastMon)){
+      var day=c.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"});
+      document.getElementById("ng-when").innerHTML=(i===0?"Tonight &middot; ":"")+day+" &middot; 6:00 PM ET &middot; "+(dow===5?"Cooler Talk":"Bite-Size");
+      document.getElementById("ng-name").textContent=dow===5?"Cooler Talk: topic drops soon":"The Bite-Size Podcast: you're the panel";
+      break;
+    }
+  }
+  g.hidden=false;
+})();
+</script>
 
   <section aria-labelledby="h-last">
     <h2 id="h-last">Last show</h2>
@@ -328,6 +363,6 @@ html{scroll-padding-top:86px}
 <script src="/assets/stream-cards.js?v=1204" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 <script src="/assets/section-nav.js?v=1204" defer></script>
-<script src="/assets/site-nav.js?v=1204b" defer></script>
+<script src="/assets/site-nav.js?v=1204h" defer></script>
 </body>
 </html>

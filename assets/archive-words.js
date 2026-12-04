@@ -23,6 +23,11 @@ window.ARCHIVE = {
     { t: "Open a case", d: "Run the method on something real: resolved, in motion or coming up. Send it in, and we work it together." }
   ],
 
+  heart: {
+    heal: "The Cultivated Heart: tended, awake and growing. This is what the room looks like when every seat keeps the system.",
+    feed: "The Corrupted Heart: chained, frozen and still watching. This is what the room looks like when the seats feed on it."
+  },
+
   throne: {
     heal: "The highest seat at the table belongs to no one. It's a code, not a person: context is king. Nobody sits in it, so everybody answers to the same standard. The truly worthy would never want to sit there.",
     feed: "The land turned to wasteland when kings sat in the chair and the rest kept quiet. Whoever takes the throne for themselves loses their bearings: shallow water, marble tiles, no way home without someone to pull them back."
