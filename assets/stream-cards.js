@@ -13,6 +13,30 @@
    ===================================================================== */
 window.PROLOGIC_CARDS = [
   {
+    tag: "Get on the line",
+    head: "Call or text <em>&ldquo;call me&rdquo;</em> to (520) 525-8633",
+    body: "Live from the Boogie Down / Brick City Virtual Studio, Mondays and Fridays at 6 PM ET.",
+    cta: "Save your seat for the next show",
+    url: "https://cal.com/flo-fokuz-yriw4c/xtra-hype-live",
+    where: "stream"
+  },
+  {
+    tag: "Find us everywhere",
+    head: "<em>@Flofokuz</em> on YouTube, Twitch, Instagram, Facebook &amp; TikTok",
+    body: "The Bite-Sized Podcast, Mondays 6&ndash;8 PM, on the Xtra Hype Connection Network.",
+    cta: "youtube.com/@Flofokuz",
+    url: "https://www.youtube.com/@FloFokuz",
+    where: "stream"
+  },
+  {
+    tag: "Personal / Professional / Artistic Development",
+    head: "<em>347-541-8581</em>",
+    body: "#DontSleep So #StopPlayin Like #WuddupTho &middot; #Fearless #Community #Recognition",
+    cta: "prologicstrategies.com",
+    url: "https://prologicstrategies.com/",
+    where: "stream"
+  },
+  {
     tag: "Engagement matters",
     head: "Like · Share · Subscribe · <em>Tap the screen</em>",
     body: "Drop a comment while you're here. It keeps the conversation going.",
