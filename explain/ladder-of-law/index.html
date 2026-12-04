@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladder of Law: traffic stops · Prologic Strategies</title>
+<meta name="description" content="Every rule an officer works under at a traffic stop, stacked from department policy up to the U.S. Constitution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken civic tool, firm and exact, like a public defender's field card
+   IDEA: a ladder of law — department policy at the foot, the U.S. Constitution at the top; higher rungs overrule lower ones
+   PICTURE: the ladder itself, rungs stacked with rails, each rung opening to its rules
+   COLOUR and TYPE: deep plum-slate field, white rungs, signal red for violations, teal for "allowed"; Archivo + Source Sans 3
+   LAYOUT: title band with state picker; ladder first; incident check below; one column under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
+--soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
+--line:light-dark(#dcd8e4,#34304a);--red:light-dark(#c8102e,#ff5a6e);--teal:light-dark(#0f766e,#4fd1c1);
+--amber:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.top{background:var(--field);color:var(--fieldink)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;text-wrap:balance}
+.lede{max-width:66ch;margin:10px 0 18px;color:#d9d3e8;font-size:17px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick label{font-weight:600}
+select,textarea,button{font:inherit;font-size:16px}
+select{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #6a5f8a;background:#fff;color:#17141f}
+button{min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{background:var(--red);color:#fff}.btn2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ladder{position:relative;padding-inline:clamp(14px,3vw,26px)}
+.ladder::before,.ladder::after{content:"";position:absolute;top:-8px;bottom:-8px;width:8px;border-radius:4px;background:var(--field)}
+.ladder::before{left:0}.ladder::after{right:0}
+.rung{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;box-shadow:0 2px 0 var(--line)}
+.rung>summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;min-height:56px}
+.rung>summary::-webkit-details-marker{display:none}
+.num{font:800 22px Archivo,sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--fieldink)}
+.rname{font:700 19px Archivo,sans-serif}.rsub{color:var(--soft);font-size:14px}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.rules{padding:0 16px 14px;display:grid;gap:12px}
+.rule{border-top:1px solid var(--line);padding-top:12px}
+.rule h3{font-size:17px;font-weight:700}
+.cite{font-size:14px;color:var(--soft)}
+.rule dl{display:grid;grid-template-columns:9.5em 1fr;gap:4px 12px;margin:8px 0 0}
+.rule dt{font-weight:600;color:var(--soft);font-size:14px}.rule dd{margin:0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-inline-end:6px}
+.tag.chk{border-color:var(--amber);color:var(--amber)}
+a{color:var(--teal)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 6px;font-weight:600}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:40px;padding:6px 14px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opts button[aria-pressed=true]{background:var(--field);color:var(--fieldink);border-color:var(--field)}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.flag{border-left:5px solid var(--red);padding:8px 12px;margin:10px 0;background:light-dark(#fff3f4,#2a1820);border-radius:0 8px 8px 0}
+.flag.ok{border-color:var(--teal);background:light-dark(#effaf8,#132522)}
+.flag.mid{border-color:var(--amber);background:light-dark(#fff8ec,#2a2215)}
+.flag b{display:block}.flag small{color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;min-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--field);color:var(--fieldink);font-family:Archivo,sans-serif}
+.cmp th[scope=row]{font-weight:600;width:22%}
+.cmp td.up{background:light-dark(#e8f7f4,#12302b)}.cmp td.warn{background:light-dark(#fff6e6,#2e2615)}
+.cmp td.me{outline:2px solid var(--red);outline-offset:-2px}
+@media(max-width:600px){table.cmp{min-width:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack th[scope=row]{padding-inline-start:0;font-size:16px}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--soft)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.rule dl{grid-template-columns:minmax(0,1fr)}.rule dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.rung[open]{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.6}}}
+</style>
+</head>
+<body><a href="/explain/" style="display:inline-block;margin:12px 0 0 12px;position:relative;z-index:5;font:600 14px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;background:#000;color:#fefc8f;border:1px solid #fefc8f;text-decoration:none">&larr; All explainers</a>
+<header class="band top">
+ <div class="wrap">
+  <h1>Ladder of Law: traffic stops</h1>
+  <p class="lede">Every rule an officer works under, stacked from department policy up to the U.S. Constitution. A higher rung overrules a lower one, and the courts decide what each rung really means, so each rule shows how judges read it and what you can actually do about a violation.</p>
+  <div class="pick">
+   <label for="juris">Where did it happen?</label>
+   <select id="juris"><option value="NJ">New Jersey</option><option value="NYC">New York City</option><option value="MN">Minnesota</option><option value="IA">Iowa</option><option value="WV">West Virginia</option></select>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+ <div class="ladder" id="ladder"></div>
+ <p class="note">Sources checked Dec 2, 2026. A <span class="tag chk">check</span> tag means the rule exists but whether it covers your exact situation still needs confirming. This is a research tool, not legal advice. For a real case, talk to a civil rights lawyer.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Compare states</h2>
+ <p class="note" style="max-width:70ch">The federal column is the floor everywhere: no state can give you less. Green means a state gives you more than the floor; amber means a weaker remedy or a spot still to confirm.</p>
+ <div class="scroll"><table class="cmp stack" id="cmp"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Check an incident</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3 style="font-size:19px">Quick checklist</h3>
+   <p class="note">Answer what you know. Flags update right away.</p>
+   <div id="qs"></div>
+  </div>
+  <div class="card">
+   <h3 style="font-size:19px">What the ladder says</h3>
+   <div id="flags"><p class="note">Answer a question to see flags.</p></div>
+   <h3 style="font-size:19px;margin-top:18px">Deeper check with Claude</h3>
+   <label for="story" class="note">Describe what happened in your own words, or paste a transcript.</label>
+   <textarea id="story" placeholder="Example: Pulled over on I-79 doing the limit. Officer said my rims looked suspicious, kept me 40 minutes asking where I was going, then asked to search the car..."></textarea>
+   <div class="row">
+    <button class="btn" id="ask">Check it against the ladder</button>
+    <button class="btn2" id="copy">Copy findings</button>
+   </div>
+   <p class="note" id="askNote"></p>
+   <div id="ai"></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<script>
+{
+const RUNGS=[
+ {n:6,name:"U.S. Constitution",sub:"The top. Overrules everything below."},
+ {n:5,name:"Federal law",sub:"Congress's laws for holding officers accountable"},
+ {n:4,name:"State constitution",sub:"Can add protection, never take away federal rights"},
+ {n:3,name:"State statutes",sub:"Laws passed by the state legislature"},
+ {n:2,name:"Local law and state rules",sub:"City code and agency regulations"},
+ {n:1,name:"Department policy",sub:"The cop's own rulebook. Lowest rung."}
+];
+const RULES=[
+ {id:"us4-stop",r:6,j:"ALL",o:"Checker",t:"4th Amendment: the stop needs a reason",c:"U.S. Const. amend. IV; Whren v. United States (1996); Delaware v. Prouse (1979)",
+  d:"An officer needs probable cause or reasonable suspicion of a traffic violation or crime to pull you over. Random stops just to check papers aren't allowed.",
+  v:"No violation at all, or a reason made up after the fact.",
+  k:"If there was a real violation, the stop is legal even if the officer's true motive was something else (Whren). The fight over motive moves to equal protection, below.",
+  x:"Evidence from an illegal stop can be thrown out; you can sue under 42 U.S.C. § 1983.",u:"https://www.law.cornell.edu/constitution/fourth_amendment"},
+ {id:"us4-prolong",r:6,j:"ALL",o:"Peacekeeper",t:"4th Amendment: the stop can't be dragged out",c:"Rodriguez v. United States (2015)",
+  d:"A traffic stop can last only as long as it takes to handle the ticket: license, registration, insurance, warrant check, writing the citation.",
+  v:"Keeping you longer for a drug dog, a fishing expedition or unrelated questions without new reasonable suspicion.",
+  k:"Courts look at whether the extra step added time, not whether it happened before or after the ticket.",
+  x:"Suppression of what they found; § 1983 claim.",u:"https://supreme.justia.com/cases/federal/us/575/13-9972/"},
+ {id:"us4-out",r:6,j:"ALL",o:"Peacekeeper",t:"Allowed: ordering you out of the car",c:"Pennsylvania v. Mimms (1977); Maryland v. Wilson (1997)",
+  d:"An officer may order the driver and passengers out of the car during a lawful stop, for officer safety.",
+  v:"This alone is not a violation. Force used to get you out is judged separately.",
+  k:"Treated as a small extra intrusion that safety justifies.",x:"None on its own.",u:"https://supreme.justia.com/cases/federal/us/434/106/",allowed:true},
+ {id:"us4-frisk",r:6,j:"ALL",o:"Peacekeeper",t:"4th Amendment: a pat-down needs a reason to think you're armed",c:"Arizona v. Johnson (2009); Terry v. Ohio (1968)",
+  d:"During a traffic stop, an officer may frisk someone only with reasonable suspicion that the person is armed and dangerous.",
+  v:"A routine pat-down with nothing pointing to a weapon.",
+  k:"Courts give officers room on what counts as suspicious, so details matter (hand movements, a bulge, what was said).",
+  x:"Suppression; § 1983 claim.",u:"https://supreme.justia.com/cases/federal/us/555/323/"},
+ {id:"us4-consent",r:6,j:"ALL",o:"Ombud (Safe Ear)",t:"4th Amendment: consent to search must be voluntary",c:"Schneckloth v. Bustamonte (1973)",
+  d:"Without a warrant or probable cause, the officer needs your real, voluntary consent to search the car.",
+  v:"Consent squeezed out by threats, lies or pressure, or a search after you said no.",
+  k:"Federal law doesn't require the officer to tell you that you can refuse. Some cities do (see NYC below).",
+  x:"Suppression; § 1983 claim.",u:"https://supreme.justia.com/cases/federal/us/412/218/"},
+ {id:"us14-ep",r:6,j:"ALL",o:"Checker",t:"14th Amendment: equal protection (no stops because of race)",c:"U.S. Const. amend. XIV; Whren v. United States (1996)",
+  d:"Picking who to stop or search because of race violates equal protection, even when a real traffic violation existed.",
+  v:"Race, or a stand-in for race, driving the decision to stop or escalate.",
+  k:"Hard to prove: courts want both a discriminatory effect (others in the same spot weren't stopped) and a discriminatory purpose. Stop data and the officer's own words matter.",
+  x:"§ 1983 claim; pattern-or-practice complaint to DOJ.",u:"https://www.law.cornell.edu/constitution/amendmentxiv"},
+ {id:"ca4-record",r:6,j:"WV",o:"Monitor",t:"1st Amendment: right to livestream your own stop (4th Circuit)",c:"Sharpe v. Winterville Police Dept. (4th Cir. 2023)",
+  d:"The federal appeals court covering West Virginia held that livestreaming a police traffic stop is speech protected by the First Amendment.",
+  v:"An officer grabbing your phone or ordering you to stop streaming without a strong, narrowly tailored safety reason.",
+  k:"The officer in that case got qualified immunity because the right wasn't clearly established yet. Since 2023 it is in this circuit.",
+  x:"§ 1983 claim.",u:"https://www.ca4.uscourts.gov/opinions/211827.p.pdf"},
+ {id:"ca3-record",r:6,j:["NJ"],o:"Monitor",t:"1st Amendment: right to record police (3rd Circuit)",c:"Fields v. City of Philadelphia (3d Cir. 2017)",
+  d:"The federal appeals court covering New Jersey, Pennsylvania and Delaware held that the First Amendment protects recording police officers doing their jobs in public.",
+  v:"Arresting, threatening or grabbing your phone for recording.",
+  k:"Since this 2017 ruling the right counts as clearly established in this circuit, so qualified immunity is harder for officers to hide behind.",
+  x:"§ 1983 claim.",u:"https://law.justia.com/cases/federal/appellate-courts/ca3/16-1650/16-1650-2017-07-07.html"},
+ {id:"usc1983",r:5,j:"ALL",o:"Settler",t:"42 U.S.C. § 1983: suing for a rights violation",c:"42 U.S.C. § 1983",
+  d:"Lets you sue any officer who, acting under government authority, violates your constitutional rights.",
+  v:"This is the tool, not a violation. It's how the top rung gets teeth.",
+  k:"Qualified immunity blocks the suit unless a court had already clearly said that specific conduct was illegal.",
+  x:"Money damages, court orders, attorney's fees.",u:"https://www.law.cornell.edu/uscode/text/42/1983"},
+ {id:"usc242",r:5,j:"ALL",o:"Settler",t:"18 U.S.C. § 242: crime of depriving rights",c:"18 U.S.C. § 242",
+  d:"Makes it a federal crime to willfully deprive someone of their rights under color of law.",
+  v:"Intentional abuse, not honest mistakes.",
+  k:"Only federal prosecutors can bring it, and 'willful' is a high bar.",x:"Report to the FBI or DOJ Civil Rights Division.",u:"https://www.law.cornell.edu/uscode/text/18/242"},
+ {id:"usc12601",r:5,j:"ALL",o:"Monitor",t:"34 U.S.C. § 12601: pattern-or-practice investigations",c:"34 U.S.C. § 12601",
+  d:"Lets DOJ investigate and sue a whole department for a pattern of rights violations.",
+  v:"Repeated stops or abuses across a department, not one incident.",
+  k:"Depends on DOJ's priorities at the time.",x:"File a civil rights complaint with DOJ.",u:"https://www.law.cornell.edu/uscode/text/34/12601"},
+ {id:"ny-a1s12",r:4,j:"NY",o:"Checker",t:"NY Const. art. I, § 12: searches and seizures",c:"N.Y. Const. art. I, § 12; People v. Robinson (2001)",
+  d:"New York's own ban on unreasonable searches and seizures.",
+  v:"Same ground as the 4th Amendment.",
+  k:"New York's top court adopted Whren in Robinson (2001): a pretext stop is fine in NY if there was probable cause of a traffic violation. NY gives more protection on street encounters, not on this point.",
+  x:"Suppression in state court.",u:"https://www.nysenate.gov/legislation/laws/CNS/A1S12"},
+ {id:"wv-a3s6",r:4,j:"WV",o:"Checker",t:"W. Va. Const. art. III, § 6: searches and seizures",c:"W. Va. Const. art. III, § 6; Fields v. Mellinger (W. Va.)",
+  d:"West Virginia's own ban on unreasonable searches and seizures. Warrantless searches are presumed unreasonable unless an exception applies.",
+  v:"Same ground as the 4th Amendment.",
+  k:"West Virginia's high court ruled there's no right to money damages for violating this section, so the money claim has to go through § 1983.",
+  x:"Suppression in state court; no damages suit under this section.",u:"https://code.wvlegislature.gov/west-virginia-constitution"},
+ {id:"nj-carty",r:4,j:"NJ",o:"Ombud (Safe Ear)",t:"NJ: police need suspicion before even asking to search your car",c:"N.J. Const. art. I, ¶ 7; State v. Carty (N.J. 2002)",
+  d:"After a lawful stop, an officer must already have reasonable and articulable suspicion of a crime before asking for consent to search the car. Your yes alone doesn't make the search legal.",
+  v:"\"Mind if I look in the car?\" with nothing pointing to a crime.",
+  k:"Much stronger than federal law. NJ courts still apply it: suppression has been granted where officers asked for consent without suspicion.",
+  x:"Suppression of anything found; NJ Civil Rights Act claim.",u:"https://law.justia.com/cases/new-jersey/supreme-court/2002/a-28-00-opn.html"},
+ {id:"nj-ncra",r:3,j:"NJ",o:"Settler",t:"New Jersey Civil Rights Act: suing in state court",c:"N.J.S.A. 10:6-2",
+  d:"Lets you sue in state court when someone acting for the government violates your rights under the U.S. or NJ constitution, including the NJ-only protections like Carty.",
+  v:"This is the tool, not a violation.",
+  k:"NJ courts apply qualified immunity to these claims too. A 2024 bill (A1000) would remove it; it was introduced, not passed.",
+  x:"Damages and attorney's fees in state court.",u:"https://law.justia.com/cases/new-jersey/appellate-division-published/2012/a4910-10.html"},
+ {id:"mn-sargent",r:4,j:"MN",o:"Peacekeeper",t:"MN: every expansion of a stop needs its own suspicion",c:"Minn. Const. art. I, § 10; State v. Sargent (Minn. 2021)",
+  d:"Minnesota reads its constitution as giving more protection during traffic stops than the 4th Amendment. Stretching a stop's scope or length beyond the traffic reason needs reasonable, articulable suspicion of crime.",
+  v:"Questions, records checks or searches beyond the traffic reason, with nothing new to justify them.",
+  k:"Stricter than federal Rodriguez, which looks mainly at added time. In Minnesota, going outside the stop's purpose can be enough.",
+  x:"Suppression in state court.",u:"https://cases.justia.com/minnesota/supreme-court/2021-a19-1554.pdf"},
+ {id:"mn-askerooth",r:4,j:"MN",o:"Peacekeeper",t:"MN: no locking you in the squad car for a minor stop without reason",c:"Minn. Const. art. I, § 10; State v. Askerooth (Minn. 2004)",
+  d:"Putting a driver in the back of the squad car during a minor traffic stop has to be reasonable under Minnesota's constitution.",
+  v:"Confinement in the squad car as a routine move with no safety reason.",
+  k:"Decided under the state constitution, so it holds even though federal law gives officers more room.",
+  x:"Suppression in state court.",u:"https://www.casemine.com/commentary/us/minnesota-supreme-court-establishes-strict-reasonableness-standard-for-traffic-stop-seizures/view"},
+ {id:"ia-brown",r:4,j:"IA",o:"Checker",t:"IA: pretext stops are allowed",c:"Iowa Const. art. I, § 8; State v. Brown (Iowa 2019)",
+  d:"Iowa's ban on unreasonable searches and seizures.",
+  v:"A stop with no real traffic violation.",
+  k:"The Iowa Supreme Court refused to read its constitution more broadly than the federal one: a stop is fine if there's an objective traffic violation, whatever the officer's real motive. The chief justice dissented, calling pretext stops offensive to the constitution's values.",
+  x:"Suppression only when there was no real violation.",u:"https://cases.justia.com/iowa/supreme-court/2019-17-0367.pdf"},
+ {id:"ia-burnett",r:4,j:"IA",o:"Settler",t:"IA: no money damages directly under the Iowa Constitution",c:"Burnett v. Smith (Iowa 2023)",
+  d:"Iowa no longer allows a standalone damages lawsuit under its constitution unless a statute, the common law or the constitution's own words authorize it.",
+  v:"This limits the remedy, not the right.",
+  k:"Overruled Godfrey v. State (2017). Money claims go through § 1983 or common-law claims like false arrest.",
+  x:"Use § 1983; common-law torts.",u:"https://law.justia.com/cases/iowa/supreme-court/2023/22-1010.html"},
+ {id:"ny-79p",r:3,j:"NY",o:"Monitor",t:"NY Civil Rights Law § 79-p: right to record police",c:"N.Y. Civ. Rights Law § 79-p",
+  d:"Anyone not under arrest may record police activity and keep the recording and the phone.",
+  v:"Stopping, threatening or arresting you for recording, or taking or deleting your footage.",
+  k:"NY's top court ruled in 2026 it doesn't reach inside police stationhouses. A traffic stop is covered.",
+  x:"You can sue the officer directly under this law.",u:"https://www.nysenate.gov/legislation/laws/CVR/79-P"},
+ {id:"wv-17g",r:3,j:"WV",o:"Recordkeeper",t:"W. Va. Code § 17G-1-2: every stop must be written up",c:"W. Va. Code § 17G-1-2 (Racial Profiling Data Collection Act)",
+  d:"For every traffic stop the officer must record the location, length, the violation that caused the stop, whether a ticket or warning was given, and the driver's perceived race.",
+  v:"No form, or a stop reason on the form that doesn't match what was said at the window.",
+  k:"The law says a missing report doesn't make the stop itself invalid. Its value is as evidence and for pattern data.",
+  x:"Request the stop form for your stop; compare it to your footage.",u:"https://code.wvlegislature.gov/17G-1-2/"},
+ {id:"nyc-14174",r:2,j:"NYC",o:"Ombud (Safe Ear)",t:"NYC Right to Know Act: ID and reason",c:"NYC Admin. Code § 14-174",chk:true,
+  d:"In covered encounters, officers must give name, rank and command, explain the reason, and offer a business card.",
+  v:"Refusing to identify or explain during a covered encounter.",
+  k:"The covered list includes roadblock and checkpoint stops and street stops based on suspicion. Ordinary traffic stops don't appear on the list, so check whether your stop fits.",
+  x:"File with the CCRB.",u:"https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-128815"},
+ {id:"nyc-consent",r:2,j:"NYC",o:"Ombud (Safe Ear)",t:"NYC Right to Know Act: you can say no to a search",c:"NYC Admin. Code (Right to Know Act, consent to search)",
+  d:"When asking to search you, your car or property without another legal basis, the officer must tell you that you can refuse and that no search happens if you say no, and must document the request.",
+  v:"Asking to search without explaining you can refuse, or searching after a no.",
+  k:"Only applies when the search rests on consent alone, not when officers have probable cause.",
+  x:"File with the CCRB; raise in court to challenge the search.",u:"https://www.nyc.gov/site/ccrb/complaints/file-a-complaint/right-to-know-act.page"},
+ {id:"nyc-14151",r:2,j:"NYC",o:"Checker",t:"NYC ban on bias-based profiling",c:"NYC Admin. Code § 14-151",
+  d:"Bans officers from relying on race, national origin, color and other traits to decide who to stop or search.",
+  v:"A stop or search where race or appearance was the deciding factor.",
+  k:"Creates its own right to sue, with a lighter burden than the federal equal protection route.",
+  x:"Lawsuit under § 14-151; CCRB complaint.",u:"https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-25262"},
+ {id:"nyc-14189",r:2,j:"NYC",o:"Monitor",t:"NYC right to record police",c:"NYC Admin. Code § 14-189",
+  d:"City version of the right to record, with its own right to sue for interference.",
+  v:"Same as § 79-p.",k:"Read alongside the state law.",x:"Lawsuit.",u:"https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-124260"},
+ {id:"wv-149csr5",r:2,j:"WV",o:"Recordkeeper",t:"W. Va. rule 149-5: the Motor Vehicle Stop Form",c:"W. Va. Code St. R. § 149-5",
+  d:"Sets out the stop form officers fill in, including a checklist for the primary reason for the stop.",
+  v:"Missing or inaccurate forms.",k:"Backs up § 17G-1-2.",x:"Public records request for the form.",u:"https://regulations.justia.com/states/west-virginia/agency-149/title-149/series-149-05/section-149-5-3"},
+ {id:"nypd-212123",r:1,j:"NYC",o:"Monitor",t:"NYPD Patrol Guide 212-123: body cams must record vehicle stops",c:"NYPD P.G. 212-123",
+  d:"Officers must turn on body-worn cameras for vehicle stops, searches and interactions with people suspected of crimes.",
+  v:"Camera off, started late or cut off.",
+  k:"A policy breach, not a crime. But missing footage is powerful evidence in a complaint or lawsuit.",
+  x:"Request the footage; CCRB complaint.",u:"https://www.nyc.gov/assets/nypd/downloads/pdf/public_information/212-123.pdf"},
+ {id:"nypd-21211",r:1,j:"NYC",o:"Peacekeeper",t:"NYPD Patrol Guide 212-11: levels of encounters",c:"NYPD P.G. 212-11",
+  d:"Lays out how far officers can go at each level, from a simple request for information up to a stop based on reasonable suspicion.",
+  v:"Jumping levels: searching or using force without the suspicion that level requires.",
+  k:"Mirrors New York's De Bour framework for street encounters.",x:"CCRB complaint.",u:"https://www.nypdmonitor.org/wp-content/uploads/2022/09/01-212-11_2021.06.10.pdf"},
+ {id:"wvsp-manual",r:1,j:"WV",o:"Recordkeeper",t:"WV State Police policy manual",c:"Not publicly posted",chk:true,
+  d:"The department's own traffic stop procedures. Not found online as of Dec 2026.",
+  v:"Unknown until we get the manual.",k:"Policy can't go below the rungs above it.",
+  x:"Request it under the WV Freedom of Information Act.",u:"https://code.wvlegislature.gov/29B-1/"}
+];
+const QS=[
+ {id:"reason",q:"Did the officer tell you why you were stopped?",a:["Yes","No"]},
+ {id:"viol",q:"Was there a real traffic violation (speed, plate, light, tint, lane)?",a:["Yes","No","Not sure"]},
+ {id:"long",q:"Were you held longer for questions or a search that had nothing to do with the ticket?",a:["Yes","No"]},
+ {id:"out",q:"Were you ordered out of the car?",a:["Yes","No"]},
+ {id:"frisk",q:"Were you patted down with no sign you had a weapon?",a:["Yes","No"]},
+ {id:"search",q:"Did they search the car?",a:["After I said yes","After I said no","Without asking","No"]},
+ {id:"told",q:"If they asked to search, were you told you could refuse?",a:["Yes","No","Didn't ask"]},
+ {id:"rec",q:"Did they try to stop you from recording or take your phone?",a:["Yes","No"]},
+ {id:"race",q:"Did race or appearance (car, rims, clothes) seem to be the reason?",a:["Yes","No","Not sure"]},
+ {id:"id",q:"Did the officer refuse to give a name or badge number?",a:["Yes","No"]}
+];
+const COLS=["FED","NJ","NYC","MN","IA","WV"];
+const COLN={FED:"Federal floor",NJ:"New Jersey",NYC:"New York City",MN:"Minnesota",IA:"Iowa",WV:"West Virginia"};
+// cell: [text, class]  class: up = more than floor, warn = weaker remedy or unconfirmed, "" = same as floor
+const CMP=[
+ {q:"Stop OK if the real motive was something else (pretext)?",c:{FED:["Yes, if there was a real violation (Whren)",""],NJ:["Not confirmed yet","warn"],NYC:["Yes (People v. Robinson)",""],MN:["Not confirmed yet","warn"],IA:["Yes (State v. Brown, 2019)",""],WV:["Not confirmed yet","warn"]}},
+ {q:"Can police ask to search your car with no suspicion?",c:{FED:["Yes, if your consent is voluntary",""],NJ:["No. They need reasonable suspicion first (Carty)","up"],NYC:["Yes, but must tell you that you can refuse","up"],MN:["Federal rule applies; not confirmed","warn"],IA:["Federal rule applies; not confirmed","warn"],WV:["Federal rule applies; not confirmed","warn"]}},
+ {q:"Can a stop be widened (extra questions, checks) without new suspicion?",c:{FED:["Only if it adds no time (Rodriguez)",""],NJ:["Federal rule",""],NYC:["Federal rule",""],MN:["No. Each expansion needs its own suspicion (Sargent)","up"],IA:["Federal rule",""],WV:["Federal rule",""]}},
+ {q:"Right to record the police",c:{FED:["Depends on your federal circuit",""],NJ:["Yes (3rd Cir., Fields, 2017)","up"],NYC:["Yes, plus state and city laws you can sue under","up"],MN:["8th Circuit not confirmed yet","warn"],IA:["8th Circuit not confirmed yet","warn"],WV:["Yes, even livestreaming (4th Cir., Sharpe, 2023)","up"]}},
+ {q:"Sue for money in state court?",c:{FED:["§ 1983 works everywhere, but qualified immunity applies",""],NJ:["Yes, NJ Civil Rights Act; qualified immunity still applies",""],NYC:["Right-to-record laws let you sue; others not confirmed","warn"],MN:["Not confirmed yet","warn"],IA:["No damages under the Iowa Constitution (Burnett, 2023)","warn"],WV:["No damages under the WV Constitution (Fields v. Mellinger)","warn"]}},
+ {q:"Officer must write down the stop reason and your race?",c:{FED:["No federal rule",""],NJ:["Not confirmed yet","warn"],NYC:["Not confirmed yet","warn"],MN:["Not confirmed yet","warn"],IA:["Not confirmed yet","warn"],WV:["Yes, every stop (§ 17G-1-2)","up"]}}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let J=store.get("lol-j")||"NJ";let A=store.get("lol-a")||{};let aiResult=null;
+const JN={NJ:"New Jersey",NYC:"New York City",MN:"Minnesota",IA:"Iowa",WV:"West Virginia"};
+const inJ=r=>{const js=[].concat(r.j);return js.includes("ALL")||js.includes(J)||(J==="NYC"&&js.includes("NY"))};
+const rulesNow=()=>RULES.filter(inJ);
+const byId=id=>RULES.find(r=>r.id===id);
+
+function drawLadder(){
+ $("#ladder").innerHTML=RUNGS.map(g=>{const rs=rulesNow().filter(r=>r.r===g.n);return `<details class="rung"${g.n===6?" open":""}><summary><span class="num">${g.n}</span><span><span class="rname">${esc(g.name)}</span><br><span class="rsub">${esc(g.sub)}</span></span><span class="count">${rs.length} rule${rs.length===1?"":"s"}</span></summary><div class="rules">${rs.map(r=>`<div class="rule" id="r-${r.id}"><h3>${esc(r.t)}</h3><div class="cite">${esc(r.c)}</div><div style="margin-top:6px"><span class="tag">KOTR: ${esc(r.o)}</span>${r.allowed?'<span class="tag" style="color:var(--teal);border-color:var(--teal)">allowed</span>':""}${r.chk?'<span class="tag chk">check</span>':""}</div><dl><dt>The duty</dt><dd>${esc(r.d)}</dd><dt>Violation looks like</dt><dd>${esc(r.v)}</dd><dt>How courts read it</dt><dd>${esc(r.k)}</dd><dt>Teeth</dt><dd>${esc(r.x)}</dd><dt>Source</dt><dd><a href="${esc(r.u)}" target="_blank" rel="noopener">Read it</a></dd></dl></div>`).join("")||'<p class="note">Nothing loaded for this rung yet.</p>'}</div></details>`}).join("");
+}
+function drawCmp(){
+ $("#cmp").innerHTML=`<thead><tr><th>Question</th>${COLS.map(k=>`<th>${esc(COLN[k])}</th>`).join("")}</tr></thead><tbody>${CMP.map(r=>`<tr><th scope="row">${esc(r.q)}</th>${COLS.map(k=>{const[c,cl]=r.c[k];return `<td data-l="${esc(COLN[k])}" class="${cl}${k===J?" me":""}">${esc(c)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+}
+function drawQs(){
+ $("#qs").innerHTML=QS.map(q=>`<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.a.map(o=>`<button data-q="${q.id}" data-a="${esc(o)}" aria-pressed="${A[q.id]===o}">${esc(o)}</button>`).join("")}</div></div>`).join("");
+}
+function flagsFromChecklist(){
+ const f=[],add=(id,lvl,why)=>{const r=byId(id);if(r&&inJ(r))f.push({r,lvl,why})};
+ if(A.viol==="No")add("us4-stop","red","No real violation means the stop itself had no legal basis.");
+ if(A.viol==="Not sure")add("us4-stop","mid","Whether there was a real violation decides if the stop was legal. Get the citation or stop form.");
+ if(A.reason==="No"){add("wv-17g","mid","The officer still has to write down a reason. Request the stop form.");add("nyc-14174","mid","Required in covered encounters. Check whether your stop was one.")}
+ if(A.long==="Yes")add("us4-prolong","red","Extra time for unrelated questions or searches needs its own reasonable suspicion.");
+ if(A.out==="Yes")add("us4-out","ok","Being ordered out is allowed on its own. Note any force used.");
+ if(A.frisk==="Yes")add("us4-frisk","red","A frisk needs reasonable suspicion you were armed and dangerous.");
+ if(A.search==="After I said no")add("us4-consent","red","A search after refusal needs probable cause or a warrant.");
+ if(A.search==="Without asking")add("us4-consent","mid","A search with no consent needs probable cause or another exception. What did they say they had?");
+ if(A.search==="After I said yes")add("us4-consent","mid","Consent has to be truly voluntary. Was there pressure or a threat?");
+ if(A.search==="After I said yes"||A.told==="Yes"||A.told==="No")add("nj-carty","red","In NJ the officer needed reasonable suspicion of a crime before even asking. What did they point to?");
+ if(A.long==="Yes")add("mn-sargent","red","In Minnesota, going beyond the traffic reason needs new suspicion even if it took little time.");
+ if(A.told==="No")add("nyc-consent","red","NYC officers must tell you that you can refuse a consent search.");
+ if(A.rec==="Yes"){add("ny-79p","red","Interfering with recording is directly actionable in NY.");add("nyc-14189","red","Same right under city law.");add("ca4-record","red","Protected speech in the 4th Circuit since 2023.")}
+ if(A.race==="Yes"||A.race==="Not sure"){add("us14-ep",A.race==="Yes"?"red":"mid","Needs proof of effect and purpose. Collect stop data and the officer's words.");add("nyc-14151","red","City ban on profiling with its own right to sue.");add("wv-17g","mid","The stop form records perceived race; it's the data for a pattern claim.")}
+ if(A.id==="Yes")add("nyc-14174","mid","Required in covered encounters. Check whether your stop was one.");
+ const seen=new Set();return f.filter(x=>seen.has(x.r.id+x.lvl)?false:(seen.add(x.r.id+x.lvl),true));
+}
+function drawFlags(){
+ const f=flagsFromChecklist();
+ $("#flags").innerHTML=f.length?f.map(x=>`<div class="flag ${x.lvl==="ok"?"ok":x.lvl==="mid"?"mid":""}"><b>${x.lvl==="red"?"Likely violation":x.lvl==="mid"?"Look into it":"Allowed"}: ${esc(x.r.t)}</b>${esc(x.why)} <a href="#r-${x.r.id}" data-open="${x.r.r}">See rung ${x.r.r}</a><br><small>${esc(x.r.c)} · Teeth: ${esc(x.r.x)}</small></div>`).join(""):'<p class="note">No flags from your answers so far.</p>';
+}
+function drawAI(){
+ const o=aiResult;if(!o){$("#ai").innerHTML="";return}
+ const row=(x,cls,label)=>{const r=byId(x.rule);return `<div class="flag ${cls}"><b>${label}: ${esc(r?r.t:x.rule)}</b>${esc(x.why)}${x.proof?`<br><small>Proof needed: ${esc(x.proof)}</small>`:""}</div>`};
+ $("#ai").innerHTML=`<p>${esc(o.summary)}</p>${(o.flags||[]).map(x=>row(x,x.strength==="Strong"?"":"mid",x.strength==="Strong"?"Likely violation":"Possible violation")).join("")}${(o.allowed||[]).map(x=>row(x,"ok","Allowed")).join("")}${(o.gaps||[]).length?`<p class="note"><b>Still to look up:</b> ${(o.gaps||[]).map(esc).join(" · ")}</p>`:""}`;
+}
+function findingsText(){
+ const f=flagsFromChecklist();const lines=[`Ladder of Law check (${J==="NYC"?"New York City":"West Virginia"}), ${new Date().toLocaleDateString()}`];
+ const story=$("#story").value.trim();if(story)lines.push("What happened: "+story);
+ f.forEach(x=>lines.push(`- ${x.lvl==="red"?"Likely violation":x.lvl==="mid"?"Look into":"Allowed"}: ${x.r.t} (${x.r.c}). ${x.why}`));
+ if(aiResult){lines.push("Claude's read: "+aiResult.summary);(aiResult.flags||[]).forEach(x=>{const r=byId(x.rule);lines.push(`- ${x.strength}: ${r?r.t:x.rule}. ${x.why}${x.proof?" Proof needed: "+x.proof:""}`)});(aiResult.gaps||[]).forEach(g=>lines.push("- Still to look up: "+g))}
+ lines.push("Research tool, not legal advice.");return lines.join("\n");
+}
+let sample=null;
+async function ask(){
+ const story=$("#story").value.trim();if(!story&&!Object.keys(A).length){$("#askNote").textContent="Describe what happened or answer a few checklist questions first.";return}
+ if(!sample){$("#askNote").textContent="Claude isn't available in this view. The checklist still works.";return}
+ $("#ask").disabled=true;$("#askNote").textContent="Checking against the ladder…";
+ const rules=rulesNow().map(r=>({id:r.id,rung:r.r,title:r.t,cite:r.c,duty:r.d,violation:r.v,courts:r.k,allowed:!!r.allowed}));
+ const prompt=`You are checking a police traffic stop against a fixed list of legal rules for ${J==="NYC"?"New York City":"West Virginia"}. Use only the rules below. Higher rung numbers overrule lower ones. Be honest about how courts actually read each rule; don't overstate. Write in plain language a high schooler could follow.
+
+RULES (JSON): ${JSON.stringify(rules)}
+
+CHECKLIST ANSWERS: ${JSON.stringify(A)}
+
+WHAT HAPPENED (the person's own account, unverified): ${story||"(none given)"}
+
+Reply with JSON only, no other text:
+{"summary":"2-3 sentences: the strongest issue and the biggest weakness in the case","flags":[{"rule":"rule id from the list","strength":"Strong or Possible","why":"one or two sentences tied to the facts","proof":"what evidence would prove it"}],"allowed":[{"rule":"rule id","why":"why this part was allowed"}],"gaps":["anything relevant that is not in the rule list, or facts still missing"]}`;
+ try{aiResult=await sample.json(prompt,{modelTier:"default"});drawAI();$("#askNote").textContent="Claude's read, from the rules above only. Check it against the sources.";}
+ catch(e){$("#askNote").textContent=e&&e.code==="rate_limited"?"Too many checks at once. Try again in a minute.":e&&e.code==="not_granted"?"Claude access wasn't granted. The checklist still works.":"That check didn't go through. Try again.";}
+ finally{$("#ask").disabled=false}
+}
+$("#juris").value=J;
+$("#juris").addEventListener("change",e=>{J=e.target.value;store.set("lol-j",J);drawLadder();drawFlags();drawCmp()});
+$("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const q=b.dataset.q;A[q]=A[q]===b.dataset.a?undefined:b.dataset.a;if(A[q]===undefined)delete A[q];store.set("lol-a",A);drawQs();drawFlags()});
+$("#flags").addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a)return;const d=[...document.querySelectorAll(".rung")][6-Number(a.dataset.open)];if(d)d.open=true});
+$("#ask").addEventListener("click",ask);
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(findingsText());$("#askNote").textContent="Findings copied."}catch(e){$("#askNote").textContent="Copy didn't work here. Select the text and copy it by hand."}});
+const draft=store.get("lol-story");if(draft)$("#story").value=draft;
+$("#story").addEventListener("input",e=>store.set("lol-story",e.target.value));
+if(!JN[J])J="NJ";
+drawLadder();drawQs();drawFlags();drawCmp();
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{sample=s;if(!s)$("#askNote").textContent="Claude isn't available in this view. The checklist still works."}).catch(()=>{})}
+}
+</script>
+</body>
+</html>

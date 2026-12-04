@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Snakes · Prologic Strategies</title>
+<meta name="description" content="One loop feeds, the other heals: the same eight stations, run two ways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lore-meets-audit; serious, a little mythic, readable at a glance
+   IDEA: an alchemist's plate: two ouroboros drawn side by side on one sheet
+   PICTURE: two ring-snakes, same 8 stations, ember vs jade, the mirror is the point
+   COLOUR and TYPE: forest-black ground, ember #ff6a3d, jade #3fd1a0, bone text; Marcellus + Source Sans 3
+   LAYOUT: plate first, then station-by-station mirror, the woven web, stages, operating rules */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#0f1714);--panel:light-dark(#ffffff,#17221e);--ink:light-dark(#1b1f1d,#eeeae0);
+--mute:light-dark(#5b625e,#a8b0ab);--line:light-dark(#d9d4c8,#2a3832);
+--ember:light-dark(#c8441a,#ff6a3d);--jade:light-dark(#11805c,#3fd1a0);--gold:light-dark(#8a6a12,#e2c36a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 .9em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);margin-top:18px}
+.snake{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.snake h3{margin:4px 6px 0}.snake .sub{margin:0 6px;font-size:14px;color:var(--mute)}
+.feed h3{color:var(--ember)}.heal h3{color:var(--jade)}
+.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);margin-top:10px;font-size:15px}
+.verdict div{padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
+.verdict .f{border-color:var(--ember)}.verdict .h{border-color:var(--jade)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px}
+td.n{font-family:Marcellus,serif;color:var(--gold);white-space:nowrap;width:2.5em}
+td.fe{border-left:3px solid var(--ember)}td.he{border-left:3px solid var(--jade)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stage b{font-family:Marcellus,serif;font-size:20px;font-weight:400;display:block;margin-bottom:4px}
+.s1 b{color:var(--ember)}.s2 b{color:var(--gold)}.s3 b{color:var(--jade)}
+ol.rules{padding-left:1.3em;max-width:80ch}ol.rules li{margin:.45em 0}
+.domgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.dom{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.dom b{font-family:Marcellus,serif;font-weight:400;font-size:18px}
+.home{font-size:14px}.ho{font-family:inherit;font-weight:700;font-size:14px;color:var(--jade)}.breaker{border-style:dashed;border-color:var(--gold);margin-bottom:12px}
+.chip{display:inline-block;font-size:13px;padding:3px 9px;border-radius:999px;margin:3px 4px 0 0;border:1px solid var(--line)}
+.chip.t{background:var(--jade);color:var(--panel);border-color:var(--jade)}.chip.d{border-color:var(--jade);color:var(--jade)}
+.chip.c{border-color:var(--gold);color:var(--gold)}.chip.p{border-style:dashed;color:var(--mute)}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.switch button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.switch button[aria-selected=true]{background:var(--jade);border-color:var(--jade);color:var(--panel)}
+.switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.alt{background:light-dark(#ebe6da,#131d19)}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:10px}
+nav a{color:var(--jade);text-decoration:none}nav a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.plate,.verdict{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.fe,.stack td.he{border-left:0}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 90s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes sp{to{transform:rotate(360deg)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><a href="/explain/" style="display:inline-block;margin:12px 0 0 12px;position:relative;z-index:5;font:600 14px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;background:#000;color:#fefc8f;border:1px solid #fefc8f;text-decoration:none">&larr; All explainers</a>
+
+<section class="band">
+<div class="wrap">
+<h1>The two snakes: one loop feeds, the other heals</h1>
+<p class="lede">The same eight stations, run two ways. The feeding ouroboros extracts and grows the wound every lap; the balancing ouroboros heals and shrinks it. Traced first through the OnlyFans Surrounded debate, then woven out to the other markets in Prince's case files.</p>
+<nav class="scroll" aria-label="Sections"><a href="#mirror">Station by station</a><a href="#web">The woven web</a><a href="#domains">Seven twins</a><a href="#lenses">Lens switch</a><a href="#scenery">Knot and switch as scenery</a><a href="#stages">Three stages</a><a href="#operate">How we operate</a></nav>
+
+<div class="plate">
+  <div class="snake feed"><h3>The feeding ouroboros: extracting</h3><p class="sub">What comes back around is more appetite.</p><div class="fig"><svg id="sf" role="img" aria-label="Feeding loop with eight stations"></svg></div></div>
+  <div class="snake heal"><h3>The balancing ouroboros: healing</h3><p class="sub">What comes back around is the lesson.</p><div class="fig"><svg id="sh" role="img" aria-label="Healing loop with eight stations"></svg></div></div>
+</div>
+<div class="verdict">
+  <div class="f"><b>Breaks:</b> C4 Trace (the cost never gets back to whoever released it) and C2 Return (the gain never pays back the weight). Each lap, the wound at station 1 is deeper.</div>
+  <div class="h"><b>Holds:</b> Trace and Return both pass. The cost goes home to where the money sits, and the gain pays back the people who carried the weight. Each lap, the wound is smaller.</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="mirror">
+<div class="wrap">
+<h2>Station by station, mirrored</h2>
+<p>Each row is one station. The left cell is how it runs in the OnlyFans case as it actually operates; the right cell is the same station run the healing way. Everything here comes out of the debate, the synthesis, and the claims Farha and the challengers conceded.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Station</th><th>Feeding (as it runs)</th><th>Healing (best case)</th></tr></thead>
+<tbody id="mt"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="web">
+<div class="wrap">
+<h2>The woven web: same loop, different costumes</h2>
+<p>The stations repeat across markets. That's the Costume Closet at work: one mechanism, many outfits. Following the loneliness finds the market; following the drip finds the addiction; following the skim finds the fraud.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Station</th><th>OnlyFans</th><th>Pickup-artist market</th><th>Sports betting apps</th><th>AI music platforms</th><th>Integration (Boondocks case)</th><th>YouTube's Crisis Era (PatChat case)</th></tr></thead>
+<tbody id="wt"></tbody></table></div>
+<p class="note">Claude's draft mapping, from general knowledge of these markets rather than checked sources. Check each column against your own reads (Khadija's negging video, the AI Music Awards video, the gambling case) before it goes in the Bible.</p>
+<h3 style="margin-top:22px">Where the threads cross</h3>
+<p><b>Station 4 is the knot.</b> In every column the money and the control gather in the middle layer (platform, agency, guru, sportsbook, model owner), and in every column the public argument skips it to fight about the two ends: the buyer and the seller. That's why the Surrounded room argued past itself. The healing loop starts by pulling the blame back to the knot.</p>
+<p><b>Station 7 is the switch.</b> Each market has its own blame line that sends the cost to an end of the chain: "entitled men," "degrading women," "gamble responsibly," "it's just a tool." Hearing the switch is how you spot the snake.</p>
+</div>
+</section>
+
+<section class="band alt" id="domains">
+<div class="wrap">
+<h2>Fourteen domains, seven twins: the finish line for the web</h2>
+<p>So the web grows toward a goal instead of looping: fourteen domains of life, paired into seven twin biomes that show two faces of the same need. <b>The web is complete when every one of the fourteen domains has at least one fully traced case</b>, at most three. After that, new videos get filed into a domain rather than adding columns.</p>
+<div class="domgrid" id="dg"></div>
+<div class="dom breaker"><b>Breaker / Pressure Tester</b><span class="note">Domainless: no home twin and no capital, an embassy in all fourteen domains. It rides the Void districts, the stations of all seven countries, and tests whatever passes through.</span></div>
+<h3 style="margin-top:20px">Realms as districts</h3>
+<p>Every twin is a country with the same five Realm-districts. Each office builds its capital in the district of its home twin that matches its job. <b>No office builds in a Void district:</b> the center of every country stays context, a station everyone passes through and nobody owns. That's the Empty Throne rule as geography.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>District</th><th>What lives there</th><th>Capitals built here</th></tr></thead><tbody>
+<tr><td><b>Earth</b></td><td>The physical: buildings, land, goods, bodies</td><td>Steward (twin 4), Settler (twin 5)</td></tr>
+<tr><td><b>Water</b></td><td>Feelings: why people come, what they need</td><td>Ombud (twin 1), Peacekeeper (twin 6)</td></tr>
+<tr><td><b>Air</b></td><td>Mind: records, scrutiny, knowledge</td><td>Recorder (twin 3), Checker (twin 7)</td></tr>
+<tr><td><b>Fire</b></td><td>The trial: the market floor, the courtroom</td><td>Referee (twin 2)</td></tr>
+<tr><td><b>Void</b></td><td>The center: the station where the Ship stops</td><td>None, by rule. The Breaker rides these stations.</td></tr>
+</tbody></table></div>
+<p class="note">Legend: <span class="chip t">traced</span> stations filled from a scored case · <span class="chip d">drafted</span> filled from general knowledge, needs your check · <span class="chip c">case on file</span> video saved, not yet traced · <span class="chip p">predicted</span> a likely next case. Fourteen domains, the seven twins and the home offices are locked by Prince. Every office also holds an embassy in every other domain. The Realm reading of each twin (pure or bridge) is Claude's draft.</p>
+</div>
+</section>
+
+<section class="band" id="lenses">
+<div class="wrap">
+<h2>Lens switch: one skeleton, many skins</h2>
+<p>Every lens reads the <b>same eight stations</b>, so no lens gets more ground than another. Flip the switch to see what each station asks through that lens.</p>
+<div class="switch" role="tablist" id="lsw"></div>
+<p id="ldesc" class="lede"></p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Station</th><th id="lh">Through this lens</th></tr></thead><tbody id="lt"></tbody></table></div>
+<h3 style="margin-top:22px">Weight rule</h3>
+<ol class="rules">
+<li>Each lens scores each station from -2 (extracting) to +2 (healing), on the same scale.</li>
+<li>Every lens counts once. A case's station score is the average across lenses, so no single framework can tip it.</li>
+<li>If lenses disagree by more than 2 points on a station, flag it instead of averaging it away. Disagreement is a finding: it usually means a knot or a switch is hiding there.</li>
+<li>Run at least three lenses before you call a verdict.</li>
+</ol>
+</div>
+</section>
+
+<section class="band alt" id="scenery">
+<div class="wrap">
+<h2>The knot and the switch as scenery for the 88</h2>
+<p>The eight stations are already train stations, and the Ship already pulls in at each chapter. So the two snakes can be two rail lines through the same eight stops, and the knot and the switch can be places the reader actually stands.</p>
+<div class="stages">
+<div class="stage s1"><b>The Knot (station 4)</b>A rail yard where every line from every biome is tied together and all the freight gets weighed. It's loud, crowded, and nobody looks up at the counting house above it. Signage points toward the platforms at both ends. A character can only untie it by going up into the counting house.</div>
+<div class="stage s2"><b>The Switch (station 7)</b>A switchman's tower with one lever. Pull it and the train's blame gets sent down a spur to one end of the line, the buyer's platform or the seller's. Each biome paints the lever with its own slogan. The healing move is refusing to pull it, and walking the whole line instead.</div>
+<div class="stage s3"><b>The Silence (station 8)</b>The last station before the loop: a waiting room where everyone knows and nobody speaks. The healing train only leaves when someone asks the question out loud. It's the Grail castle, and Perceval's silence, as a place.</div>
+</div>
+<p style="margin-top:14px">Each biome (domain) can dress the same three places in its own costume: the Knot is a casino cage in Chance and Money, a talent agency in Culture, a school board office in Belonging. That's the Costume Closet as set design: same machine, different outfit.</p>
+<p class="note">Scene seeds by Claude (AI) from Prince's train station and Ship premise; for Prince to rework in his own voice.</p>
+</div>
+</section>
+
+<section class="band alt" id="stages">
+<div class="wrap">
+<h2>Three stages, not two snakes</h2>
+<div class="stages">
+<div class="stage s1"><b>Feeding</b>Each lap grows the wound. Trace and Return are broken. The open secret: everyone knows, nobody pays.</div>
+<div class="stage s2"><b>Balancing</b>The correction is underway, one station at a time. Because it's fractal, some levels heal before others: a creator can run station 4 clean while the platform still feeds.</div>
+<div class="stage s3"><b>Balanced</b>Every station passes. It still runs laps, like a body holding its temperature. A loop that keeps checking itself, not a finish line.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="operate">
+<div class="wrap">
+<h2>How we operate: running the balancing (healing) snake</h2>
+<p>The best case, written as rules for any Prologic venture, sales floor, show or app. Each rule is one station flipped.</p>
+<ol class="rules" id="rules"></ol>
+<p><b>The guardrail on the healer:</b> the amoeba gets its own Five Seats run. Did the system being fixed consent? Who checks the fixer? Who carries the cost if the fix is wrong? A healing loop forced on people without consent becomes a feeding one.</p>
+<p class="note">Built by Claude (AI) from Prince's frameworks (feeding/balancing ouroboros, Five Seats, Costume Closet, "follow the loneliness, find the market," the chain treatment) and the Farha Khalidi Surrounded scorecard, Nov 27, 2026. Rework the wording into your own voice.</p>
+</div>
+</section>
+
+<script>
+{
+const S=[
+ {k:"The wound",f:"The need",h:"Name the need"},
+ {k:"The lure",f:"Sold connection",h:"Honest offer"},
+ {k:"The drip",f:"Pay-per-view hook",h:"Clear price, easy exit"},
+ {k:"The skim",f:"Middle takes control",h:"Control stays home"},
+ {k:"The concentration",f:"Top wins, glamor recruits",h:"Real odds told"},
+ {k:"The spillover",f:"Costs pushed out",h:"Costs carried in"},
+ {k:"The blame switch",f:"Blame the ends",h:"Trace the chain"},
+ {k:"The silence",f:"Open secret",h:"The question asked"}];
+const M=[
+ ["Loneliness and want, in buyers of every gender. The room fought over whether men are 'lonely' or 'entitled'; the market doesn't care which, it sells to both.","Ask 'what ails you?' first. Treat loneliness as real for everyone without excusing entitlement, and point people to real connection, not only the product."],
+ ["Intimacy sold as real. Paid chatters pose as the creator; the product promises a connection it can't deliver (Austin's therapist point). Farha conceded it may be fraud.","Sell what it is. Disclose chatters, never impersonate, and don't promise a relationship. Fantasy is fine when everyone knows it's fantasy."],
+ ["Escalating microtransactions. Kenzie's '$5.99, almost there' moment: the paywall is a brake and the hook at once. Repeat buying is the model.","Up-front price, spending caps, no bait-and-escalate. Let friction work as a brake, and make leaving as easy as joining."],
+ ["The platform's 20% cut, agencies and managers. Farha hated the work when an agency held her controls. Nobody in the room aimed at this layer.","Creator holds hours, prices, content and contracts. The middle layer is transparent and answerable, with data held as custodian, not owner (your Consent Chain Test)."],
+ ["The top 1% take a large share; the median creator takes home about $100. Glamor houses sell the dream to the next wave of young women.","Tell the real odds out loud, the way Farha says she advises women not to start. No recruiting by glamor; wait until older, if at all."],
+ ["Families, kids through weak buyer-side age checks, leaks that can't be undone, burnout, broken trust in marriages.","Strong buyer-side age verification, fast takedown and leak protection, labor protections. Whoever profits pays for the cleanup."],
+ ["Seller blames buyer ('entitled,' 'adulterers'); critics blame seller ('degrading'). Both skip the middle, where the money sits.","Assign weight along the whole chain, heaviest where the money and control gather (C4 Trace). The cheater still owns the cheating."],
+ ["Everyone knows the problems and nobody pays, so the lesson never lands and the wound at station 1 deepens. Perceval stays quiet.","Someone asks 'whom does this serve, and who carries its weight?' The lesson comes back around (C2 Return), and the next lap starts smaller."]];
+const W=[
+ ["Loneliness, want","Lonely, rejected men","Boredom, money hope, the thrill","Artists' need to be paid and heard; listeners' appetite","Exclusion; the need for access and safety","The audience's boredom; creators' need to be seen and paid"],
+ ["A real connection","A secret 'system' that gets women","'Free bet' promos, being a sharp","'Anyone can be an artist now'","The welcome: access offered as if it were equality","Retention bait: the 'every Pokémon card ever' formula"],
+ ["PPV and tips","Book, then bootcamp, then coaching","Parlays and live in-game bets","Credits and subscriptions","Respectability paid in installments: manage how your family looks","The Shorts pipeline: endless swipes, one tiny choice at a time"],
+ ["Platform, agencies, chatters","Gurus and seminar companies","The sportsbook's hold; limits on winners","Model owners training on catalogs unpaid","Authority stays with the existing institutions; Black teachers and principals displaced","The algorithm and homepage space, controlled by the platform; about one slot left for organic reach"],
+ ["Top 1% earners","A few rich gurus","Losses concentrated in heavy bettors","The platforms, not the musicians","Token integration: a hand-picked few rise","One formula wins (MrBeast) and everyone copies it"],
+ ["Families, kids, leaks","Women on the receiving end of negging","Debt, families","Working musicians' income","Community institutions, mentors and being known fade","Mid-sized creators burn out, go broke or leave; audiences can't tell who made what"],
+ ["'Entitled men' / 'degrading women'","'Hypergamy' / 'you didn't apply it right'","'Gamble responsibly'","'It's just a tool'","'They're always looking for trouble'; the demonstrators arrested, not the discriminators","'Just make better content': creators blamed for a floor that keeps moving"],
+ ["Everyone knows, no one pays","Nobody audits the results","League and media partnerships","Award shows celebrate it","Access counted as equality; the question of power closed","Nobody can explain why a video failed; learned helplessness sets in"]];
+const R=[
+ "Ask the question before the pitch: what does this person actually need, and is our offer the honest answer to it?",
+ "Sell only what we deliver. No impersonation, no promised relationship, no hidden helpers posing as the face.",
+ "Price up front, exits easy. No chargeback traps, no bait-and-escalate, no 'almost there' drip.",
+ "Control stays with the person doing the work. Contracts in writing, middle layers answerable, data held as custodian.",
+ "Tell the real odds, especially when recruiting. If most people earn little, say so before they join.",
+ "Whoever profits carries the cleanup. Budget for the costs that would otherwise land on families, kids or the public.",
+ "When something breaks, trace the chain and put the weight where the money and control sit, ourselves included.",
+ "Never keep the open secret. The Checker speaks, the lesson gets written down, and the next lap starts from it."];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('mt').innerHTML=S.map((s,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(s.k)}</b></td><td class="fe">${esc(M[i][0])}</td><td class="he">${esc(M[i][1])}</td></tr>`).join('');
+document.getElementById('wt').innerHTML=S.map((s,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(s.k)}</b></td>${W[i].map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+document.getElementById('rules').innerHTML=R.map(r=>`<li>${esc(r)}</li>`).join('');
+const D=[
+ ["Intimacy and connection","Care and family","Love chosen and love owed: who holds you",[["OnlyFans","t"],["Pickup-artist market","d"],["Dating apps","p"],["Elder care and child services","p"]]],
+ ["Chance and money","Work and labor","Money you risk and money you earn",[["Sports betting apps","d"],["Payday and rent-to-own lending","p"],["Commission sales and chargebacks","p"],["Gig delivery apps","p"]]],
+ ["Culture and creation","Attention and data","What you make and what you're watched for",[["YouTube's Crisis Era (PatChat)","t"],["AI music platforms","d"],["Hollywood director pipeline","c"],["Creator demonetization (GTA)","c"],["AI Music Awards","c"],["Algorithmic feeds","p"],["Camera networks (Flock)","p"]]],
+ ["Belonging and institutions","Learning and knowledge","Where you're placed and what you're taught",[["Integration (Boondocks)","t"],["Student debt and credentials","p"]]],
+ ["Land and home","Food, water and energy","The ground and what it yields",[["Redlining to gentrification","p"],["Data centers and utilities","p"]]],
+ ["Body and health","Faith and meaning","Healing the body and the soul",[["Wellness and supplement market","p"],["Prosperity gospel and gurus","p"]]],
+ ["Order and justice","Governance and power","Who enforces the rules and who writes them",[["Bail, fines and fees","p"],["Lobbying and campaign money","p"]]]];
+const OFF=["Ombud / Safe Ear", "Monitor / Referee", "Recordkeeper / Recorder", "Steward / Clerk", "Settler / Officer", "Peacekeeper / Cooler", "Checker / Agent"];const RLM=["Water + Water (pure)", "Fire + Earth (bridge)", "Air + Air (pure)", "Void + Air (bridge)", "Earth + Earth (pure)", "Earth + Water (bridge)", "Fire + Void (bridge)"];
+document.getElementById('dg').innerHTML=D.map((d,i)=>`<div class="dom"><b>${i+1}. ${esc(d[0])} + ${esc(d[1])}</b><span class="note">${esc(d[2])}</span><span class="home">Home office: <b class="ho">${esc(OFF[i])}</b></span><span class="note">Realms: ${esc(RLM[i])}</span><div>${d[3].map(c=>`<span class="chip ${c[1]}">${esc(c[0])}</span>`).join('')}</div></div>`).join('');
+const L={
+ "Two snakes":["The default lens: is each station extracting or healing?",["Is the need named or exploited?","Is the offer honest about what it is?","Is the price clear, the exit easy?","Who holds control in the middle?","Are the real odds told?","Who carries the costs?","Is blame traced along the whole chain?","Is the question asked, and does the lesson return?"]],
+ "Two-Reading Test":["Every station read twice: benefit of the doubt, then hidden agenda. Score both; the gap is the risk.",["Kind reading: meeting a need. Hidden reading: farming it.","Kind: a fantasy everyone knows. Hidden: a deception.","Kind: fair pricing. Hidden: a hook.","Kind: a service layer. Hidden: a toll and a leash.","Kind: a few stars. Hidden: a lottery dressed as a career.","Kind: side effects. Hidden: costs dumped on purpose.","Kind: personal responsibility. Hidden: a diversion.","Kind: privacy. Hidden: the open secret."]],
+ "Five Realms":["Your Realms as the five W's, with the bridges as the how. Each station sits in a Realm.",["Water (why): the real reason they came.","Air (where, mind): the pitch and the frame.","Fire (when, fuel): the timing and the burn rate.","Earth (what): who holds the actual thing.","Fire: who gets the heat of the wins.","Earth: where the cost lands in the body of the community.","Air (scrutiny): where the eye is pointed.","Void (who; reflect, release, recycle): what's recycled into the next lap."]],
+ "Chain treatment":["Describe the conditions, audit the seller or platform, diagnose the buyer (no verdict).",["Conditions: what made the need?","Audit the seller: what's promised?","Audit the platform: how is spending designed?","Audit the middle: where do control and money gather?","Audit the platform: who wins, who's recruited?","Conditions: who absorbs the fallout?","Diagnose the buyer, without blaming: what did they do with what they knew?","Conditions: why does no one speak?"]],
+ "Consent Chain":["Consent has to hold at every link: capture, retention, aggregation, sharing, secondary use.",["Before capture: did they choose to enter?","Capture: did they know what they were giving?","Retention: can they stop, leave, take it back?","Aggregation: who pools it, and as custodian or owner?","Aggregation: whose consent built the winners' pile?","Sharing: did the people downstream consent?","Secondary use: is their story being used against them?","Who checks the checker?"]],
+ "Contact Inhibition":["Your cancer test: healthy cells heed feedback, give back, accept inspection, stay in their lane.",["Does it respond to the signal of real need?","Does it accept inspection of its claims?","Does it heed the 'stop' signal?","Does it stay in its lane, or swallow the neighbors?","Does it give back to the tissue it grows from?","Does it contain its own damage?","Does it accept inspection of its blame?","Does it heed feedback, or survive by silencing it?"]]};
+const lsw=document.getElementById('lsw');
+lsw.innerHTML=Object.keys(L).map((k,i)=>`<button role="tab" type="button" data-k="${esc(k)}" aria-selected="${i===0}">${esc(k)}</button>`).join('');
+const showL=k=>{for(const b of lsw.children)b.setAttribute('aria-selected',b.dataset.k===k);document.getElementById('ldesc').textContent=L[k][0];document.getElementById('lh').textContent=k;document.getElementById('lt').innerHTML=S.map((s,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(s.k)}</b></td><td>${esc(L[k][1][i])}</td></tr>`).join('');};
+lsw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showL(b.dataset.k)});
+showL("Two snakes");
+function ring(svg,key,col,dir){
+ const draw=()=>{
+  const Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
+  const cx=Wd/2,cy=H/2,small=Wd<430,r=Math.min(Wd*(small?.27:.3),H*.33),tw=Math.max(12,r*.09);
+  const c=getComputedStyle(document.documentElement).getPropertyValue(col).trim();
+  const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  const mute=getComputedStyle(document.documentElement).getPropertyValue('--mute').trim();
+  const pan=getComputedStyle(document.documentElement).getPropertyValue('--panel').trim();
+  let o=`<g class="spin"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="${tw}"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${tw*.55}" stroke-dasharray="${tw*.9} ${tw*.5}" stroke-linecap="round"/></g>`;
+  // head at top, tail tucked
+  const hx=cx,hy=cy-r,s=dir;
+  o+=`<path d="M${hx-s*tw*1.6},${hy-tw*1.1} Q${hx+s*tw*1.9},${hy-tw*1.3} ${hx+s*tw*2.2},${hy} Q${hx+s*tw*1.9},${hy+tw*1.3} ${hx-s*tw*1.6},${hy+tw*1.1} Z" fill="${c}"/>`;
+  o+=`<circle cx="${hx+s*tw*1.2}" cy="${hy-tw*.35}" r="${tw*.18}" fill="${pan}"/>`;
+  const fs=small?11.5:13;
+  S.forEach((st,i)=>{
+   const a=-Math.PI/2+(i+.5)*(2*Math.PI/8)*dir;
+   const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+   o+=`<circle cx="${x}" cy="${y}" r="${tw*.95}" fill="${pan}" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}">${i+1}</text>`;
+   const lr=r+tw*1.5+6,lx=cx+lr*Math.cos(a),ly=cy+lr*Math.sin(a);
+   const anc=Math.abs(Math.cos(a))<.25?'middle':(Math.cos(a)>0?'start':'end');
+   const lab=small?st[key].split(' ').slice(0,2).join(' '):st[key];
+   o+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}" font-size="${fs}" fill="${ink}">${esc(lab)}</text>`;
+  });
+  o+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Marcellus,serif" font-size="${small?16:20}" fill="${c}">${key==='f'?'Wound grows':'Wound shrinks'}</text>`;
+  o+=`<text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="12" fill="${mute}">${key==='f'?'Trace and Return broken':'Trace and Return hold'}</text>`;
+  svg.innerHTML=o;};
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+ const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+ring(document.getElementById('sf'),'f','--ember',1);
+ring(document.getElementById('sh'),'h','--jade',-1);
+}
+</script>
+</body>
+</html>

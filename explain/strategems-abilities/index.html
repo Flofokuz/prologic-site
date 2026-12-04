@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrateGems: the 12 abilities · Prologic Strategies</title>
+<meta name="description" content="One round of a Fear bout, replayed for each card, with and without its ability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday rules explainer, same game table as the StrateGems calculator
+   IDEA the playmat itself: one frozen round of a Fear bout, replayed once per card
+   PICTURE the mat with its three Knots, bead tracks of damage and the attacks on each side, redrawn for each card
+   COLOUR fixed night-court palette from the calculator (ink-navy, parchment, brass); emerald for you, ruby for your rival
+   TYPE IM Fell English SC display + Alegreya Sans text
+   LAYOUT card picker on top, mat left and the card's story right; on a phone: picker, mat, story */
+:root{color-scheme:dark;--bg:#0e1222;--panel:#161b30;--raise:#1d2340;--line:#2d3556;--ink:#ece6d6;--muted:#a9aec2;--brass:#d8b45a;--you:#34c48c;--riv:#ec5a74;--bronze:#c08550;--silver:#bcc6cf}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,46px);text-wrap:balance}
+h2{font-size:30px}
+h3{font-size:22px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--muted);max-width:70ch;margin:10px 0 0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.picker button{font:500 15px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.picker button:hover{border-color:var(--brass)}
+.picker button[aria-pressed=true]{background:var(--brass);color:#17130a;border-color:var(--brass)}
+.picker button:focus-visible,.views button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.picker .sep{width:100%;height:0}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.mat{background:radial-gradient(120% 90% at 50% 40%,#1f2a4a,#151b33);border:1px solid var(--line);border-radius:18px;padding:16px}
+.views{display:flex;gap:6px;background:var(--bg);border-radius:999px;padding:4px;width:max-content;max-width:100%;flex-wrap:wrap}
+.views button{font:500 14px/1 "Alegreya Sans",sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--raise);color:var(--ink)}
+.side{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 2px;font-size:15px}
+.side b{font-weight:700}
+.side .r{color:var(--riv)}.side .y{color:var(--you)}
+.side span.t{color:var(--muted);white-space:nowrap}
+.knots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.lane{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:48px}
+.lane.bot{justify-content:flex-start}
+.atk{font-size:13px;line-height:1.25;background:var(--raise);border:1px solid var(--line);border-left:4px solid var(--rim);border-radius:8px;padding:4px 7px}
+.atk b{font-size:14px}
+.atk i{font-style:normal;color:var(--muted)}
+.atk.miss{opacity:.55;text-decoration:line-through}
+.knot{background:#0f1428;border:1px solid var(--line);border-radius:12px;padding:10px 9px;transition:border-color .3s,box-shadow .3s}
+.knot.chg{border-color:var(--brass);box-shadow:0 0 0 2px #d8b45a33}
+.knot h3{font-size:20px}
+.knot .sub{font-size:13px;color:var(--muted)}
+.beads{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:9px 0 6px}
+.bead{aspect-ratio:1;border-radius:50%;border:1px solid #3a4468;background:transparent;transition:background .35s}
+.bead.y{background:var(--you);border-color:var(--you)}
+.bead.r{background:var(--riv);border-color:var(--riv)}
+.knot .num{font-size:14px}
+.hold{display:block;margin-top:6px;font-size:13px;font-weight:700;border-radius:6px;padding:2px 7px;color:#0e1222}
+.hold.y{background:var(--you)}.hold.r{background:var(--riv)}
+.score{margin:14px 2px 2px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.score p{margin:0 0 4px}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card{display:inline-flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--line);border-left:5px solid var(--rim);border-radius:8px;padding:5px 10px;background:var(--raise)}
+.story h2{margin:14px 0 2px}
+.story .out{color:var(--muted);font-size:15px;margin:0}
+.text{border-left:3px solid var(--brass);padding:4px 0 4px 12px;margin:14px 0}
+.story ol{padding-left:22px;margin:8px 0}
+.story li{margin-bottom:6px}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+.worth{margin:12px 0 0;font-size:15px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.cbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cbox.pick{border-color:var(--brass)}
+.cbox h3{font-size:22px}
+.cbox .big{font-size:clamp(22px,3vw,30px);font-family:"IM Fell English SC",Georgia,serif;margin:6px 0 2px}
+.cbox p{margin:4px 0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+.two p{margin:6px 0}
+.small{color:var(--muted);font-size:14px;margin-top:22px;max-width:80ch}
+.y{color:var(--you)}.r{color:var(--riv)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cmp,.two{grid-template-columns:minmax(0,1fr)}.knot h3{font-size:17px}.mat{padding:10px}.knots{gap:6px}.atk{font-size:12px;padding:3px 5px}}
+@media(prefers-reduced-motion:reduce){.bead,.knot{transition:none}}
+</style>
+</head>
+<body><a href="/explain/" style="display:inline-block;margin:12px 0 0 12px;position:relative;z-index:5;font:600 14px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;background:#000;color:#fefc8f;border:1px solid #fefc8f;text-decoration:none">&larr; All explainers</a>
+<section class="band">
+<div class="wrap">
+<h1>StrateGems: the 12 abilities, played out</h1>
+<p class="lede">One round of a Fear bout, replayed once for each card's written part. Pick a card to see the same round without it and with it. Each example shows what the card does, not how often it pays off. The v0.5 text, in the rules since Nov 27: Claude's draft, with toll Bridging as Prince's pick.</p>
+<div class="picker" id="picker" role="group" aria-label="Pick a card"></div>
+<div class="main">
+<div class="mat">
+<div class="views" id="views" role="group" aria-label="Which board">
+<button data-v="before">Before Check</button><button data-v="without">Without the card</button><button data-v="with">With the card</button>
+</div>
+<div class="side" id="rivbar"></div>
+<div class="knots" id="knots"></div>
+<div class="side" id="youbar"></div>
+<div class="score" id="score"></div>
+</div>
+<article class="story" id="story" aria-live="polite"></article>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:#121830;border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Bridging: toll or fair share</h2>
+<p class="lede">Same round. Rival's Falcon is about to finish Freeze, the Knot you did most of the work on. Here is what each Bridging does about it.</p>
+<div class="cmp" id="cmp"></div>
+<div class="two">
+<div>
+<h3>Toll is a wall</h3>
+<p>You name one open Knot, and nobody can take it this round, you included. Damage still lands but stops one short, so next round the first hit takes it, and it's a race.</p>
+<p>Played as magic (bronze rim) you name the Knot before the flip, seeing only where their face-down attacks sit, and pay its diamonds. Played as a trap (gold rim) you see everything first, so it costs 2 more trust for each of their attacks at that Knot.</p>
+<p>In the computer games it scored 4.6 against the fairness targets, left the two starter decks 1.5 points apart over three play styles, and was worth 3.8 points of match wins per gold card. Your pick, Nov 27.</p>
+</div>
+<div>
+<h3>Fair share is a referee (not picked)</h3>
+<p>For this round, any Knot that gets taken goes to whoever has put more damage on it this bout. A tie goes to the player who landed the hit. It covers every take that round, yours too, so if you steal a Knot they built, it goes to them.</p>
+<p>It turns a steal around instead of blocking it, so it rewards building over waiting. It's played less often but decides the round when it is.</p>
+<p>It scored 4.8, with the decks 4.9 points apart over three play styles. One detail to settle if you pick it: the finishing Gem under the spot is the other player's card, so whose diamonds set the upkeep. In the computer games, the hitter's Gem set it.</p>
+</div>
+</div>
+<p class="small">Left out to keep the board simple: growth lines, the Home, Bond and way-out bonuses, and vows, which the v0.4 tests also ran without. The examples are worked by hand from the v0.5 text, under the same rules the computer games used. "Worth" is how many points of match wins a deck lost when that card's ability was switched off, about ±2.5 points of noise. Full rules: CARD-GAME-RULES.md (v0.5) in the StrateGems folder.</p>
+</div>
+</section>
+
+<script>
+{
+const RIM={bronze:'var(--bronze)',gold:'var(--brass)',silver:'var(--silver)'};
+const ROLE={bronze:'bronze rim, magic, played in Action',gold:'gold rim, trap, played in Check after the flip',silver:'silver rim, replacement, played at Release'};
+const HN={I:1,II:2,III:3,IV:4,V:5,VI:6};
+const WHO={you:'You',rival:'Rival'};
+const BASE={trust:{you:6,rival:8},knots:[
+ {n:'Dread',w:7,e:1,d:{you:2,rival:5},h:'rival',up:'Rival holds it with a 2-diamond Gem, so 2 trust a round'},
+ {n:'Freeze',w:8,e:2,d:{you:5,rival:1},h:null},
+ {n:'Flight',w:9,e:3,d:{you:3,rival:0},h:null}],
+ atk:[{who:'you',k:2,g:'Ram',rim:'bronze',s:4,hs:'I'},{who:'rival',k:1,g:'Falcon',rim:'gold',s:3,hs:'II'}]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function resolve(st,m){
+ m=m||{};
+ const order=st.atk.map((a,i)=>[a,i]).sort((p,q)=>HN[p[0].hs]-HN[q[0].hs]||p[1]-q[1]);
+ for(const [a] of order){
+  const k=st.knots[a.k],o=a.who==='you'?'rival':'you';
+  if(k.h){a.res='missed, already taken';a.miss=true;continue}
+  const pl=(m.plus&&m.plus[a.who])||{};
+  const hit=a.s+(pl.all||0)+((pl.at||{})[a.k]||0);
+  const tot=k.d.you+k.d.rival;let nw=tot+hit;
+  if(m.wall===a.k)nw=Math.min(nw,k.w-1);
+  const got=nw-tot;k.d[a.who]+=got;
+  a.res=got<hit?`hit ${hit}, ${got} landed`:`hit ${hit}`;
+  if(nw>=k.w){let t=a.who;if(m.fair&&k.d[o]>k.d[a.who])t=o;k.h=t;a.res+=t===a.who?', took it':`, but it goes to ${t==='you'?'you':'Rival'}`}
+ }
+ return st;
+}
+const spots=(st,w)=>st.knots.filter(k=>k.h===w).length;
+const S=[
+{id:'toll',name:'Bridging (toll)',out:'Conflict',rim:'gold',x:2,
+ text:'Name one open Knot, and it can\'t be taken this round. As a trap, it costs 2 more trust for each of their attacks at that Knot.',
+ set:st=>{st.trust.you-=4},m:{wall:1},
+ steps:['After the flip you see Rival\'s Falcon at Freeze, set to finish it.','You name Freeze and pay 2 for the card plus 2 for their one attack there, 4 in all.','The Falcon\'s 3 lands, but Freeze stops one short at 7 of 8. Your Ram still hits Flight.','Next round the first hit at Freeze takes it, so it\'s a race.'],
+ worth:'+3.8 per gold card; about 0 as bronze magic'},
+{id:'fair',name:'Fair share (not picked)',out:'Conflict',rim:'gold',x:2,
+ text:'If a Knot is taken this round, it goes to whoever has put more damage on it this bout. A tie goes to the player who landed the hit.',
+ set:st=>{st.trust.you-=2},m:{fair:true},
+ steps:['After the flip you play it and pay 2.','The Falcon finishes Freeze. This bout you put 5 on it and Rival 4, counting the Falcon\'s 3.','So Freeze, and its reward, go to you.'],
+ note:'It cuts both ways: a Knot you steal this round goes to them if they built more on it.',
+ worth:'scored 4.8 overall (toll 4.6)'},
+{id:'rising',name:'Rising',out:'Stuck',rim:'bronze',x:2,
+ text:'Your attacks get +X each this round if you hold fewer spots than your opponent, otherwise +1 each.',
+ set:st=>{st.trust.you-=2},m:{plus:{you:{all:2}}},
+ steps:['You hold 0 spots and Rival holds 1, so you\'re behind and get +2.','Your Ram hits Flight for 6 instead of 4: 3 + 6 = 9, and you take Flight.','Rival still takes Freeze.'],
+ note:'Level or ahead, it\'s +1 a hit, and the Ram would leave Flight at 8 of 9.',
+ worth:'-1 to +2 per card'},
+{id:'standing',name:'Standing',out:'Fear',rim:'bronze',x:2,
+ text:'Pick a spot your opponent holds. They pay X+1 trust to the supply, or that Knot reopens with no damage on it and its finishing Gem goes to their discard.',
+ set:st=>{st.trust.you-=2;st.trust.rival-=3},m:{},
+ steps:['You pick Dread, the spot Rival already holds.','Rival chooses: pay 3 trust, or lose Dread. Here they pay, down to 5.','Next round they owe 4 upkeep on Dread and Freeze, so their next attack is squeezed.'],
+ note:'If they won\'t or can\'t pay, Dread reopens at 0 of 7 and Rival drops to 1 spot after taking Freeze.',
+ worth:'-1.5 to +2.7 per card'},
+{id:'seeing',name:'Seeing',out:'Doubt',rim:'bronze',x:2,
+ text:'Look at all their face-down attacks, then move up to X of your attacks to other open Knots. As a trap, everything is already face up, so just move.',
+ set:st=>{st.trust.you-=2;st.atk[0].k=1;st.atk[0].mv=true},m:{},
+ steps:['You look and see the Falcon at Freeze will finish it.','You move your Ram from Flight to Freeze.','The Ram strikes first (house I): 6 + 4 = 10, and you take Freeze. The Falcon arrives at a taken Knot.'],
+ note:'Flight keeps its 3 damage for later.',
+ worth:'-1 to +0.7 per card'},
+{id:'shedding',name:'Shedding',out:'Overwhelm',rim:'bronze',x:1,
+ text:'Discard up to 2 cards, then draw that many. (Same as v0.4.)',
+ set:st=>{st.trust.you-=1},m:{},
+ steps:['Your hand holds two 1-strength Gems that can\'t finish anything this bout.','You discard both and draw 2 fresh cards.','The board plays out as it would without the card.'],
+ note:'A version that charged 2 trust a discard cost each deck 8 to 9 points, so the old text stays.',
+ worth:'-1.6 to +0.2 per card'},
+{id:'calling',name:'Calling',out:'Isolation',rim:'gold',x:2,
+ text:'Move one of your attacks to another open Knot.',
+ set:st=>{st.trust.you-=2;st.atk[0].k=1;st.atk[0].mv=true},m:{},
+ steps:['As a trap, after the flip, you see the Falcon at Freeze.','You move your Ram from Flight to Freeze.','The Ram strikes first and takes Freeze.'],
+ note:'As bronze magic you\'d move before the flip, seeing only a face-down card, so it\'s a guess. That version still tests below zero.',
+ worth:'gold +0.8; bronze -3 to -4 per card'},
+{id:'rekindling',name:'Rekindling',out:'Burnout',rim:'bronze',x:2,
+ text:'Gain 2X trust.',
+ set:st=>{st.trust.you+=2},m:{},
+ steps:['You pay 2 and gain 4, so 2 ahead.','A 3-diamond Rekindling pays 3 and gains 6.','The board plays out as it would without the card.'],
+ worth:'+2 to +5.7 per card'},
+{id:'sowing',name:'Sowing',out:'Scarcity',rim:'bronze',x:2,
+ text:'Gain 1 more trust at every Release for the rest of this bout.',
+ set:st=>{st.trust.you-=2},m:{},
+ steps:['You pay 2 now, in round 5.','You gain 1 extra at the Releases of rounds 6, 7 and 8, so 3 back.','Played in round 2 it would pay back 6.'],
+ note:'It rewards playing it early in a bout.',
+ worth:'+1.2 to +3 per card'},
+{id:'focusing',name:'Focusing',out:'Distraction',rim:'bronze',x:2,
+ text:'Your attacks at one Knot get +X each this round.',
+ set:st=>{st.trust.you-=2},m:{plus:{you:{at:{2:2}}}},
+ steps:['You pick Flight, where your Ram is.','The Ram hits for 6: 3 + 6 = 9, and you take Flight.','Rival still takes Freeze.'],
+ note:'Rising gives every attack a boost but only a big one when you\'re behind. Focusing works ahead or behind, at one Knot.',
+ worth:'+0.4 to +1.7 per card'},
+{id:'turning',name:'Turning',out:'Inertia',rim:'gold',x:2,
+ text:'Swap the damage on two Knots. (Same as v0.4.)',
+ set:st=>{st.trust.you-=2;const a=st.knots[1].d;st.knots[1].d=st.knots[2].d;st.knots[2].d=a},m:{},
+ steps:['After the flip you swap Freeze and Flight. The damage, and who put it there, trade places: Freeze 3 of 8, Flight 6 of 9.','Your Ram hits Flight: 6 + 4 = 10, and you take Flight.','The Falcon hits Freeze: 3 + 3 = 6, short of 8.'],
+ note:'Only open Knots can swap. Dread is held, so it\'s out of reach.',
+ worth:'-1 to +1.5 per card'},
+{id:'resting',name:'Resting',out:'Exhaustion',rim:'bronze',x:2,
+ text:'The cards you play after it this round cost up to X less each. As a trap, take back up to X trust for each of your attacks after the flip.',
+ set:st=>{},m:{},
+ steps:['You play Resting first and pay 2.','Your Ram at Flight then costs 3 instead of 5.','You end with the same 6 trust, and Resting used your second card of the round.'],
+ note:'With 2 cards a round, the magic version only breaks even, which is why it tested near zero. The trap version gains 2 per 2-diamond card only when you have 2 attacks out. Claude\'s idea to try: Resting doesn\'t count as one of your 2 cards.',
+ worth:'-1 to 0 per card'},
+{id:'returning',name:'Returning',out:'Disconnection',rim:'bronze',x:2,
+ text:'Take a Gem from your discard into your hand, and gain trust equal to its diamonds.',
+ set:st=>{st.trust.you+=1},m:{},
+ steps:['You pay 2 and take back the 3-diamond Wolf that hit last round.','You gain 3 trust for it, so 1 ahead, with the Wolf in hand.','The board plays out as it would without the card.'],
+ worth:'+1.5 to +2.4 per card'},
+{id:'replacement',name:'Replacement',out:'any Serpent card',rim:'silver',x:1,
+ text:'At Release, swap it in for the finishing Gem under a spot you hold. The spot\'s upkeep follows the new card. (Same as v0.4.)',
+ set:st=>{st.trust.rival-=1;st.knots[0].up='Rival swapped in a 1-diamond Serpent, so Dread is free to hold'},m:{},
+ steps:['This one is Rival\'s move, at the start of the round.','They pay 1 and swap a 1-diamond Serpent in under Dread for their 2-diamond Gem.','Dread now costs nothing to hold. Their upkeep next round drops from 4 to 2.'],
+ worth:'+3 to +5 per card'}
+];
+let cur=S[0],view='with';
+const pk=document.getElementById('picker');
+pk.innerHTML=S.map((s,i)=>(i===2?'<span class="sep"></span>':'')+`<button data-id="${s.id}">${s.name}</button>`).join('');
+const atkHTML=(a,v)=>`<div class="atk${v!=='before'&&a.miss?' miss':''}" style="--rim:${RIM[a.rim]}"><b>${a.g} ${a.s}</b> <i>house ${a.hs}${a.mv?', moved here':''}</i>${v==='before'?'':'<br>'+a.res}</div>`;
+function board(st,v,ref){
+ return st.knots.map((k,i)=>{
+  const beads=[];for(let j=0;j<k.w;j++)beads.push(`<span class="bead ${j<k.d.you?'y':j<k.d.you+k.d.rival?'r':''}"></span>`);
+  const r=ref&&ref.knots[i],chg=r&&(r.h!==k.h||r.d.you!==k.d.you||r.d.rival!==k.d.rival);
+  const lane=w=>st.atk.filter(a=>a.who===w&&a.k===i).map(a=>atkHTML(a,v)).join('');
+  const tot=k.d.you+k.d.rival;
+  return {top:`<div class="lane">${lane('rival')}</div>`,bot:`<div class="lane bot">${lane('you')}</div>`,mid:`<div class="knot${chg?' chg':''}"><h3>${k.n}</h3><div class="sub">weight ${k.w}, entry ${k.e}</div><div class="beads" aria-label="${tot} of ${k.w} damage">${beads.join('')}</div><div class="num">${Math.min(tot,k.w)} of ${k.w}</div>${k.h?`<span class="hold ${k.h==='you'?'y':'r'}">${WHO[k.h]} ${k.h==='you'?'hold':'holds'} it</span>`:''}${k.up?`<div class="sub" style="margin-top:6px">${k.up}</div>`:''}</div>`};
+ }).reduce((a,c)=>[a[0]+c.top,a[1]+c.mid,a[2]+c.bot],['','','']).join('');
+}
+const line=(st,w)=>{const n=spots(st,w);return `${n} ${n===1?'spot':'spots'}`};
+function play(s){const st=clone(BASE);s.set(st);return resolve(st,clone(s.m))}
+function draw(){
+ const without=resolve(clone(BASE)),withS=play(cur);
+ const st=view==='before'?clone(BASE):view==='without'?without:withS;
+ document.getElementById('knots').innerHTML=board(st,view,view==='with'?without:null);
+ document.getElementById('rivbar').innerHTML=`<span><b class="r">Rival</b> &nbsp;${line(st,'rival')}</span><span class="t">${st.trust.rival} trust</span>`;
+ document.getElementById('youbar').innerHTML=`<span><b class="y">You</b> &nbsp;${line(st,'you')}</span><span class="t">${st.trust.you} trust &nbsp;·&nbsp; round 5</span>`;
+ document.getElementById('score').innerHTML=`<p><b>Without the card:</b> Rival ${line(without,'rival')}, you ${line(without,'you')}, your trust ${without.trust.you}.</p><p><b>With the card:</b> Rival ${line(withS,'rival')}, you ${line(withS,'you')}, your trust ${withS.trust.you}, Rival's ${withS.trust.rival}.</p>`;
+ document.getElementById('story').innerHTML=`<span class="card" style="--rim:${RIM[cur.rim]}">${cur.x} ${cur.x===1?'diamond':'diamonds'}, costs ${cur.x} &nbsp;·&nbsp; ${ROLE[cur.rim]}</span><h2>${cur.name}</h2><p class="out">Out of ${cur.out}</p><p class="text">${cur.text}</p><h3>In this round</h3><ol>${cur.steps.map(t=>`<li>${t}</li>`).join('')}</ol>${cur.note?`<p class="note">${cur.note}</p>`:''}<p class="worth"><b>Tested worth:</b> ${cur.worth}</p>`;
+ for(const b of pk.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===cur.id);
+ for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===view);
+}
+function cmp(){
+ const rows=[['No card',resolve(clone(BASE)),'Rival steals Freeze after you did 5 of the 6 damage on it.'],['Toll',play(S[0]),'Freeze holds at 7 of 8 for a race next round. You paid 4.'],['Fair share',play(S[1]),'Freeze goes to you, the one who built it. You paid 2.']];
+ document.getElementById('cmp').innerHTML=rows.map(([n,st,t],i)=>`<div class="cbox${i===1?' pick':''}"><h3>${n}</h3><div class="big"><span class="r">Rival ${spots(st,'rival')}</span> · <span class="y">You ${spots(st,'you')}</span></div><p>${t}</p></div>`).join('');
+}
+pk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=S.find(s=>s.id===b.dataset.id);view='with';try{history.replaceState(null,'','#'+cur.id)}catch(_){}draw()});
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;draw()});
+function fromHash(){const h=location.hash.slice(1);const f=S.find(s=>s.id===h);if(f){cur=f;view='with'}}
+window.addEventListener('hashchange',()=>{fromHash();draw()});
+fromHash();cmp();draw();
+}
+</script>
+</body>
+</html>
