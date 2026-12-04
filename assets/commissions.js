@@ -35,9 +35,27 @@
     { id: 'crossroads',     file: '/assets/banners/crossroads.webp',      name: 'The Crossroads Inn',         where: '',              place: 'Crossroads, coming soon' },
     { id: 'criers-tower',   file: '/assets/banners/criers-tower.webp',    name: "The Crier's Tower",          where: '',              place: 'Broadcast wing, coming soon' },
     { id: 'criers-stage',   file: '/assets/banners/criers-tower-stage.webp', name: "The Crier's Tower Stage", where: '',              place: 'Broadcast wing, coming soon' },
-    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '',            place: 'Lore wing, coming soon' },
-    { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'Lore wing, coming soon' },
+    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne, light side', where: '/archive/', place: 'Archive banner, Healing side' },
+    { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Hall of the Empty Throne, dark side', where: '/archive/', place: 'Archive banner, Feeding side' },
     { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'Tools wing, coming soon' },
+    { id: 'emblem-steward-light', file: '/assets/offices/steward-light.jpg', also: ['/assets/offices/steward.webp'], name: 'The Steward emblem, light side', where: '/table/steward/', place: 'Round Table office' },
+    { id: 'emblem-steward-dark', file: '/assets/offices/steward-dark.jpg', name: 'The Steward emblem, dark side', where: '/table/steward/', place: 'Round Table office' },
+    { id: 'emblem-settler-light', file: '/assets/offices/settler-light.jpg', also: ['/assets/offices/settler.webp'], name: 'The Settler emblem, light side', where: '/table/settler/', place: 'Round Table office' },
+    { id: 'emblem-settler-dark', file: '/assets/offices/settler-dark.jpg', name: 'The Settler emblem, dark side', where: '/table/settler/', place: 'Round Table office' },
+    { id: 'emblem-recordkeeper-light', file: '/assets/offices/recordkeeper-light.jpg', also: ['/assets/offices/recordkeeper.webp'], name: 'The Recordkeeper emblem, light side', where: '/table/recordkeeper/', place: 'Round Table office' },
+    { id: 'emblem-recordkeeper-dark', file: '/assets/offices/recordkeeper-dark.jpg', name: 'The Recordkeeper emblem, dark side', where: '/table/recordkeeper/', place: 'Round Table office' },
+    { id: 'emblem-checker-light', file: '/assets/offices/checker-light.jpg', also: ['/assets/offices/checker.webp'], name: 'The Checker emblem, light side', where: '/table/checker/', place: 'Round Table office' },
+    { id: 'emblem-checker-dark', file: '/assets/offices/checker-dark.jpg', name: 'The Checker emblem, dark side', where: '/table/checker/', place: 'Round Table office' },
+    { id: 'emblem-monitor-light', file: '/assets/offices/monitor-light.jpg', also: ['/assets/offices/monitor.webp'], name: 'The Monitor emblem, light side', where: '/table/monitor/', place: 'Round Table office' },
+    { id: 'emblem-monitor-dark', file: '/assets/offices/monitor-dark.jpg', name: 'The Monitor emblem, dark side', where: '/table/monitor/', place: 'Round Table office' },
+    { id: 'emblem-ombud-light', file: '/assets/offices/ombud-light.jpg', also: ['/assets/offices/ombud.webp'], name: 'The Ombud emblem, light side', where: '/table/ombud/', place: 'Round Table office' },
+    { id: 'emblem-ombud-dark', file: '/assets/offices/ombud-dark.jpg', name: 'The Ombud emblem, dark side', where: '/table/ombud/', place: 'Round Table office' },
+    { id: 'emblem-peacekeeper-light', file: '/assets/offices/peacekeeper-light.jpg', also: ['/assets/offices/peacekeeper.webp'], name: 'The Peacekeeper emblem, light side', where: '/table/peacekeeper/', place: 'Round Table office' },
+    { id: 'emblem-peacekeeper-dark', file: '/assets/offices/peacekeeper-dark.jpg', name: 'The Peacekeeper emblem, dark side', where: '/table/peacekeeper/', place: 'Round Table office' },
+    { id: 'emblem-breaker-light', file: '/assets/offices/breaker-light.jpg', also: ['/assets/offices/breaker.webp'], name: 'The Breaker emblem, light side', where: '/table/breaker/', place: 'Round Table office' },
+    { id: 'emblem-breaker-dark', file: '/assets/offices/breaker-dark.jpg', name: 'The Breaker emblem, dark side', where: '/table/breaker/', place: 'Round Table office' },
+    { id: 'crest-role', file: '/assets/offices/throne-light.jpg', name: 'Knowledge of the Role crest', where: '/table/throne/', place: 'The Empty Throne, light side' },
+    { id: 'crest-ruse', file: '/assets/offices/throne-dark.jpg', name: 'Knowledge of the Ruse crest', where: '/table/throne/', place: 'The Empty Throne, dark side' },
     { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' }
   ];
   PIECES.forEach(function (p) { p.status = p.status || 'open'; });
@@ -55,7 +73,7 @@
   function findPiece(url) {
     var p = pathOf(url);
     if (!p) return null;
-    for (var i = 0; i < PIECES.length; i++) if (PIECES[i].file === p) return PIECES[i];
+    for (var i = 0; i < PIECES.length; i++) if (PIECES[i].file === p || (PIECES[i].also && PIECES[i].also.indexOf(p) > -1)) return PIECES[i];
     return null;
   }
   function bgUrl(s) {

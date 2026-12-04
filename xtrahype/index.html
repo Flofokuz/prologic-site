@@ -271,19 +271,27 @@ html{scroll-padding-top:86px}
   <section aria-labelledby="h-next">
     <h2 id="h-next">Next show</h2>
     <div class="next">
-      <img src="/assets/ep-giving-credit.webp" alt="Episode banner. Live tonight on the Xtra-Hype Connection, Cooler Talk: Giving Credit Where Credit Is Due, not to triggers, cliches and excuses. Tonight's three points: 1, Reality-Testing vs. Emotional Hijacking. 2, Spotlighting the Credit Thieves. 3, Auditing Your Support. Friday, November 27, 2026, 6:00 to 7:30 PM. Call or text CALL ME to (520) 525-8633. Your hosts FloFokuz and Marcus, broadcasting from the Boogie Down/Brick City Virtual Studio. Live listener giveaway: win 2 tickets to the NJPAC Comedy Expose, Saturday 8 PM." width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">
-      <span class="when">Friday, November 27, 2026 &middot; 6:00 to 7:30 PM ET &middot; Cooler Talk</span>
-      <b>Giving Credit Where Credit Is Due</b>
-      <span>Honoring the people, situations, and resources that genuinely move us forward, instead of giving power to triggers, second-guessing, clich&eacute;s, and excuses.</span>
-      <ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">
-        <li><b>Reality-testing vs. emotional hijacking.</b> Grounding yourself in the facts of who and what is actually supporting you right now, instead of letting an old trigger rewrite a good present moment.</li>
-        <li><b>Spotlighting the &ldquo;credit thieves.&rdquo;</b> Second-guessing your wins, hiding behind clich&eacute;s like &ldquo;it is what it is,&rdquo; and excusing unacceptable behavior. Naming them takes away their cover.</li>
-        <li><b>Auditing your resources and support.</b> An honest inventory of the people, tools, and habits that have really helped you move forward.</li>
-      </ol>
-      <span><b>Live listener giveaway:</b> tune in and take part for a chance to win two tickets to the Comedy Expos&eacute; at NJPAC, Saturday, November 28 at 8 PM, with Bill Bellamy, Mark Curry, Luenell, and more.</span>
+      <span class="when" id="next-when">Mondays and Fridays &middot; 6:00 PM ET</span>
+      <b id="next-name">The Xtra Hype Connection, live</b>
+      <span>Stay tuned for the details. The topic and show notes drop before we go live, so check back here or follow FloFokuz to catch the announcement.</span>
       <span>Boogie Down/Brick City virtual studio. Call (520) 525-8633, or text &ldquo;call me&rdquo; to that number for access.</span>
-      <span><a href="https://docs.google.com/document/d/1hAI2I2mdAKb_QId57sxkn9UfALU-1hCLJCFVdizf1XQ/edit?usp=drivesdk" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; <a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
+      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live">Save your seat</a> &middot; <a href="https://www.youtube.com/@FloFokuz/streams">Watch the replays on YouTube</a></span>
     </div>
+    <script>
+    /* Next show date: works it out from the weekly schedule (Mon = Bite-Size, Fri = Cooler Talk, 6 PM ET), so it never goes stale. */
+    (function(){try{
+      var SHOWS={1:"The Bite-Size Podcast",5:"Cooler Talk"};
+      var et=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+      var mins=et.getHours()*60+et.getMinutes();
+      for(var d=0;d<8;d++){var t=new Date(et);t.setDate(et.getDate()+d);var w=t.getDay();
+        if(SHOWS[w]&&!(d===0&&mins>=19*60+30)){
+          var live=d===0&&mins>=18*60;
+          var day=d===0?(live?"Live now":"Tonight"):(d===1?"Tomorrow":t.toLocaleDateString("en-US",{weekday:"long"}));
+          var date=t.toLocaleDateString("en-US",{month:"long",day:"numeric"});
+          document.getElementById("next-when").innerHTML=day+", "+date+" &middot; 6:00 to 7:30 PM ET";
+          document.getElementById("next-name").textContent=SHOWS[w];break;}}
+    }catch(e){}})();
+    </script>
   </section>
 
   <section aria-labelledby="h-last">
@@ -328,6 +336,6 @@ html{scroll-padding-top:86px}
 <script src="/assets/stream-cards.js?v=1204" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 <script src="/assets/section-nav.js?v=1204" defer></script>
-<script src="/assets/site-nav.js?v=1204b" defer></script>
+<script src="/assets/site-nav.js?v=1204f" defer></script>
 </body>
 </html>
