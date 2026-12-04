@@ -60,13 +60,12 @@
 .climb li a{color:var(--yellow)}
 .climb .hint{color:var(--muted);font-size:.95rem;margin:12px 0 10px}
 .porter{margin:0 0 30px}
-.porter-art{position:relative;border-radius:12px;overflow:hidden;margin:0 0 12px;background:#efe6cf}
+.porter-art{border-radius:12px;overflow:hidden}
 .porter-art img{display:block;width:100%;height:auto}
-.porter-say{position:absolute;left:69%;right:3%;top:8%;bottom:8%;display:grid;align-content:center;gap:8px;color:#121417}
-.porter-say .lore-sign{color:#a3160d;text-shadow:none}
-.porter-say h2{font:400 clamp(1.1rem,2.6vw,2.2rem)/1.05 var(--font-mark);margin:0;color:#121417}
+.porter-say{display:grid;gap:6px;padding:14px 2px 0;color:var(--text)}
+.porter-say .lore-sign{color:#e8c77a}
+.porter-say h2{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.05 var(--font-mark);margin:0;color:var(--yellow)}
 .porter .hint{color:var(--muted);margin:0 0 12px;max-width:62ch}
-@media(max-width:700px){.porter-art{background:none}.porter-art img{aspect-ratio:1215/592;object-fit:cover;object-position:left center;border-radius:12px}.porter-say{position:static;padding:12px 2px 0;color:var(--text)}.porter-say h2{color:var(--yellow);font-size:1.5rem}.porter-say .lore-sign{color:#e8c77a}}
 @media(max-width:600px){.side{padding:18px 14px}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
@@ -102,12 +101,12 @@
 
   <section class="porter" aria-labelledby="h-porter">
     <div class="porter-art">
-      <img src="/assets/banners/porter.webp" width="1792" height="592" alt="Prince, dressed as a bellhop, pushes a brass luggage cart. Travel cases ride on top. Soft bags and a locked iron box ride below, and the box's key trails out on a ribbon toward you." loading="lazy">
+      <img src="/assets/banners/porter.webp?v=2" width="1792" height="592" alt="Prince, dressed as a bellhop, pushes a brass luggage cart toward a glowing green portal in an old stone archway. Travel cases ride on top. Soft bags and a locked iron box ride below, and the box's key trails a red ribbon into the portal's light." loading="lazy">
+    </div>
       <div class="porter-say">
         <p class="lore-sign" data-voice="prince">The Portal</p>
         <h2 id="h-porter" data-voice="claude">Your bags. Your keys.</h2>
       </div>
-    </div>
     <p class="hint" data-voice="claude">One file carries everything you've built here: your profile and every free tool. The locked box is your local side. It rides with you, and the key never leaves your hands.</p>
     <div class="acts"><button class="b main" type="button" id="all-dl">Save everything</button><label class="b" for="all-up" style="display:inline-flex;align-items:center">Load everything</label><input type="file" id="all-up" accept=".json,application/json" hidden></div>
     <p class="msg" id="all-msg" role="status"></p>
