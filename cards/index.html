@@ -20,6 +20,9 @@
   .pos-bl{left:32px;bottom:32px;transform-origin:bottom left}
   .pos-tr{right:32px;top:32px;transform-origin:top right}
   .pos-tl{left:32px;top:32px;transform-origin:top left}
+  /* Vertical canvas: ?pos=fit fills the whole browser source, centered, with no corner margins */
+  .pos-fit{left:12px;right:12px;top:50%;width:auto;transform-origin:center left}
+  .rotate .pos-fit .card{top:0;bottom:auto}
   .card{
     display:flex;gap:16px;align-items:center;text-decoration:none;
     background:var(--black);color:var(--white);
@@ -65,7 +68,7 @@ function qrSvg(url){
 
 const q = new URLSearchParams(location.search);
 const all = q.get("all") === "1";
-const pos = ["br","bl","tr","tl"].includes(q.get("pos")) ? q.get("pos") : "br";
+const pos = ["br","bl","tr","tl","fit"].includes(q.get("pos")) ? q.get("pos") : "br";
 const secs = Math.max(4, Number(q.get("secs")) || 12);
 const scale = Math.min(3, Math.max(0.3, Number(q.get("scale")) || 1));
 
@@ -73,7 +76,7 @@ document.body.className = all ? "all" : "rotate";
 const stage = document.getElementById("stage");
 if (!all) {
   stage.className = "pos-" + pos;
-  stage.style.transform = "scale(" + scale + ")";
+  stage.style.transform = pos === "fit" ? "translateY(-50%)" : "scale(" + scale + ")";
   stage.style.setProperty("--secs", secs + "s");
 }
 
