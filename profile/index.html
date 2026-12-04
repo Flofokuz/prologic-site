@@ -66,6 +66,13 @@
 .porter-say .lore-sign{color:#e8c77a}
 .porter-say h2{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.05 var(--font-mark);margin:0;color:var(--yellow)}
 .porter .hint{color:var(--muted);margin:0 0 12px;max-width:62ch}
+.bs-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;display:flex;gap:12px;align-items:center;max-width:calc(100% - 28px);width:440px;padding:14px 18px;border-radius:14px;background:#0e0e0e;border:2px solid var(--green);box-shadow:0 14px 40px rgba(0,0,0,.7);color:#fff;font:600 1rem/1.4 var(--font-body);opacity:0;visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.bs-toast.show{opacity:1;transform:translate(-50%,0);visibility:visible;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+.bs-toast.bad{border-color:#ff3b2f}
+.bs-toast .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#000;font:700 1.2rem/1 var(--font-body)}
+.bs-toast.bad .ic{background:#ff3b2f;color:#fff}
+.b.done{background:var(--green)!important;border-color:var(--green)!important;color:#000!important}
+@media (prefers-reduced-motion:reduce){.bs-toast{transition:none}}
 @media(max-width:600px){.side{padding:18px 14px}}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
@@ -101,7 +108,7 @@
 
   <section class="porter" aria-labelledby="h-porter">
     <div class="porter-art">
-      <img src="/assets/banners/porter.webp?v=2" width="1792" height="592" alt="Prince, dressed as a bellhop, pushes a brass luggage cart toward a glowing green portal in an old stone archway. Travel cases ride on top. Soft bags and a locked iron box ride below, and the box's key trails a red ribbon into the portal's light." loading="lazy">
+      <img src="/assets/banners/porter.webp?v=3" width="1792" height="592" alt="Prince, dressed as a bellhop, pushes a brass luggage cart toward a glowing green portal in an old stone archway. With his free hand he holds out a key on a red ribbon, handing it to you. Travel cases ride on top, and soft bags and a locked iron box ride below." loading="lazy">
     </div>
       <div class="porter-say">
         <p class="lore-sign"><i data-voice="prince">The Portal</i><span data-voice="prince">At your Service and Need</span></p>
@@ -143,6 +150,20 @@
   </form>
 </main>
 
+<div class="bs-toast" id="bs-toast" role="status" aria-live="polite"><span class="ic" aria-hidden="true">✓</span><span id="bs-toast-t"></span></div>
+<script>
+/* One loud confirmation for every save and load on this page. */
+window.bsToast=function(text,bad,btn){
+  var t=document.getElementById("bs-toast");if(!t)return;
+  document.getElementById("bs-toast-t").textContent=text;
+  t.classList.toggle("bad",!!bad);t.querySelector(".ic").textContent=bad?"!":"✓";
+  t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
+  clearTimeout(window.bsToast._h);window.bsToast._h=setTimeout(function(){t.classList.remove("show")},4500);
+  if(btn&&!bad){var old=btn.dataset.label||btn.textContent;btn.dataset.label=old;btn.classList.add("done");btn.textContent="✓ Done";
+    setTimeout(function(){btn.classList.remove("done");btn.textContent=old},2200)}
+};
+try{var _p=sessionStorage.getItem("bs-after-load");if(_p){sessionStorage.removeItem("bs-after-load");addEventListener("load",function(){bsToast(_p)})}}catch(e){}
+</script>
 <script src="/assets/profile.js"></script>
 <script>
 {
@@ -156,12 +177,12 @@ function fill(p){document.querySelectorAll("[data-s]").forEach(x=>{x.value=p.sit
 function read(){const p=PP.blank();document.querySelectorAll("[data-s]").forEach(x=>{p.site[x.dataset.s]=x.value});document.querySelectorAll("[data-l]").forEach(x=>{p.local[x.dataset.l]=x.value});
  p.consent={answers:$("c-answers").checked,showTag:$("c-show").checked};return p}
 fill(PP.get());
-$("pform").addEventListener("submit",e=>{e.preventDefault();if(PP.save(read())){fill(PP.get());msg("Saved in this browser. Games and quests on this site will use it.")}else msg("This browser wouldn't save it. Try saving a profile file instead.")});
+$("pform").addEventListener("submit",e=>{e.preventDefault();if(PP.save(read())){fill(PP.get());msg("Saved in this browser. Games and quests on this site will use it.");bsToast("Profile saved on this device.",0,e.submitter||document.querySelector("#pform .b.main"))}else{msg("This browser wouldn't save it. Try saving a profile file instead.");bsToast("This browser wouldn't save it. Try saving a profile file instead.",1)}});
 $("dl").addEventListener("click",()=>{PP.save(read());const p=PP.get(),txt=JSON.stringify(Object.assign({kind:"prologic.profile"},p),null,2);
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="prologic-profile-"+((p.site.tag||"player").replace(/\W+/g,"-").toLowerCase())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);msg("Profile file saved. Keep it private.")});
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="prologic-profile-"+((p.site.tag||"player").replace(/\W+/g,"-").toLowerCase())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);msg("Profile file saved. Keep it private.");bsToast("Profile file downloaded. Check your downloads, and keep it private.",0,$("dl"))});
 $("up").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const p=JSON.parse(r.result);if(!p||(p.kind!=="prologic.profile"&&p.v!==2))throw 0;PP.save(p);fill(PP.get());msg("Profile loaded and saved in this browser.")}catch(x){msg("That file isn't a Prologic profile file.")}e.target.value=""};r.readAsText(f)});
-$("clr").addEventListener("click",()=>{if($("clr").dataset.sure){PP.clear();fill(PP.get());msg("Cleared from this device.");delete $("clr").dataset.sure;$("clr").textContent="Clear this device";return}
+ r.onload=()=>{try{const p=JSON.parse(r.result);if(!p||(p.kind!=="prologic.profile"&&p.v!==2))throw 0;PP.save(p);fill(PP.get());msg("Profile loaded and saved in this browser.");bsToast("Profile loaded. Welcome back.")}catch(x){msg("That file isn't a Prologic profile file.");bsToast("That file isn't a Prologic profile file.",1)}e.target.value=""};r.readAsText(f)});
+$("clr").addEventListener("click",()=>{if($("clr").dataset.sure){PP.clear();fill(PP.get());msg("Cleared from this device.");bsToast("Profile cleared from this device.");delete $("clr").dataset.sure;$("clr").textContent="Clear this device";return}
  $("clr").dataset.sure="1";$("clr").textContent="Tap again to clear";msg("This erases your profile from this browser. Save a profile file first if you want to keep it.")});
 }
 
@@ -187,12 +208,12 @@ const m=t=>{$("all-msg").textContent=t};
 $("all-dl").addEventListener("click",()=>{const o={app:"prologic-everything",v:1,saved:new Date().toISOString(),keys:{}};
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEEP(k))o.keys[k]=localStorage.getItem(k)}}catch(e){}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));a.download="prologic-everything-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
- m("Saved. This file holds both sides of your profile plus your tools, so keep it private.")});
+ m("Saved. This file holds both sides of your profile plus your tools, so keep it private.");bsToast("Everything saved to one file. Check your downloads, and keep it private.",0,$("all-dl"))});
 $("all-up").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!o.keys||(o.app!=="prologic-everything"&&o.app!=="prologic-os"))throw 0;let n=0;
   Object.keys(o.keys).forEach(k=>{if(KEEP(k)&&typeof o.keys[k]==="string"){localStorage.setItem(k,o.keys[k]);n++}});
-  m("Loaded "+n+" saved item"+(n===1?"":"s")+". Welcome back to the steps.");setTimeout(()=>location.reload(),1200)}
- catch(x){m("That file isn't a Prologic backup.")}e.target.value=""};r.readAsText(f)});
+  const t="Loaded "+n+" saved item"+(n===1?"":"s")+". Welcome back to the steps.";m(t);try{sessionStorage.setItem("bs-after-load",t)}catch(e){}bsToast(t);setTimeout(()=>location.reload(),1600)}
+ catch(x){m("That file isn't a Prologic backup.");bsToast("That file isn't a Prologic backup.",1)}e.target.value=""};r.readAsText(f)});
 }
 </script>
 <script src="/assets/site-nav.js?v=1129b" defer></script>
