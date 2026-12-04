@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]];
+  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/explain/","Explainers"],["/commissions/","Commissions"],["/about/","About"]];
   var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
