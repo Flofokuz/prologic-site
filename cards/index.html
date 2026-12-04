@@ -43,6 +43,7 @@
   .rotate .pos-tr .card,.rotate .pos-tl .card{top:0;bottom:auto}
   /* Every card takes the height of the tallest one, so the box never changes size */
   .rotate .card{top:0;bottom:0}
+  .rotate.measure .card{top:auto;bottom:auto}
   .rotate .card.on{opacity:1;transform:translateY(0);pointer-events:auto}
   .card:hover{border-color:var(--yellow)}
   .text{flex:1;min-width:0}
@@ -107,7 +108,10 @@ const els = CARDS.map(c => {
 });
 
 if (!all) {
-  requestAnimationFrame(() => { stage.style.height = Math.max(...els.map(e => e.offsetHeight)) + "px"; });
+  const fit = () => { document.body.classList.add("measure"); stage.style.height = Math.max(...els.map(e => e.offsetHeight)) + "px"; document.body.classList.remove("measure"); };
+  requestAnimationFrame(fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener("resize", fit);
   let i = 0;
   const show = n => {
     els.forEach(e => e.classList.remove("on"));
