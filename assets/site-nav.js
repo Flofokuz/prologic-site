@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/explain/","Explainers"],["/commissions/","Commissions"],["/about/","About"]];
+  var MORE=[["/tour/","Campus tour"],["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/explain/","Explainers"],["/commissions/","Commissions"],["/about/","About"]];
   var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -83,6 +83,11 @@
   /* Games, tools, explainers and off-site links open in their own tab (list lives in newtab.js). */
   if(!window.__prologicNewTab&&!document.querySelector('script[src*="newtab.js"]')){
     var nt=document.createElement("script"); nt.src="/assets/newtab.js?v=1204"; nt.defer=true; document.head.appendChild(nt);
+  }
+
+  /* The campus tour card and its Resume pill (stops live in tour.js). */
+  if(!window.PrologicTour&&!document.querySelector('script[src*="tour.js"]')){
+    var tj=document.createElement("script"); tj.src="/assets/tour.js?v=1204"; tj.defer=true; document.head.appendChild(tj);
   }
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
