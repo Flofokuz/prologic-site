@@ -4,7 +4,7 @@
 
    WHO WROTE WHAT
    - Office names, symbols, seats, home domains, the chain of handling,
-     the Five Seats questions, "the fix is in," "Not the judge, the map,"
+     the Five Gates questions, "the fix is in," "Not the judge, the map,"
      "context is king," the Empty Throne lore: Prince's own frameworks.
    - Everything else (the healing/feeding lines, explanations, glossary
      definitions, form wording): DRAFTED BY CLAUDE for Prince to rework
@@ -32,8 +32,8 @@ window.ARCHIVE = {
     seatsLead:["Every case gets the same five questions before anything else.",
                "Five questions the dark hopes you never think to ask."],
     casesH:   ["The casebook", "The cold files"],
-    casesLead:["Real cases, run through the offices, the Five Seats and the loop check. Full files are on the way.",
-               "Files opened in the dark, run through the offices, the Five Seats and the loop check. Read them by candlelight. Full files are on the way."],
+    casesLead:["Real cases, run through the offices, the Five Gates and the loop check. Full files are on the way.",
+               "Files opened in the dark, run through the offices, the Five Gates and the loop check. Read them by candlelight. Full files are on the way."],
     openH:    ["Open a case", "Open a case, if you dare"],
     openLead: ["Got something you want looked at? A thing that already happened, something going on right now, or something coming up. Walk it through the filter and send it in. We'll work it with you.",
                "Something down here you can't stop thinking about? A thing that already happened, something still moving, or something on its way. Walk it through the filter and drag it into the light. We'll work it with you."],
@@ -44,7 +44,7 @@ window.ARCHIVE = {
     homeLabel:["Home:", "Haunts:"],
     legend1:  ["1. What is it?", "1. What did you find down here?"],
     legend2:  ["2. Which offices look involved? Pick any.", "2. Which offices went hollow? Pick any."],
-    legend3:  ["3. The Five Seats. Answer what you can.", "3. The Five Seats. Answer what you dare."],
+    legend3:  ["3. The Five Gates. Answer what you can.", "3. The Five Gates. Answer what you dare."],
     legend4:  ["4. Your gut read on the loop", "4. Your gut read on the loop. Be honest, it can tell."],
     legend5:  ["5. What you know", "5. What you saw"],
     legend6:  ["6. How do we reach you?", "6. How do we find you again?"],
@@ -176,7 +176,7 @@ window.ARCHIVE = {
     ["Seat", "Where an office sits at the round table, and the duty that comes with it.", "Where an office sits at the round table, and the hunger that comes with it."],
     ["The Empty Throne", "The highest seat. It belongs to no one: context is king, and everyone answers to it.", "The highest seat. Someone always tries to sit in it. The context goes dark, and the land goes to waste around them."],
     ["The Hand", "The case, or person, in motion as it passes from seat to seat.", "The case, or person, passed from seat to seat until it vanishes."],
-    ["The Five Seats", "Who pays, who benefits, who consents, who checks, and the Hand.", "Who pays, who benefits, who consents, who checks, and the Hand. The questions the dark hopes you skip."],
+    ["The Five Gates", "Who pays, who benefits, who consents, who checks, and the Hand.", "Who pays, who benefits, who consents, who checks, and the Hand. The questions the dark hopes you skip."],
     ["Chain of handling", "The order a case moves through the offices, from the field to the record.", "The order a case gets passed around until it is lost, from the field to a record nobody reads."],
     ["Feeding loop", "A system that eats from the people it's meant to serve.", "Where you are now. A system that eats from the people it's meant to serve."],
     ["Healing loop", "A system that checks itself and makes new what was broken.", "What this room used to be. A system that checks itself and makes new what was broken."],

@@ -64,7 +64,7 @@
       '<p class="lead">'+P("chainLead","")+'</p>' +
       '<ol class="chain">'+chain+'</ol></section>' +
 
-    '<section aria-labelledby="h-seats" data-nav-label="The Five Seats"><h2 id="h-seats">The Five Seats</h2>' +
+    '<section aria-labelledby="h-gates" data-nav-label="The Five Gates"><h2 id="h-gates">The Five Gates</h2>' +
       '<p class="lead">'+P("seatsLead","")+'</p>' +
       '<dl class="seats">'+seats+'</dl><p class="rule">'+pair(W.seatsRule, W.seatsRuleFeed||W.seatsRule)+'</p></section>' +
 
