@@ -73,7 +73,13 @@
   var CSS =
     ':root{--sketch:' + BLUE + '}' +
     '.cm-frame{position:absolute;left:0;right:0;top:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 4px var(--sketch)}' +
-    '.cm-frame.cm-banner{height:var(--bh)}' +
+    /* Banner border: drawn BEHIND the page's title text (the text column sits at z-index 1 and comes later),
+       above the art and its fade. Its bottom edge is snapped into clear space between lines (see fit()). */
+    '.cm-frame.cm-banner{z-index:1;height:var(--cm-h,var(--bh))}' +
+    '[data-cm]>.wrap{position:relative;z-index:1}' +
+    /* Banner pin: its own small layer ABOVE the text, so it stays tappable */
+    '.cm-pinbox{position:absolute;left:0;top:0;z-index:5;pointer-events:none}' +
+    '.cm-pinbox:hover,.cm-pinbox:focus-within{z-index:8}' +
     '.cm-frame.cm-img{bottom:0;border-radius:inherit}' +
     '.cm-host{position:relative}' +
     '.cm-pin{pointer-events:auto;position:absolute;top:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 10px;border-radius:999px;border:2px solid #0b2a33;background:var(--sketch);color:#0b2a33;font:600 .78rem/1 Oswald,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.45)}' +
@@ -89,11 +95,89 @@
     '.cm-wrap.open .cm-tip,.cm-wrap:hover .cm-tip,.cm-wrap:focus-within .cm-tip{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s}' +
     '@media (hover:none){.cm-wrap:hover:not(.open) .cm-tip{opacity:0;visibility:hidden}}' +
     '@media (prefers-reduced-motion:reduce){.cm-tip{transition:none}}' +
-    '@media print{.cm-frame{display:none!important}}';
+    '@media print{.cm-frame,.cm-pinbox{display:none!important}}';
 
   var PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
 
   /* ---------- the pin ---------- */
+  /* Banner art: the border goes in FIRST (so the page's text column paints over it) and the pin goes
+     in last, in its own small layer above everything. Art in an <img> or video: one frame holds both. */
+  function placeBanner(host, p) {
+    var border = document.createElement('div');
+    border.className = 'cm-frame cm-banner';
+    border.setAttribute('data-noref', '');
+    border.setAttribute('aria-hidden', 'true');
+    var box = pinFor(p, 'pinbox');
+    box.className = 'cm-pinbox';
+    host.insertBefore(border, host.firstChild);
+    host.appendChild(box);
+    BANNERS.push({ host: host, border: border });
+    fit(host, border);
+    if (window.ResizeObserver) new ResizeObserver(function () { refit(); }).observe(host);
+  }
+
+  /* Spacing around the banner's bottom edge. The border follows the art exactly; when its bottom
+     line would run through a heading or a line of the lead text, the page's title block is moved
+     the shorter way so the line falls in clear space:
+       • nudged UP, when the crossed block is nearly above the line already (keeps a wordmark whole)
+       • or the crossed block and everything after it is pushed DOWN below the line.
+     Each title block (the small sign, the big heading, the lead paragraph) moves as one piece, so a
+     heading is never split from itself. Runs on load, font load and resize, never while scrolling. */
+  var PAD = 14;          // clear space kept between the border line and the nearest text
+  var BANNERS = [];
+  function rows(host) {
+    var h = host.querySelector('h1');
+    if (!h || h.closest('.cm-frame,.cm-pinbox')) return [];
+    var box = h.parentElement;
+    return Array.prototype.filter.call(box.children, function (el) {
+      if (el.closest('.cm-frame,.cm-pinbox') || !/\S/.test(el.textContent)) return false;
+      var r = el.getBoundingClientRect();
+      return r.height > 0 && getComputedStyle(el).position !== 'absolute';
+    });
+  }
+  function fit(host, border) {
+    var art = parseFloat(getComputedStyle(host, '::before').height);
+    if (!(art > 0)) return;
+    border.style.height = Math.round(art) + 'px';
+    // undo our last adjustment, then measure the page as its own CSS lays it out
+    Array.prototype.forEach.call(host.querySelectorAll('[data-cm-shift]'), function (el) {
+      el.style.marginTop = el.getAttribute('data-cm-was');
+      el.removeAttribute('data-cm-shift'); el.removeAttribute('data-cm-was');
+    });
+    for (var pass = 0; pass < 3; pass++) {
+      var list = rows(host); if (!list.length) return;
+      var top = host.getBoundingClientRect().top, line = art, hit = -1, r;
+      for (var i = 0; i < list.length; i++) {
+        r = list[i].getBoundingClientRect();
+        if (line > r.top - top - PAD + 1 && line < r.bottom - top + PAD - 1) { hit = i; break; }
+      }
+      if (hit < 0) return;
+      var rh = list[hit].getBoundingClientRect(), first = list[0].getBoundingClientRect();
+      var down = Math.ceil((line + PAD) - (rh.top - top));     // push the crossed block below the line
+      var up = Math.ceil((rh.bottom - top) - (line - PAD));    // or lift the title so it ends above it
+      var next = list[hit + 1] && list[hit + 1].getBoundingClientRect();
+      var canLift = (first.top - top) - up >= art * 0.3 &&     // keep the title off the top of the art
+        (!next || (next.top - top) - up >= line + PAD);        // and don't pull the next block onto the line
+      if (canLift && up < down) shift(list[0], -up); else shift(list[hit], down);
+    }
+  }
+  function shift(el, by) {
+    var was = el.getAttribute('data-cm-was');
+    if (was === null) { was = el.style.marginTop; el.setAttribute('data-cm-was', was); }
+    var cur = parseFloat(getComputedStyle(el).marginTop) || 0;
+    el.setAttribute('data-cm-shift', '');
+    el.style.marginTop = Math.round(cur + by) + 'px';
+  }
+  var fitQueued = false;
+  function refit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(function () {
+      fitQueued = false;
+      BANNERS.forEach(function (b) { if (b.host.isConnected) fit(b.host, b.border); });
+    });
+  }
+
   function pinFor(p, kind) {
     var f = document.createElement('div');
     f.className = 'cm-frame cm-' + kind;
@@ -137,7 +221,7 @@
       if (!p || p.status === 'done') return;
       el.setAttribute('data-cm', p.id);
       if (getComputedStyle(el).position === 'static') el.classList.add('cm-host');
-      el.appendChild(pinFor(p, 'banner'));
+      placeBanner(el, p);
     });
     // moving art (video) marks its piece with data-art
     Array.prototype.forEach.call(document.querySelectorAll('[data-art]'), function (el) {
@@ -164,10 +248,24 @@
   function start() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     scan();
-    window.addEventListener('load', scan);
+    window.addEventListener('load', function () { scan(); refit(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    /* Rescan only when new art could have arrived. Other scripts change text and attributes while the
+       visitor scrolls (the section tracker, the Quest Log); rescanning on those forced a full style
+       recalculation mid-scroll, which is part of what made scrolling feel jumpy. */
     if (window.MutationObserver) {
-      var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 150); })
-        .observe(document.body, { childList: true, subtree: true });
+      var t;
+      var ART = 'img,video,picture,[data-art],.page-head,.stage,[style*="--banner"]';
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var added = list[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var nd = added[j];
+            if (nd.nodeType !== 1 || nd.closest('.cm-frame,.cm-pinbox')) continue;
+            if (nd.matches(ART) || nd.querySelector(ART)) { clearTimeout(t); t = setTimeout(scan, 150); return; }
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
     }
     document.addEventListener('click', function (e) { if (!e.target.closest('.cm-wrap')) closeAll(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });

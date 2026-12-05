@@ -90,7 +90,7 @@ body.feeding p.f,body.feeding b.f{display:inline}
 
 /* ---------- the switch ---------- */
 .mode-switch{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;cursor:pointer;
-  font:500 .95rem/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.82);border:1px solid rgba(254,252,143,.55);box-shadow:0 8px 24px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+  font:500 .95rem/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.9);border:1px solid rgba(254,252,143,.55);box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .mode-switch:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .ms-knob{width:46px;height:24px;border-radius:999px;background:#1c4a20;position:relative;box-shadow:inset 0 0 0 2px var(--heal);transition:background .4s,box-shadow .4s}
 .ms-knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--heal);transition:transform .4s,background .4s}

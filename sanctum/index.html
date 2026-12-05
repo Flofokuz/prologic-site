@@ -22,7 +22,9 @@
 :root{color-scheme:dark;--bg:#050505;--card:#0e0e0e;--ink:#f3ecd8;--soft:#d2d2d2;--line:rgba(254,252,143,.38);--wax:#fefc8f;--olive:#51bf57}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.6 'Playfair Display',Georgia,serif;overflow-x:clip;padding-bottom:72px;background-color:var(--bg);
-background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(254,214,120,.10),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(81,191,87,.07),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fefc8f' stroke-opacity='.05'%3E%3Ccircle cx='60' cy='52' r='30'/%3E%3Ccircle cx='90' cy='52' r='30'/%3E%3Ccircle cx='30' cy='52' r='30'/%3E%3Ccircle cx='45' cy='26' r='30'/%3E%3Ccircle cx='75' cy='26' r='30'/%3E%3Ccircle cx='45' cy='78' r='30'/%3E%3Ccircle cx='75' cy='78' r='30'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed,fixed,scroll}
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fefc8f' stroke-opacity='.05'%3E%3Ccircle cx='60' cy='52' r='30'/%3E%3Ccircle cx='90' cy='52' r='30'/%3E%3Ccircle cx='30' cy='52' r='30'/%3E%3Ccircle cx='45' cy='26' r='30'/%3E%3Ccircle cx='75' cy='26' r='30'/%3E%3Ccircle cx='45' cy='78' r='30'/%3E%3Ccircle cx='75' cy='78' r='30'/%3E%3C/g%3E%3C/svg%3E")}
+/* The candle glow stays put while the page scrolls. It lives on its own fixed layer: a fixed body background repaints the whole page on every scroll frame. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(254,214,120,.10),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(81,191,87,.07),transparent 60%)}
 h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:300;line-height:1.1;text-wrap:balance;margin:0;color:var(--olive)}
 h1{font-weight:200;color:#fff}
 a{color:var(--wax)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[data-node]:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
@@ -890,6 +892,6 @@ drawBooks();drawProphets();drawFaults();drawPins();route();
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
 @media(max-width:600px){thead{display:none}tr{display:grid;padding-block:8px}td{border:0;padding:2px 0}}
 </style>
-<script src="/assets/site-nav.js?v=1204r" defer></script>
+<script src="/assets/site-nav.js?v=1205s" defer></script>
 </body>
 </html>
