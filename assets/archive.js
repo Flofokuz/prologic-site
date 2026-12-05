@@ -190,35 +190,26 @@
       setTimeout(function(){ setMode(feed); body.classList.remove("dimming"); announce(feed); busy=false; }, 260);
       return;
     }
-    var r = btn.getBoundingClientRect(), ox = r.left + r.width/2, oy = r.top + r.height/2;
-    var vw = window.innerWidth, vh = window.innerHeight, size = vw < 700 ? 44 : 58;
-    var cols = Math.ceil(vw/size), rows = Math.ceil(vh/size), maxD = Math.hypot(Math.max(ox, vw-ox), Math.max(oy, vh-oy));
-    var veil = document.createElement("div"); veil.className = "veil " + (feed ? "to-feed" : "to-heal"); veil.setAttribute("aria-hidden","true");
-    veil.style.gridTemplateColumns = "repeat("+cols+","+size+"px)";
-    var tiles = [];
-    for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){
-      var t = document.createElement("i");
-      var d = Math.hypot(x*size+size/2-ox, y*size+size/2-oy)/maxD;
-      t.dataset.d = d; t.style.setProperty("--tone", (Math.random()*0.16).toFixed(2));
-      veil.appendChild(t); tiles.push(t);
+    /* the heart change plays over the whole screen; the room swaps underneath halfway through */
+    var stage = document.createElement("div"); stage.className = "flip-stage " + (feed ? "to-feed" : "to-heal");
+    stage.setAttribute("aria-hidden","true");
+    var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto";
+    v.poster = HEART[feed?"feed":"heal"].from; v.src = HEART[feed?"feed":"heal"].clip;
+    stage.appendChild(v); document.body.appendChild(stage);
+    var swapped = false, done = false;
+    function swap(){ if(swapped) return; swapped = true; setMode(feed, true); window.scrollTo(window.scrollX, window.scrollY); }
+    function finish(){
+      if(done) return; done = true; swap();
+      stage.classList.remove("on");
+      setTimeout(function(){ stage.remove(); announce(feed); busy=false; }, 450);
     }
-    document.body.appendChild(veil);
-    var grow = 520, spread = 620;
-    tiles.forEach(function(t){
-      var d = +t.dataset.d, jitter = Math.random()*120;
-      t.animate([{opacity:0, transform:"scale(.15) rotate(18deg)"},{opacity:1, transform:"scale(1.04) rotate(0)"}],
-        {duration:grow, delay:d*spread + jitter, easing:"cubic-bezier(.2,.7,.2,1)", fill:"both"});
-    });
-    setTimeout(function(){
-      setMode(feed); window.scrollTo(window.scrollX, window.scrollY);
-      tiles.forEach(function(t){
-        var d = +t.dataset.d, fall = 40 + Math.random()*140, spin = (Math.random()*60-30);
-        t.animate([{opacity:1, transform:"translateY(0) rotate(0) scale(1)"},
-                   {opacity:0, transform:"translateY("+fall+"px) rotate("+spin+"deg) scale(.35)"}],
-          {duration:700, delay:(1-d)*480 + Math.random()*160, easing:"cubic-bezier(.5,0,.75,.2)", fill:"both"});
-      });
-      setTimeout(function(){ veil.remove(); announce(feed); busy=false; }, 1400);
-    }, grow + spread + 160);
+    v.addEventListener("timeupdate", function(){ if(v.currentTime > 1.9) swap(); });
+    v.addEventListener("ended", function(){ setTimeout(finish, 350); });
+    v.addEventListener("error", finish);
+    stage.addEventListener("click", finish);                       /* tap to skip */
+    setTimeout(finish, 7000);                                      /* never get stuck */
+    void stage.offsetWidth; stage.classList.add("on");
+    setTimeout(function(){ var p = v.play(); if(p && p.catch) p.catch(finish); }, 250);
   }
   btn.addEventListener("click", flip);
 })();

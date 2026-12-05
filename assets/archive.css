@@ -140,3 +140,9 @@ body.feeding .switch-heart .sh-feed{opacity:1}
 body.feeding .switch-heart .sh-art{box-shadow:0 10px 30px rgba(120,10,0,.55)}
 body.feeding .heal-word{display:none}
 body:not(.feeding) .feed-word{display:none}
+
+/* the switch: the heart change plays full screen */
+.flip-stage{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(6,4,2,.94);opacity:0;transition:opacity .4s ease;cursor:pointer}
+.flip-stage.to-feed{background:rgba(8,0,0,.95)}
+.flip-stage.on{opacity:1}
+.flip-stage video{width:min(94vw,calc(88vh * 16 / 9));height:auto;aspect-ratio:16/9;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
