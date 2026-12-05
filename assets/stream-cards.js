@@ -22,7 +22,8 @@ window.PROLOGIC_CARDS = [
   },
   {
     tag: "Find us everywhere",
-    head: "<em>@Flofokuz</em> on YouTube, Twitch, Instagram, Facebook &amp; TikTok",
+    head: "<em>@Flofokuz</em> everywhere you watch",
+    icons: ["youtube","twitch","instagram","facebook","tiktok"],
     body: "The Bite-Sized Podcast, Mondays 6&ndash;8 PM, on the Xtra Hype Connection Network.",
     cta: "youtube.com/@Flofokuz",
     url: "https://www.youtube.com/@FloFokuz",
@@ -30,6 +31,7 @@ window.PROLOGIC_CARDS = [
   },
   {
     tag: "Personal / Professional / Artistic Development",
+    img: "/assets/flo-eye.jpg",
     head: "<em>347-541-8581</em>",
     body: "#DontSleep So #StopPlayin Like #WuddupTho &middot; #Fearless #Community #Recognition",
     cta: "prologicstrategies.com",

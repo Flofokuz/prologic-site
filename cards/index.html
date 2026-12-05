@@ -59,6 +59,25 @@
   .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--yellow);border-radius:0 0 0 10px;width:0}
   .rotate .card.on .bar{animation:fill var(--secs) linear forwards}
   @keyframes fill{to{width:100%}}
+  /* Accent colors: each card gets its own, so the eye catches the change */
+  .card{--acc:var(--green)}
+  .card,.rotate .card{border-color:var(--acc)}
+  .card .tag{background:var(--acc)}
+  .card .bar{background:var(--acc)}
+  .logo{flex:none;width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);box-shadow:0 0 18px rgba(0,0,0,.6)}
+  .pos-fit .logo{width:70px;height:70px}
+  .icons{display:flex;gap:10px;margin:2px 0 10px}
+  .icons img{width:26px;height:26px;filter:invert(1)}
+  .pos-fit .icons img{width:22px;height:22px}
+  .rotate .card.on.from-l{animation:inl .6s ease}
+  @keyframes inl{from{transform:translateX(-24px)}to{transform:none}}
+  /* Image set (?set=brand): logo and lore images that crossfade in an empty slot */
+  body.imgs{overflow:hidden;width:100vw;height:100vh;background:transparent}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:flex;align-items:center;justify-content:center}
+  .slide.on{opacity:1}
+  .slide img{max-width:100%;max-height:100%;object-fit:contain}
+  .slide .cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:400 clamp(16px,6vw,44px) "Archivo Black",Impact,sans-serif;color:#fff;text-shadow:0 3px 12px #000,0 0 3px #000;letter-spacing:.03em}
+  .slide .cap small{display:block;font:600 clamp(11px,3vw,20px) Oswald,sans-serif;color:#fefc8f;letter-spacing:.18em}
   body.all{background:#222;padding:24px;font-family:Oswald,sans-serif;color:#eee}
   .all #stage{position:static;display:grid;gap:18px;max-width:560px}
   .all .card{position:relative}
@@ -71,6 +90,21 @@
 <script>
 /* The cards live in /assets/stream-cards.js, shared with the site's corner showcase.
    Add or change a card there. Each card's QR code is made from its url. */
+const SLIDES = [
+  { img: "/assets/xhc-logo.webp" },
+  { img: "/assets/banners/empty-throne.webp", cap: "Knowledge of the Role", sub: "THE SOVEREIGN ROUND TABLE" },
+  { img: "/assets/show-banner.webp" }
+];
+if (new URLSearchParams(location.search).get("set") === "brand") {
+  document.body.className = "imgs";
+  const secsB = Math.max(4, Number(new URLSearchParams(location.search).get("secs")) || 15);
+  const sl = SLIDES.map(x => { const d = document.createElement("div"); d.className = "slide";
+    d.innerHTML = '<img src="' + x.img + '" alt="">' + (x.cap ? '<div class="cap"><small>' + (x.sub || "") + '</small>' + x.cap + '</div>' : '');
+    document.body.appendChild(d); return d; });
+  let j = 0; sl[0].classList.add("on");
+  setInterval(() => { sl[j].classList.remove("on"); j = (j + 1) % sl.length; sl[j].classList.add("on"); }, secsB * 1000);
+  throw "brand set";
+}
 const CARDS = (window.PROLOGIC_CARDS || []).filter(c => (c.where || "both") !== "site");
 function qrSvg(url){
   try { const q = qrcode(0, "M"); q.addData(url); q.make(); return q.createSvgTag({cellSize:4, margin:1, scalable:true}); }
@@ -91,14 +125,19 @@ if (!all) {
   stage.style.setProperty("--secs", secs + "s");
 }
 
-const els = CARDS.map(c => {
+const ACCENTS = ["#51bf57","#fefc8f","#5fb7ff","#ff9f43","#ff6fb5","#b388ff"];
+const ICON = n => '<img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/' + n + '.svg" alt="' + n + '">';
+const els = CARDS.map((c, k) => {
   const a = document.createElement("a");
-  a.className = "card";
+  a.className = "card" + (k % 2 ? " from-l" : "");
+  a.style.setProperty("--acc", c.accent || ACCENTS[k % ACCENTS.length]);
   a.href = c.url || "#";
   a.target = "_blank"; a.rel = "noopener";
   a.innerHTML =
+    (c.img ? '<img class="logo" src="' + c.img + '" alt="">' : '') +
     '<div class="text"><div class="tag">' + c.tag + '</div>' +
     '<div class="head">' + c.head + '</div>' +
+    (c.icons ? '<div class="icons">' + c.icons.map(ICON).join("") + '</div>' : '') +
     '<div class="body">' + c.body + '</div>' +
     '<div class="cta">' + c.cta + '</div></div>' +
     (c.url && qrSvg(c.url) ? '<div class="qr">' + qrSvg(c.url) + '<span>SCAN ME</span></div>' : '') +
