@@ -22,8 +22,8 @@
     { k: 'area', label: 'Borough, city or area', vis: 'public', hint: 'Keep it general: "Bronx" is plenty.' },
     { k: 'handle', label: 'Instagram or TikTok', vis: 'public', hint: 'Optional.' },
     { k: 'crew', label: 'Crew or team name', vis: 'public', hint: 'Optional. For team play.' },
-    { k: 'heard', label: 'How you found Prologic', vis: 'prince', hint: 'Only Prince sees this.' },
-    { k: 'email', label: 'Email', vis: 'prince', hint: 'Optional. Only Prince sees it, and only so he can reach you. Never shown on the site.' }
+    { k: 'heard', label: 'How you found Prologic', vis: 'prince', hint: 'Only Prologic Strategies sees this.' },
+    { k: 'email', label: 'Email', vis: 'prince', hint: 'Optional. Only Prologic Strategies sees it, and only so we can reach you. Never shown on the site.' }
   ];
   var LOCAL = [
     { k: 'first', label: 'What should pages call you?', hint: 'Just for greetings on this device.' },

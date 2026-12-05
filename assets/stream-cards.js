@@ -22,10 +22,10 @@ window.PROLOGIC_CARDS = [
   },
   {
     tag: "Find us everywhere",
-    head: "<em>@Flofokuz</em> everywhere you watch",
+    head: "<em>@FloFokuz</em> everywhere you watch",
     icons: ["youtube","twitch","instagram","facebook","tiktok"],
     body: "The Bite-Sized Podcast, Mondays 6&ndash;8 PM, on the Xtra Hype Connection Network.",
-    cta: "youtube.com/@Flofokuz",
+    cta: "youtube.com/@FloFokuz",
     url: "https://www.youtube.com/@FloFokuz",
     where: "stream"
   },
