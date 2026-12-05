@@ -2,8 +2,8 @@
    Edit the list here and every page follows. The page's own links stay as a fallback if this doesn't load. */
 (function(){
   "use strict";
-  var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","The show",""],["/internet/","Home internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/home/#tools","Free tools"],["/profile/","The Big Steps"],["/playtest/","Playtest games"],["/archive/","The Empty Throne"],["/cases/","The Casebook"],["/table/","The Round Table"],["/commissions/","Commissions"],["/about/","About"]];
+  var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","Xtra Hype",""],["/internet/","Internet","netlink"]];
+  var MORE=[["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/table/","The Round Table"],["/archive/","The Empty Throne"],["/cases/","The Casebook"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]];
   var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
