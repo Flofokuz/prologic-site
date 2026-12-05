@@ -190,26 +190,39 @@
       setTimeout(function(){ setMode(feed); body.classList.remove("dimming"); announce(feed); busy=false; }, 260);
       return;
     }
-    /* the heart change plays over the whole screen; the room swaps underneath halfway through */
-    var stage = document.createElement("div"); stage.className = "flip-stage " + (feed ? "to-feed" : "to-heal");
-    stage.setAttribute("aria-hidden","true");
-    var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto";
-    v.poster = HEART[feed?"feed":"heal"].from; v.src = HEART[feed?"feed":"heal"].clip;
-    stage.appendChild(v); document.body.appendChild(stage);
-    var swapped = false, done = false;
+    /* the heart change plays over the whole screen (clips preloaded below); the room swaps underneath halfway */
+    var v = stageVids[feed ? "feed" : "heal"], other = stageVids[feed ? "heal" : "feed"];
+    var swapped = false, done = false, started = false, t0 = Date.now();
     function swap(){ if(swapped) return; swapped = true; setMode(feed, true); window.scrollTo(window.scrollX, window.scrollY); }
+    function cleanup(){ v.removeEventListener("playing", onPlaying); v.removeEventListener("timeupdate", onTime); v.removeEventListener("ended", onEnded); stage.removeEventListener("click", onSkip); }
     function finish(){
-      if(done) return; done = true; swap();
+      if(done) return; done = true; cleanup(); swap();
       stage.classList.remove("on");
-      setTimeout(function(){ stage.remove(); announce(feed); busy=false; }, 450);
+      setTimeout(function(){ stage.style.display = "none"; v.pause(); announce(feed); busy=false; }, 420);
     }
-    v.addEventListener("timeupdate", function(){ if(v.currentTime > 1.9) swap(); });
-    v.addEventListener("ended", function(){ setTimeout(finish, 350); });
-    v.addEventListener("error", finish);
-    stage.addEventListener("click", finish);                       /* tap to skip */
-    setTimeout(finish, 7000);                                      /* never get stuck */
-    void stage.offsetWidth; stage.classList.add("on");
-    setTimeout(function(){ var p = v.play(); if(p && p.catch) p.catch(finish); }, 250);
+    function onPlaying(){ if(started) return; started = true; stage.classList.add("on"); }
+    function onTime(){ if(v.currentTime > 1.9) swap(); }
+    function onEnded(){ setTimeout(finish, 300); }
+    function onSkip(){ if(Date.now() - t0 > 800) finish(); }          /* tap to skip, not by accident */
+    other.style.display = "none"; v.style.display = "block";
+    stage.className = "flip-stage " + (feed ? "to-feed" : "to-heal"); stage.style.display = "grid";
+    v.addEventListener("playing", onPlaying); v.addEventListener("timeupdate", onTime); v.addEventListener("ended", onEnded);
+    stage.addEventListener("click", onSkip);
+    try{ v.currentTime = 0; }catch(e){}
+    var p = v.play();                                                   /* inside the tap, so phones allow it */
+    if(p && p.catch) p.catch(function(){ if(!done){ done = true; cleanup(); stage.style.display = "none";
+      body.classList.add("dimming"); setTimeout(function(){ swap(); body.classList.remove("dimming"); announce(feed); busy=false; }, 260); } });
+    setTimeout(function(){ if(!done) finish(); }, 7000);               /* never get stuck */
   }
+  /* the flip clips load with the page so they start the instant the switch is flipped */
+  var stage = document.createElement("div"), stageVids = {};
+  stage.className = "flip-stage"; stage.style.display = "none"; stage.setAttribute("aria-hidden","true");
+  ["heal","feed"].forEach(function(k){
+    var el = document.createElement("video");
+    el.muted = true; el.playsInline = true; el.setAttribute("playsinline",""); el.setAttribute("muted","");
+    el.preload = "auto"; el.poster = HEART[k].from; el.src = HEART[k].clip; el.style.display = "none";
+    stage.appendChild(el); stageVids[k] = el;
+  });
+  if(!reduce) document.body.appendChild(stage);
   btn.addEventListener("click", flip);
 })();
