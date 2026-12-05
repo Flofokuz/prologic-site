@@ -144,7 +144,7 @@ window.ARCHIVE = {
     ["Who benefits?", "Who comes out ahead if it goes this way.", "Whoever is sitting in the seats. Follow the hunger."],
     ["Who consents?", "Who actually agreed, and did they know what to?", "Nobody did. The paperwork says otherwise."],
     ["Who checks?", "Who can call foul, and are they really independent?", "The same hands that took. That's how it stays hidden."],
-    ["The Hand", "The case or person in motion, carried from seat to seat.", "The case or person in motion, passed from seat to seat until there's nothing left."]
+    ["Who moves the issue? (The Hand)", "The case or person in motion, carried from seat to seat.", "The case or person in motion, passed from seat to seat until there's nothing left."]
   ],
   seatsRule: "If the one who pays, or the one who benefits, is also the one who checks, the fix is in.",
   seatsRuleFeed: "Down here, the one who benefits is the one who checks, and the one who pays never gets a say. The fix is in.",

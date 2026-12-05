@@ -64,11 +64,13 @@
           '<label>Which part of life does it touch?<select name="Domain" required><option value="">Pick one</option>'+domainOpts+'</select></label></fieldset>' +
         '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div></fieldset>' +
         '<fieldset><legend>'+P("legend3","")+'</legend>' +
-          '<label>Who pays?<input type="text" name="Who pays"></label>' +
-          '<label>Who benefits?<input type="text" name="Who benefits"></label>' +
-          '<label>Who consents?<input type="text" name="Who consents"></label>' +
-          '<label>Who checks?<input type="text" name="Who checks"></label>' +
-          '<label>Who moves the issue? (the Hand)<input type="text" name="Who moves the issue (the Hand)"></label></fieldset>' +
+          '<p class="gate-intro">These five questions follow the money, the say-so and the paper trail. Answer in plain words: a name, a role or a group, like &ldquo;the landlord,&rdquo; &ldquo;city council&rdquo; or &ldquo;parents at the school.&rdquo; Not sure? Leave it blank or write &ldquo;not sure.&rdquo; We work it out together.</p>' +
+          '<label>1. Who pays?<small class="gate-help">Whose money, time, health or safety is on the line.</small><input type="text" name="Who pays" placeholder="e.g. the families whose kids ride the bus"></label>' +
+          '<label>2. Who benefits?<small class="gate-help">Who comes out ahead if things stay the way they are.</small><input type="text" name="Who benefits" placeholder="e.g. the company that won the bus contract"></label>' +
+          '<label>3. Who consents?<small class="gate-help">Who actually agreed to this, and did they know what they were agreeing to.</small><input type="text" name="Who consents" placeholder="e.g. the school board voted; parents were never asked"></label>' +
+          '<label>4. Who checks?<small class="gate-help">Who can call foul, and are they really separate from whoever benefits.</small><input type="text" name="Who checks" placeholder="e.g. a state auditor, a parent council, or nobody"></label>' +
+          '<label>5. Who moves the issue? (the Hand)<small class="gate-help">Who carries it from desk to desk, or who keeps it stuck where it is.</small><input type="text" name="Who moves the issue (the Hand)" placeholder="e.g. a district liaison, a reporter, or you"></label>' +
+          '<p class="gate-tip"><b>Watch for overlaps.</b> If the one who benefits is also the one who checks, or the one who pays never got asked, write that down. That&rsquo;s usually where the problem lives.</p></fieldset>' +
         '<fieldset><legend>'+P("legend4","")+'</legend><div class="chk-grid">' +
           '<label class="chk"><input type="radio" name="Loop" value="Feeding" required>Feeding</label>' +
           '<label class="chk"><input type="radio" name="Loop" value="Healing">Healing</label>' +

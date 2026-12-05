@@ -20,6 +20,12 @@ body.feeding p.f,body.feeding b.f{display:inline}
 /* hall name on its own line, signage under it, so both sides land the same below the banner */
 .arch-head .lore-sign i{display:block;margin-bottom:4px}
 
+.gate-intro{margin:0;font:1rem/1.5 var(--font-serif);color:#e6e6e6}
+.gate-help{display:block;font:400 .9rem/1.4 var(--font-serif);color:#bdbdbd}
+.gate-tip{margin:4px 0 0;padding:10px 14px;border-left:4px solid var(--yellow);background:#151515;font:.95rem/1.5 var(--font-serif)}
+.gate-tip b{color:var(--yellow)}
+.case-form input::placeholder,.case-form textarea::placeholder{color:#777}
+
 /* offices */
 .offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:10px}
 .office{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;padding:16px;border-radius:6px;color:var(--cardink);
