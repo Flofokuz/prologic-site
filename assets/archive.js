@@ -67,7 +67,8 @@
           '<label>Who pays?<input type="text" name="Who pays"></label>' +
           '<label>Who benefits?<input type="text" name="Who benefits"></label>' +
           '<label>Who consents?<input type="text" name="Who consents"></label>' +
-          '<label>Who checks?<input type="text" name="Who checks"></label></fieldset>' +
+          '<label>Who checks?<input type="text" name="Who checks"></label>' +
+          '<label>Who moves the issue? (the Hand)<input type="text" name="Who moves the issue (the Hand)"></label></fieldset>' +
         '<fieldset><legend>'+P("legend4","")+'</legend><div class="chk-grid">' +
           '<label class="chk"><input type="radio" name="Loop" value="Feeding" required>Feeding</label>' +
           '<label class="chk"><input type="radio" name="Loop" value="Healing">Healing</label>' +
