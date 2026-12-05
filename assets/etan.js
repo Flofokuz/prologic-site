@@ -34,6 +34,11 @@
     return u ? '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.payLabel || ('Pay ' + a.name)) + '</a>' : '';
   }
 
+  function siteBtn(a) {
+    var u = safeUrl(a.siteLink);
+    return u ? '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.siteLabel || 'Visit their site') + '</a>' : '';
+  }
+
   /* ---------- one affiliate's own page ---------- */
   function renderAffiliate(a) {
     document.title = a.lore + ' · ' + a.name + ' · Extended Team · Prologic Strategies';
@@ -53,7 +58,7 @@
       '<article class="quest" id="offer" data-ref="' + esc(a.name + ': what they offer') + '"><p class="real">What ' + esc(a.name) + ' offers</p><h2 class="lore" id="h-offer">' + esc(a.lore) + '</h2>' +
       '<ul class="etan-offers">' + offers + '</ul>' +
       '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>With</dt><dd>' + esc(fullName(a)) + '</dd></dl>' +
-      '<div class="btns">' + bookBtn(a) + payBtn(a) + '</div></article>' +
+      '<div class="btns">' + bookBtn(a) + payBtn(a) + siteBtn(a) + '</div></article>' +
       '</div></section>' +
       (a.about ? '<section aria-labelledby="h-about"><h2 id="h-about">About ' + esc(a.name) + '</h2><p class="lead">' + esc(a.about) + '</p></section>' : '') +
       '<section aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="steps">' +
@@ -72,7 +77,7 @@
         '<p class="real">' + esc(fullName(a)) + '</p><h3 class="lore">' + esc(a.lore) + '</h3>' +
         '<p>' + esc(a.tagline) + '</p>' +
         '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>Booking</dt><dd>' + (safeUrl(a.calLink) ? 'Open now' : 'Opens soon') + '</dd></dl>' +
-        '<div class="btns"><a class="btn ghost" href="/etan/' + esc(a.id) + '/">See their page</a>' + bookBtn(a) + '</div></article>';
+        '<div class="btns"><a class="btn ghost" href="/etan/' + esc(a.id) + '/">See their page</a>' + bookBtn(a) + siteBtn(a) + '</div></article>';
     }).join('');
     cards += '<article class="quest" id="aff-you" data-ref="Joining the Extended Team"><p class="real">Open seat</p><h3 class="lore">Your Name Here</h3>' +
       '<p>Your skill or service people in the network need. Get your own page and booking link. Your clients are always yours</p>' +

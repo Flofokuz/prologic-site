@@ -26,6 +26,9 @@
      payLink    their own payment link (Cash App, Stripe link, PayPal.me,
                 Venmo…). Money goes straight to them. ("" hides the button)
      payLabel   button text for the payment link, e.g. "Pay with Cash App"
+     siteLink   their own website, e.g. "https://theapexcollective.us"
+                ("" hides the button)
+     siteLabel  button text for the website link, e.g. "Visit their site"
      draft      true = shows a small "page in progress" note until they
                 sign off on their details
    ===================================================================== */
@@ -47,6 +50,8 @@ window.ETAN = [
     calLink: "",
     payLink: "",
     payLabel: "Pay Leon",
+    siteLink: "https://theapexcollective.us/",
+    siteLabel: "Visit The Apex Collective",
     draft: true
   },
   {
