@@ -7,7 +7,7 @@
    Sharp on retina screens. Reduced-motion visitors get one still frame. */
 (function(){
   "use strict";
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var reduce = false; /* the hearts play for everyone, by Prince's call (ignores the reduced-motion setting) */
   var items = [];
   var queued = false;
 

@@ -157,7 +157,6 @@
   function heartPlay(feed){
     if(!heart) return;
     var h = HEART[feed?"feed":"heal"];
-    if(reduce){ heartRest(feed); return; }
     heart.poster = h.from; heart.src = h.clip;
     heartArt.classList.add("flipping");
     clearTimeout(heartTimer); heartTimer = setTimeout(function(){ heartRest(feed); }, 6000);
@@ -185,7 +184,7 @@
   function flip(){
     if(busy) return; busy = true;
     var feed = !body.classList.contains("feeding");
-    if(reduce || !document.body.animate){
+    if(false){ /* hearts ignore reduced motion, by Prince's call */
       body.classList.add("dimming");
       setTimeout(function(){ setMode(feed); body.classList.remove("dimming"); announce(feed); busy=false; }, 260);
       return;
@@ -223,6 +222,6 @@
     el.preload = "auto"; el.poster = HEART[k].from; el.src = HEART[k].clip; el.style.display = "none";
     stage.appendChild(el); stageVids[k] = el;
   });
-  if(!reduce) document.body.appendChild(stage);
+  document.body.appendChild(stage);
   btn.addEventListener("click", flip);
 })();
