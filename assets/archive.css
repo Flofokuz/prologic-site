@@ -17,6 +17,9 @@ body.feeding p.f,body.feeding b.f{display:inline}
 .hint{color:#d2d2d2;font-family:var(--font-serif)}
 .hint a,.lead a{color:var(--yellow)}
 
+/* hall name on its own line, signage under it, so both sides land the same below the banner */
+.arch-head .lore-sign i{display:block;margin-bottom:4px}
+
 /* offices */
 .offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:10px}
 .office{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;padding:16px;border-radius:6px;color:var(--cardink);
@@ -96,8 +99,8 @@ body.feeding p.f,body.feeding b.f{display:inline}
 
 /* ---------- THE FEEDING SIDE ---------- */
 body.feeding{--green:#e0402f;--heal:#c0291d;--yellow:#d9a08a;--parch1:#3a1612;--parch2:#1c0806;--edge:#6e1a12;--accent:#ff8a78;--cardink:#e9d6cf;background:#060000}
-body.feeding .page-head.lb::before{filter:grayscale(.55) sepia(.5) hue-rotate(-28deg) saturate(2.2) brightness(.42) contrast(1.25)}
-body.feeding .page-head.lb::after{background:linear-gradient(180deg,rgba(40,0,0,.35) 0,rgba(40,0,0,.1) calc(var(--bh)*.5),rgba(0,0,0,.85) calc(var(--bh)*.9),#000 var(--bh)),radial-gradient(120% 80% at 50% 0,transparent 40%,rgba(0,0,0,.75) 100%)}
+/* Feeding side: no red tint on the hall photo. If a separate feeding-hall image is set with --banner-feed on .arch-head, it swaps in here */
+body.feeding .page-head.lb::before{background-image:var(--banner-feed,var(--banner))}
 body.feeding main{background:radial-gradient(140% 70% at 50% 0,#1a0303 0,#060000 60%)}
 body.feeding .wave .w1{fill:#7a140c}
 body.feeding .amark .ff{background-image:linear-gradient(180deg,#ffb3a6 0%,#e0402f 50%,#7a140c 100%)}
