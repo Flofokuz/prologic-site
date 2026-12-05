@@ -39,6 +39,8 @@
 .rt-list button:hover,.rt-list button:focus-visible{color:var(--yellow);text-decoration:underline}
 .rt-list .w{font:600 .8rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);white-space:nowrap}
 .rt-empty{color:var(--muted);font-family:var(--font-serif)}
+.layer h3 small{display:block;font:300 .95rem var(--font-serif);text-transform:none;color:var(--muted);margin-top:4px}
+.rt-card .lay{display:inline-block;margin:0 0 8px;font:600 .75rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--green);padding:3px 8px;border-radius:5px}
 .rt-draft{margin:24px 0;padding:12px 16px;border-left:4px solid #9fd3ec;background:#0d1418;font:.95rem/1.5 var(--font-serif);color:#d8eef7}
 .rt-legend{font:.95rem var(--font-serif);color:var(--muted)}
 </style>
@@ -56,6 +58,7 @@
   <div class="rt-modes" role="group" aria-label="Search direction">
     <button type="button" id="m-job" aria-pressed="true">Job &rarr; Offices</button>
     <button type="button" id="m-off" aria-pressed="false">Office &rarr; Jobs</button>
+    <button type="button" id="m-lay" aria-pressed="false">Follow the trace</button>
   </div>
   <div class="rt-box" id="box-job">
     <label for="q">Type a job, title or role</label>
@@ -66,16 +69,19 @@
     <label for="off">Pick an office</label>
     <select id="off"></select>
   </div>
+  <div class="rt-box" id="box-lay" hidden>
+    <p class="rt-legend" style="margin:0">Follow a case the way it moves: from the person you meet at the door, to the paperwork, to whoever makes the call, to the money behind it.</p>
+  </div>
   <p class="rt-legend">The bars show how much of each office is in the job: a full bar is the main office it sits in.</p>
   <div class="rt-results" id="out" aria-live="polite"></div>
   <p class="rt-draft"><b>First draft.</b> This starter list and its office mixes were drafted by Claude for FloFokuz to review. Don't see your job, or think a mix is off? <a href="/home/#pullup" style="color:#9fd3ec">Pull up and tell us</a>. Every job sent in helps build the full map.</p>
   <p><a href="/table/" style="color:var(--yellow)">&larr; Back to the Round Table</a> &middot; <a href="/archive/" style="color:var(--yellow)">The Hall of the Empty Throne</a></p>
   <footer>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York</footer>
 </div></main>
-<script src="/assets/roles.js?v=1204a"></script>
+<script src="/assets/roles.js?v=1204b"></script>
 <script>
 (function(){
-  var O=window.ROLE_OFFICES, R=window.ROLES, out=document.getElementById("out");
+  var O=window.ROLE_OFFICES, R=window.ROLES, LY=window.ROLE_LAYERS||{}, out=document.getElementById("out");
   var q=document.getElementById("q"), off=document.getElementById("off");
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   var dl=document.getElementById("jobs");
@@ -83,7 +89,7 @@
   off.innerHTML='<option value="">Choose one of the eight</option>'+Object.keys(O).map(function(k){return '<option value="'+k+'">'+O[k].name+' (the '+O[k].everyday+')</option>';}).join("");
   function card(r){
     var keys=Object.keys(r.o).sort(function(a,b){return r.o[b]-r.o[a];});
-    return '<article class="rt-card"><h3>'+esc(r.t)+'</h3>'+(r.aka&&r.aka.length?'<p class="aka">Also: '+esc(r.aka.join(", "))+'</p>':'')+
+    return '<article class="rt-card">'+(r.L&&LY[r.L]?'<span class="lay">'+r.L+' &middot; '+esc(LY[r.L].name)+'</span>':'')+'<h3>'+esc(r.t)+'</h3>'+(r.aka&&r.aka.length?'<p class="aka">Also: '+esc(r.aka.join(", "))+'</p>':'')+
       '<div class="mix">'+keys.map(function(k){var w=r.o[k];return '<a href="/table/'+k+'/"><img src="/assets/offices/'+k+'-light.jpg" alt=""><span><span class="lab">'+O[k].name+' <small>the '+O[k].everyday+' &middot; '+esc(O[k].does)+'</small></span><span class="bar"><i style="width:'+(w/3*100)+'%"></i></span></span></a>';}).join("")+'</div>'+
       '<p class="note">'+esc(r.n)+'</p></article>';
   }
@@ -100,18 +106,26 @@
     out.innerHTML='<article class="rt-card"><h3>'+O[k].name+' &middot; the '+O[k].everyday+'</h3><p class="aka">'+esc(O[k].does)+' <a href="/table/'+k+'/" style="color:var(--yellow)">Open the office</a></p><ul class="rt-list">'+
       list.map(function(r){return '<li><button type="button" data-job="'+esc(r.t)+'">'+esc(r.t)+'</button><span class="w">'+lbl[r.o[k]]+'</span></li>';}).join("")+'</ul></article>';
   }
+  function showLayers(){
+    out.innerHTML=Object.keys(LY).map(function(n){
+      var list=R.filter(function(r){return String(r.L)===n;}).sort(function(a,b){return a.t.localeCompare(b.t);});
+      return '<article class="rt-card layer"><h3>'+n+'. '+esc(LY[n].name)+'<small>'+esc(LY[n].does)+'</small></h3><ul class="rt-list">'+
+        list.map(function(r){var top=Object.keys(r.o).sort(function(a,b){return r.o[b]-r.o[a];})[0];return '<li><button type="button" data-job="'+esc(r.t)+'">'+esc(r.t)+'</button><span class="w">'+O[top].name+'</span></li>';}).join("")+'</ul></article>';
+    }).join("");
+  }
   out.addEventListener("click",function(e){var b=e.target.closest("[data-job]");if(!b)return;setMode("job");q.value=b.getAttribute("data-job");searchJob();q.focus();});
   q.addEventListener("input",searchJob); off.addEventListener("change",searchOff);
   function setMode(m){
-    document.getElementById("m-job").setAttribute("aria-pressed",m==="job");document.getElementById("m-off").setAttribute("aria-pressed",m==="off");
-    document.getElementById("box-job").hidden=m!=="job";document.getElementById("box-off").hidden=m!=="off";
-    if(m==="job")searchJob();else searchOff();
+    ["job","off","lay"].forEach(function(k){document.getElementById("m-"+k).setAttribute("aria-pressed",m===k);document.getElementById("box-"+k).hidden=m!==k;});
+    if(m==="job")searchJob();else if(m==="off")searchOff();else showLayers();
   }
   document.getElementById("m-job").onclick=function(){setMode("job");};
   document.getElementById("m-off").onclick=function(){setMode("off");};
+  document.getElementById("m-lay").onclick=function(){setMode("lay");};
   var p=new URLSearchParams(location.search);
   if(p.get("office")&&O[p.get("office")]){off.value=p.get("office");setMode("off");}
   else if(p.get("job")){q.value=p.get("job");searchJob();}
+  else if(p.get("trace")!==null){setMode("lay");}
 })();
 </script>
 <script src="/assets/questlog.js?v=1130" defer></script>
