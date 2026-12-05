@@ -111,7 +111,8 @@
 
     '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
       '<p class="lead">'+P("officesLead","")+'</p>' +
-      '<div class="offices">'+offices+'</div></section>' +
+      '<div class="offices">'+offices+'</div>' +
+      '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/table/roles/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
 
     '<section aria-labelledby="h-chain" data-nav-label="Chain of handling"><h2 id="h-chain">The chain of handling</h2>' +
       '<p class="lead">'+P("chainLead","")+'</p>' +
