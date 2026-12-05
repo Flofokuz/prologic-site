@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Oswald:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 /* VOICE: an inner sanctum, quiet and exact, in the Prologic voice.
    IDEA: a candlelit reading room under the campus: catalogue, prophets' register, a web of phrase lanes, a desk, a journal.
@@ -73,6 +73,121 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 <div class="chips" id="canonChips" role="group" aria-label="Canon"></div>
 <div class="chips" id="secChips" role="group" aria-label="Section"></div>
 <div class="split"><div><label class="small" for="bq">Search</label><input type="search" id="bq" placeholder="Try Enoch, Paul, Daniel…"><div class="listbox" id="bookList" style="margin-top:8px"></div></div><div class="detail" id="bookDetail"></div></div>
+</section>
+
+<style>
+.treebox{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.treescale{position:absolute;left:0;top:0;width:1600px;height:1780px;transform-origin:0 0}
+.treelore{position:absolute;inset:0;opacity:0;transform:translateX(140px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.treelore.on{opacity:1;transform:none}
+.lorecard{position:absolute;width:300px;box-sizing:border-box;padding:12px 16px;background:#0e0e0e;border:1px solid #fefc8f;border-radius:12px;color:#f3ecd8;font:15px/1.45 'Playfair Display',Georgia,serif;box-shadow:0 0 18px rgba(254,252,143,.45)}
+.lorecard b{display:block;font:400 17px/1.2 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fefc8f;margin:2px 0 4px}
+.ltag{font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7be07f}
+#treeLore[aria-pressed=true]{background:var(--wax);color:#000;box-shadow:0 0 14px rgba(254,252,143,.5)}
+</style>
+<section class="page" id="p-tree">
+<p class="intro">How the beliefs of the ancient Near East became the Bibles people carry today: roots, trunk, grafts and branches. Switch Lore on to see where the Prologic story grafts onto the tree.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="treeLore" aria-pressed="false">Lore: off</button><a class="btn" href="#web" style="text-decoration:none;display:flex;align-items:center">Trace it in the phrase lanes</a></div>
+<div class="treebox" id="treebox"><div class="treescale" id="treescale">
+<div style="position: relative; width: 1600px; height: 1780px; box-sizing: border-box; background: radial-gradient(ellipse at center, #f3e6c4 0%, #ead6a4 70%, #d9bf86 100%); border: 14px solid #4a3420; color: #2a1d0c; font-family: 'IM Fell English', Georgia, serif; overflow: hidden">
+
+<svg aria-hidden="true" width="1572" height="1752" viewBox="14 14 1572 1752" style="position: absolute; left: 0; top: 0; width: 1572px; height: 1752px; fill: none; stroke-linecap: round; stroke-linejoin: round">
+<g stroke="#4a3420">
+<path d="M790 1280 C 760 1340 700 1380 600 1412" stroke-width="10"/>
+<path d="M800 1290 C 790 1350 770 1400 742 1444" stroke-width="8"/>
+<path d="M812 1290 C 830 1350 860 1400 900 1444" stroke-width="8"/>
+<path d="M815 1282 C 850 1340 920 1382 1010 1408" stroke-width="10"/>
+<path d="M796 1300 C 740 1330 660 1342 560 1362" stroke-width="5"/>
+<path d="M806 1300 C 870 1330 960 1342 1050 1362" stroke-width="5"/>
+<path d="M650 1396 C 620 1420 590 1430 560 1440" stroke-width="3"/>
+<path d="M960 1396 C 990 1420 1020 1430 1050 1440" stroke-width="3"/>
+<path d="M760 1290 C 770 1100 775 900 786 772 L 816 772 C 826 900 830 1100 840 1290 Z" fill="#5b3a1e" stroke-width="2"/>
+</g>
+<g stroke="#8a6a3a" stroke-width="3" stroke-dasharray="8 8">
+<path d="M440 800 C 560 800 700 792 790 786"/>
+<path d="M440 960 C 560 960 700 956 782 955"/>
+</g>
+<g stroke="#a07a2c">
+<path d="M795 780 C 700 700 560 620 362 540" stroke-width="20"/>
+<path d="M430 568 C 390 520 370 480 350 440" stroke-width="5"/>
+<path d="M362 540 C 320 540 270 525 220 505" stroke-width="5"/>
+</g>
+<g stroke="#7d6a55">
+<path d="M796 776 C 760 650 700 520 640 412" stroke-width="9"/>
+<path d="M700 520 C 670 500 650 480 630 450" stroke-width="3"/>
+</g>
+<g stroke="#5d6b2f">
+<path d="M806 776 C 860 680 920 600 960 522" stroke-width="26"/>
+<path d="M958 524 C 920 420 880 330 840 256" stroke-width="12"/>
+<path d="M962 522 C 990 400 1020 300 1060 222" stroke-width="12"/>
+<path d="M966 522 C 1060 450 1150 380 1232 322" stroke-width="14"/>
+<path d="M1230 324 C 1300 284 1380 244 1450 222" stroke-width="9"/>
+<path d="M900 360 C 870 350 850 335 830 315" stroke-width="3"/>
+<path d="M1110 410 C 1110 380 1120 350 1135 325" stroke-width="3"/>
+<path d="M1340 270 C 1350 245 1360 225 1375 205" stroke-width="3"/>
+</g>
+<g stroke="#8a3b26">
+<path d="M815 792 C 1000 762 1250 702 1442 642" stroke-width="16"/>
+<path d="M1300 686 C 1340 690 1380 700 1420 716" stroke-width="4"/>
+</g>
+</svg>
+
+<div style="position: absolute; left: 450px; top: 40px; width: 672px; box-sizing: border-box; padding: 14px 24px; border-top: 3px double #4a3420; border-bottom: 3px double #4a3420; text-align: center; background: #f3e6c4">
+<h2 style="margin: 0; font-weight: 400; font-family: 'IM Fell English SC', Georgia, serif; font-size: 40px; line-height: 46px; color: #2a1d0c">The Lineage of the Bible</h2>
+<p style="margin: 0; font-style: italic; font-size: 20px; line-height: 28px; color: #7a1c12">Phylum of Faith · F.I.E.L.D. Fault-lines Inquiry</p>
+</div>
+
+<div style="position: absolute; left: 1286px; top: 150px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Protestant · 66 books</span>Luther moves the Apocrypha out, 1534; King James Version, 1611</div>
+
+<div style="position: absolute; left: 990px; top: 130px; width: 240px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Eastern Orthodox · ~76</span>Follows the Greek Septuagint</div>
+
+<div style="position: absolute; left: 690px; top: 170px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Ethiopian Orthodox · 81</span>The largest canon; keeps 1 Enoch and Jubilees</div>
+
+<div style="position: absolute; left: 1250px; top: 336px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Catholic · 73 books</span>Fixed at the Council of Trent, 1546</div>
+
+<div style="position: absolute; left: 462px; top: 316px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Gnostics</span>Nag Hammadi texts, buried c. 367 CE, found 1945. A pruned branch.</div>
+
+<div style="position: absolute; left: 990px; top: 470px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #3f4a1c">Christianity</span>New Testament written c. 50–110 CE. Canon fights c. 140–400: Marcion, Irenaeus, Athanasius lists 27 books (367).<span style="display: block; color: #7a1c12; font-style: italic">Fault line: who decided what counts?</span></div>
+
+<div style="position: absolute; left: 100px; top: 452px; width: 260px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #6b4f12">Rabbinic Judaism</span>The Tanakh, 24 books, after the Temple falls in 70 CE</div>
+
+<div style="position: absolute; left: 1300px; top: 572px; width: 270px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #6e2a18">Islam · from 610 CE</span>Same God, same prophets, its own book</div>
+
+<div style="position: absolute; left: 130px; top: 752px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Greek philosophy (graft)</span>The Logos, the Word</div>
+
+<div style="position: absolute; left: 860px; top: 808px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Second Temple · c. 515 BCE–70 CE</span>Septuagint (from c. 250 BCE), 1 Enoch, Jubilees, Dead Sea Scrolls. The trunk forks after 70 CE.</div>
+
+<div style="position: absolute; left: 130px; top: 912px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Persian Zoroastrianism (graft)</span>Satan, angel ranks, resurrection, end times</div>
+
+<div style="position: absolute; left: 860px; top: 930px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Exile in Babylon · 586–539 BCE</span>Strict "only one God" monotheism; Torah edited; Genesis 1 written</div>
+
+<div style="position: absolute; left: 860px; top: 1048px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Yahweh-only push · c. 800–600 BCE</span>The prophets; Josiah's reform, 622 BCE; Deuteronomy written</div>
+
+<div style="position: absolute; left: 860px; top: 1160px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Early Israel · c. 1200–900 BCE</span>Yahweh merges with El; "Yahweh and his Asherah" (c. 800 BCE)<span style="display: block; color: #7a1c12; font-style: italic">Fault line: God once had a wife and a council.</span></div>
+
+<div style="position: absolute; left: 330px; top: 1430px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Mesopotamia</span>Enuma Elish; Gilgamesh's flood</div>
+
+<div style="position: absolute; left: 970px; top: 1430px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Canaan · Ugarit texts</span>El and his council, Asherah, Baal</div>
+
+<div style="position: absolute; left: 640px; top: 1470px; width: 320px; text-align: center; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'IM Fell English SC', Georgia, serif; font-size: 28px; line-height: 34px">The Roots</span>c. 3000–1200 BCE<span style="display: block; color: #7a1c12; font-style: italic">Fault line: "Let us make man" starts here.</span></div>
+
+<div style="position: absolute; left: 230px; top: 1586px; width: 1112px; box-sizing: border-box; padding: 18px 32px; border: 3px double #4a3420; background: #f3e6c4; text-align: center; font-size: 22px; line-height: 32px; font-style: italic">"Let <b>us</b> make man in <b>our</b> image" is a fossil from the roots, the council of gods, kept inside a book that later insisted God was one. So whose image are we in? That's Episode One.</div>
+
+
+
+<div class="treelore" id="treelore" aria-hidden="true">
+<svg width="1600" height="1780" viewBox="0 0 1600 1780" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"><defs><filter id="tglow" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1780"><feGaussianBlur stdDeviation="5" result="b"/><feFlood flood-color="#fefc8f" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#2f9a3a" stroke-width="5" stroke-linecap="round" filter="url(#tglow)">
+<path d="M800 1300 C 700 1290 560 1230 440 1215"/><path d="M782 955 C 680 1000 560 1060 440 1065"/><path d="M790 790 C 650 760 560 690 440 675"/><path d="M640 412 C 520 440 450 380 432 250"/><path d="M816 776 C 950 760 1100 760 1225 760"/></g></svg>
+<div class="lorecard" style="left:130px;top:175px"><span class="ltag">Lore</span><b>The Will and the Motion</b>Theletos the will, Sophia the motion: perfection in an imperfect vessel.</div>
+<div class="lorecard" style="left:130px;top:628px"><span class="ltag">Lore</span><b>Knowledge of the Ruse</b>The Watchers on the Feeding side: power that came down to take, not to serve.</div>
+<div class="lorecard" style="left:130px;top:1020px"><span class="ltag">Lore</span><b>The Usurper</b>Pride takes the seat of the soul, and condemnation becomes his weapon.</div>
+<div class="lorecard" style="left:130px;top:1165px"><span class="ltag">Lore</span><b>Sovereign Round Table</b>The council comes home: eight offices around an Empty Throne, held to account.</div>
+<div class="lorecard" style="left:1225px;top:712px"><span class="ltag">Lore</span><b>The Empty Throne</b>Where the branches meet: the seat inside each person, and you choose who fills it.</div>
+</div>
+</div>
+</div></div>
+<p class="small" style="margin-top:10px">Dates are mainstream scholarly estimates. Lore cards are Prologic story, not history.</p>
 </section>
 
 <section class="page" id="p-prophets">
@@ -594,12 +709,12 @@ const laneHits=name=>{const n=N.find(x=>x.label===name||x.label.endsWith(name));
 const show=(el,type,o)=>{el.innerHTML=o?R_[type](o)+`<div style="margin-top:14px">${pinBtn(type,o.id)}</div>`:'<p class="small">Choose something from the list.</p>'};
 
 /* pages and routing */
-const PAGES=[['books','The books'],['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image'],['desk','Side by side'],['journal','Journal'],['send','Pull up'],['bags','Your bags'],['sources','Manuscripts']];
+const PAGES=[['books','The books'],['tree','The tree'],['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image'],['desk','Side by side'],['journal','Journal'],['send','Pull up'],['bags','Your bags'],['sources','Manuscripts']];
 $('tabs').innerHTML=PAGES.map(([k,t])=>`<a class="tab" href="#${k}" data-p="${k}">${t}</a>`).join('');
 const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
  document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.p===k&&t.setAttribute('aria-current','page'));
- if(k==='desk')drawDesk();if(k==='journal')drawJournal();if(k==='web')drawGraph();if(k==='send')drawSheet();if(k==='bags')drawBags();};
+ if(k==='desk')drawDesk();if(k==='journal')drawJournal();if(k==='tree')fitTree();if(k==='web')drawGraph();if(k==='send')drawSheet();if(k==='bags')drawBags();};
 window.addEventListener('hashchange',route);
 
 /* books page */
@@ -679,6 +794,11 @@ const stamp=()=>new Date().toLocaleString();
 const drawJournal=()=>{$('jlist').innerHTML=journal.length?journal.map((j,i)=>`<article style="border-top:1px solid var(--line);padding:12px 0"><p class="small" style="margin:0">${esc(j.at)}${j.ref?' · on <b>'+esc(j.ref)+'</b>':''}</p><p style="margin:6px 0;white-space:pre-wrap">${esc(j.text)}</p><button class="btn" data-jdel="${i}">Delete</button></article>`).join(''):'<p class="small">No notes yet.</p>'};
 $('jadd').addEventListener('click',()=>{const t=$('jfree').value.trim();if(!t)return;journal.unshift({at:stamp(),text:t});saveJ();$('jfree').value='';drawJournal()});
 $('jcopy').addEventListener('click',async()=>{const txt=journal.map(j=>`${j.at}${j.ref?' · '+j.ref:''}\n${j.text}`).join('\n\n');try{await navigator.clipboard.writeText(txt);$('jmsg').textContent='Copied.'}catch(e){$('jmsg').textContent='Copy was blocked here; select the notes and copy them by hand.'}});
+
+/* the tree */
+const fitTree=()=>{const b=$('treebox'),w=b.clientWidth||1000,sc=w/1600;$('treescale').style.transform=`scale(${sc})`;b.style.height=Math.round(1780*sc)+'px'};
+const reTree=()=>{if($('p-tree').classList.contains('on'))fitTree()};if(window.ResizeObserver)new ResizeObserver(reTree).observe($('treebox'));else window.addEventListener('resize',reTree);
+$('treeLore').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Lore: on':'Lore: off';$('treelore').classList.toggle('on',on);$('treelore').setAttribute('aria-hidden',!on)});
 
 /* pan and zoom the web inside its window */
 let view=null,geo=null,ptrs=new Map(),gest=null,justDragged=false;
