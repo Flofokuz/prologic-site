@@ -84,7 +84,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 <div class="wrap">
   <span class="tag">MECHANICS PLAYTEST</span>
   <h1>Blockage: Blind Test Pack</h1>
-  <p class="lede">This is a mechanics playtest for a game in the works, and your answers shape what it becomes. It's built for teams of up to 4, but everyone gets their own copy, so you can play alone too. Five sealed rounds: Card 3 stays face-down until you lock Card 2, so play it blind and don't spoil the reveals for anyone else. When all 5 are done, save the all-rounds file and send it to Prince at prologicstrategies@gmail.com.</p>
+  <p class="lede">This is a mechanics playtest for a game in the works, and your answers shape what it becomes. It's built for teams of up to 4, but everyone gets their own copy, so you can play alone too. Five sealed rounds: Card 3 stays face-down until you lock Card 2, so play it blind and don't spoil the reveals for anyone else. When all 5 are done, save the all-rounds file and send it to us at prologicstrategies@gmail.com.</p>
   <details class="rules" open>
     <summary>How to play (read once)</summary>
     <ul>
@@ -249,12 +249,12 @@ function runRecord(i){const r=R[i],s=st(i),sc=score(i),w=s.w;
   m1:L[s.m1],h1:s.h[0],h2:s.h[1],h1ok:s.h[0]===r.hype[0][1],h2ok:s.h[1]===r.hype[1][1],m2:L[s.m2],sol:L[s.sol],
   score:sc.total,cleared:sc.win,why:{prep:w.prep||"",rel:w.rel||"",m1:w.m1||"",hype:w.hype||"",m2:w.m2||"",sol:w.sol||""}}}
 const setSync=t=>{const el=document.getElementById("sync");if(el)el.textContent=t};
-async function submitRun(i){if(!CAN){setSync("Save this round as a file below, or finish all 5 and save them together for Prince.");return}
+async function submitRun(i){if(!CAN){setSync("Save this round as a file below, or finish all 5 and save them together for us.");return}
  setSync("Sending to the findings...");
  try{const ref=DB.doc("reports/"+UID),snap=await ref.get(),prev=snap.exists?((snap.data()||{}).runs||[]):[];
   await ref.set({updated:new Date().toISOString(),runs:prev.concat([st(i).rec||runRecord(i)]).slice(-80)});
   st(i).sent=true;save();setSync("Sent to the findings automatically.")}
- catch(e){CAN=false;setSync("Couldn't save online here (view-only access). Use Copy results and send it to Prince.")}}
+ catch(e){CAN=false;setSync("Couldn't save online here (view-only access). Use Copy results and send it to us.")}}
 const COLS=["round","name","at","mode","players","names","roles","prep","release","releasePts","m1","h1","h1ok","h2","h2ok","m2","sol","score","cleared","why_prep","why_rel","why_m1","why_hype","why_m2","why_sol"];
 const cell=v=>{const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 let FIND=[];
@@ -279,7 +279,7 @@ function renderProf(){const p=prof(),s=p.site,has=!!(s.tag||"").trim();
  const pub=[s.tag,s.area,s.handle,s.crew].filter(Boolean).map(esc).join(" · ")||"nothing yet";
  const prv=[s.email?"email":"",s.heard?"how you found us":""].filter(Boolean).join(" and ");
  document.getElementById("prof").innerHTML=`<p class="fb"><b>Nothing is saved on our servers.</b> Your profile lives in this browser. Make or edit it at <a class="plink" href="/profile/">prologicstrategies.com/profile</a>, or load a profile file you saved there.</p>
- <div class="pdanger"><b>SITE SIDE: GOES INTO THE FILES YOU SEND.</b><br>Public: ${pub}.${prv?`<br>Prince only: your ${esc(prv)}.`:""}${p.consent.answers?"<br>You said OK to using your answers without your name.":""}</div>
+ <div class="pdanger"><b>SITE SIDE: GOES INTO THE FILES YOU SEND.</b><br>Public: ${pub}.${prv?`<br>FloFokuz only: your ${esc(prv)}.`:""}${p.consent.answers?"<br>You said OK to using your answers without your name.":""}</div>
  <div class="pcalm">Local side: ${p.local.first?"hi, "+esc(p.local.first)+". ":""}Your greeting, favorite role and notes stay on this device and never go in any file.</div>
  <label class="go alt" for="pfup" style="display:inline-flex;align-items:center">Load a profile file</label><input type="file" id="pfup" accept=".json,application/json" hidden> <a class="go" href="/profile/" style="display:inline-flex;align-items:center;text-decoration:none">${has?"Edit my profile":"Make my profile"}</a><p class="good" id="pmsg"></p>`}
 const profLine=()=>{const s=prof().site,c=prof().consent;return s.tag?`Player profile: ${s.tag}${s.area?" · "+s.area:""}${s.handle?" · "+s.handle:""}${s.crew?" · crew "+s.crew:""}${s.email?" · "+s.email:""}${c.answers?" · OK to use answers anonymously":""}`:"Player profile: (none)"};
@@ -294,14 +294,14 @@ function modeSummary(ix){const solo=ix.filter(i=>(S[i].rec||{}).players===1).len
  const parts=[`Solo: ${solo} round${solo===1?"":"s"}`].concat(Object.keys(by).sort().map(n=>`Teams of ${n}: ${by[n]} round${by[n]===1?"":"s"}`));
  return{solo,team:ix.length-solo,text:parts.join(" · ")}}
 function renderProg(){const ix=done(),m=modeSummary(ix),el=document.getElementById("prog");
- el.innerHTML=`<b>${ix.length}/5 rounds finished.</b> ${ix.length?esc(m.text)+".":""} `+(ix.length===5?`<br><button class="go" data-save="all">Save all 5 rounds in one file</button> <button class="go alt" data-save="json">Save the data file (for the site)</button><p class="fb">Send the file to Prince at prologicstrategies@gmail.com.</p><p class="fb" id="allmsg"></p><textarea class="copybox" id="allcb" readonly></textarea>`:`<span class="fb">Finish all 5 to save them together in one file.</span>`)}
+ el.innerHTML=`<b>${ix.length}/5 rounds finished.</b> ${ix.length?esc(m.text)+".":""} `+(ix.length===5?`<br><button class="go" data-save="all">Save all 5 rounds in one file</button> <button class="go alt" data-save="json">Save the data file (for the site)</button><p class="fb">Send the file to us at prologicstrategies@gmail.com.</p><p class="fb" id="allmsg"></p><textarea class="copybox" id="allcb" readonly></textarea>`:`<span class="fb">Finish all 5 to save them together in one file.</span>`)}
 function allText(){const ix=done(),m=modeSummary(ix),tot=ix.reduce((t,i)=>t+((S[i].rec||{}).score||0),0);
  return [`BLOCKAGE beta · ALL ROUNDS`,`Saved: ${new Date().toLocaleString()}`,profLine(),`Rounds played: ${ix.length} · Played solo: ${m.solo} · Played as a team: ${m.team}`,m.text,`Total score: ${tot}/${ix.length*18} · Cleared: ${ix.filter(i=>(S[i].rec||{}).cleared).length}/${ix.length}`,""]
   .concat(ix.map(i=>"----------\n"+(S[i].txt||report(i)))).join("\n")}
 function saveFile(name,text,msgId,boxId){const m=document.getElementById(msgId),cb=document.getElementById(boxId);
  const fall=()=>{cb.style.display="block";cb.style.minHeight="180px";cb.value=text;cb.select();m.textContent="This view can't save files, so select the text above and copy it into a note instead."};
  if(DL){DL.save({filename:name,data:text}).then(()=>{m.textContent="Saved as "+name+"."}).catch(fall);return}
- try{dlFile(name,text,name.endsWith(".json")?"application/json":"text/plain");m.textContent="Saved as "+name+". Send it to Prince at prologicstrategies@gmail.com."}catch(e){fall()}}
+ try{dlFile(name,text,name.endsWith(".json")?"application/json":"text/plain");m.textContent="Saved as "+name+". Send it to us at prologicstrategies@gmail.com."}catch(e){fall()}}
 function report(i){const r=R[i],s=st(i),sc=score(i),w=s.w;
  const ln=[`BLOCKAGE beta · Round ${i+1}: ${r.name}`,`Played: ${new Date().toLocaleString()} · ${T.n===1?"Solo":"Team of "+T.n}`,profLine(),`Players and roles: ${rolesText(i)}`,
  `Prep: ${s.prep.map(k=>r.prep[k][0]).join("; ")}`+(w.prep?` | Why: ${w.prep}`:""),

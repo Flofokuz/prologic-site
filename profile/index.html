@@ -112,7 +112,7 @@
 
   <section class="porter" aria-labelledby="h-porter">
     <div class="porter-art">
-      <img src="/assets/banners/porter.webp?v=3" width="1792" height="592" alt="Prince, dressed as a bellhop, pushes a brass luggage cart toward a glowing green portal in an old stone archway. With his free hand he holds out a key on a red ribbon, handing it to you. Travel cases ride on top, and soft bags and a locked iron box ride below." loading="lazy">
+      <img src="/assets/banners/porter.webp?v=3" width="1792" height="592" alt="FloFokuz, dressed as a bellhop, pushes a brass luggage cart toward a glowing green portal in an old stone archway. With his free hand he holds out a key on a red ribbon, handing it to you. Travel cases ride on top, and soft bags and a locked iron box ride below." loading="lazy">
     </div>
       <div class="porter-say">
         <p class="lore-sign"><i data-voice="prince">The Portal</i><span data-voice="prince">At your Service and Need</span></p>
@@ -130,7 +130,7 @@
   <form id="pform" novalidate>
   <section class="side danger" aria-labelledby="h-site">
     <h2 id="h-site"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b2f" d="M12 2 1 21h22L12 2zm0 6 .9 7h-1.8L12 8zm0 9.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>SITE SIDE: THIS LEAVES YOUR DEVICE</h2>
-    <p class="what">Everything in this red box goes into the files you send Prince. Once member profiles go live, anything marked PUBLIC can be shown on the site for others to see. Only put what you're OK with strangers reading.</p>
+    <p class="what">Everything in this red box goes into the files you send us. Once member profiles go live, anything marked PUBLIC can be shown on the site for others to see. Only put what you're OK with strangers reading.</p>
     <div id="sitef"></div>
     <label class="tog"><input type="checkbox" id="c-answers"> OK to use my game answers, without my name, to improve Prologic games.</label>
     <label class="tog"><input type="checkbox" id="c-show"> OK to show my player tag on the site once profiles go live.</label>
@@ -150,7 +150,7 @@
     <button class="b quiet" type="button" id="clr">Clear this device</button>
   </div>
   <p class="msg" id="msg" role="status"></p>
-  <div class="filebox">A profile file holds <b>both sides</b>, so treat it like a private key: keep it for yourself and load it on your other devices. The files games ask you to send Prince only carry the red side.</div>
+  <div class="filebox">A profile file holds <b>both sides</b>, so treat it like a private key: keep it for yourself and load it on your other devices. The files games ask you to send us only carry the red side.</div>
   </form>
 </main>
 
@@ -173,7 +173,7 @@ try{var _p=sessionStorage.getItem("bs-after-load");if(_p){sessionStorage.removeI
 {
 const PP=window.PrologicProfile,$=id=>document.getElementById(id),msg=t=>{$("msg").textContent=t};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("sitef").innerHTML=PP.SITE.map(f=>`<label class="fld"><span class="lab">${esc(f.label)} <span class="vis ${f.vis}">${f.vis==="public"?"PUBLIC":"PRINCE ONLY"}</span></span><input data-s="${f.k}" type="${f.k==="email"?"email":"text"}" ${f.k==="email"?'autocomplete="email"':""}><span class="hint">${esc(f.hint)}</span></label>`).join("");
+$("sitef").innerHTML=PP.SITE.map(f=>`<label class="fld"><span class="lab">${esc(f.label)} <span class="vis ${f.vis}">${f.vis==="public"?"PUBLIC":"FLOFOKUZ ONLY"}</span></span><input data-s="${f.k}" type="${f.k==="email"?"email":"text"}" ${f.k==="email"?'autocomplete="email"':""}><span class="hint">${esc(f.hint)}</span></label>`).join("");
 $("localf").innerHTML=PP.LOCAL.map(f=>`<label class="fld"><span class="lab">${esc(f.label)}</span>${f.options?`<select data-l="${f.k}">${f.options.map(o=>`<option value="${esc(o)}">${o?esc(o):"No favorite yet"}</option>`).join("")}</select>`:f.area?`<textarea data-l="${f.k}"></textarea>`:`<input data-l="${f.k}" type="text">`}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:""}</label>`).join("");
 function fill(p){document.querySelectorAll("[data-s]").forEach(x=>{x.value=p.site[x.dataset.s]||""});document.querySelectorAll("[data-l]").forEach(x=>{x.value=p.local[x.dataset.l]||""});
  $("c-answers").checked=!!p.consent.answers;$("c-show").checked=!!p.consent.showTag;
