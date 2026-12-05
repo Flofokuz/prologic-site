@@ -62,8 +62,7 @@ window.ARCHIVE = {
       tf: "Meet what's left of the offices", df: "Eight roles, emptied out. Same titles, same seats, same symbols. Something else is wearing them now." },
     { t: "Flip the switch", d: "The Healing / Feeding switch stays with you the whole way down. Flip it to see how each office goes wrong, and flip it back to see the fix.",
       tf: "Find the switch", df: "It followed you down here. Flip it back to the light, if you can still find it in the dark." },
-    { t: "Open a case", d: "Run the method on something real: resolved, in motion or coming up. Send it in, and we work it together.",
-      tf: "Open a case", df: "Bring something real down here: buried, still moving or still coming. Send it in, and we drag it back up together." }
+    { t: "Visit the Casebook", d: "Run the method on something real, resolved, in motion or coming up. The cases have their own room next door, and you can send one in." }
   ],
 
   heart: {

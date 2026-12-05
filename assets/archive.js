@@ -15,7 +15,7 @@
 
   var U = W.ui || {};
   function P(k, fallback){ var a = U[k]; return a ? pair(a[0], a[1]) : esc(fallback); }
-  document.getElementById("arch-intro").innerHTML = pair(W.intro.heal, W.intro.feed);
+  if(document.body.getAttribute("data-page") !== "cases") document.getElementById("arch-intro").innerHTML = pair(W.intro.heal, W.intro.feed);
 
   var start = W.start.map(function(s,i){
     return '<li><b>'+(i+1)+'. '+pair(s.t, s.tf||s.t)+'</b><span>'+pair(s.d, s.df||s.d)+'</span></li>'; }).join("");
@@ -42,6 +42,56 @@
   var officeChecks = W.offices.map(function(o){
     return '<label class="chk"><input type="checkbox" name="Office: '+esc(o.proper)+'" value="Yes">'+esc(o.proper)+' / '+esc(o.everyday)+'</label>'; }).join("") +
     '<label class="chk"><input type="checkbox" name="Office: not sure" value="Yes">Not sure yet</label>';
+
+  /* The Casebook (/cases/) has its own room: no switch, one voice, no lore flip. */
+  if(document.body.getAttribute("data-page") === "cases"){
+    root.innerHTML =
+    '<section aria-labelledby="h-cases" data-nav-label="Casebook"><h2 id="h-cases">'+P("casesH","The casebook")+'</h2>' +
+      '<p class="lead">'+P("casesLead","")+'</p>' +
+      '<ul class="cases">'+cases+'</ul></section>' +
+
+    '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
+      '<p class="lead">'+P("openLead","")+'</p>' +
+      '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
+      '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
+        '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
+        '<input type="hidden" name="_template" value="table">' +
+        '<input type="hidden" name="_next" value="https://prologicstrategies.com/cases/#case-sent">' +
+        '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<fieldset><legend>'+P("legend1","")+'</legend>' +
+          '<label>Name the case<input type="text" name="Case" required placeholder="A school bus contract, a landlord dispute, a new city program..."></label>' +
+          '<label>Where does it stand?<select name="Status" required><option value="">Pick one</option><option>Resolved (already happened)</option><option>In motion (happening now)</option><option>Upcoming (hasn\'t happened yet)</option></select></label>' +
+          '<label>Which part of life does it touch?<select name="Domain" required><option value="">Pick one</option>'+domainOpts+'</select></label></fieldset>' +
+        '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div></fieldset>' +
+        '<fieldset><legend>'+P("legend3","")+'</legend>' +
+          '<label>Who pays?<input type="text" name="Who pays"></label>' +
+          '<label>Who benefits?<input type="text" name="Who benefits"></label>' +
+          '<label>Who consents?<input type="text" name="Who consents"></label>' +
+          '<label>Who checks?<input type="text" name="Who checks"></label></fieldset>' +
+        '<fieldset><legend>'+P("legend4","")+'</legend><div class="chk-grid">' +
+          '<label class="chk"><input type="radio" name="Loop" value="Feeding" required>Feeding</label>' +
+          '<label class="chk"><input type="radio" name="Loop" value="Healing">Healing</label>' +
+          '<label class="chk"><input type="radio" name="Loop" value="Not sure">Not sure</label></div></fieldset>' +
+        '<fieldset><legend>'+P("legend5","")+'</legend>' +
+          '<label>Tell it in your own words<textarea name="Story" rows="5" required></textarea></label>' +
+          '<label>Public links or sources (news, records, posts)<textarea name="Sources" rows="2"></textarea></label></fieldset>' +
+        '<fieldset><legend>'+P("legend6","")+'</legend>' +
+          '<label>Your name<input type="text" name="Name" required autocomplete="name"></label>' +
+          '<label>Email<input type="email" name="email" required autocomplete="email"></label></fieldset>' +
+        '<label class="chk agree"><input type="checkbox" name="Agreed to the Rules of the Hall" value="Yes" required>I\'m sticking to the Rules of the Hall: systems and roles, public sources, no private info.</label>' +
+        '<div class="btns"><button type="submit" class="btn solid">'+P("sendBtn","Send the case")+'</button></div>' +
+      '</form>' +
+      '<p class="sent" id="case-sent" tabindex="-1" hidden>'+P("sentNote","")+'</p></section>' +
+    '<section aria-labelledby="h-back" data-nav="off" class="next-door"><h2 id="h-back">Back to the Hall</h2>' +
+      '<p class="lead">New to the offices, the Five Gates or the loops? The Hall of the Empty Throne lays out the whole method.</p>' +
+      '<div class="btns"><a class="btn solid" href="/archive/">The Hall of the Empty Throne</a><a class="btn ghost" href="/home/">The Crossroads</a></div></section>' +
+    '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
+    if(location.hash === "#case-sent"){
+      var s0=document.getElementById("case-sent"); s0.hidden=false;
+      document.getElementById("case-form").hidden=true; setTimeout(function(){s0.focus();},300);
+    }
+    return;
+  }
 
   root.innerHTML =
     '<section aria-labelledby="h-start" data-nav-label="Start here"><h2 id="h-start">'+P("startH","Start here")+'</h2>' +
@@ -71,42 +121,9 @@
     '<section aria-labelledby="h-loops" data-nav-label="The two loops"><h2 id="h-loops">'+pair(W.loops.heal.title, W.loops.feed.title)+'</h2>' +
       '<div class="loop"><div class="loop-ring" aria-hidden="true"></div><p class="lead">'+pair(W.loops.heal.body, W.loops.feed.body)+'</p></div></section>' +
 
-    '<section aria-labelledby="h-cases" data-nav-label="Casebook"><h2 id="h-cases">'+P("casesH","The casebook")+'</h2>' +
-      '<p class="lead">'+P("casesLead","")+'</p>' +
-      '<ul class="cases">'+cases+'</ul></section>' +
-
-    '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
-      '<p class="lead">'+P("openLead","")+'</p>' +
-      '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
-      '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
-        '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
-        '<input type="hidden" name="_template" value="table">' +
-        '<input type="hidden" name="_next" value="https://prologicstrategies.com/archive/#case-sent">' +
-        '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        '<fieldset><legend>'+P("legend1","")+'</legend>' +
-          '<label>Name the case<input type="text" name="Case" required placeholder="A school bus contract, a landlord dispute, a new city program..."></label>' +
-          '<label>Where does it stand?<select name="Status" required><option value="">Pick one</option><option>Resolved (already happened)</option><option>In motion (happening now)</option><option>Upcoming (hasn\'t happened yet)</option></select></label>' +
-          '<label>Which part of life does it touch?<select name="Domain" required><option value="">Pick one</option>'+domainOpts+'</select></label></fieldset>' +
-        '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div></fieldset>' +
-        '<fieldset><legend>'+P("legend3","")+'</legend>' +
-          '<label>Who pays?<input type="text" name="Who pays"></label>' +
-          '<label>Who benefits?<input type="text" name="Who benefits"></label>' +
-          '<label>Who consents?<input type="text" name="Who consents"></label>' +
-          '<label>Who checks?<input type="text" name="Who checks"></label></fieldset>' +
-        '<fieldset><legend>'+P("legend4","")+'</legend><div class="chk-grid">' +
-          '<label class="chk"><input type="radio" name="Loop" value="Feeding" required>Feeding</label>' +
-          '<label class="chk"><input type="radio" name="Loop" value="Healing">Healing</label>' +
-          '<label class="chk"><input type="radio" name="Loop" value="Not sure">Not sure</label></div></fieldset>' +
-        '<fieldset><legend>'+P("legend5","")+'</legend>' +
-          '<label>Tell it in your own words<textarea name="Story" rows="5" required></textarea></label>' +
-          '<label>Public links or sources (news, records, posts)<textarea name="Sources" rows="2"></textarea></label></fieldset>' +
-        '<fieldset><legend>'+P("legend6","")+'</legend>' +
-          '<label>Your name<input type="text" name="Name" required autocomplete="name"></label>' +
-          '<label>Email<input type="email" name="email" required autocomplete="email"></label></fieldset>' +
-        '<label class="chk agree"><input type="checkbox" name="Agreed to the Rules of the Hall" value="Yes" required>I\'m sticking to the Rules of the Hall: systems and roles, public sources, no private info.</label>' +
-        '<div class="btns"><button type="submit" class="btn solid">'+P("sendBtn","Send the case")+'</button></div>' +
-      '</form>' +
-      '<p class="sent" id="case-sent" tabindex="-1" hidden>'+P("sentNote","")+'</p></section>' +
+    '<section aria-labelledby="h-cases" data-nav-label="The Casebook"><h2 id="h-cases">The Casebook</h2>' +
+      '<p class="lead">The cases live in their own room. That is where we run the method on real situations, side by side with you, and where you can open one of your own.</p>' +
+      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a><a class="btn ghost" href="/cases/#open-case">Open a case</a></div></section>' +
 
     '<section aria-labelledby="h-glossary" data-nav-label="Glossary"><h2 id="h-glossary">'+P("glossH","Glossary")+'</h2>' +
       '<dl class="gloss">'+gloss+'</dl></section>' +
@@ -117,10 +134,6 @@
 
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
 
-  if(location.hash === "#case-sent"){
-    var s=document.getElementById("case-sent"); s.hidden=false;
-    document.getElementById("case-form").hidden=true; setTimeout(function(){s.focus();},300);
-  }
 
   /* ---------- the switch ---------- */
   var body = document.body, btn = document.getElementById("mode-switch"), status = document.getElementById("mode-status");
