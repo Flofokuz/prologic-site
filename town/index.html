@@ -168,8 +168,8 @@
 
     var st=$("streak");
     if(!info.on||info.broken){
-      st.innerHTML='<p data-voice="claude">Regulars keep a daily streak. Check in every day: 2x points that day, 3x on each full 7-day week, 5x on a full month. You get two grace days; the third missed day starts the multiplier over. Points are never lost.</p>'+
-        (info.broken?'<p>Your last streak ran out after three missed days. Your points are still yours.</p>':'')+
+      st.innerHTML='<p data-voice="claude">Regulars keep a daily streak. Check in every day: 2x points that day, 3x on each full 7-day week, 5x on a full month. You get two grace days: miss three days in a row and the multiplier starts over. Any check-in clears your missed days. Points are never lost.</p>'+
+        (info.broken?'<p>Your last streak ran out after three missed days in a row. Your points are still yours.</p>':'')+
         '<button class="b main" type="button" data-act="streak">Start my streak</button>';
     }else{
       st.innerHTML='<div class="row"><span><span class="big">'+info.count+'</span>day'+(info.count===1?'':'s')+' in a row</span><span>Grace days left: '+Math.max(0,2-info.misses)+'</span><span>'+(info.done?'Checked in today':'Today is worth '+info.next+'x')+'</span></div>'+

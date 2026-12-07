@@ -42,8 +42,8 @@
       { id: "firstquest", kind: "confirm", label: "Finish a first quest that gets signed off", href: "/quests/" } ] },
     { n: 6, key: "adventurer", name: "Adventurer", line: "You took a quest and got it signed off.", gates: [
       { id: "questsigned", kind: "confirm", label: "Take a quest and get it signed off", href: "/quests/" } ] },
-    { n: 7, key: "member", name: "Party Member", line: "You made it this far and can join parties.", gates: [
-      { id: "adventured", kind: "auto", label: "Reach Adventurer (before you post a quest)" } ] },
+    { n: 7, key: "member", name: "Party Member", line: "You made it this far and joined a party. You haven't posted a quest yet.", gates: [
+      { id: "party", kind: "confirm", label: "Join a party" } ] },
     { n: 8, key: "leader", name: "Party Leader", fog: true, line: "You post quests. Opens after vetting.", gates: [
       { id: "vetted", kind: "confirm", label: "Get vetted by Flofokuz" } ] }
   ];
@@ -76,9 +76,9 @@
   /* The four front doors. lead = which rung's jump shows first on the Town Map. */
   var DOORS = [
     { key: "need", label: "I need help", lead: 2, stops: [
-      { name: "The Casebook", href: "/cases/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." },
       { name: "The show", href: "/xtrahype/", rung: 1, line: "Call in live to the Xtra Hype Connection, Mondays and Fridays, and talk it through on air." },
-      { name: "The Quest Board", href: "/quests/", rung: 2, line: "Free bill checks, strategy sessions and tech help. Read it now; take a quest once you're a Guest." } ] },
+      { name: "The Quest Board", href: "/quests/", rung: 2, line: "Free bill checks, strategy sessions and tech help. Read it now; take a quest once you're a Guest." },
+      { name: "The Casebook", href: "/cases/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." } ] },
     { key: "give", label: "I want to help", lead: 5, stops: [
       { name: "The Quest Board", href: "/quests/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
       { name: "The Round Table offices", href: "/table/", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
@@ -113,7 +113,6 @@
       case "share": return !!s.shared;
       case "streak": return !!(s.streak && s.streak.days && s.streak.days.length);
       case "forge5": return forged() >= 5;
-      case "adventured": return met("questsigned", s);
       default: return false;
     }
   }
@@ -128,13 +127,14 @@
   function today(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function dayNum(ymd) { var p = ymd.split("-"); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
   /* 2x on a check-in day, 3x on each full 7-day week, 5x on a full month (30 days).
-     Two grace days; the third missed day resets the multiplier. Points are never lost. */
+     Two grace days: missed days count in a row, and any check-in clears the count.
+     The third missed day in a row resets the multiplier. Points are never lost. */
   function multiplier(count) { return count % 30 === 0 ? 5 : count % 7 === 0 ? 3 : 2; }
   function streakInfo(s) {
     s = s || read(); var k = s.streak;
     if (!k || !k.days || !k.days.length) return { on: false, count: 0, misses: 0, done: false, next: 2 };
     var last = k.days[k.days.length - 1], gap = dayNum(today()) - dayNum(last) - 1;
-    var misses = k.misses + Math.max(0, gap), broken = misses >= 3;
+    var misses = Math.max(0, gap), broken = misses >= 3;
     var count = broken ? 0 : k.days.length;
     return { on: true, count: count, misses: broken ? 0 : misses, done: last === today(), broken: broken, next: multiplier(count + 1) };
   }
@@ -144,9 +144,9 @@
     if (!k || !k.days || !k.days.length) k = { start: t, days: [], misses: 0 };
     else {
       var gap = dayNum(t) - dayNum(k.days[k.days.length - 1]) - 1;
-      k.misses += Math.max(0, gap);
-      if (k.misses >= 3) k = { start: t, days: [], misses: 0 }; // third missed day: the multiplier starts over
+      if (gap >= 3) k = { start: t, days: [], misses: 0 }; // third missed day in a row: the multiplier starts over
     }
+    k.misses = 0; // a check-in clears the missed days
     k.days.push(t); if (k.days.length > 400) k.days = k.days.slice(-400);
     s.streak = k;
     var mult = multiplier(k.days.length); // starting a streak is the Regular gate, so the multiplier counts from day one
