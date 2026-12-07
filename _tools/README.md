@@ -49,7 +49,7 @@ pip install pillow qrcode
 python3 _tools/make_stream_cards.py --out stream-kit/cards --fonts <folder with ArchivoBlack-Regular.ttf and Oswald-VF.ttf>
 ```
 
-Each card that isn't `where: "site"` becomes a 1080x1350 PNG (the Stream Kit ad master size): text 44px or bigger, top-right corner kept clear for the watermark, QR code to the card's link bottom-right. Both fonts are free from Google Fonts. Rerun it whenever the list changes.
+Each card that isn't `where: "site"` becomes a 1080x1350 PNG (the Stream Kit ad master size). Each one takes the colour of the page it promotes (the same bands as the overlay), and three looks take turns (plain, tinted, side bar) so neighbours never match. Text is 44px or bigger, top-right corner kept clear for the watermark, QR code to the card's link bottom-right. Both fonts are free from Google Fonts. Rerun it whenever the list changes.
 
 ## Sign-in (Google, Facebook, Discord, Twitch, X)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
