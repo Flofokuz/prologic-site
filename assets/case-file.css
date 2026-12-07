@@ -1,58 +1,58 @@
 /* Case file pages (/cases/<case>/). Rides on archive.css for the banner, the switch and the Feeding theme. */
-.cf-skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;margin:0;padding:10px 14px;z-index:90;background:var(--yellow);color:#000;font:600 1rem var(--font-serif);border-radius:8px}
+.cf-skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;margin:0;padding:10px 14px;z-index:90;background:var(--yellow);color:var(--p-black);font:600 1rem var(--font-serif);border-radius:8px}
 .cf-body{padding-bottom:120px}
 .mode-switch[hidden]{display:none}
-.cf-body p,.cf-body li,.cf-body dd{font:1.04rem/1.65 var(--font-serif);color:#e8e8e8}
+.cf-body p,.cf-body li,.cf-body dd{font:1.04rem/1.65 var(--font-serif);color:var(--p-white)}
 .cf-body a{color:var(--yellow);text-underline-offset:3px}
 .cf-body a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .cf h2{font-size:clamp(1.9rem,5.5vw,2.8rem);margin-top:0}
 .cf-sec{margin:44px 0}
 .cf-sec h3{font:500 1.15rem/1.3 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--yellow);margin:22px 0 8px}
-.cf-meta{margin:26px 0 14px;padding:14px 18px;display:grid;gap:8px;border:1px solid rgba(254,252,143,.3);border-radius:10px;background:#0e0e0e}
+.cf-meta{margin:26px 0 14px;padding:14px 18px;display:grid;gap:8px;border:1px solid rgba(254,252,143,.3);border-radius:10px;background:var(--p-panel)}
 .cf-meta div{display:grid;grid-template-columns:7.5em 1fr;gap:12px}
 .cf-meta dt{font:500 .85rem/1.6 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
 .cf-meta dd{margin:0}
 @media (max-width:560px){.cf-meta div{grid-template-columns:1fr;gap:0}}
-.cf-how{padding:10px 14px;border-left:4px solid var(--yellow);background:#151515}
+.cf-how{padding:10px 14px;border-left:4px solid var(--yellow);background:var(--p-panel)}
 body:not(.cf-js) .cf-js-only{display:none}
-.cf-thesis,.cf-coi{margin:18px 0;padding:14px 18px;border-left:5px solid var(--heal);border-radius:0 10px 10px 0;background:#121212}
-.cf-coi{border-left-color:var(--yellow);background:#17160a}
+.cf-thesis,.cf-coi{margin:18px 0;padding:14px 18px;border-left:5px solid var(--heal);border-radius:0 10px 10px 0;background:var(--p-panel)}
+.cf-coi{border-left-color:var(--yellow);background:var(--p-panel)}
 .cf-thesis p,.cf-coi p{margin:0}
 .cf-result{font-size:1.1rem}
 .cf-scroll{overflow-x:auto;margin:14px 0}
 .cf-scroll:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .cf-table{width:100%;min-width:560px;border-collapse:collapse;font:.98rem/1.5 var(--font-serif)}
-.cf-table caption{text-align:left;font:500 .85rem/1.6 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd;padding-bottom:6px}
-.cf-table th,.cf-table td{padding:10px 10px;border-bottom:1px solid #333;text-align:left;vertical-align:top;color:#e8e8e8}
+.cf-table caption{text-align:left;font:500 .85rem/1.6 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--p-grey);padding-bottom:6px}
+.cf-table th,.cf-table td{padding:10px 10px;border-bottom:1px solid var(--p-charcoal);text-align:left;vertical-align:top;color:var(--p-white)}
 .cf-table thead th{font:500 .85rem/1.4 var(--font-display);letter-spacing:.05em;text-transform:uppercase;color:var(--yellow);border-bottom:2px solid rgba(254,252,143,.4)}
-.cf-table tbody th{font:600 1rem/1.3 var(--font-serif);color:#fff;white-space:nowrap}
-.cf-q{display:block;font:400 .9rem/1.4 var(--font-serif);color:#bdbdbd;white-space:normal}
+.cf-table tbody th{font:600 1rem/1.3 var(--font-serif);color:var(--p-white);white-space:nowrap}
+.cf-q{display:block;font:400 .9rem/1.4 var(--font-serif);color:var(--p-grey);white-space:normal}
 .machines{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
-.machine{padding:14px 18px;border:1px solid rgba(254,252,143,.25);border-left:5px solid var(--heal);border-radius:10px;background:#0e0e0e}
-.machine h3{margin:0 0 8px;color:#fff;font-size:1.2rem}
-.machine h3 a{color:#fff;text-decoration:none}
+.machine{padding:14px 18px;border:1px solid rgba(254,252,143,.25);border-left:5px solid var(--heal);border-radius:10px;background:var(--p-panel)}
+.machine h3{margin:0 0 8px;color:var(--p-white);font-size:1.2rem}
+.machine h3 a{color:var(--p-white);text-decoration:none}
 .machine h3 a:hover .m-src,.machine h3 a:focus-visible .m-src{text-decoration:underline}
 .m-n{color:var(--yellow)}
-.m-src{font:italic 400 .95rem var(--font-serif);text-transform:none;letter-spacing:0;color:#bdbdbd}
-.m-who{display:block;font:400 .9rem var(--font-serif);text-transform:none;letter-spacing:0;color:#bdbdbd}
+.m-src{font:italic 400 .95rem var(--font-serif);text-transform:none;letter-spacing:0;color:var(--p-grey)}
+.m-who{display:block;font:400 .9rem var(--font-serif);text-transform:none;letter-spacing:0;color:var(--p-grey)}
 .machine p{margin:6px 0}
 .side-label{font:500 .8rem/1.4 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--heal);margin-right:4px}
-.side-label.plain{color:#bdbdbd}
-.side-label.feed{color:#ff6b5a}
-.m-throne{padding-top:6px;border-top:1px dashed #333}
+.side-label.plain{color:var(--p-grey)}
+.side-label.feed{color:var(--p-coral)}
+.m-throne{padding-top:6px;border-top:1px dashed var(--p-charcoal)}
 .cf-ol li,.cf-points li{margin-bottom:8px}
-.cf-rules{margin-top:16px;padding:10px 14px;background:#151515;border-radius:8px}
-.cf-credit{color:#bdbdbd!important;font-size:.95rem!important}
+.cf-rules{margin-top:16px;padding:10px 14px;background:var(--p-panel);border-radius:8px}
+.cf-credit{color:var(--p-grey)!important;font-size:.95rem!important}
 .cf-body .btns{display:flex;flex-wrap:wrap;gap:10px}
-.cf-body .btn.solid{color:#000}
+.cf-body .btn.solid{color:var(--p-black)}
 /* the two readings: with no script both show, labelled; with the switch, one side at a time */
 .cf-js .fv{display:none}
 .cf-js.feeding .hv{display:none}
 .cf-js.feeding .fv{display:block}
 /* Feeding side */
-body.feeding .machine,body.feeding .cf-meta,body.feeding .cf-how,body.feeding .cf-thesis,body.feeding .cf-rules{background:#120403;border-color:#4a110c}
-body.feeding .machine,body.feeding .cf-thesis{border-left-color:#c0291d}
-body.feeding .cf-body a{color:#ff8a78}
-body.feeding .cf-meta dt,body.feeding .cf-sec h3,body.feeding .m-n,body.feeding .cf-table thead th{color:#ff8a78}
-body.feeding .cf-table th,body.feeding .cf-table td{border-bottom-color:#4a110c}
-body.feeding .cf-body .btn.solid{color:#fff}
+body.feeding .machine,body.feeding .cf-meta,body.feeding .cf-how,body.feeding .cf-thesis,body.feeding .cf-rules{background:var(--p-panel);border-color:var(--p-red-deep)}
+body.feeding .machine,body.feeding .cf-thesis{border-left-color:var(--p-red)}
+body.feeding .cf-body a{color:var(--p-coral)}
+body.feeding .cf-meta dt,body.feeding .cf-sec h3,body.feeding .m-n,body.feeding .cf-table thead th{color:var(--p-coral)}
+body.feeding .cf-table th,body.feeding .cf-table td{border-bottom-color:var(--p-red-deep)}
+body.feeding .cf-body .btn.solid{color:var(--p-white)}

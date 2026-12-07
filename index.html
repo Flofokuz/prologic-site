@@ -33,9 +33,9 @@
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <style>
 /* Splash: the flo eye looks at you, then slides away to reveal the falcon. Tap, scroll, swipe or press a key to enter. */
-:root{--green:#51bf57;--yellow:#fefc8f;--font-display:"Oswald","Arial Narrow",Impact,sans-serif;--font-serif:"Playfair Display",Georgia,serif;--font-mark:"Archivo Black","Arial Black",Impact,sans-serif;color-scheme:dark}
+:root{--green:var(--p-green);--yellow:var(--p-yellow);--font-display:"Oswald","Arial Narrow",Impact,sans-serif;--font-serif:"Playfair Display",Georgia,serif;--font-mark:"Archivo Black","Arial Black",Impact,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--p-black);color:var(--p-white);overflow:hidden}
 html.going body{visibility:hidden}
 .splash{position:fixed;inset:0;display:grid;place-items:center;cursor:pointer;overscroll-behavior:none;touch-action:none}
 
@@ -45,25 +45,25 @@ html.going body{visibility:hidden}
 .mark{display:grid;justify-items:center;line-height:1;opacity:0;transform:translateY(14px)}
 .mark .ps{font:200 clamp(1.7rem,6vw,3.2rem)/1.05 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 .mark .by{font:200 clamp(1.1rem,3.6vw,1.8rem)/1.3 var(--font-display)}
-.mark .ff{font:400 clamp(2.1rem,9vw,4.6rem)/.95 var(--font-mark);background:linear-gradient(180deg,#8fe893 0%,#51bf57 42%,#1c7427 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
-.enter{margin-top:clamp(6px,2vh,18px);display:inline-flex;align-items:center;gap:10px;font:600 1.05rem var(--font-serif);color:#000;background:var(--yellow);border:2px solid #000;box-shadow:0 0 0 2px var(--yellow);border-radius:999px;padding:11px 22px;text-decoration:none;opacity:0;transform:translateY(10px)}
+.mark .ff{font:400 clamp(2.1rem,9vw,4.6rem)/.95 var(--font-mark);background:linear-gradient(180deg,var(--p-mint) 0%,var(--p-green) 42%,var(--p-leaf) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
+.enter{margin-top:clamp(6px,2vh,18px);display:inline-flex;align-items:center;gap:10px;font:600 1.05rem var(--font-serif);color:var(--p-black);background:var(--yellow);border:2px solid var(--p-black);box-shadow:0 0 0 2px var(--yellow);border-radius:999px;padding:11px 22px;text-decoration:none;opacity:0;transform:translateY(10px)}
 .enter svg{width:16px;height:16px}
 .enter:focus-visible,.skip:focus-visible{outline:3px solid var(--green);outline-offset:4px}
-.hint{font:300 .95rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf;opacity:0}
+.hint{font:300 .95rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--p-white);opacity:0}
 
 /* the flo eye, on top until it slides off */
-.eye{position:fixed;inset:0;z-index:2;background:#000;display:grid;place-items:center;will-change:transform}
+.eye{position:fixed;inset:0;z-index:2;background:var(--p-black);display:grid;place-items:center;will-change:transform}
 /* the whole flo eye, uncropped (it's the logo), edges melting into the black */
 .eye img{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:cover;display:block;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(to right,transparent,var(--p-black) 9%,var(--p-black) 91%,transparent),linear-gradient(to bottom,transparent,var(--p-black) 7%,var(--p-black) 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,var(--p-black) 9%,var(--p-black) 91%,transparent),linear-gradient(to bottom,transparent,var(--p-black) 7%,var(--p-black) 93%,transparent);mask-composite:intersect}
 @media (orientation:portrait) and (max-aspect-ratio:3/4){
   .eye img{width:100vw;height:100vh;object-position:63% 50%;
-    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 96%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 96%,transparent)}
+    -webkit-mask-image:linear-gradient(to bottom,transparent,var(--p-black) 6%,var(--p-black) 96%,transparent);mask-image:linear-gradient(to bottom,transparent,var(--p-black) 6%,var(--p-black) 96%,transparent)}
 }
 .eye .edge{position:absolute;top:0;bottom:0;right:-6px;width:6px;background:var(--green);box-shadow:0 0 28px 6px rgba(81,191,87,.55)}
-.skip{position:fixed;z-index:3;top:16px;right:16px;font:300 1rem var(--font-display);letter-spacing:.08em;color:#fff;text-decoration:none;padding:8px 14px;border:1px solid rgba(254,252,143,.5);border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
-.skip:hover{color:#000;background:var(--yellow)}
+.skip{position:fixed;z-index:3;top:16px;right:16px;font:300 1rem var(--font-display);letter-spacing:.08em;color:var(--p-white);text-decoration:none;padding:8px 14px;border:1px solid rgba(254,252,143,.5);border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.skip:hover{color:var(--p-black);background:var(--yellow)}
 
 @media (prefers-reduced-motion:no-preference){
   .eye{animation:stare 1.6s ease-out both,slide 1.15s cubic-bezier(.7,0,.25,1) 1.6s forwards}
