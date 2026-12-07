@@ -89,7 +89,7 @@ header.top{border-bottom:0;padding:18px 0}
 .wave{position:absolute;z-index:1;left:0;bottom:-1px;width:200%;height:clamp(60px,10vw,110px);display:block}
 .wave .w1{fill:var(--green)}.wave .w2{fill:#000}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wave{animation:drift 26s linear infinite}
+.wave{animation:drift 8s cubic-bezier(.25,.6,.3,1) 1 both} /* moves once as the page opens, then rests */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .mark .ps{animation:rise .7s ease both}.mark .by{animation:rise .7s .12s ease both}.mark .ff{animation:rise .8s .24s ease both}
 section{border-top:0;padding:46px 0}

@@ -108,7 +108,7 @@ header.top{border-bottom:0;padding:18px 0}
 .wave{position:absolute;z-index:1;left:0;bottom:-1px;width:200%;height:clamp(60px,10vw,110px);display:block}
 .wave .w1{fill:var(--green)}.wave .w2{fill:#000}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wave{animation:drift 26s linear infinite}
+.wave{animation:drift 8s cubic-bezier(.25,.6,.3,1) 1 both} /* moves once as the page opens, then rests */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .mark .ps{animation:rise .7s ease both}.mark .by{animation:rise .7s .12s ease both}.mark .ff{animation:rise .8s .24s ease both}
 section{border-top:0;padding:46px 0}
@@ -209,6 +209,18 @@ html{scroll-padding-top:86px}
 .socials svg{width:24px;height:24px;fill:#fff}
 .socials .sc:hover .ic{transform:translateY(-3px) scale(1.06)}
 .socials .sc:hover .nm{color:var(--yellow)}
+/* Sections moved here from the home page, folded until opened. */
+.extras-h{margin:40px 0 4px;padding-top:28px;border-top:1px solid var(--line);font-size:1.3rem}
+section.more{padding:0;border-top:0}
+section.more details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0;padding:0 18px}
+section.more summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;align-items:center;gap:10px}
+section.more summary::-webkit-details-marker{display:none}
+section.more summary::before{content:"+";font:600 1.3rem/1 var(--font-display);color:var(--yellow);width:1em}
+section.more details[open] summary::before{content:"\2212"}
+section.more summary h2{margin:0;font-size:1.25rem}
+section.more summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+section.more details[open]{padding-bottom:18px}
+section.more .grid{margin-top:4px}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207a">
@@ -217,7 +229,7 @@ html{scroll-padding-top:86px}
 <div class="topbar"><div class="wrap">
     <header class="top">
       <div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
-      <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/xtrahype/">The show</a><a href="/about/" aria-current="page">About</a><a href="/home/#tools">Free tools</a><a href="/quests/" class="qlink">Quest Board</a><a href="/GroundLevel/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>
+      <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/xtrahype/">The show</a><a href="/about/" aria-current="page">About</a><a href="#tools">Free tools</a><a href="/quests/" class="qlink">Quest Board</a><a href="/GroundLevel/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>
     </header>
 </div></div>
 <main id="main">
@@ -235,6 +247,7 @@ html{scroll-padding-top:86px}
   <section aria-labelledby="h-iam">
     <p class="big" id="h-iam">&ldquo;I Am Flo, and I Am Fokuz.&rdquo;</p>
     <p class="lead" style="margin-top:14px;max-width:66ch">With over 20 years in the music industry and deep expertise in sales and leadership, I founded Prologic Strategies to inspire and equip individuals to thrive in competitive landscapes. Through authentic storytelling and strategic mentorship, I'm here not only to inspire you to overcome challenges, forge meaningful connections, and build a legacy of impact, but also to support the floor for those who need a solid foundation.</p>
+    <p class="lead" style="max-width:66ch">My vision drives Team A.L.I.V.E. and the Falcon Company of Mentors and curators, uniting creators and entrepreneurs in a movement for growth and resilience.</p>
     <div class="photos">
       <img src="/assets/hero.jpg" alt="FloFokuz in a fedora and glasses">
       <img src="/assets/portrait.jpg" alt="FloFokuz, close up">
@@ -257,7 +270,7 @@ html{scroll-padding-top:86px}
         <li><b>Void</b><span>Carry what you became into the next round. Then go around again.</span></li>
       </ul>
       <p>Every cycle, you find the function. Then you give it form. Form follows function.</p>
-      <div class="btns"><a class="btn solid" href="/home/#tools">Pick up your tools</a><a class="btn ghost" href="/GroundLevel/">Start at Ground Level</a></div>
+      <div class="btns"><a class="btn solid" href="#tools">Pick up your tools</a><a class="btn ghost" href="/GroundLevel/">Start at Ground Level</a></div>
     </div>
   </section>
 
@@ -266,10 +279,118 @@ html{scroll-padding-top:86px}
     <div class="two">
       <div class="card"><h3>Prologic Strategies</h3><p>A Bronx-based network for community development and business strategy. Find your floor. Choose your path.</p><a href="/home/">Start at the home page</a></div>
       <div class="card"><h3>The Xtra Hype Connection</h3><p>A live call-in show with Marcus and Flofokuz, Mondays and Fridays.</p><a href="/xtrahype/">How the show works</a></div>
-      <div class="card"><h3>Free tools</h3><p>Tools for people working events, tables and streets. Your numbers stay on your device.</p><a href="/home/#tools">Open the tools</a></div>
+      <div class="card"><h3>Free tools</h3><p>Tools for people working events, tables and streets. Your numbers stay on your device.</p><a href="#tools">Open the tools</a></div>
       <div class="card"><h3>Music and streams</h3><p>FloFokuz on YouTube, SoundCloud and Twitch.</p><a href="https://www.youtube.com/@FloFokuz" target="_blank" rel="noopener">Watch and listen</a></div>
     </div>
   </section>
+
+  <h2 class="extras-h" data-voice="claude">More from Prologic</h2>
+  <section aria-labelledby="h-tools" class="more">
+    <details id="tools"><summary><h2 id="h-tools">Free tools</h2></summary>
+    <p class="lead">Built for people working events, tables and streets. Free to use, and your numbers stay on your own device.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag live">Free</span>
+        <h3>T.R.E.E.</h3>
+        <p>Tactical Recovery Entrepreneur Engine. See what your table really costs, how many sales close the gap, and whether you're on pace during the event.</p>
+        <a href="/tree/">Open T.R.E.E.</a>
+      </div>
+      <div class="card">
+        <span class="tag live">Free</span>
+        <h3>FloUp Lead Ledger</h3>
+        <p>Track callbacks, door and street counts, and your daily numbers so no lead goes cold.</p>
+        <a href="/floup/">Open FloUp</a>
+      </div>
+      <div class="card">
+        <span class="tag live">Free</span>
+        <h3>Quest Ledger</h3>
+        <p>Your real-life player sheet. Put your goals in, count your energy before you plan the day, and watch your skills level up.</p>
+        <a href="/quest/">Open Quest Ledger</a>
+      </div>
+      <div class="card">
+        <span class="tag live">Free</span>
+        <h3>Flow State Calculator</h3>
+        <p>Five quick reads on how you feel right now, and one clear next move.</p>
+        <a href="/flow/">Open Flow check</a>
+      </div>
+      <div class="card">
+        <span class="tag live">Free</span>
+        <h3>Prologic OS</h3>
+        <p>All your tools on one screen. Work in one earns points on your sheet, and one file backs everything up.</p>
+        <a href="/os/">Open Prologic OS</a>
+      </div>
+    </div>
+      </details>
+  </section>
+  <section aria-labelledby="h-pf" class="more">
+    <details id="pathfinders"><summary><h2 id="h-pf">Pathfinders</h2></summary>
+    <p class="lead">A program led by Marcus, creator and co-host of the Xtra Hype Connection, for people with a big idea who feel the pull to lead the way.</p>
+    <div class="pf">
+      <span class="tag soon">Now forming</span>
+      <p class="quote">"You didn't find yourself on a path. You found yourself on a wheel." Pathfinders is about cutting your way off that wheel and making a path other people can follow.</p>
+      <ul>
+        <li><b>12-week cohorts</b>, run as workshops about three weeks at a time, with real tasks and community outreach.</li>
+        <li><b>No bosses, no owners.</b> Everyone who comes through helps build it. You learn to do by doing.</li>
+        <li><b>It takes desire and effort.</b> Nobody is forced, and it's not a freebie.</li>
+        <li><b>Stewards</b>, the people who help run it, come in through an interview and application.</li>
+        <li>The curriculum, lesson plans and structure are being built now, and it pairs with Prologic's own leadership curriculum.</li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a>
+      </div>
+      <small>Want in, want to steward, or know someone who should be in the first cohort? Email Marcus's team directly.</small>
+    </div>
+      </details>
+  </section>
+  <section aria-labelledby="h-soon" class="more">
+    <details id="coming-soon"><summary><h2 id="h-soon">Coming soon</h2></summary>
+    <p class="lead">Being built in the open. Join the list to hear first.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag soon">Testing</span>
+        <h3>The Prologic Codex</h3>
+        <p>88 strategies for building your floor and your future. Each one gets tested on real situations before it's taught.</p>
+      </div>
+      <div class="card">
+        <span class="tag soon">Pilot clients soon</span>
+        <h3>Business setup help</h3>
+        <p>Step-by-step help getting a small business registered and set up for payments, bookkeeping and email, from someone who's done it.</p>
+      </div>
+      <div class="card">
+        <span class="tag soon">In progress</span>
+        <h3>Career and job-readiness help</h3>
+        <p>Tools and coaching to get work-ready, with free help first for the people who need it most.</p>
+      </div>
+      <div class="card">
+        <span class="tag soon">In progress</span>
+        <h3>Network programs</h3>
+        <p>Partner programs across the Bronx and beyond, with one calendar for everything happening in the network.</p>
+        <p><a href="https://theapexcollective.us/" target="_blank" rel="noopener">The Apex Collective</a> &middot; <a href="/etan/leon/">Leon&rsquo;s page</a></p>
+      </div>
+    </div>
+      </details>
+  </section>
+  <section aria-labelledby="h-realms" class="more">
+    <details id="five-questions"><summary><h2 id="h-realms">Five questions we start with</h2></summary>
+    <p class="lead">This is the inlet of a fractal system, so it can work for things on one or many levels, be it a job, a relationship, a business or a whole ecosystem. Then it starts again.</p>
+    <ul class="realms">
+      <li><b>Earth</b><span>Where do you stand? Is it sturdy? What Supports you? What works for you?</span></li>
+      <li><b>Water</b><span>Why? What is the purpose/meaning of this?</span></li>
+      <li><b>Air</b><span>Who is watching? Who cares? Who agrees/disagrees/is indifferent?</span></li>
+      <li><b>Fire</b><span>When will this matter? For how long will this last? What remains after the fire? What burns away?</span></li>
+      <li><b>Void</b><span>Who am I? Who can I be? Who remains in solitude?</span></li>
+    </ul>
+      </details>
+  </section>
+<script>/* Collapsed sections: open the one a link points at (#tools and the like). */
+(function(){
+  function openFor(h){ if(!h||h.length<2) return; var t=document.getElementById(h.slice(1)); if(!t) return;
+    var d=t.closest("details"); if(d&&!d.open) d.open=true; }
+  openFor(location.hash);
+  window.addEventListener("hashchange",function(){ openFor(location.hash); });
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) openFor(a.getAttribute("href")); });
+})();
+</script>
 
   <section aria-labelledby="h-q">
     <p class="quote2" id="h-q">&ldquo;The strongest find joy not despite their solitude, but through it.&rdquo;</p>

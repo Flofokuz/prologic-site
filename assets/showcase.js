@@ -116,7 +116,8 @@
       '<button type="button" class="sc-btn sc-prev" aria-label="Previous card">&#8249;</button>' +
       '<button type="button" class="sc-btn sc-play"></button>' +
       '<button type="button" class="sc-btn sc-next" aria-label="Next card">&#8250;</button>' +
-      '<span class="sc-count" aria-live="polite"></span>' +
+      '<span class="sc-count"></span>' +
+      '<span class="sc-sr" aria-live="polite" data-noref></span>' +
       '<button type="button" class="sc-fb" data-cue="forward" aria-haspopup="dialog">Feedback</button>' +
       '<button type="button" class="sc-btn sc-hide" aria-label="Hide offers">&times;</button>' +
       "</div>";
@@ -134,6 +135,13 @@
     var card = null;
     var play = box.querySelector(".sc-play");
     var count = box.querySelector(".sc-count");
+    /* The counter is plain text. Only back and next speak, so a screen reader isn't interrupted every rotation. */
+    var said = box.querySelector(".sc-sr");
+    function announce() {
+      var c = all[i];
+      said.textContent = "";
+      setTimeout(function () { said.textContent = "Card " + (i + 1) + " of " + all.length + ": " + String(c.tag).replace(/<[^>]*>/g, ""); }, 60);
+    }
 
     function render() {
       var c = all[i];
@@ -175,7 +183,7 @@
       if (paused || hidden) return;
       timer = setInterval(function () { i = (i + 1) % all.length; render(); }, SECS * 1000);
     }
-    function go(d) { i = (i + d + all.length) % all.length; render(); start(); }
+    function go(d) { i = (i + d + all.length) % all.length; render(); start(); announce(); }
     function showBox(now) {
       hidden = false; st.hidden = false; put(st);
       tab.classList.remove("sc-show");

@@ -110,7 +110,7 @@ header.top{border-bottom:0;padding:18px 0}
 .wave{position:absolute;z-index:1;left:0;bottom:-1px;width:200%;height:clamp(60px,10vw,110px);display:block}
 .wave .w1{fill:var(--green)}.wave .w2{fill:#000}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wave{animation:drift 26s linear infinite}
+.wave{animation:drift 8s cubic-bezier(.25,.6,.3,1) 1 both} /* moves once as the page opens, then rests */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .mark .ps{animation:rise .7s ease both}.mark .by{animation:rise .7s .12s ease both}.mark .ff{animation:rise .8s .24s ease both}
 section{border-top:0;padding:46px 0}
@@ -223,6 +223,8 @@ html{scroll-padding-top:86px}
 .socials .sc:hover .ic{transform:translateY(-3px) scale(1.06)}
 .socials .sc:hover .nm{color:var(--yellow)}
 button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
+.toolsline{margin:0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.toolsline b{color:var(--yellow)}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207a">
@@ -245,15 +247,23 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <p>Prologic Strategies is a network for community facing development, business optimizing tools and unique marketing strategy. We help everyone, starting from where you are with your idea to the dinner plate, with the receipts to prove it.</p>
       <div class="btns">
         <button class="btn solid" type="button" data-town-tour>Take the tour</button>
-        <a class="btn ghost" href="/town/">See the Town Map</a>
-        <a class="btn ghost" href="#contact">Stay in the loop</a>
-        <a class="btn ghost" href="https://youtube.com/playlist?list=PLm0_IP2xF3VaD_bKAubNlrRkJ6dVQIbje" target="_blank" rel="noopener">Watch the podcast</a>
       </div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
 </div>
 <div class="wrap">
+  <section aria-labelledby="h-meet" data-nav-label="Meet FloFokuz">
+    <div class="meet">
+      <div>
+        <h2 id="h-meet">Meet FloFokuz</h2>
+        <p class="role">CEO and Founder</p>
+        <p class="say">&ldquo;I Am Flo, and I Am Fokuz.&rdquo;</p>
+        <p>With over 20 years in the music industry and deep expertise in sales and leadership, I founded Prologic Strategies to inspire and equip individuals to thrive in competitive landscapes.</p>
+      </div>
+      <img src="/assets/blazer.jpg" alt="FloFokuz up close to the camera in a red blazer, fedora and glasses" width="720" height="920">
+    </div>
+  </section>
   <section aria-labelledby="h-offer" data-nav-label="Internet deal">
     <div class="offer">
       <div>
@@ -263,18 +273,6 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
         <p class="sig">&mdash; FloFokuz</p>
       </div>
       <a class="go" href="/internet/">Get a free bill check &rarr;</a>
-    </div>
-  </section>
-  <section aria-labelledby="h-meet" data-nav-label="Meet FloFokuz">
-    <div class="meet">
-      <div>
-        <h2 id="h-meet">Meet FloFokuz</h2>
-        <p class="role">CEO and Founder</p>
-        <p class="say">&ldquo;I Am Flo, and I Am Fokuz.&rdquo;</p>
-        <p>With over 20 years in the music industry and deep expertise in sales and leadership, I founded Prologic Strategies to inspire and equip individuals to thrive in competitive landscapes.</p>
-        <p>My vision drives Team A.L.I.V.E. and the Falcon Company of Mentors and curators, uniting creators and entrepreneurs in a movement for growth and resilience.</p>
-      </div>
-      <img src="/assets/blazer.jpg" alt="FloFokuz up close to the camera in a red blazer, fedora and glasses" width="720" height="920">
     </div>
   </section>
 
@@ -289,7 +287,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <b id="ns-name">Xtra Hype Connection</b>
       <span id="ns-blurb">Bite-Sized on Mondays, where the callers are the panel. Cooler Talk on Fridays: one topic, the whole room.</span>
       <span>Boogie Down/Brick City Virtual Studio. Call <a href="tel:+15205258633">(520) 525-8633</a> and press star 6 to talk.</span>
-      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/xtrahype/">How the show works</a></span>
+      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">RSVP to the show</a> &middot; <a href="/xtrahype/#guest">Be a guest</a></span>
     </div>
     <p class="last" id="ns-last"><b>Last show, Friday, December 4:</b> Cooler Talk, &ldquo;Creating and Working from a Foundation to Support Our Seniors.&rdquo; <a href="https://www.youtube.com/@FloFokuz/streams" target="_blank" rel="noopener">Watch the replays</a></p>
   </section>
@@ -325,144 +323,17 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <span class="tag live">Now hiring</span>
       <h2 id="h-hire" style="margin:0">Start at Ground Level</h2>
       <p>Entry-level, commission-based sales on our street, door-to-door and events team. No Prior Experience Necessary. You start in the field, side by side, in a spot you choose.</p>
-      <ol>
-        <li>Apply with your resume</li>
-        <li>Shadow day with FloFokuz, in his area or a spot you pick</li>
-        <li>Wrap-up and core trajectory session</li>
-        <li>One to two weeks of daily side-by-side sales</li>
-        <li>Then the office meeting in Times Square</li>
-      </ol>
       <div class="btns"><a class="btn solid" href="/GroundLevel/">Apply at Ground Level</a></div>
     </div>
   </section>
 
-  <section aria-labelledby="h-live" data-nav-label="Live now">
-    <h2 id="h-live">Live now</h2>
-    <p class="lead">What you can tap into today.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag live">Live</span>
-        <h3>Xtra Hype Connection</h3>
-        <p>Our call-in podcast on the Grown Folk Talkn network. Bite-Sized on Mondays and Cooler Talk on Fridays, both at 6:00 PM Eastern.</p>
-        <a href="https://youtube.com/playlist?list=PLm0_IP2xF3VaD_bKAubNlrRkJ6dVQIbje" target="_blank" rel="noopener">Watch the episodes</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Live</span>
-        <h3>FloFokuz on YouTube</h3>
-        <p>Talks, music and commentary from FloFokuz.</p>
-        <a href="https://www.youtube.com/@FloFokuz" target="_blank" rel="noopener">Subscribe</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Live</span>
-        <h3>The Flo Zone</h3>
-        <p>Live gaming streams with real conversation. Survival, crafting, building, and new gamers welcome.</p>
-        <a href="https://www.twitch.tv/flofokuz" target="_blank" rel="noopener">Watch on Twitch</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Live</span>
-        <h3>The Prologic tool suite</h3>
-        <p data-voice="claude">Five free tools are open now, for event sales, leads, goals and how you feel today, with Prologic OS holding them all on one screen.</p>
-        <a href="#tools">See the free tools</a>
-      </div>
-    </div>
-  </section>
 
   <section id="tools" aria-labelledby="h-tools" data-nav-label="Free tools">
-    <h2 id="h-tools">Free tools</h2>
-    <p class="lead">Built for people working events, tables and streets. Free to use, and your numbers stay on your own device.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag live">Free</span>
-        <h3>T.R.E.E.</h3>
-        <p>Tactical Recovery Entrepreneur Engine. See what your table really costs, how many sales close the gap, and whether you're on pace during the event.</p>
-        <a href="/tree/">Open T.R.E.E.</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Free</span>
-        <h3>FloUp Lead Ledger</h3>
-        <p>Track callbacks, door and street counts, and your daily numbers so no lead goes cold.</p>
-        <a href="/floup/">Open FloUp</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Free</span>
-        <h3>Quest Ledger</h3>
-        <p>Your real-life player sheet. Put your goals in, count your energy before you plan the day, and watch your skills level up.</p>
-        <a href="/quest/">Open Quest Ledger</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Free</span>
-        <h3>Flow State Calculator</h3>
-        <p>Five quick reads on how you feel right now, and one clear next move.</p>
-        <a href="/flow/">Open Flow check</a>
-      </div>
-      <div class="card">
-        <span class="tag live">Free</span>
-        <h3>Prologic OS</h3>
-        <p>All your tools on one screen. Work in one earns points on your sheet, and one file backs everything up.</p>
-        <a href="/os/">Open Prologic OS</a>
-      </div>
-    </div>
+    <p class="toolsline"><b id="h-tools" data-voice="claude">Free tools:</b> <span data-voice="claude">five free tools for event sales, leads, goals and how you feel today. Your numbers stay on your device.</span> <a href="/about/#tools" data-voice="claude">See the free tools &rarr;</a></p>
   </section>
 
-  <section aria-labelledby="h-pf" data-nav-label="Pathfinders">
-    <h2 id="h-pf">Pathfinders</h2>
-    <p class="lead">A program led by Marcus, creator and co-host of the Xtra Hype Connection, for people with a big idea who feel the pull to lead the way.</p>
-    <div class="pf">
-      <span class="tag soon">Now forming</span>
-      <p class="quote">"You didn't find yourself on a path. You found yourself on a wheel." Pathfinders is about cutting your way off that wheel and making a path other people can follow.</p>
-      <ul>
-        <li><b>12-week cohorts</b>, run as workshops about three weeks at a time, with real tasks and community outreach.</li>
-        <li><b>No bosses, no owners.</b> Everyone who comes through helps build it. You learn to do by doing.</li>
-        <li><b>It takes desire and effort.</b> Nobody is forced, and it's not a freebie.</li>
-        <li><b>Stewards</b>, the people who help run it, come in through an interview and application.</li>
-        <li>The curriculum, lesson plans and structure are being built now, and it pairs with Prologic's own leadership curriculum.</li>
-      </ul>
-      <div class="btns">
-        <a class="btn solid" href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a>
-      </div>
-      <small>Want in, want to steward, or know someone who should be in the first cohort? Email Marcus's team directly.</small>
-    </div>
-  </section>
 
-  <section aria-labelledby="h-soon" data-nav-label="Coming soon">
-    <h2 id="h-soon">Coming soon</h2>
-    <p class="lead">Being built in the open. Join the list to hear first.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag soon">Testing</span>
-        <h3>The Prologic Codex</h3>
-        <p>88 strategies for building your floor and your future. Each one gets tested on real situations before it's taught.</p>
-      </div>
-      <div class="card">
-        <span class="tag soon">Pilot clients soon</span>
-        <h3>Business setup help</h3>
-        <p>Step-by-step help getting a small business registered and set up for payments, bookkeeping and email, from someone who's done it.</p>
-      </div>
-      <div class="card">
-        <span class="tag soon">In progress</span>
-        <h3>Career and job-readiness help</h3>
-        <p>Tools and coaching to get work-ready, with free help first for the people who need it most.</p>
-      </div>
-      <div class="card">
-        <span class="tag soon">In progress</span>
-        <h3>Network programs</h3>
-        <p>Partner programs across the Bronx and beyond, with one calendar for everything happening in the network.</p>
-        <p><a href="https://theapexcollective.us/" target="_blank" rel="noopener">The Apex Collective</a> &middot; <a href="/etan/leon/">Leon&rsquo;s page</a></p>
-      </div>
-    </div>
-  </section>
 
-  <section aria-labelledby="h-realms" data-nav-label="Five questions">
-    <h2 id="h-realms">Five questions we start with</h2>
-    <p class="lead">This is the inlet of a fractal system, so it can work for things on one or many levels, be it a job, a relationship, a business or a whole ecosystem. Then it starts again.</p>
-    <ul class="realms">
-      <li><b>Earth</b><span>Where do you stand? Is it sturdy? What Supports you? What works for you?</span></li>
-      <li><b>Water</b><span>Why? What is the purpose/meaning of this?</span></li>
-      <li><b>Air</b><span>Who is watching? Who cares? Who agrees/disagrees/is indifferent?</span></li>
-      <li><b>Fire</b><span>When will this matter? For how long will this last? What remains after the fire? What burns away?</span></li>
-      <li><b>Void</b><span>Who am I? Who can I be? Who remains in solitude?</span></li>
-    </ul>
-  </section>
 
   <section id="contact" aria-labelledby="h-contact" data-nav-label="Stay in the loop">
     <h2 id="h-contact">Stay in the loop</h2>
