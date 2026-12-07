@@ -103,3 +103,14 @@ window.PROLOGIC_CARD_PAGE = function (c) {
   for (var i = 0; i < pages.length; i++) if (pages[i][0].test(u)) return { label: pages[i][1], color: pages[i][2] };
   return { label: "Prologic Strategies", color: "#51bf57" };
 };
+
+/* CARD LOOKS: so the cards never blur into one, each card also gets its own accent
+   color (border, tag, tint) and one of five looks, taking turns down the list.
+   The page band keeps the page's color. Add accent: "#hex" to a card to pick its color. */
+window.PROLOGIC_CARD_LOOK = function (c, k) {
+  /* Counted down the whole list, so a card looks the same on the stream and on the site. */
+  var at = (window.PROLOGIC_CARDS || []).indexOf(c);
+  if (at >= 0) k = at;
+  var colors = ["#51bf57", "#ff9f43", "#5fb7ff", "#ff6fb5", "#fefc8f", "#b388ff", "#2ec4b6", "#ff5d5d"];
+  return { accent: (c && c.accent) || colors[k % colors.length], look: k % 5 };
+};

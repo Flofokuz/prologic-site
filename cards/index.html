@@ -37,11 +37,20 @@
     border:2px solid var(--acc);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);
     font-family:Oswald,"Arial Narrow",sans-serif;box-sizing:border-box;
   }
-  .card{--acc:var(--green)}
+  .card{--acc:var(--green);--pg:var(--green)}
   .card::before{content:"";position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none}
-  .card.v1::before{opacity:.12}
-  .card.v2{border-left-width:8px}
-  .card.v2::before{opacity:.06}
+  /* The five looks: v0 dark, v1 tinted with the QR on the left, v2 thick side rail,
+     v3 light card with marker-pen highlights, v4 diagonal color sweep with the QR on the left */
+  .card.v1::before{opacity:.16}
+  .card.v2{border-left-width:10px}
+  .card.v2::before{opacity:.07}
+  .card.v3{background:#f4f4f0;color:#111;border-width:3px}
+  .card.v3 .tag{color:#333}
+  .card.v3 .head em{color:#000;background:linear-gradient(transparent 55%,var(--acc) 55%)}
+  .card.v3 .body{color:#333}
+  .card.v3 .icons img{filter:none}
+  .card.v4::before{opacity:.45;background:linear-gradient(115deg,var(--acc) 0%,transparent 60%)}
+  .card.v4 .tag{color:#fff}
   .rotate .card{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(12px);
     transition:opacity .6s ease,transform .6s ease;pointer-events:none}
   .rotate .pos-tr .card,.rotate .pos-tl .card{top:0;bottom:auto}
@@ -51,12 +60,12 @@
   .rotate .card.on{opacity:1;transform:translateY(0);pointer-events:auto}
   .card:hover{border-color:var(--yellow)}
   .band{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;
-    background:var(--acc);color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600}
+    background:var(--pg);color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600;border-bottom:2px solid rgba(0,0,0,.35)}
   .band .pg{letter-spacing:.12em;text-transform:uppercase}
   .band .pg::before{content:"\25B8\00a0"}
   .band .go{letter-spacing:.02em;white-space:nowrap}
   .main{position:relative;display:flex;align-items:center;gap:12px;padding:7px 12px 9px}
-  .card.v1 .main{flex-direction:row-reverse}
+  .card.v1 .main,.card.v4 .main{flex-direction:row-reverse}
   .text{flex:1;min-width:0}
   .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);line-height:15px;margin:0 0 2px}
   .head{font-family:"Archivo Black",Impact,sans-serif;font-size:19px;line-height:1.1;margin:0 0 3px}
@@ -132,8 +141,10 @@ const ICON = n => '<img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/
 const els = CARDS.map((c, k) => {
   const a = document.createElement("a");
   const pg = PAGE(c);
-  a.className = "card v" + (k % 3) + (k % 2 ? " from-l" : "");
-  a.style.setProperty("--acc", c.accent || pg.color);
+  const lk = (window.PROLOGIC_CARD_LOOK || (() => ({ accent: pg.color, look: k % 3 })))(c, k);
+  a.className = "card v" + lk.look + (k % 2 ? " from-l" : "");
+  a.style.setProperty("--acc", lk.accent);
+  a.style.setProperty("--pg", pg.color);
   a.href = c.url || "#";
   a.target = "_blank"; a.rel = "noopener";
   a.innerHTML =

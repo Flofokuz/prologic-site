@@ -38,9 +38,11 @@
     /* Same look and page markers as the stream overlay cards (/cards/): a colored band naming the page, three looks taking turns. */
     ".sc-card{--acc:#51bf57;display:block;position:relative;text-decoration:none;background:#0b0b0b;color:#f4f4f0;border:2px solid var(--acc);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}" +
     ".sc-card::before{content:'';position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none}" +
-    ".sc-card.sc-v1::before{opacity:.12}.sc-card.sc-v2{border-left-width:8px}.sc-card.sc-v2::before{opacity:.06}" +
+    ".sc-card.sc-v1::before{opacity:.16}.sc-card.sc-v2{border-left-width:10px}.sc-card.sc-v2::before{opacity:.07}" +
+    ".sc-card.sc-v3{background:#f4f4f0;color:#111;border-width:3px}.sc-v3 .sc-tag{color:#333}.sc-v3 .sc-head em{color:#000;background:linear-gradient(transparent 55%,var(--acc) 55%)}.sc-v3 .sc-body{color:#333}" +
+    ".sc-card.sc-v4::before{opacity:.45;background:linear-gradient(115deg,var(--acc) 0%,transparent 60%)}.sc-v4 .sc-tag{color:#fff}" +
     ".sc-card:hover,.sc-card:focus-visible{border-color:#fefc8f;outline:none}" +
-    ".sc-band{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;background:var(--acc);color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600}" +
+    ".sc-band{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;background:var(--pg,var(--acc));color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600;border-bottom:2px solid rgba(0,0,0,.35)}" +
     ".sc-pg{letter-spacing:.12em;text-transform:uppercase}.sc-pg:before{content:'\\25B8\\00a0'}" +
     ".sc-cta{letter-spacing:.02em}.sc-cta:after{content:' \\2192'}" +
     ".sc-main{position:relative;padding:8px 14px 11px}" +
@@ -66,6 +68,7 @@
     "@media (prefers-reduced-motion:reduce){.sc-box,.sc-fade{transition:none;animation:none}}" +
     "@media print{.sc-box,.sc-tab{display:none!important}}";
 
+  var look = window.PROLOGIC_CARD_LOOK || function (c, k) { return { accent: c.accent || "#51bf57", look: k % 3 }; };
   var page = window.PROLOGIC_CARD_PAGE || function () { return { label: "Prologic Strategies", color: "#51bf57" }; };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -105,8 +108,10 @@
       var c = all[i];
       var pg = page(c);
       card.href = c.url || "#";
-      card.className = "sc-card sc-v" + (i % 3);
-      card.style.setProperty("--acc", c.accent || pg.color);
+      var lk = look(c, i);
+      card.className = "sc-card sc-v" + lk.look;
+      card.style.setProperty("--acc", lk.accent);
+      card.style.setProperty("--pg", pg.color);
       card.innerHTML =
         '<div class="sc-fade"><div class="sc-band"><span class="sc-pg" data-voice="claude">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></div>' +
         '<div class="sc-main"><div class="sc-tag">' + c.tag + '</div>' +
