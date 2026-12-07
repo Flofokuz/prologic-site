@@ -1,13 +1,13 @@
 /* The Hall of the Empty Throne: builds the page from archive-words.js
    and runs the Healing / Feeding switch.
-   The switch: tiles of darkness (or light) grow out from the switch,
-   the page changes underneath, then the tiles crumble away.
-   No flashing, no flicker. Reduced-motion visitors get a soft fade. */
+   The switch: the heart clip plays over the screen (heart-flip.js, the
+   same on every switch) and the room changes underneath.
+   "Side by side" shows the Role and the Ruse together, labeled, for
+   anyone who'd rather compare than flip. */
 (function(){
   "use strict";
   var W = window.ARCHIVE; if(!W) return;
   var root = document.getElementById("archive-root");
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function pair(heal, feed, tag){ tag=tag||"span";
@@ -169,7 +169,6 @@
 
   /* ---------- the switch ---------- */
   var body = document.body, btn = document.getElementById("mode-switch"), status = document.getElementById("mode-status");
-  var busy = false;
   /* the heart: plays its change when the switch flips, then rests on the side you're on */
   var heart = document.getElementById("heart-vid");
   var HEART = { heal:{ still:"/assets/hearts/heart-cultivated.webp", clip:"/assets/hearts/heal.mp4", from:"/assets/hearts/heart-corrupted.webp" },
@@ -206,46 +205,27 @@
   }
 
   function flip(){
-    if(busy) return; busy = true;
+    if(window.PrologicHeartFlip && PrologicHeartFlip.busy()) return;
     var feed = !body.classList.contains("feeding");
-    if(false){ /* hearts ignore reduced motion, by Prince's call */
-      body.classList.add("dimming");
-      setTimeout(function(){ setMode(feed); body.classList.remove("dimming"); announce(feed); busy=false; }, 260);
-      return;
-    }
-    /* the heart change plays over the whole screen (clips preloaded below); the room swaps underneath halfway */
-    var v = stageVids[feed ? "feed" : "heal"], other = stageVids[feed ? "heal" : "feed"];
-    var swapped = false, done = false, started = false, t0 = Date.now();
-    function swap(){ if(swapped) return; swapped = true; setMode(feed, true); window.scrollTo(window.scrollX, window.scrollY); }
-    function cleanup(){ v.removeEventListener("playing", onPlaying); v.removeEventListener("timeupdate", onTime); v.removeEventListener("ended", onEnded); stage.removeEventListener("click", onSkip); }
-    function finish(){
-      if(done) return; done = true; cleanup(); swap();
-      stage.classList.remove("on");
-      setTimeout(function(){ stage.style.display = "none"; v.pause(); announce(feed); busy=false; }, 420);
-    }
-    function onPlaying(){ if(started) return; started = true; stage.classList.add("on"); }
-    function onTime(){ if(v.currentTime > 1.9) swap(); }
-    function onEnded(){ setTimeout(finish, 300); }
-    function onSkip(){ if(Date.now() - t0 > 800) finish(); }          /* tap to skip, not by accident */
-    other.style.display = "none"; v.style.display = "block";
-    stage.className = "flip-stage " + (feed ? "to-feed" : "to-heal"); stage.style.display = "grid";
-    v.addEventListener("playing", onPlaying); v.addEventListener("timeupdate", onTime); v.addEventListener("ended", onEnded);
-    stage.addEventListener("click", onSkip);
-    try{ v.currentTime = 0; }catch(e){}
-    var p = v.play();                                                   /* inside the tap, so phones allow it */
-    if(p && p.catch) p.catch(function(){ if(!done){ done = true; cleanup(); stage.style.display = "none";
-      body.classList.add("dimming"); setTimeout(function(){ swap(); body.classList.remove("dimming"); announce(feed); busy=false; }, 260); } });
-    setTimeout(function(){ if(!done) finish(); }, 7000);               /* never get stuck */
+    /* the heart change plays over the whole screen (heart-flip.js, shared by every switch); the room swaps underneath halfway */
+    function swap(){ setMode(feed, true); window.scrollTo(window.scrollX, window.scrollY); }
+    if(window.PrologicHeartFlip) PrologicHeartFlip.play(feed, swap, function(){ announce(feed); });
+    else { swap(); announce(feed); }
   }
-  /* the flip clips load with the page so they start the instant the switch is flipped */
-  var stage = document.createElement("div"), stageVids = {};
-  stage.className = "flip-stage"; stage.style.display = "none"; stage.setAttribute("aria-hidden","true");
-  ["heal","feed"].forEach(function(k){
-    var el = document.createElement("video");
-    el.muted = true; el.playsInline = true; el.setAttribute("playsinline",""); el.setAttribute("muted","");
-    el.preload = "auto"; el.poster = HEART[k].from; el.src = HEART[k].clip; el.style.display = "none";
-    stage.appendChild(el); stageVids[k] = el;
-  });
-  document.body.appendChild(stage);
   btn.addEventListener("click", flip);
+
+  /* ---------- side by side ---------- */
+  var both = document.getElementById("both-btn");
+  function setBoth(on, say){
+    body.classList.toggle("both", on);
+    both.setAttribute("aria-pressed", on ? "true" : "false");
+    both.textContent = on ? "Back to one side at a time" : "Show both sides side by side";
+    btn.hidden = on;
+    try{ localStorage.setItem("prologic.hall.both", on ? "1" : "0"); }catch(e){}
+    if(say) status.textContent = on ? "Showing both sides. Each line now gives the Role, then the Ruse." : (body.classList.contains("feeding") ? "Showing the feeding side only." : "Showing the healing side only.");
+  }
+  if(both){
+    try{ if(localStorage.getItem("prologic.hall.both")==="1") setBoth(true, false); }catch(e){}
+    both.addEventListener("click", function(){ setBoth(!body.classList.contains("both"), true); });
+  }
 })();

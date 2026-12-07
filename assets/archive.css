@@ -155,3 +155,22 @@ body.feeding .o-more a{color:#ff8a78}
 .chain a.o-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .chain a.o-link:hover{color:var(--yellow)}
 .o-help{margin-top:12px}.o-help a{color:var(--yellow)}
+
+/* Side by side: the Role and the Ruse together, each labeled in words (not by color alone) */
+.both-row{margin:14px 0 0}
+.both-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--yellow);background:rgba(0,0,0,.35);color:var(--yellow);font:400 1rem/1.1 var(--font-display,inherit);cursor:pointer}
+.both-btn:hover,.both-btn:focus-visible{background:var(--yellow);color:#000}
+body.both .h,body.both .f,body.both p.f,body.both b.f{display:block}
+body.both .h::before,body.both .f::before{display:inline-block;margin-right:.4em;padding:0 .45em;border-radius:4px;font:600 .72em/1.6 var(--font-display,inherit);letter-spacing:.06em;text-transform:uppercase;vertical-align:.1em}
+body.both .h::before{content:"Role \00B7 healing";background:#1f4a22;color:#d8f5d2}
+body.both .f::before{content:"Ruse \00B7 feeding";background:#5a120c;color:#ffd9d2}
+body.both .f{margin-top:.35em}
+body.both b .h,body.both b .f,body.both b.h,body.both b.f{display:inline}
+body.both b .h::before,body.both b .f::before,body.both b.h::before,body.both b.f::before{content:none}
+body.both b .f::before{content:" / ";display:inline;padding:0;margin:0;background:none;color:inherit;font:inherit}
+body.both b.h::after{content:" / "}
+body.both .heal-word,body.both .feed-word{display:inline-block}
+body.both .amark .feed-word::before{content:"/ "}
+body.both .office{grid-template-columns:96px 96px 1fr}
+@media (max-width:520px){body.both .office{grid-template-columns:64px 64px 1fr}}
+.mode-switch[hidden]{display:none}
