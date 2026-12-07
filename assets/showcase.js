@@ -108,7 +108,7 @@
       card.className = "sc-card sc-v" + (i % 3);
       card.style.setProperty("--acc", c.accent || pg.color);
       card.innerHTML =
-        '<div class="sc-fade"><div class="sc-band"><span class="sc-pg">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></div>' +
+        '<div class="sc-fade"><div class="sc-band"><span class="sc-pg" data-voice="claude">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></div>' +
         '<div class="sc-main"><div class="sc-tag">' + c.tag + '</div>' +
         '<div class="sc-head">' + c.head + '</div>' +
         '<div class="sc-body">' + c.body + '</div></div></div>' +

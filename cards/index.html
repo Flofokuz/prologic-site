@@ -137,7 +137,7 @@ const els = CARDS.map((c, k) => {
   a.href = c.url || "#";
   a.target = "_blank"; a.rel = "noopener";
   a.innerHTML =
-    '<div class="band"><span class="pg">' + pg.label + '</span><span class="go">' + c.cta + '</span></div>' +
+    '<div class="band"><span class="pg" data-voice="claude">' + pg.label + '</span><span class="go">' + c.cta + '</span></div>' +
     '<div class="main">' +
     (c.img ? '<img class="logo" src="' + c.img + '" alt="">' : '') +
     '<div class="text"><div class="tag">' + c.tag + '</div>' +
