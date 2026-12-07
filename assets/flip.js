@@ -101,7 +101,9 @@
     if (busy) return;
     busy = true;
     var to = side() === "dark" ? "light" : "dark";
-    if (soundOn()) { if (to === "dark") darkSound(); else lightSound(); }
+    /* with sound cues on (audio-cues.js), the cue plays instead, so the two don't stack */
+    var cues = window.PrologicAudioCues && window.PrologicAudioCues.enabled && window.PrologicAudioCues.enabled();
+    if (soundOn() && !cues) { if (to === "dark") darkSound(); else lightSound(); }
     if (history.replaceState) history.replaceState(null, "", to === "dark" ? "#dark" : location.pathname + location.search);
     /* the same heart clip as the archive's switch (heart-flip.js): forward going dark, reversed coming back */
     if (window.PrologicHeartFlip) { PrologicHeartFlip.play(to === "dark", function () { apply(to); }, function () { busy = false; }); return; }

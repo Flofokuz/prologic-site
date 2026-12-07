@@ -31,6 +31,15 @@ House rules it can't fully check:
 ## Flip switches
 Every switch between the Role and the Ruse plays the same heart clip (`assets/heart-flip.js`): forward going dark, reversed coming back. Office pages and the Round Table use `assets/flip.js`; the Hall of the Empty Throne and the Casebook bench call `PrologicHeartFlip.play()` directly. Each office's virtue and vice live once, in `ROLE_OFFICES` in `assets/roles.js`.
 
+## Sound cues (accessibility option)
+Short chimes for people who navigate by ear, made in the browser with no sound files (`assets/audio-cues.js`, from the Sound Cue Studio export). Off for everyone until they press **Sound cues** in the top bar; the choice is remembered on that device.
+- Forward (rising): something opens or turns on, and flipping to the Role side.
+- Reverse (falling): something closes or turns off, and flipping to the Ruse side.
+- Click: following a link or pressing a plain button. A link that leaves the page waits 0.17 seconds so the click isn't cut off.
+- Swell: the front door intro. With reduced motion turned on, it becomes the click.
+A control can ask for a set cue with `data-cue="forward|reverse|bypass|intro|none"`; a switch whose "on" means the Ruse side takes `data-cue-ruse`. While cues are on, the flip's own sound steps aside so the two don't stack.
+To take the feature off the site: delete the "Sound cues" lines in `assets/site-nav.js` and the `audio-cues.js` script line on the pages that load it directly (front door, 404, tools and games).
+
 ## Sign-in (Google, Facebook, Discord, Twitch, X)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
 
