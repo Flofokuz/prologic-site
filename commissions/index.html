@@ -41,7 +41,11 @@
 .how{margin:0;padding-left:1.3em;display:grid;gap:8px}
 .how li::marker{color:var(--sketch);font-weight:600}
 .later{color:var(--muted);margin:12px 0 0}
-.gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+/* Fix 15: fewer pictures per screen; the first six show, the rest open on request */
+.piece.later{display:none}.gallery.all .piece.later{display:block}
+.show-all{margin-top:18px}
+@media (hover:hover){body .piece.ql-host>.ql-pin{opacity:0;transition:opacity .2s}body .piece.ql-host:hover>.ql-pin,body .piece.ql-host:focus-within>.ql-pin,body .piece.ql-host>.ql-pin[aria-pressed=true]{opacity:1}}
 .piece{position:relative;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--line);scroll-margin-top:90px}
 .piece .art{position:relative;aspect-ratio:3/1.4;background:var(--p-black);box-shadow:inset 0 0 0 4px var(--sketch)}
 .piece.done .art{box-shadow:none}
@@ -130,6 +134,16 @@
       '<div class="art"><img src="'+p.file+'" alt="'+esc(p.status==='done'?p.name:'AI-sketched placeholder: '+p.name)+'" loading="lazy" data-cm="'+p.id+'"></div>'+
       '<div class="body"><span class="st">'+esc(C.statusLine(p))+credit+'</span><h3>'+esc(p.name)+'</h3><p class="pl">'+where+'</p></div></article>';
   }).join('');
+  /* Fix 15: show six pieces first; a button opens the rest */
+  var FIRST=6, g=document.getElementById('gallery'), ps=g.querySelectorAll('.piece');
+  if(ps.length>FIRST){
+    for(var i=FIRST;i<ps.length;i++) ps[i].classList.add('later');
+    var more=document.createElement('button'); more.type='button'; more.className='btn ghost show-all';
+    more.textContent='Show all '+ps.length+' pieces'; more.setAttribute('data-voice','claude');
+    more.addEventListener('click',function(){ g.classList.add('all'); more.remove(); var f=ps[FIRST].querySelector('h3'); if(f){f.setAttribute('tabindex','-1'); f.focus();} });
+    g.parentNode.insertBefore(more,g.nextSibling);
+    if(location.hash){var h=document.getElementById(location.hash.slice(1)); if(h&&h.classList.contains('later')){g.classList.add('all'); more.remove();}}
+  }
   if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){t.scrollIntoView({block:'center'});},60);}
 })();
 </script>

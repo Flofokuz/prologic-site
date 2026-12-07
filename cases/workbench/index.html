@@ -1084,6 +1084,13 @@
     .flag-list li.ok{border-color:var(--positive-border);background:var(--positive-tint)}
     [hidden]{display:none!important}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    /* Fix 15: one plain first step on screen; the rest opens after Next */
+    .wb-first{display:none}
+    body.wb-start .wb-first{display:block;max-width:640px;margin:0 auto var(--space-lg,24px);padding:20px 22px;border:1px solid var(--outline,rgba(255,255,255,.25));border-radius:14px;background:var(--surface,#0e0e0e)}
+    .wb-first h2{margin:0 0 6px;font-size:1.35rem}
+    .wb-first p{margin:0 0 12px}
+    .wb-first .btn{margin-top:12px}
+    body.wb-start .kpi-grid,body.wb-start .jump-nav,body.wb-start #five-gates,body.wb-start #eight-offices{display:none}
   </style>
 </head>
 <body>
@@ -1133,6 +1140,15 @@
   </header>
 
   <main class="page-grid">
+
+    <!-- Fix 15: the plain first step. Shown on a first visit; Next opens the full workbench. -->
+    <section class="wb-first" id="wb-first" aria-labelledby="wb-first-h">
+      <h2 id="wb-first-h" data-voice="claude">Step 1: what do you want to check?</h2>
+      <p data-voice="claude">Name a system, program or deal in a few words. There's an example in the box already, so you can also just press Next.</p>
+      <label class="field-label" for="wb-first-name">Name the case</label>
+      <input type="text" id="wb-first-name" class="input-control" placeholder="A school bus contract, a landlord dispute, a new city program...">
+      <button type="button" class="btn btn-primary" id="wb-first-next" data-voice="claude">Next: the five questions</button>
+    </section>
 
     <!-- 1: THE FIVE GATES -->
     <section id="five-gates" class="section-block" aria-labelledby="heading-gates">
@@ -1362,6 +1378,24 @@
 <script src="/assets/archive-words.js?v=1207m"></script>
 <script src="/assets/heart-flip.js?v=1207g"></script>
 <script src="/assets/workbench.js?v=1207g"></script>
+<script>
+/* Fix 15: first visit shows one step. Anyone with saved cases, or who pressed Next before, goes straight to the full workbench. */
+(function(){
+  var b=document.body, d=null; try{d=JSON.parse(localStorage.getItem("prologic-workbench-v1")||"null");}catch(e){}
+  var seen=false; try{seen=sessionStorage.getItem("wb.started")==="1";}catch(e){}
+  if(seen||(d&&d.saved&&d.saved.length)||/^#./.test(location.hash)) return;
+  var name=document.getElementById("wb-first-name"), real=document.getElementById("case-title-input"), next=document.getElementById("wb-first-next");
+  if(!name||!real||!next) return;
+  b.classList.add("wb-start"); name.value=real.value;
+  function go(){
+    if(name.value.trim()&&name.value!==real.value){ real.value=name.value; real.dispatchEvent(new Event("input",{bubbles:true})); }
+    b.classList.remove("wb-start"); try{sessionStorage.setItem("wb.started","1");}catch(e){}
+    var g=document.querySelector(".gate-answer")||real; g.focus();
+  }
+  next.addEventListener("click",go);
+  name.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+})();
+</script>
 <script src="/assets/site-nav.js?v=1207i" defer></script>
 </body>
 </html>

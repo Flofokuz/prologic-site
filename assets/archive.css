@@ -174,3 +174,10 @@ body.both .amark .feed-word::before{content:"/ "}
 body.both .office{grid-template-columns:96px 96px 1fr}
 @media (max-width:520px){body.both .office{grid-template-columns:64px 64px 1fr}}
 .mode-switch[hidden]{display:none}
+
+/* Fix 15: the Casebook's case form folds behind one button */
+.case-open{margin-top:8px}
+.case-open>summary{list-style:none;display:inline-flex;cursor:pointer;margin-bottom:14px}
+.case-open>summary::-webkit-details-marker{display:none}
+.case-open>summary::after{content:" +";margin-left:6px}
+.case-open[open]>summary::after{content:" \2212"}

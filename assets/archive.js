@@ -58,6 +58,8 @@
     '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
       '<p class="lead">'+P("openLead","")+'</p>' +
       '<p class="gate-intro wb-link">Want to work it through first? The <a href="/cases/workbench/">Five Gates Workbench</a> scores each gate, runs the Throne check, and sends your answers back here.</p>' +
+      /* Fix 15: the 29-field case form waits behind one button until someone wants it. */
+      '<details class="case-open" id="case-open"><summary class="btn solid">Open the case form</summary>' +
       '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
       '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
         '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
@@ -90,12 +92,13 @@
           '<label>Email<input type="email" name="email" required autocomplete="email"></label></fieldset>' +
         '<label class="chk agree"><input type="checkbox" name="Agreed to the Rules of the Hall" value="Yes" required>I\'m sticking to the Rules of the Hall: systems and roles, public sources, no private info.</label>' +
         '<div class="btns"><button type="submit" class="btn solid">'+P("sendBtn","Send the case")+'</button></div>' +
-      '</form>' +
+      '</form></details>' +
       '<p class="sent" id="case-sent" tabindex="-1" hidden>'+P("sentNote","")+'</p></section>' +
     '<section aria-labelledby="h-back" data-nav="off" class="next-door"><h2 id="h-back">Back to the Hall</h2>' +
       '<p class="lead">New to the offices, the Five Gates or the loops? The Hall of the Empty Throne lays out the whole method.</p>' +
       '<div class="btns"><a class="btn solid" href="/archive/">The Hall of the Empty Throne</a><a class="btn ghost" href="/home/">The Crossroads</a></div></section>' +
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
+    if(/^#(open-case|case-open|case-form)$/.test(location.hash)){ var co0=document.getElementById("case-open"); if(co0) co0.open=true; }
     if(location.hash === "#case-sent"){
       var s0=document.getElementById("case-sent"); s0.hidden=false;
       document.getElementById("case-form").hidden=true; setTimeout(function(){s0.focus();},300);
@@ -104,6 +107,7 @@
     try{
       var qp = new URLSearchParams(location.search), f = document.getElementById("case-form");
       if(f && qp.get("case")){
+        var co = document.getElementById("case-open"); if(co) co.open = true;
         var put = function(name, v){ var el = f.querySelector('[name="'+name+'"]'); if(el && v) el.value = v.slice(0, 2000); };
         put("Case", qp.get("case")); put("Who pays", qp.get("pays")); put("Who benefits", qp.get("benefits"));
         put("Who consents", qp.get("consents")); put("Who checks", qp.get("checks"));

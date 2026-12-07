@@ -166,6 +166,13 @@ footer{border-top:0;font-family:var(--font-serif)}
 .gl-form input[type=text],.gl-form input[type=tel],.gl-form input[type=email],.gl-form select,.gl-form textarea{font:1rem/1.4 var(--font-body);color:var(--p-white);background:var(--p-black);border:1px solid var(--p-slate);border-radius:10px;padding:11px 12px;width:100%}
 .gl-form input[type=file]{font:0.98rem var(--font-body);color:var(--p-white)}
 .gl-form textarea{min-height:110px;resize:vertical}
+/* Fix 15: name and contact first; the rest folds open after */
+.gl-form fieldset.step1{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+.gl-form .step1 legend{font:600 1.1rem var(--font-display);letter-spacing:.04em;color:var(--yellow);padding:0;margin-bottom:6px}
+.gl-form details.step2{border-top:1px solid var(--line);padding-top:12px}
+.gl-form .step2 summary{cursor:pointer;font:600 1.05rem var(--font-display);letter-spacing:.03em;color:var(--yellow);padding:6px 0;min-height:44px;display:flex;align-items:center}
+.gl-form .step2 summary small{color:var(--muted);font-weight:400;margin-left:6px}
+.gl-form .step2-in{display:grid;gap:14px;margin-top:10px}
 .gl-form .check{display:flex;gap:10px;align-items:flex-start;font:1rem/1.45 var(--font-serif);letter-spacing:0}
 .gl-form .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green)}
 .gl-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -299,28 +306,34 @@ html{scroll-padding-top:86px}
 
   <section id="apply" aria-labelledby="h-apply">
     <h2 id="h-apply">Apply</h2>
-    <p class="lead">Takes about two minutes. We read every one.</p>
+    <p class="lead"><span data-voice="claude">Your name and a way to reach you are enough to start.</span> We read every one.</p>
     <form class="gl-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="New Ground Level application">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://prologicstrategies.com/GroundLevel/#thanks">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_blacklist" value="web development services, SEO services, backlinks, rank your website, crypto investment, casino, viagra">
-      <div class="row">
-        <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
-        <label>Phone<input type="tel" name="Phone" autocomplete="tel" inputmode="tel" required></label>
-      </div>
-      <div class="row">
+      <fieldset class="step1">
+        <legend data-voice="claude">First, how we reach you</legend>
+        <div class="row">
+          <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
+          <label>Phone<input type="tel" name="Phone" autocomplete="tel" inputmode="tel" required></label>
+        </div>
         <label>Email<input type="email" name="Email" autocomplete="email" required></label>
-        <label>Neighborhood or borough<input type="text" name="Area" placeholder="e.g. South Bronx"></label>
-      </div>
-      <div class="row">
-        <label>Where would you want to work?<input type="text" name="Preferred area" placeholder="A block, a strip, a neighborhood"></label>
-        <label>How did you hear about us?<input type="text" name="Heard from" placeholder="The show, a friend, Instagram..."></label>
-      </div>
-      <label>Resume (PDF, Word or a photo of it)<input type="file" name="attachment" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"></label>
-      <label>Tell us about you<textarea name="About me" placeholder="No resume yet? No problem. Tell us about any work, hustle or people skills you've got."></textarea></label>
-      <label class="check"><input type="checkbox" name="OK to contact" value="Yes" required>It's OK to contact me by phone, text or email about this role.</label>
+        <label class="check"><input type="checkbox" name="OK to contact" value="Yes" required>It's OK to contact me by phone, text or email about this role.</label>
+      </fieldset>
+      <details class="step2">
+        <summary data-voice="claude">Then, if you like: tell us more <small>(optional)</small></summary>
+        <div class="step2-in">
+          <div class="row">
+            <label>Neighborhood or borough<input type="text" name="Area" placeholder="e.g. South Bronx"></label>
+            <label>Where would you want to work?<input type="text" name="Preferred area" placeholder="A block, a strip, a neighborhood"></label>
+          </div>
+          <label>How did you hear about us?<input type="text" name="Heard from" placeholder="The show, a friend, Instagram..."></label>
+          <label>Resume (PDF, Word or a photo of it)<input type="file" name="attachment" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"></label>
+          <label>Tell us about you<textarea name="About me" placeholder="No resume yet? No problem. Tell us about any work, hustle or people skills you've got."></textarea></label>
+        </div>
+      </details>
       <button class="btn solid" type="submit">Send my application</button>
       <small>Your info goes only to Prologic Strategies for hiring. We don't sell it or share it.</small>
     </form>
