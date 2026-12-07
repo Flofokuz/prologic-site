@@ -141,7 +141,7 @@
     tray.className = 'ql-tray';
     tray.setAttribute('aria-haspopup', 'dialog');
     tray.setAttribute('aria-expanded', 'false');
-    tray.innerHTML = LOG_SVG + '<span class="ql-tray-label">Quest Log</span><span class="ql-count" hidden>0</span>';
+    tray.innerHTML = LOG_SVG + '<span class="ql-tray-label">My list<small>Quest Log</small></span><span class="ql-count" hidden>0</span>';
     count = tray.querySelector('.ql-count');
 
     panel = document.createElement('div');
@@ -232,7 +232,7 @@
     if (tray) {
       count.textContent = items.length;
       count.hidden = items.length === 0;
-      tray.setAttribute('aria-label', 'Quest Log, ' + items.length + (items.length === 1 ? ' item' : ' items'));
+      tray.setAttribute('aria-label', 'My list, Quest Log, ' + items.length + (items.length === 1 ? ' item' : ' items'));
       freeEl.innerHTML = freeList();
       listEl.innerHTML = linkList(items);
       emptyEl.hidden = items.length > 0;
@@ -392,6 +392,7 @@
       '.ql-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
       '.ql-tray{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 14px 10px 12px;border-radius:999px;border:2px solid #000;background:#fefc8f;color:#000;font:600 15px/1 "Playfair Display",Georgia,serif;cursor:pointer;box-shadow:0 0 0 2px #fefc8f,0 8px 20px rgba(0,0,0,.5)}' +
       '.ql-tray svg{width:18px;height:18px;fill:currentColor}' +
+      '.ql-tray-label{display:inline-block;text-align:left;line-height:1.05}.ql-tray-label small{display:block;font:500 10px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#333;margin-top:2px}' +
       '.ql-count{min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#000;color:#fefc8f;display:grid;place-items:center;font:700 13px/1 system-ui,sans-serif}.ql-count[hidden]{display:none}' +
       '.ql-bump{animation:qlBump .35s ease}@keyframes qlBump{50%{transform:scale(1.12)}}' +
       '.ql-panel{position:fixed;right:16px;bottom:76px;z-index:61;width:min(390px,calc(100vw - 32px));max-height:min(75vh,600px);overflow:auto;background:#0e0e0e;color:#fff;border:1px solid rgba(254,252,143,.5);border-radius:15px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-family:"Playfair Display",Georgia,serif;text-align:left}' +

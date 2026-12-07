@@ -12,19 +12,20 @@
   var HOME=["/home/","Crossroads"];
   var HOUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M3.8 6.3V13.5h3V9.8h2.4v3.7h3V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   var SPEAKER='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-  var QUICK=["/quests/","Quest Board","qlink"];
+  /* Plain words first, the lore name second: write a label as "Plain|Lore" and the menu shows the lore as a subtitle. */
+  var QUICK=["/quests/","Jobs|Quest Board","qlink"];
   var AREAS=[
     /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
-    {key:"grounds",label:"The Grounds",short:"Grounds",links:[
-      ["","Start here"],["/home/","The Crossroads (home)"],["/town/","The Town Map"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
-      ["","The show and the network"],["/xtrahype/","Xtra Hype"],["/etan/","The Extended Team"],["/about/","About"],
-      ["","Work with us"],["/GroundLevel/","Join the team"],["/internet/","Internet"],["/commissions/","Commissions"],
-      ["","Tools and games"],["/home/#tools","Free tools"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/playtest/","Playtest games"]
+    {key:"grounds",label:"Tools and services|The Grounds",short:"Tools|The Grounds",links:[
+      ["","Start here"],["/home/","Home|The Crossroads"],["/town/","Member levels|The Town Map"],["/quests/","Jobs|Quest Board"],["/profile/","Your progress|The Big Steps"],
+      ["","The show and the network"],["/xtrahype/","Live show|Xtra Hype"],["/etan/","Our network|The Extended Team"],["/about/","About"],
+      ["","Work with us"],["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],
+      ["","Tools and games"],["/about/#tools","Free tools"],["/cases/","Case studies|The Casebook"],["/cases/workbench/","Fix a system|Five Gates Workbench"],["/table/roles/","Job title decoder|Role Translator"],["/playtest/","Games|Playtest"]
     ]},
-    {key:"archive",label:"The Archive",short:"Archive",links:[["/archive/","The Hall of the Empty Throne"],["/table/","The Round Table"],["/table/throne/","The Throne of Context"]]},
-    {key:"sanctum",label:"The Sanctum",short:"Sanctum",links:[["/sanctum/","The Sanctum"]]}
+    {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/archive/","Roles explained|Hall of the Empty Throne"],["/table/","The eight offices|The Round Table"],["/table/throne/","The empty seat|Throne of Context"]]},
+    {key:"sanctum",label:"Study room|The Sanctum",short:"Study|The Sanctum",links:[["/sanctum/","Study room|The Sanctum"]]}
   ];
-  var ACTION=["/home/#pullup","Pull up"];
+  var ACTION=["/home/#pullup","Contact|Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function areaOf(p){
@@ -57,8 +58,17 @@
   ".sitenav.sn2 .sn-burger-wrap{display:none}",
   ".sitenav.sn2 a.sn-home{display:inline-flex;align-items:center;gap:6px}",
   ".sitenav.sn2 a.sn-home svg{width:15px;height:15px;flex:none}",
-  ".sitenav.sn2 a.sn-home small{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#51bf57);border:1px solid rgba(81,191,87,.6);border-radius:999px;padding:1px 6px;line-height:1.3}",
-  "@media (max-width:1000px){.sitenav.sn2 a.sn-home small{display:none}}",
+  /* plain words first; the lore name sits under them, smaller and quieter */
+  ".sitenav.sn2 .sn-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+  ".sitenav.sn2 > a:not(.act) ,.sitenav.sn2 .sn-st,.sitenav.sn2 .sn-hl{line-height:1.05}",
+  ".sitenav.sn2 > a > .sn-pl,.sitenav.sn2 .sn-st .sn-pl,.sitenav.sn2 .sn-hl .sn-pl{display:block}",
+  ".sitenav.sn2 .sn-lore{display:block;font-size:.66em;letter-spacing:.08em;color:rgba(255,255,255,.62);margin-top:2px;font-weight:400}",
+  ".sitenav.sn2 .sn-st,.sitenav.sn2 .sn-hl{display:inline-block;text-align:left}",
+  ".sitenav.sn2 .sn-drop a .sn-lore{display:inline;margin:0 0 0 8px;font-size:.78em}",
+  ".sitenav.sn2 .sn-drop a .sn-lore::before{content:'\\00b7  ';}",
+  ".sitenav.sn2 a.act .sn-lore{color:rgba(0,0,0,.72)}",
+  ".sitenav.sn2 a.act{display:inline-block;line-height:1.05;text-align:center}",
+  "@media (max-width:1000px){.sitenav.sn2 > a > .sn-lore,.sitenav.sn2 .sn-hl .sn-lore,.sitenav.sn2 .sn-st .sn-lore,.sitenav.sn2 a.act .sn-lore{display:none}}",
   ".sitenav.sn2 button.sn-cues{gap:5px}",
   ".sitenav.sn2 button.sn-cues svg{width:15px;height:15px;transform:none}",
   ".sitenav.sn2 button.sn-cues .sn-ct + .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
@@ -100,7 +110,10 @@
     return out+(open?"</div>":"");
   }
   function grouped(links){return links.some(function(l){return l[0]==="";});}
-  function a(href,label,cls){return '<a href="'+href+'"'+(cls?' class="'+cls+'"':'')+(here(href)?' aria-current="page"':'')+'>'+label+'</a>';}
+  /* "Plain|Lore" becomes the plain words with the lore name as a quieter subtitle; screen readers hear "Plain, Lore". */
+  function lbl(t){var p=t.split("|"); return p.length<2?p[0]:'<span class="sn-pl">'+p[0]+'</span><small class="sn-lore"><span class="sn-vh">, </span>'+p[1]+'</small>';}
+  function txt(t){return t.split("|").join(", ");}
+  function a(href,label,cls){return '<a href="'+href+'"'+(cls?' class="'+cls+'"':'')+(here(href)?' aria-current="page"':'')+'>'+lbl(label)+'</a>';}
 
   /* A page with its own header and no top bar (the Sanctum) still gets the menu, so nobody is stuck there. */
   var BAR_CSS=[
@@ -130,20 +143,20 @@
     var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
     var cur=areaOf(location.pathname);
     nav.classList.add("sn2");
-    var html='<a href="'+HOME[0]+'" class="sn-home" title="The Crossroads is the home page" aria-label="The Crossroads, home page"'+(here(HOME[0])?' aria-current="page"':'')+'>'+HOUSE+'<span class="sn-hl">'+HOME[1]+'</span><small>Home</small></a>';
+    var html='<a href="'+HOME[0]+'" class="sn-home" title="Home: the Crossroads" aria-label="Home, the Crossroads"'+(here(HOME[0])?' aria-current="page"':'')+'>'+HOUSE+'<span class="sn-hl">'+lbl("Home|Crossroads")+'</span></a>';
     html+=a(QUICK[0],QUICK[1],QUICK[2]);
     AREAS.forEach(function(ar){
       var isHere=ar.key===cur;
       if(ar.links.length===1){
-        html+='<a href="'+ar.links[0][0]+'" class="sn-door'+(isHere?' here':'')+'"'+(here(ar.links[0][0])?' aria-current="page"':'')+'>'+ar.short+'</a>';
+        html+='<a href="'+ar.links[0][0]+'" class="sn-door'+(isHere?' here':'')+'"'+(here(ar.links[0][0])?' aria-current="page"':'')+'>'+lbl(ar.short)+'</a>';
         return;
       }
-      html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'">'+ar.short+CHEV+'</button>'+
-        '<div class="sn-drop'+(grouped(ar.links)?' sn-cols':'')+'" id="sn-'+ar.key+'" role="group" aria-label="'+ar.label+'">'+items(ar.links)+'</div></div>';
+      html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'"><span class="sn-st">'+lbl(ar.short)+'</span>'+CHEV+'</button>'+
+        '<div class="sn-drop'+(grouped(ar.links)?' sn-cols':'')+'" id="sn-'+ar.key+'" role="group" aria-label="'+txt(ar.label)+'">'+items(ar.links)+'</div></div>';
     });
     html+='<div class="sn-more sn-burger-wrap"><button type="button" class="sn-burger" aria-expanded="false" aria-controls="sn-all">Menu'+CHEV+'</button>'+
       '<div class="sn-drop" id="sn-all">'+AREAS.map(function(ar){
-        return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+ar.label+'</p>'+items(ar.links);
+        return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+txt(ar.label).replace(", "," \u00b7 ")+'</p>'+items(ar.links);
       }).join("")+'</div></div>';
     /* Sound cues: an opt-in accessibility option, off until pressed (audio-cues.js). */
     html+='<button type="button" class="sn-cues" data-cues-toggle aria-pressed="false">'+SPEAKER+'<span class="sn-ct">Sound cues</span><span class="sn-ct"> for links and switches</span><small class="cue-st" aria-hidden="true">off</small></button>';
