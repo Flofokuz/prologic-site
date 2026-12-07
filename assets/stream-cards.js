@@ -10,6 +10,9 @@
    To add a card: copy one block below, change the words and the url.
    Words inside <em>...</em> show in yellow.
      where: "both" (default), "stream" (stream only) or "site" (site only)
+     voice: "claude" marks a card Claude drafted, for Flofokuz to rework.
+   Streaming images: _tools/make_stream_cards.py turns this list into
+   1080x1350 PNGs for the Stream Kit's ad rotator (saved to the shared project folder, stream-kit/cards/; not committed here).
    ===================================================================== */
 window.PROLOGIC_CARDS = [
   {
@@ -72,6 +75,47 @@ window.PROLOGIC_CARDS = [
     body: "Commission-based, entry level. Shadow day first, then we build.",
     cta: "prologicstrategies.com/groundlevel",
     url: "https://prologicstrategies.com/groundlevel/"
+  },
+  /* Added Dec 7, 2026 (drafted by Claude for Flofokuz to rework): what's new on the site. */
+  {
+    tag: "Listener Challenge",
+    head: "Take the <em>Listener Challenge</em>",
+    body: "Answer the show's question on the show page. With your OK, we read it on air, first name only.",
+    cta: "prologicstrategies.com/xtrahype",
+    url: "https://prologicstrategies.com/xtrahype/#challenge",
+    voice: "claude"
+  },
+  {
+    tag: "The Town Map",
+    head: "Wanderer to <em>Party Leader</em>. Find your rung.",
+    body: "Eight rungs, free to climb. Your progress saves right in your browser.",
+    cta: "prologicstrategies.com/town",
+    url: "https://prologicstrategies.com/town/",
+    voice: "claude"
+  },
+  {
+    tag: "New in the Casebook",
+    head: "<em>The most dangerous AI</em> in fiction, and an AI whistleblower",
+    body: "Two new case files. Flip each one from the role to the ruse.",
+    cta: "prologicstrategies.com/cases",
+    url: "https://prologicstrategies.com/cases/",
+    voice: "claude"
+  },
+  {
+    tag: "Pathfinders",
+    head: "Got a big idea? <em>Lead the way.</em>",
+    body: "A 12-week program led by Marcus, the show's creator and co-host.",
+    cta: "pathfinders@proton.me",
+    url: "mailto:pathfinders@proton.me?subject=Pathfinders",
+    voice: "claude"
+  },
+  {
+    tag: "Navigate by ear",
+    head: "Turn on <em>Sound cues</em>",
+    body: "Short chimes for links and switches. The button is in the top bar of every page.",
+    cta: "prologicstrategies.com",
+    url: "https://prologicstrategies.com/home/",
+    voice: "claude"
   },
   {
     tag: "Top commenters",
