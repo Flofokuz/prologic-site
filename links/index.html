@@ -86,7 +86,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
     <h2 id="h-free">Free</h2>
     <p data-voice="claude">No card, no catch. Book a time and show up.</p>
     <div class="cards">
-      <article class="card"><h3>Tech Help Assessment</h3><span class="price">Free · 30 min</span><p data-voice="claude">Tell me what your phone, tablet or computer is doing. I'll tell you what's wrong and what it takes to fix it.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/tech-help">Book free</a></article>
+      <article class="card"><h3>Tech Help Assessment</h3><span class="price">Free · 30-min phone call</span><p data-voice="claude">A quick call: tell me what your phone, tablet or computer is doing. I'll tell you what's wrong and what it takes to fix it.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/tech-help">Book free</a></article>
       <article class="card"><h3>Free Telecom Audit</h3><span class="price">Free · 30 min</span><p data-voice="claude">Bring your internet or phone bill. I'll check whether you're overpaying.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/free-telecom-audit">Book free</a></article>
       <article class="card"><h3>Prologic Strategy Consult</h3><span class="price">Free · 45 min</span><p data-voice="claude">A first conversation about your business, project or idea.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/strategy-consult">Book free</a></article>
       <article class="card"><h3>Street Team Opportunity</h3><span class="price">Free · 20 min</span><p data-voice="claude">Find out how to earn with the Prologic street team.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/street-team">Book free</a></article>
@@ -108,12 +108,12 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
     <h2 id="h-monthly">Monthly plans</h2>
     <p data-voice="claude">Every plan runs in a 3-month block. Pay monthly on autopay, or pay the whole block up front for less. Read the commitment, tick both boxes, and confirm once more before you pay.</p>
     <div class="cards">
-      <article class="card plan" data-plan="Tech Buddy" data-month="25" data-upfront="" data-pay-monthly="" data-pay-upfront="">
+      <article class="card plan" data-plan="Tech Buddy" data-month="25" data-upfront="65" data-pay-monthly="" data-pay-upfront="">
         <h3>Tech Buddy</h3><span class="price">$25 a month · 3-month block</span>
         <p data-voice="claude">Phone, tablet and computer help when you need it, virtual. Home visits are an add-on.</p>
         <fieldset><legend>How you pay</legend>
           <label><input type="radio" name="tb-way" value="monthly" checked> <span>$25 a month on autopay, 3 payments, <b>$75 total</b></span></label>
-          <label><input type="radio" name="tb-way" value="upfront"> <span>Pay the whole block now: <span class="tbd">[up-front price]</span></span></label>
+          <label><input type="radio" name="tb-way" value="upfront"> <span>Pay the whole block now, <b>$65 total</b>, you save $10</span></label>
         </fieldset>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
           <li class="t-monthly">$25 is charged today and again on the same date for the next 2 months. $75 total.</li>
@@ -126,12 +126,12 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
         <button class="btn go" type="button" disabled>Continue to payment</button>
         <span class="soon">Opening soon</span>
       </article>
-      <article class="card plan" data-plan="HypeFX season pack" data-month="50" data-upfront="" data-pay-monthly="" data-pay-upfront="">
+      <article class="card plan" data-plan="HypeFX season pack" data-month="50" data-upfront="125" data-pay-monthly="" data-pay-upfront="">
         <h3>HypeFX season pack</h3><span class="price">$50 a month · 2 edits a month · 3-month block</span>
         <p data-voice="claude">Two hype edits a month through the season. Sign up by the 7th; edits drop on the 14th and the 28th.</p>
         <fieldset><legend>How you pay</legend>
           <label><input type="radio" name="hx-way" value="monthly" checked> <span>$50 a month on autopay, 3 payments, <b>$150 total</b></span></label>
-          <label><input type="radio" name="hx-way" value="upfront"> <span>Pay the whole block now: <span class="tbd">[up-front price]</span></span></label>
+          <label><input type="radio" name="hx-way" value="upfront"> <span>Pay the whole block now, <b>$125 total</b>, you save $25</span></label>
         </fieldset>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
           <li class="t-monthly">$50 is charged today and again on the same date for the next 2 months. $150 total.</li>
@@ -173,7 +173,9 @@ document.querySelectorAll('.plan').forEach(function(c){
   function sync(){
     var up=way()==='upfront';
     c.querySelector('.t-monthly').hidden=up; c.querySelector('.t-upfront').hidden=!up;
-    t1.textContent=up?'I understand I\'m paying once today for all 3 months.':'I understand I\'m paying $'+m+' a month for 3 months, $'+(m*3)+' total, charged automatically.';
+    var u=c.dataset.upfront;
+    c.querySelector('.t-upfront').textContent='One payment of $'+u+' today covers all 3 months.';
+    t1.textContent=up?'I understand I\'m paying $'+u+' once today for all 3 months.':'I understand I\'m paying $'+m+' a month for 3 months, $'+(m*3)+' total, charged automatically.';
     var live=!!link(); if(soon)soon.hidden=live;
     go.disabled=!(ok1.checked&&ok2.checked&&live);
   }
@@ -181,7 +183,7 @@ document.querySelectorAll('.plan').forEach(function(c){
   ok1.onchange=ok2.onchange=sync; sync();
   go.onclick=function(){
     var up=way()==='upfront';
-    cBody.textContent=up?(c.dataset.plan+': one payment today covers all 3 months. It does not renew.')
+    cBody.textContent=up?(c.dataset.plan+': one payment of $'+c.dataset.upfront+' today covers all 3 months. It does not renew.')
       :(c.dataset.plan+': $'+m+' today, then $'+m+' on the same date for the next 2 months. $'+(m*3)+' total. It stops after the third payment.');
     cPay.href=link(); cPay.removeAttribute('aria-disabled'); dlg.showModal();
   };
