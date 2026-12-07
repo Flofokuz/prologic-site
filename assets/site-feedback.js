@@ -61,7 +61,8 @@
   var CSS =
     /* The pop-up card: same build as the corner offer cards (band, tag, headline), in the flyer's orange. */
     ".fb-pop{position:fixed;left:50%;bottom:24px;z-index:59;width:min(420px,calc(100vw - 32px));transform:translateX(-50%);font-family:Oswald,'Arial Narrow',system-ui,sans-serif;transform-origin:0 100%}" +
-    ".fb-pop.fb-in{animation:fbIn .55s cubic-bezier(.2,.8,.2,1) 1.2s both}@keyframes fbIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}" +
+    ".fb-pop.fb-hold{visibility:hidden}" +
+    ".fb-pop.fb-in{animation:fbIn .55s cubic-bezier(.2,.8,.2,1) both}@keyframes fbIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}" +
     ".fb-pop.fb-go{transition:transform .55s cubic-bezier(.45,0,.2,1),opacity .55s ease}" +
     ".fb-pop.fb-bye{transition:opacity .3s ease,transform .3s ease;opacity:0;transform:translate(-50%,16px)}" +
     ".fb-card{position:relative;background:#0b0b0b;color:#f4f4f0;border:2px solid " + ACC + ";border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}" +
@@ -105,7 +106,9 @@
     ".fb-dlg textarea:focus-visible{outline:3px solid " + ACC + ";outline-offset:1px;border-color:" + ACC + "}" +
     ".fb-dlg .fb-row{margin-top:14px}" +
     ".fb-msg{min-height:1.4em;margin:10px 0 0!important;color:#fefc8f!important}" +
-    "@media (max-width:1239px){.fb-pop{bottom:70px}}" +
+    /* Below wide screens the card sits above the bottom row, clear of the offers tab and the page-tools dock. */
+    "@media (max-width:1239px){.fb-pop{bottom:76px}}" +
+    "@media (max-width:640px){body.ql-lift .fb-pop{bottom:140px}}" +
     "@media (max-width:640px){.fb-keep legend{float:none;max-width:none}.fb-head{font-size:19px}}" +
     "@media (prefers-reduced-motion:reduce){.fb-pop,.fb-pop.fb-in,.fb-pop.fb-go,.fb-pop.fb-bye{animation:none;transition:none}}" +
     "@media print{.fb-pop,.fb-dlg{display:none!important}}";
@@ -384,7 +387,39 @@
   function boot() {
     makeLive();
     /* Only pop up where the answer can be remembered, so nobody sees it on every page. */
-    if (!st.choice && canRemember()) popUp();
+    if (!st.choice && canRemember()) whenReady(popUp);
+  }
+
+  /* Another floater is open: the Quest Log, the sections sheet, an offer card's panel or any dialog. */
+  function busy() {
+    var q = document.querySelector(".ql-panel");
+    if (q && !q.hidden) return true;
+    if (document.querySelector(".snav-sheet.open, .snav-rail.open, dialog[open]:not(.fb-dlg)")) return true;
+    return false;
+  }
+  /* Wait until the visitor has scrolled a little or stayed a while, and nothing else is open. */
+  function whenReady(fn) {
+    var went = false, t0 = Date.now(), timer;
+    function check() {
+      if (went) return;
+      var scrolled = (window.pageYOffset || 0) > window.innerHeight * 0.4;
+      var stayed = Date.now() - t0 > 20000;
+      if ((scrolled || stayed) && !busy()) {
+        went = true; clearInterval(timer); window.removeEventListener("scroll", check);
+        fn(); watch();
+      }
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    timer = setInterval(check, 1000);
+  }
+  /* While the card is up, step aside whenever another floater opens. */
+  function watch() {
+    var t = setInterval(function () {
+      var pop = document.querySelector(".fb-pop");
+      if (!pop) { clearInterval(t); return; }
+      if (pop.classList.contains("fb-go") || pop.classList.contains("fb-bye")) return;
+      pop.classList.toggle("fb-hold", busy());
+    }, 400);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

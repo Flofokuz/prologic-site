@@ -92,8 +92,10 @@
     ".sc-tab.sc-show{display:inline-flex}" +
     ".sc-dot{width:8px;height:8px;border-radius:50%;background:#51bf57}" +
     ".sc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}" +
-    "@media (max-width:" + (WIDE - 1) + "px){.sc-box,.sc-tab{bottom:70px}}" +
-    "@media (max-width:640px){body.ql-lift .sc-box,body.ql-lift .sc-tab{bottom:132px}}" +
+    /* One floater per corner: offers own the bottom left, the page-tools dock owns the bottom right.
+       Where the open card is too wide to sit beside the dock, it sits just above the bottom row. */
+    "@media (max-width:760px){.sc-box{bottom:70px}}" +
+    "@media (max-width:640px){body.ql-lift .sc-tab{bottom:78px}body.ql-lift .sc-box{bottom:132px}}" +
     "@media (prefers-reduced-motion:reduce){.sc-box,.sc-fade{transition:none;animation:none}}" +
     "@media print{.sc-box,.sc-tab{display:none!important}}";
 
