@@ -53,6 +53,7 @@
 .gate{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-left:4px solid var(--line);padding:6px 0 6px 12px}
 .gate.free{border-left-color:#51bf57}.gate.auto{border-left-color:#51bf57}
 .gate.money{border-left-color:#fefc8f}
+.gate.soon{opacity:.7}
 .gate.confirm{border-left-color:#8a8f99}
 .gate .what{flex:1 1 220px}
 .gate .how{display:block;font-size:.88rem;color:var(--muted)}
@@ -77,6 +78,7 @@
 .note b{color:var(--yellow)}
 .msg{min-height:1.4em;color:var(--yellow);font-weight:600;margin:8px 0 0}
 @media(max-width:560px){.me{grid-template-columns:1fr}.me .badge{margin:0 auto}}
+[data-when=in]{display:none}html.pl-in [data-when=in]{display:inline}html.pl-in [data-when=out]{display:none}
 </style>
 </head>
 <body>
@@ -101,7 +103,7 @@
 
   <section aria-labelledby="h-rungs">
     <h2 id="h-rungs">Jump to here</h2>
-    <p class="sub" data-voice="claude">Every rung has a jump. Taking the jump is the promotion. Money steps stack: $6 in all by Herald, $16 by Regular, $24 by Patron.</p>
+    <p class="sub" data-voice="claude">Every rung has a jump. Taking the jump is the promotion. Money steps are coming soon; when they open they stack: $6 in all by Herald, $16 by Regular, $24 by Patron.</p>
     <ol class="rungs" id="rungs"></ol>
     <p class="key" aria-label="Colour key"><span style="--c:#51bf57">Free</span><span style="--c:#fefc8f">Paid, one time</span><span style="--c:#ff3b2f">Monthly subscription</span><span style="--c:#8a8f99">Signed off by Flofokuz</span></p>
   </section>
@@ -117,11 +119,13 @@
     <div class="map" id="map"></div>
   </section>
 
-  <div class="note"><b>Where your progress lives.</b> Your rung, points and streak save only in this browser until real sign-in exists. Clear your browser data and they're gone. To carry them to another device, use <a href="/profile/">Save everything</a> on your profile page.</div>
+  <div class="note"><b>Where your progress lives.</b> <span data-when="out">Your rung, points and streak save only in this browser until you sign in. Clear your browser data and they're gone. To carry them to another device, <a href="/profile/">sign in on your profile page</a>, or use Save everything there.</span><span data-when="in">You're signed in, so your rung, points and streak are saved to your account and follow you to any device. <a href="/profile/">Your profile</a></span></div>
 </main>
 
 <script src="/assets/profile.js"></script>
-<script src="/assets/town.js?v=1207a"></script>
+<script src="/assets/town.js?v=1207b"></script>
+<script src="/assets/auth-config.js?v=1207g"></script>
+<script src="/assets/auth.js?v=1207g"></script>
 <script>
 (function(){
   "use strict";
@@ -129,7 +133,7 @@
   var HOW={
     free:"Free. Do it right here.",
     auto:"Free. Counts on its own once you've done it.",
-    money:"Paid, one time. Giving opens once we add a payment link.",
+    money:"Paid, one time. Coming soon.",
     confirm:"Flofokuz signs this off in person for now."
   };
   function say(t){$("msg").textContent=t;}
@@ -159,11 +163,11 @@
       var reached=r>=X.n, fog=X.fog&&!reached;
       var state=X.n===r?'<span class="pill state on">Your rung</span>':reached?'<span class="pill state">Reached</span>':fog?'<span class="pill state">In the fog</span>':'';
       var gates=X.gates.length?'<ul class="gates">'+X.gates.map(function(g){var m=T.met(g.id,s);
-        return '<li class="gate '+g.kind+'"><span class="what">'+esc(g.label)+(g.total?' ('+esc(g.total)+')':'')+'<span class="how">'+HOW[g.kind]+'</span></span>'+gateBtn(g,m)+'</li>';}).join('')+'</ul>'
+        return '<li class="gate '+g.kind+(g.soon?' soon':'')+'"><span class="what">'+esc(g.label)+(g.total?' ('+esc(g.total)+')':'')+'<span class="how">'+HOW[g.kind]+'</span></span>'+(g.soon?'<span class="pill state">Coming soon</span>':gateBtn(g,m))+'</li>';}).join('')+'</ul>'
         :'<p class="rline" style="margin:0">No gate. You\'re here the moment you arrive.</p>';
       return '<li class="rung'+(X.n===r?' now':'')+(fog?' fog':'')+'" id="rung-'+X.key+'"><div class="rhead"><span class="num">'+X.n+'</span><h3>'+esc(X.name)+'</h3>'+
         (X.pivot?'<span class="pill pivot">'+esc(X.pivot)+'</span>':'')+(X.n===lead?'<span class="pill lead">Your door starts here</span>':'')+state+'</div>'+
-        '<p class="rline">'+esc(X.line)+(X.perk?' Patrons get the '+esc(X.perk)+'.':'')+(X.gates.length>1?' Any one of these:':'')+'</p>'+gates+'</li>';
+        '<p class="rline">'+esc(X.line)+(X.perk?' Patrons get the '+esc(X.perk)+'.':'')+(X.gates.filter(function(g){return !g.soon}).length>1?' Any one of these:':'')+'</p>'+gates+'</li>';
     }).join('');
 
     var st=$("streak");
@@ -179,7 +183,7 @@
     var tiers=[];
     T.RUNGS.forEach(function(X){
       var ps=T.PLACES.filter(function(p){return p.rung===X.n}); if(!ps.length) return;
-      var open=r>=X.n, unlock=X.gates.map(function(g){return g.label.charAt(0).toLowerCase()+g.label.slice(1)}).join(', or ');
+      var open=r>=X.n, unlock=X.gates.filter(function(g){return !g.soon}).map(function(g){return g.label.charAt(0).toLowerCase()+g.label.slice(1)}).join(', or ');
       tiers.push('<div class="tier"><h3>'+(X.n===1?'Open to everyone':'Opens at '+esc(X.name))+'</h3><ul class="places">'+ps.map(function(p){
         if(open) return '<li class="place"><b>'+(p.href?'<a class="go" href="'+p.href+'">'+esc(p.name)+'</a>':esc(p.name))+'</b><small>'+esc(p.line)+(p.href?'':' Being built.')+'</small></li>';
         return '<li class="place fog"><b>'+esc(p.name)+'</b><small>'+esc(p.line)+(p.href?'':' Being built.')+'</small><span class="unlock">Unlocks when you '+esc(unlock)+'.</span>'+(p.href?'<a class="peek" href="'+p.href+'">Peek in</a>':'')+'</li>';
@@ -202,6 +206,6 @@
   if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
 })();
 </script>
-<script src="/assets/site-nav.js?v=1207f" defer></script>
+<script src="/assets/site-nav.js?v=1207g" defer></script>
 </body>
 </html>

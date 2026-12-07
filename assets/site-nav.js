@@ -168,9 +168,13 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207a"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207b"; tw.defer=true; document.head.appendChild(tw);
   }
 
+  /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */
+  if(!window.PrologicAuth&&!document.querySelector('script[src*="auth.js"]')){
+    ["/assets/auth-config.js?v=1207g","/assets/auth.js?v=1207g"].forEach(function(src){ var x=document.createElement("script"); x.src=src; x.async=false; document.head.appendChild(x); });
+  }
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
     var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1205s"; cs.defer=true; document.head.appendChild(cs);
