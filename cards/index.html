@@ -16,7 +16,7 @@
   /* Hidden page: rotating corner cards for the Xtra Hype stream (Meld browser source).
      URL options: ?pos=br|bl|tr|tl|fit|fill  &secs=12  &scale=1  &all=1 (shows every card, for editing)
      ?pos=fill (Dec 7): each card covers the whole browser source, edge to edge. Made for the
-     bottom-left slot under the main banner: set the Meld browser source to 770 x 390 (or any size;
+     bottom-left slot under the main banner: set the Meld browser source to 762 x 378 (or any size;
      the card and its text scale to whatever box it gets).
      To add or change a card, edit /assets/stream-cards.js. */
   :root{--black:#0b0b0b;--green:#51bf57;--yellow:#fefc8f;--white:#f4f4f0}
@@ -91,24 +91,24 @@
   .slide img{max-width:100%;max-height:100%;object-fit:contain}
   .slide .cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:400 clamp(16px,6vw,44px) "Archivo Black",Impact,sans-serif;color:#fff;text-shadow:0 3px 12px #000,0 0 3px #000;letter-spacing:.03em}
   .slide .cap small{display:block;font:600 clamp(11px,3vw,20px) Oswald,sans-serif;color:#fefc8f;letter-spacing:.18em}
-  /* Fill mode: the card is the whole browser source. Every size below is in u, one 770th of
-     the box width (or one 390th of its height, whichever is smaller), so a 770 x 390 source shows
+  /* Fill mode: the card is the whole browser source. Every size below is in u, one 762nd of
+     the box width (or one 378th of its height, whichever is smaller), so a 762 x 378 source shows
      the design at 1:1 and any other size scales with it. --k shrinks a card's text if it runs long. */
-  body.fill{--u:min(calc(100vw / 770),calc(100vh / 390));overflow:hidden;width:100vw;height:100vh}
+  body.fill{--u:min(calc(100vw / 762),calc(100vh / 378));overflow:hidden;width:100vw;height:100vh}
   .pos-fill{position:absolute!important;inset:0;width:auto!important}
   .fill .card{border-width:calc(var(--u) * 4);border-radius:calc(var(--u) * 16);display:flex;flex-direction:column;box-shadow:none}
   .fill .card.v2{border-left-width:calc(var(--u) * 16)}
-  .fill .band{font-size:calc(var(--u) * 20);line-height:1.2;padding:calc(var(--u) * 6) calc(var(--u) * 18);border-bottom-width:calc(var(--u) * 3);flex:none}
-  .fill .main{flex:1;min-height:0;gap:calc(var(--u) * 22);padding:calc(var(--u) * 16) calc(var(--u) * 22) calc(var(--u) * 20)}
+  .fill .band{font-size:calc(var(--u) * 22);line-height:1.2;padding:calc(var(--u) * 6) calc(var(--u) * 18);border-bottom-width:calc(var(--u) * 3);flex:none}
+  .fill .main{flex:1;min-height:0;gap:calc(var(--u) * 22);padding:calc(var(--u) * 12) calc(var(--u) * 22) calc(var(--u) * 16)}
   .fill .text{align-self:center;max-height:100%;overflow:hidden}
-  .fill .tag{font-size:calc(var(--u) * 20 * var(--k,1));line-height:1.2;margin-bottom:calc(var(--u) * 6)}
-  .fill .head{font-size:calc(var(--u) * 38 * var(--k,1));line-height:1.08;margin-bottom:calc(var(--u) * 10)}
-  .fill .body{font-size:calc(var(--u) * 24 * var(--k,1));line-height:1.25}
+  .fill .tag{font-size:calc(var(--u) * 23 * var(--k,1));line-height:1.2;margin-bottom:calc(var(--u) * 6)}
+  .fill .head{font-size:calc(var(--u) * 46 * var(--k,1));line-height:1.08;margin-bottom:calc(var(--u) * 10)}
+  .fill .body{font-size:calc(var(--u) * 29 * var(--k,1));line-height:1.25}
   .fill .icons{gap:calc(var(--u) * 8);margin-right:calc(var(--u) * 8)}
-  .fill .icons img{width:calc(var(--u) * 24);height:calc(var(--u) * 24)}
-  .fill .qr,.fill .qr svg{width:calc(var(--u) * 220);height:calc(var(--u) * 220)}
+  .fill .icons img{width:calc(var(--u) * 28);height:calc(var(--u) * 28)}
+  .fill .qr,.fill .qr svg{width:calc(var(--u) * 260);height:calc(var(--u) * 260)}
   .fill .qr svg{border-radius:calc(var(--u) * 10);padding:calc(var(--u) * 6)}
-  .fill .logo{width:calc(var(--u) * 130);height:calc(var(--u) * 130);border-width:calc(var(--u) * 3)}
+  .fill .logo{width:calc(var(--u) * 160);height:calc(var(--u) * 160);border-width:calc(var(--u) * 3)}
   .fill .bar{height:calc(var(--u) * 6)}
   .fill .card.on.from-l{animation:none}
   body.all{background:#222;padding:24px;font-family:Oswald,sans-serif;color:#eee}
