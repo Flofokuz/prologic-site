@@ -82,3 +82,24 @@ window.PROLOGIC_CARDS = [
     where: "stream"
   }
 ];
+
+/* PAGE MARKERS: each card wears a colored band naming the site page it promotes,
+   the same on the stream (/cards/) and in the site's corner showcase.
+   Worked out from the card's url. To override on one card, add
+   page: "Label" and color: "#hex" to that card. */
+window.PROLOGIC_CARD_PAGE = function (c) {
+  if (c && c.page) return { label: c.page, color: c.color || "#51bf57" };
+  var u = String((c && c.url) || "");
+  var pages = [
+    [/\/groundlevel\//i, "Ground Level", "#ff9f43"],
+    [/\/internet\//i, "Internet", "#5fb7ff"],
+    [/\/town\//i, "Town Map", "#b388ff"],
+    [/\/cases\//i, "Casebook", "#ff6fb5"],
+    [/pathfinders/i, "Pathfinders", "#2ec4b6"],
+    [/\/quests\/|\/tech-help|levelupservices\.org/i, "Quest Board", "#e8c77a"],
+    [/\/xtrahype\/|xtra-hype-live|youtube\.com|twitch\.tv/i, "The Show", "#51bf57"],
+    [/prologicstrategies\.com\/(home\/)?(#.*)?$/i, "Home", "#fefc8f"]
+  ];
+  for (var i = 0; i < pages.length; i++) if (pages[i][0].test(u)) return { label: pages[i][1], color: pages[i][2] };
+  return { label: "Prologic Strategies", color: "#51bf57" };
+};

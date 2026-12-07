@@ -35,16 +35,21 @@
   var css =
     ".sc-box{position:fixed;left:16px;bottom:16px;z-index:58;width:min(340px,calc(100vw - 32px));font-family:Oswald,'Arial Narrow',system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}" +
     ".sc-box.sc-off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}" +
-    ".sc-card{display:block;position:relative;text-decoration:none;background:#0b0b0b;color:#f4f4f0;border:2px solid #51bf57;border-radius:14px;padding:14px 16px 12px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}" +
+    /* Same look and page markers as the stream overlay cards (/cards/): a colored band naming the page, three looks taking turns. */
+    ".sc-card{--acc:#51bf57;display:block;position:relative;text-decoration:none;background:#0b0b0b;color:#f4f4f0;border:2px solid var(--acc);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}" +
+    ".sc-card::before{content:'';position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none}" +
+    ".sc-card.sc-v1::before{opacity:.12}.sc-card.sc-v2{border-left-width:8px}.sc-card.sc-v2::before{opacity:.06}" +
     ".sc-card:hover,.sc-card:focus-visible{border-color:#fefc8f;outline:none}" +
-    ".sc-tag{display:inline-block;background:#51bf57;color:#000;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:5px;margin-bottom:8px}" +
-    ".sc-head{font-family:'Archivo Black',Impact,sans-serif;font-size:19px;line-height:1.15;margin:0 0 6px}" +
+    ".sc-band{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;background:var(--acc);color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600}" +
+    ".sc-pg{letter-spacing:.12em;text-transform:uppercase}.sc-pg:before{content:'\\25B8\\00a0'}" +
+    ".sc-cta{letter-spacing:.02em}.sc-cta:after{content:' \\2192'}" +
+    ".sc-main{position:relative;padding:8px 14px 11px}" +
+    ".sc-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);line-height:15px;margin:0 0 3px}" +
+    ".sc-head{font-family:'Archivo Black',Impact,sans-serif;font-size:18px;line-height:1.12;margin:0 0 4px}" +
     ".sc-head em{font-style:normal;color:#fefc8f}" +
-    ".sc-body{font-size:15px;line-height:1.3;color:#dcdcd6;margin:0 0 8px}" +
-    ".sc-cta{font-size:15px;font-weight:600;color:#fefc8f}" +
-    ".sc-cta:after{content:' \\2192'}" +
+    ".sc-body{font-size:14px;line-height:1.3;color:#dcdcd6;margin:0}" +
     ".sc-fade{animation:scIn .5s ease}@keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}" +
-    ".sc-bar{position:absolute;left:0;bottom:0;height:3px;background:#fefc8f;width:0}" +
+    ".sc-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}" +
     ".sc-bar.sc-run{animation:scFill " + SECS + "s linear forwards}@keyframes scFill{to{width:100%}}" +
     ".sc-ctrl{display:flex;align-items:center;gap:6px;margin-top:6px;justify-content:flex-start}" +
     ".sc-btn{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(254,252,143,.5);background:rgba(0,0,0,.85);color:#fefc8f;font:600 15px/1 system-ui,sans-serif;cursor:pointer;padding:0}" +
@@ -61,6 +66,7 @@
     "@media (prefers-reduced-motion:reduce){.sc-box,.sc-fade{transition:none;animation:none}}" +
     "@media print{.sc-box,.sc-tab{display:none!important}}";
 
+  var page = window.PROLOGIC_CARD_PAGE || function () { return { label: "Prologic Strategies", color: "#51bf57" }; };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function build() {
@@ -97,12 +103,15 @@
 
     function render() {
       var c = all[i];
+      var pg = page(c);
       card.href = c.url || "#";
+      card.className = "sc-card sc-v" + (i % 3);
+      card.style.setProperty("--acc", c.accent || pg.color);
       card.innerHTML =
-        '<div class="sc-fade"><div class="sc-tag">' + c.tag + '</div>' +
+        '<div class="sc-fade"><div class="sc-band"><span class="sc-pg">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></div>' +
+        '<div class="sc-main"><div class="sc-tag">' + c.tag + '</div>' +
         '<div class="sc-head">' + c.head + '</div>' +
-        '<div class="sc-body">' + c.body + '</div>' +
-        '<div class="sc-cta">' + c.cta + '</div></div>' +
+        '<div class="sc-body">' + c.body + '</div></div></div>' +
         '<div class="sc-bar' + (paused || hidden ? "" : " sc-run") + '"></div>';
       count.textContent = (i + 1) + " / " + all.length;
     }
