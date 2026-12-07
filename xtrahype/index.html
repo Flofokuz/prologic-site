@@ -275,25 +275,12 @@ html{scroll-padding-top:86px}
 
   <section aria-labelledby="h-next">
     <h2 id="h-next">Next show</h2>
-    <!-- Featured episode: data-ep is its show date. It stays up until midnight Eastern that night,
-         then the page swaps in the placeholder below on its own. For a new episode, change data-ep and the details. -->
-    <div class="next" data-ep="2026-12-04">
-      <img src="/assets/ep-supporting-seniors.webp" alt="Episode banner. Live tonight on the Xtra-Hype Connection, Cooler Talk: Creating and Working from a Foundation to Support Our Seniors. Rent, food or medicine shouldn't be a choice. Tonight's three points: 1, Spotting the silent warning signs. 2, Why it matters to our whole community. 3, Building a lasting foundation of support. Friday, December 4, 2026, 6:00 to 7:30 PM EST. Call in live at (520) 525-8633. Your hosts Marcus and FloFokuz, broadcasting from the Boogie Down/Brick City Virtual Studio. Stay tuned at 8:00 PM EST for Thine Will Be Done with host Ed." width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">
-      <span class="when">Friday, December 4, 2026 &middot; 6:00 to 7:30 PM ET &middot; Cooler Talk</span>
-      <b>Creating and Working from a Foundation to Support Our Seniors</b>
-      <span>Medicare Part B premiums are climbing, copays and prescriptions are piling up, and fixed benefits fall short of everyday living. Too many elders are choosing between rent, food and medicine. Marcus and FloFokuz break down the silent warning signs, why it matters to the whole community, and practical ways to build a lasting foundation of real support.</span>
-      <ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">
-        <li><b>Identifying the squeeze.</b> Rising Medicare and out-of-pocket costs, and the gap between fixed checks and the real cost of living.</li>
-        <li><b>The silent warning signs.</b> Rationed medication, skipped appointments, bare pantries, cold apartments and unopened stacks of bills.</li>
-        <li><b>Building real support.</b> Showing up consistently, helping elders reach underused relief programs like Medicare Savings Programs, Extra Help, SNAP and LIHEAP, and starting a neighborhood check-in network.</li>
-      </ol>
-      <span>Boogie Down/Brick City virtual studio. Call in at (520) 525-8633.</span>
-      <span>Stay locked in after the show: <b>Thine Will Be Done</b> with host Ed at 8:00 PM ET.</span>
-      <span><a href="https://docs.google.com/document/d/1NWBmvtYwGGf79bh1yRqVYKgyYurxGe455YbBia_HRTM/edit?usp=drivesdk" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; <a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
-    </div>
-    <!-- Placeholder: shows whenever no featured episode is current. It works out the next
+    <!-- Featured episode: filled in from /assets/show-data.js. Add the episode there (date, title, points, banner)
+         and it shows here until midnight Eastern that night, then moves to "Last show" below and on the home page. -->
+    <div class="next" id="next-ep" hidden></div>
+    <!-- Placeholder: shows whenever no episode is listed for the next show night. It works out the next
          Monday or Friday on its own (skipping the last Monday of the month) and rolls over at midnight Eastern. -->
-    <div class="next" id="next-generic" hidden>
+    <div class="next" id="next-generic">
       <span class="when" id="ng-when">Mondays and Fridays &middot; 6:00 PM ET</span>
       <b id="ng-name">Xtra Hype Connection</b>
       <span>Doors open at 5:50 PM Eastern, and the line opens at 6:00.</span>
@@ -301,37 +288,47 @@ html{scroll-padding-top:86px}
       <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
     </div>
   </section>
-<script>/* Next show: featured episode until midnight ET that night, then the rolling placeholder */
+<script src="/assets/show-data.js?v=1207d"></script>
+<script>/* Next show and Last show, from the shared show list (/assets/show-data.js). */
 (function(){
-  var TZ="America/New_York";
-  function etParts(d){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d).forEach(function(p){o[p.type]=p.value;});return o.year+"-"+o.month+"-"+o.day;}
-  var today=etParts(new Date());
-  var ep=document.querySelector("[data-ep]");
-  if(ep && ep.getAttribute("data-ep")>=today) return;
-  if(ep) ep.hidden=true;
-  var g=document.getElementById("next-generic"); if(!g) return;
-  var y=+today.slice(0,4), m=+today.slice(5,7)-1, d=+today.slice(8,10);
-  for(var i=0;i<14;i++){
-    var c=new Date(Date.UTC(y,m,d+i,12)), dow=c.getUTCDay();
-    var lastMon = dow===1 && new Date(Date.UTC(c.getUTCFullYear(),c.getUTCMonth(),c.getUTCDate()+7,12)).getUTCMonth()!==c.getUTCMonth();
-    if(dow===5 || (dow===1 && !lastMon)){
-      var day=c.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"});
-      document.getElementById("ng-when").innerHTML=(i===0?"Tonight &middot; ":"")+day+" &middot; 6:00 PM ET &middot; "+(dow===5?"Cooler Talk":"Bite-Size");
-      document.getElementById("ng-name").textContent=dow===5?"Cooler Talk: topic drops soon":"The Bite-Size Podcast: you're the panel";
-      break;
+  var S=window.ShowData; if(!S) return; var e=S.esc;
+  function card(ep,isNext){
+    var h="";
+    if(ep.img) h+='<img src="'+e(ep.img)+'" alt="'+e(ep.alt||("Episode banner for "+ep.show+": "+ep.title))+'" width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">';
+    h+='<span class="when">'+e(S.fmt(ep.date))+(isNext?" &middot; "+e(ep.time||"6:00 to 7:30 PM ET"):"")+" &middot; "+e(ep.show)+"</span>";
+    h+="<b>"+e(ep.title)+"</b>";
+    if(ep.blurb) h+="<span>"+e(isNext?ep.blurb:(ep.short||ep.blurb))+"</span>";
+    if(isNext){
+      if(ep.points&&ep.points.length) h+='<ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">'+ep.points.map(function(p){return "<li><b>"+e(p[0])+"</b> "+e(p[1])+"</li>";}).join("")+"</ol>";
+      h+="<span>Boogie Down/Brick City virtual studio. Call in at "+e(S.phone)+".</span>";
+      if(ep.after) h+="<span>Stay locked in after the show: <b>"+e(ep.after)+"</b>.</span>";
+      h+="<span>"+(ep.notes?'<a href="'+e(ep.notes)+'" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; ':"")+'<a href="'+e(S.seat)+'" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>';
+    } else {
+      h+='<span><a href="'+e(ep.replay||S.replays)+'" target="_blank" rel="noopener">'+(ep.replay?"Watch the replay":"Watch the replays on YouTube")+"</a></span>";
+    }
+    return h;
+  }
+  var f=S.featured(), box=document.getElementById("next-ep"), g=document.getElementById("next-generic");
+  if(f&&box){ box.innerHTML=card(f,true); box.hidden=false; if(g) g.hidden=true; }
+  else if(g){
+    var n=S.next("midnight");
+    if(n){
+      document.getElementById("ng-when").innerHTML=(n.tonight?"Tonight &middot; ":"")+e(S.fmt(n.date))+" &middot; 6:00 PM ET &middot; "+e(n.slot.show);
+      document.getElementById("ng-name").textContent=n.slot.show==="Cooler Talk"?"Cooler Talk: topic drops soon":"The Bite-Size Podcast: you're the panel";
     }
   }
-  g.hidden=false;
+  function fillLast(){ var l=S.last(), lb=document.getElementById("last-ep"); if(l&&lb) lb.innerHTML=card(l,false); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fillLast); else fillLast();
 })();
 </script>
 
   <section aria-labelledby="h-last">
     <h2 id="h-last">Last show</h2>
-    <div class="next">
-      <img src="/assets/ep-giving-credit.webp" alt="Episode banner for Cooler Talk: Giving Credit Where Credit Is Due, Friday, November 27, 2026." width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">
-      <span class="when">Friday, November 27, 2026 &middot; Cooler Talk</span>
-      <b>Giving Credit Where Credit Is Due</b>
-      <span>Reality-testing vs. emotional hijacking, spotlighting the &ldquo;credit thieves,&rdquo; and auditing the people, tools and habits that really move us forward.</span>
+    <div class="next" id="last-ep">
+      <img src="/assets/ep-supporting-seniors.webp" alt="Episode banner for Cooler Talk: Creating and Working from a Foundation to Support Our Seniors, Friday, December 4, 2026." width="1280" height="714" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px">
+      <span class="when">Friday, December 4, 2026 &middot; Cooler Talk</span>
+      <b>Creating and Working from a Foundation to Support Our Seniors</b>
+      <span>The financial squeeze on our elders, the silent warning signs, and practical ways to build real support.</span>
       <span><a href="https://www.youtube.com/@FloFokuz/streams" target="_blank" rel="noopener">Watch the replays on YouTube</a></span>
     </div>
   </section>
@@ -368,6 +365,6 @@ html{scroll-padding-top:86px}
 <script src="/assets/stream-cards.js?v=1204" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 <script src="/assets/section-nav.js?v=1205s" defer></script>
-<script src="/assets/site-nav.js?v=1207c" defer></script>
+<script src="/assets/site-nav.js?v=1207d" defer></script>
 </body>
 </html>

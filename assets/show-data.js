@@ -1,0 +1,115 @@
+/* =====================================================================
+   SHOW DATA: the one place the Xtra Hype Connection schedule and episodes live.
+   ---------------------------------------------------------------------
+   Every page that mentions the show reads from here:
+     /home/      "Next up" and "Last show"
+     /xtrahype/  "Next show" (featured episode) and "Last show"
+     /quests/    The Bellman's Post
+   To add an episode: copy one block in EPISODES, change the date and words, save.
+   It shows as the featured "Next show" until midnight Eastern on its date,
+   then becomes the "Last show" everywhere once that night's show is over.
+   Fields: date (YYYY-MM-DD, Eastern), show ("Cooler Talk" or "Bite-Size"), title, blurb,
+   optional: points [[bold, rest],...], img, alt, notes (show notes link), replay (video link),
+             after (what runs after the show), time (if not 6:00 to 7:30 PM).
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.ShowData) return;
+  var TZ = "America/New_York";
+
+  var SHOW = {
+    phone: "(520) 525-8633",
+    seat: "https://cal.com/flo-fokuz-yriw4c/xtra-hype-live",
+    replays: "https://www.youtube.com/@FloFokuz/streams",
+    startMin: 18 * 60,       /* live at 6:00 PM Eastern */
+    endMin: 19 * 60 + 30,    /* over by 7:30 PM Eastern */
+    /* Weekday number (0 Sunday .. 6 Saturday) -> the show that night. No show on the last Monday of the month. */
+    slots: {
+      1: { show: "Bite-Size", name: "Xtra Hype Connection: Bite-Size", blurb: "The Monday show where the callers are the panel. Bring something you've got cooking and take five to ten minutes to unpack it." },
+      5: { show: "Cooler Talk", name: "Xtra Hype Connection: Cooler Talk", blurb: "The Friday show. One topic, the whole room: Marcus sets it up, the line opens, and we work it through together." }
+    },
+    skipLastMonday: true
+  };
+
+  /* Newest at the bottom. */
+  var EPISODES = [
+    { date: "2026-11-13", show: "Cooler Talk",
+      title: "The Pathfinders Blueprint: Speak with Purpose, Listen with Intent",
+      replay: "https://www.youtube.com/watch?v=ec7iAEIRplI" },
+    { date: "2026-11-27", show: "Cooler Talk",
+      title: "Giving Credit Where Credit Is Due",
+      blurb: "Reality-testing vs. emotional hijacking, spotlighting the “credit thieves,” and auditing the people, tools and habits that really move us forward.",
+      img: "/assets/ep-giving-credit.webp",
+      alt: "Episode banner for Cooler Talk: Giving Credit Where Credit Is Due, Friday, November 27, 2026." },
+    { date: "2026-12-04", show: "Cooler Talk",
+      title: "Creating and Working from a Foundation to Support Our Seniors",
+      blurb: "Medicare Part B premiums are climbing, copays and prescriptions are piling up, and fixed benefits fall short of everyday living. Too many elders are choosing between rent, food and medicine. Marcus and FloFokuz break down the silent warning signs, why it matters to the whole community, and practical ways to build a lasting foundation of real support.",
+      short: "The financial squeeze on our elders, the silent warning signs, and practical ways to build real support.",
+      points: [
+        ["Identifying the squeeze.", "Rising Medicare and out-of-pocket costs, and the gap between fixed checks and the real cost of living."],
+        ["The silent warning signs.", "Rationed medication, skipped appointments, bare pantries, cold apartments and unopened stacks of bills."],
+        ["Building real support.", "Showing up consistently, helping elders reach underused relief programs like Medicare Savings Programs, Extra Help, SNAP and LIHEAP, and starting a neighborhood check-in network."]
+      ],
+      img: "/assets/ep-supporting-seniors.webp",
+      alt: "Episode banner. Cooler Talk on the Xtra-Hype Connection: Creating and Working from a Foundation to Support Our Seniors. Rent, food or medicine shouldn't be a choice. Friday, December 4, 2026, 6:00 to 7:30 PM EST. Hosts Marcus and FloFokuz, from the Boogie Down/Brick City Virtual Studio.",
+      notes: "https://docs.google.com/document/d/1NWBmvtYwGGf79bh1yRqVYKgyYurxGe455YbBia_HRTM/edit?usp=drivesdk",
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
+  ];
+
+  /* ---- clock helpers (Eastern time, daylight saving included) ---- */
+  function now() {
+    var o = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(window.__showNow || new Date()).forEach(function (p) { o[p.type] = p.value; });
+    } catch (e) { return null; }
+    return { ymd: o.year + "-" + o.month + "-" + o.day, y: +o.year, m: +o.month - 1, d: +o.day, mins: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function ymdOf(c) { return c.toISOString().slice(0, 10); }
+  function dateOf(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10), 12)); }
+  function isLastMonday(c) { return c.getUTCDay() === 1 && new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate() + 7, 12)).getUTCMonth() !== c.getUTCMonth(); }
+  function isShowDay(c) { var w = c.getUTCDay(); return !!SHOW.slots[w] && !(SHOW.skipLastMonday && isLastMonday(c)); }
+  function episodeOn(ymd) { for (var i = 0; i < EPISODES.length; i++) if (EPISODES[i].date === ymd) return EPISODES[i]; return null; }
+
+  /* "Friday, December 4, 2026" (long) or "Fri, Dec 4" (short) */
+  function fmt(ymd, short) {
+    return dateOf(ymd).toLocaleDateString("en-US", short ? { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" } : { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+
+  /* The next show night. rollAt "start": moves on at 6:00 PM; "midnight": stays on tonight until midnight. */
+  function next(rollAt) {
+    var t = now(); if (!t) return null;
+    var cut = rollAt === "midnight" ? 24 * 60 : SHOW.startMin;
+    for (var i = 0; i < 21; i++) {
+      if (i === 0 && t.mins >= cut) continue;
+      var c = new Date(Date.UTC(t.y, t.m, t.d + i, 12));
+      if (!isShowDay(c)) continue;
+      var ymd = ymdOf(c), w = c.getUTCDay();
+      return { date: ymd, tonight: i === 0, slot: SHOW.slots[w], episode: episodeOn(ymd) };
+    }
+    return null;
+  }
+  /* The listed episode coming up (today counts until midnight), if one is listed. */
+  function featured() {
+    var t = now(); if (!t) return null;
+    var best = null;
+    EPISODES.forEach(function (e) { if (e.date >= t.ymd && (!best || e.date < best.date)) best = e; });
+    return best;
+  }
+  /* The most recent listed episode whose show is over. */
+  function last() {
+    var t = now(); if (!t) return EPISODES[EPISODES.length - 1] || null;
+    var best = null;
+    EPISODES.forEach(function (e) {
+      var over = e.date < t.ymd || (e.date === t.ymd && t.mins >= SHOW.endMin);
+      if (over && (!best || e.date > best.date)) best = e;
+    });
+    return best;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+
+  SHOW.episodes = EPISODES;
+  SHOW.now = now; SHOW.next = next; SHOW.featured = featured; SHOW.last = last;
+  SHOW.fmt = fmt; SHOW.esc = esc; SHOW.isShowDay = isShowDay; SHOW.dateOf = dateOf;
+  window.ShowData = SHOW;
+})();

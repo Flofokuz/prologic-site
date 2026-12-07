@@ -1,0 +1,313 @@
+{
+ "_about": "Every page on prologicstrategies.com, in one list. Add a page here when you add it to the site; the site check (_tools/check_site.py) fails if a page is missing from this list, from sitemap.xml, or can't be reached by clicking from the home page. area: grounds, archive, sanctum, tool, game, overlay, template, redirect, system.",
+ "pages": [
+  {
+   "path": "/",
+   "name": "Splash (front door)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/home/",
+   "name": "The Crossroads (home)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/quests/",
+   "name": "The Quest Board",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/xtrahype/",
+   "name": "The Xtra Hype Connection",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/internet/",
+   "name": "Internet offer",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/GroundLevel/",
+   "name": "Ground Level: join the team",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/profile/",
+   "name": "The Big Steps (player profile)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/cases/",
+   "name": "The Casebook",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/cases/workbench/",
+   "name": "The Five Gates Workbench",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/roles/",
+   "name": "The Role Translator",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/playtest/",
+   "name": "Playtest games",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/playtest/blockage/",
+   "name": "Blockage (playtest)",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/playtest/driftown/",
+   "name": "Driftown (playtest)",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/playtest/falcon-trials/",
+   "name": "Falcon Trials (playtest)",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/playtest/strategems/",
+   "name": "StrateGems (playtest)",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/commissions/",
+   "name": "Commissions",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/about/",
+   "name": "About FloFokuz",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/etan/",
+   "name": "The Extended Team",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/etan/leon/",
+   "name": "Leon: The Apex Collective",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/etan/clement/",
+   "name": "Clement (Extended Team)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/etan/lowkey/",
+   "name": "Lowkey (Extended Team)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/tree/",
+   "name": "T.R.E.E.",
+   "area": "tool",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/floup/",
+   "name": "FloUp Lead Ledger",
+   "area": "tool",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/quest/",
+   "name": "Quest Ledger",
+   "area": "tool",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/flow/",
+   "name": "Flow State Calculator",
+   "area": "tool",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/os/",
+   "name": "Prologic OS",
+   "area": "tool",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/archive/",
+   "name": "The Hall of the Empty Throne",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/",
+   "name": "The Round Table",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/throne/",
+   "name": "The Throne of Context",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/steward/",
+   "name": "Steward",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/settler/",
+   "name": "Settler",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/recordkeeper/",
+   "name": "Recordkeeper",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/checker/",
+   "name": "Checker",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/monitor/",
+   "name": "Monitor",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/ombud/",
+   "name": "Ombud",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/peacekeeper/",
+   "name": "Peacekeeper",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/table/breaker/",
+   "name": "Breaker",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/sanctum/",
+   "name": "The Sanctum",
+   "area": "sanctum",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/cards/",
+   "name": "Stream cards (OBS overlay)",
+   "area": "overlay",
+   "status": "live",
+   "sitemap": false
+  },
+  {
+   "path": "/show/",
+   "name": "old address -> /xtrahype/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/steps/",
+   "name": "old address -> /profile/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/challenge/",
+   "name": "old address -> /quests/#challenge",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/groundlevel/",
+   "name": "old address -> /GroundLevel/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/404.html",
+   "name": "Page not found",
+   "area": "system",
+   "status": "live",
+   "sitemap": false
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 /* Top bar: one list for the whole site, so every page shows the same menu.
    Edit the lists here and every page follows. The page's own links stay as a fallback if this doesn't load.
+   Adding a page to the site? Also list it in _tools/pages.json; the site check fails until you do, so nothing gets buried.
    The site has three areas, and the menu has a door for each:
      The Grounds  - the practical tools and the tangible environment: things people use.
      The Archive  - the lore: the offices, the seats, the Throne of Context.
@@ -9,7 +10,13 @@
   "use strict";
   var QUICK=["/quests/","Quest Board","qlink"];
   var AREAS=[
-    {key:"grounds",label:"The Grounds",short:"Grounds",links:[["/home/","The Crossroads"],["/quests/","Quest Board"],["/xtrahype/","Xtra Hype"],["/internet/","Internet"],["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]]},
+    /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
+    {key:"grounds",label:"The Grounds",short:"Grounds",links:[
+      ["","Start here"],["/home/","The Crossroads"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
+      ["","The show and the network"],["/xtrahype/","Xtra Hype"],["/etan/","The Extended Team"],["/about/","About"],
+      ["","Work with us"],["/GroundLevel/","Join the team"],["/internet/","Internet"],["/commissions/","Commissions"],
+      ["","Tools and games"],["/home/#tools","Free tools"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/playtest/","Playtest games"]
+    ]},
     {key:"archive",label:"The Archive",short:"Archive",links:[["/archive/","The Hall of the Empty Throne"],["/table/","The Round Table"],["/table/throne/","The Throne of Context"]]},
     {key:"sanctum",label:"The Sanctum",short:"Sanctum",links:[["/sanctum/","The Sanctum"]]}
   ];
@@ -40,6 +47,9 @@
   ".sitenav.sn2 .sn-drop .sn-area{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#51bf57);padding:10px 12px 2px;margin:0}",
   ".sitenav.sn2 .sn-drop .sn-area.here::after{content:' \\00b7  you are here';color:var(--yellow,#fefc8f);letter-spacing:.08em}",
   ".sitenav.sn2 .sn-drop .sn-area:first-child{padding-top:4px}",
+  ".sitenav.sn2 .sn-drop .sn-sub{font-size:.68em;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:8px 12px 2px;margin:0}",
+  ".sitenav.sn2 .sn-drop .sn-grp{display:grid;gap:2px;align-content:start}",
+  ".sitenav.sn2 .sn-drop.sn-cols{grid-template-columns:repeat(2,minmax(200px,1fr));gap:4px 10px}",
   ".sitenav.sn2 .sn-burger-wrap{display:none}",
   "@media (max-width:760px){",
   /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
@@ -55,12 +65,24 @@
   " .sitenav.sn2 .sn-burger-wrap{display:block}",
   " .sn-drop{position:fixed;top:56px;right:12px;left:12px;min-width:0}",
   " .sitenav.sn2 .sn-drop a{padding:12px 12px;font-size:1.1rem}",
+  " .sn-drop.sn-cols{grid-template-columns:1fr!important}",
   "}",
   "@media (prefers-reduced-motion:reduce){.sn-drop,.sitenav.sn2 button svg{transition:none!important}}"
   ].join("\n");
 
   var CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   function here(href){var p=location.pathname.replace(/index\.html$/,""); var h=href.split("#")[0]; return h&&h===p&&href.indexOf("#")<0;}
+  /* A list of links, sorted into groups wherever an entry starts with "" (the group's name). */
+  function items(links){
+    if(!links.some(function(l){return l[0]==="";})) return links.map(function(l){return a(l[0],l[1]);}).join("");
+    var out="",open=false;
+    links.forEach(function(l){
+      if(l[0]===""){ if(open) out+="</div>"; out+='<div class="sn-grp" role="group" aria-label="'+l[1]+'"><p class="sn-sub">'+l[1]+"</p>"; open=true; }
+      else out+=a(l[0],l[1]);
+    });
+    return out+(open?"</div>":"");
+  }
+  function grouped(links){return links.some(function(l){return l[0]==="";});}
   function a(href,label,cls){return '<a href="'+href+'"'+(cls?' class="'+cls+'"':'')+(here(href)?' aria-current="page"':'')+'>'+label+'</a>';}
 
   /* A page with its own header and no top bar (the Sanctum) still gets the menu, so nobody is stuck there. */
@@ -98,11 +120,11 @@
         return;
       }
       html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'">'+ar.short+CHEV+'</button>'+
-        '<div class="sn-drop" id="sn-'+ar.key+'" role="group" aria-label="'+ar.label+'">'+ar.links.map(function(l){return a(l[0],l[1]);}).join("")+'</div></div>';
+        '<div class="sn-drop'+(grouped(ar.links)?' sn-cols':'')+'" id="sn-'+ar.key+'" role="group" aria-label="'+ar.label+'">'+items(ar.links)+'</div></div>';
     });
     html+='<div class="sn-more sn-burger-wrap"><button type="button" class="sn-burger" aria-expanded="false" aria-controls="sn-all">Menu'+CHEV+'</button>'+
       '<div class="sn-drop" id="sn-all">'+AREAS.map(function(ar){
-        return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+ar.label+'</p>'+ar.links.map(function(l){return a(l[0],l[1]);}).join("");
+        return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+ar.label+'</p>'+items(ar.links);
       }).join("")+'</div></div>';
     html+=a(ACTION[0],ACTION[1],"act");
     nav.innerHTML=html;

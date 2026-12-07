@@ -261,14 +261,25 @@ html{scroll-padding-top:86px}
   <section aria-label="Open quests">
     <div class="crier" id="news">
       <h2 class="crier-h">The Bellman's Post</h2>
-      <p class="qlead">Hear me loud and clear, stay informed on whats next for the network</p>
+      <p class="qlead">Hear me loud and clear, stay informed on what’s next for the network</p>
       <ul class="notices">
-        <li><b>Fri, Dec 4 &middot; 6pm</b><span><strong>Xtra Hype Connection: Creating and Working from a Foundation to Support Our Seniors.</strong> The financial squeeze on our elders, the silent warning signs, and practical ways to build real support. Then stay on for Thine Will Be Done with host Ed at 8pm.</span><a href="/xtrahype/">Details</a></li>
+        <li id="bp-next"><b>Next show &middot; 6pm</b><span><strong>Xtra Hype Connection.</strong> Bite-Size on Mondays, Cooler Talk on Fridays.</span><a href="/xtrahype/">Details</a></li>
         <li><b>Every Mon &amp; Fri</b><span><strong>The show runs twice a week</strong>, except the last Monday of the month.</span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save a seat</a></li>
       </ul>
     </div>
+    <script src="/assets/show-data.js?v=1207d"></script>
+    <script>/* The Bellman's Post: the next show comes from the shared show list (/assets/show-data.js). */
+    (function(){
+      var S=window.ShowData, li=document.getElementById("bp-next"); if(!S||!li) return; var e=S.esc;
+      var n=S.next("start"); if(!n) return;
+      var ep=n.episode, h="<b>"+(n.tonight?"Tonight":e(S.fmt(n.date,true)))+" &middot; 6pm</b><span><strong>"+(ep?"Xtra Hype Connection, "+e(n.slot.show)+": "+e(ep.title):e(n.slot.name))+".</strong> ";
+      h+=ep?e(ep.short||ep.blurb||""):e(n.slot.blurb);
+      if(ep&&ep.after) h+=" Then stay on for "+e(ep.after)+".";
+      li.innerHTML=h+'</span><a href="/xtrahype/">Details</a>';
+    })();
+    </script>
     <div class="chal" id="challenge">
-      <h2 class="crier-h">Tonight's Listener Challenge</h2>
+      <h2 class="crier-h">Listener Challenge</h2>
       <p id="thanks"><b>Got it, thank you!</b> Your answer is in. We may read some on the next show (first names only).</p>
       <p>From <b>Creating and Working from a Foundation to Support Our Seniors</b> (Fri, Dec 4): what are you seeing with the seniors in your family or neighborhood, and what has actually helped? Feedback on the show is welcome too.</p>
       <form action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">
@@ -312,6 +323,6 @@ html{scroll-padding-top:86px}
 <script src="/assets/stream-cards.js?v=1204" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 <script src="/assets/section-nav.js?v=1205s" defer></script>
-<script src="/assets/site-nav.js?v=1207c" defer></script>
+<script src="/assets/site-nav.js?v=1207d" defer></script>
 </body>
 </html>

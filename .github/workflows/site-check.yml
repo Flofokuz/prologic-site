@@ -1,0 +1,13 @@
+# Runs the site check on every push: fails if a page is missing from _tools/pages.json or the sitemap,
+# a link is broken, a page can't be reached from the front door, or the show list is out of order.
+name: Site check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _tools/check_site.py
