@@ -72,6 +72,20 @@
    "sitemap": true
   },
   {
+   "path": "/cases/dangerous-ai-in-fiction/",
+   "name": "Case file CF-002: the most dangerous AI in fiction",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/cases/ai-whistleblower/",
+   "name": "Case file CF-003: the AI whistleblower",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/table/roles/",
    "name": "The Role Translator",
    "area": "grounds",

@@ -156,7 +156,9 @@ window.ARCHIVE = {
 
   cases: [
     { n: "Case 1", t: "Iowa Army lead azide detonation", s: "Case file being written" },
-    { n: "Study", t: "The rogue AI agent video", s: "Read in progress", d: "An AI put in every seat at once (settler, recorder, monitor) with no context, while the humans pass the buck." }
+    { n: "Study", t: "The rogue AI agent video", s: "Read in progress", d: "An AI put in every seat at once (settler, recorder, monitor) with no context, while the humans pass the buck." },
+    { n: "Study · CF-002", t: "Every hat but the context: the most dangerous AI in fiction", s: "Published (draft)", u: "/cases/dangerous-ai-in-fiction/", d: "13 machines from FranklyGaming's countdown, from SHODAN to AM. Each was handed offices that should check each other, and the worst ones took the Throne." },
+    { n: "Study · CF-003", t: "The race checks itself: an AI whistleblower takes 20 questions", s: "Fact-check", u: "/cases/ai-whistleblower/", d: "A former AI researcher's account, from Jubilee's 20 questions, run through the Five Gates. The ones who benefit are the ones who check." }
   ],
 
   rules: [
