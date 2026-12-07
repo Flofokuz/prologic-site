@@ -14,7 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>
   /* Hidden page: rotating corner cards for the Xtra Hype stream (Meld browser source).
-     URL options: ?pos=br|bl|tr|tl  &secs=12  &scale=1  &all=1 (shows every card, for editing)
+     URL options: ?pos=br|bl|tr|tl|fit|fill  &secs=12  &scale=1  &all=1 (shows every card, for editing)
+     ?pos=fill (Dec 7): each card covers the whole browser source, edge to edge. Made for the
+     bottom-left slot under the main banner: set the Meld browser source to 762 x 378 (or any size;
+     the card and its text scale to whatever box it gets).
      To add or change a card, edit /assets/stream-cards.js. */
   :root{--black:#0b0b0b;--green:#51bf57;--yellow:#fefc8f;--white:#f4f4f0}
   html,body{margin:0;padding:0;background:transparent}
@@ -88,6 +91,26 @@
   .slide img{max-width:100%;max-height:100%;object-fit:contain}
   .slide .cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:400 clamp(16px,6vw,44px) "Archivo Black",Impact,sans-serif;color:#fff;text-shadow:0 3px 12px #000,0 0 3px #000;letter-spacing:.03em}
   .slide .cap small{display:block;font:600 clamp(11px,3vw,20px) Oswald,sans-serif;color:#fefc8f;letter-spacing:.18em}
+  /* Fill mode: the card is the whole browser source. Every size below is in u, one 762nd of
+     the box width (or one 378th of its height, whichever is smaller), so a 762 x 378 source shows
+     the design at 1:1 and any other size scales with it. --k shrinks a card's text if it runs long. */
+  body.fill{--u:min(calc(100vw / 762),calc(100vh / 378));overflow:hidden;width:100vw;height:100vh}
+  .pos-fill{position:absolute!important;inset:0;width:auto!important}
+  .fill .card{border-width:calc(var(--u) * 4);border-radius:calc(var(--u) * 16);display:flex;flex-direction:column;box-shadow:none}
+  .fill .card.v2{border-left-width:calc(var(--u) * 16)}
+  .fill .band{font-size:calc(var(--u) * 22);line-height:1.2;padding:calc(var(--u) * 6) calc(var(--u) * 18);border-bottom-width:calc(var(--u) * 3);flex:none}
+  .fill .main{flex:1;min-height:0;gap:calc(var(--u) * 22);padding:calc(var(--u) * 12) calc(var(--u) * 22) calc(var(--u) * 16)}
+  .fill .text{align-self:center;max-height:100%;overflow:hidden}
+  .fill .tag{font-size:calc(var(--u) * 23 * var(--k,1));line-height:1.2;margin-bottom:calc(var(--u) * 6)}
+  .fill .head{font-size:calc(var(--u) * 46 * var(--k,1));line-height:1.08;margin-bottom:calc(var(--u) * 10)}
+  .fill .body{font-size:calc(var(--u) * 29 * var(--k,1));line-height:1.25}
+  .fill .icons{gap:calc(var(--u) * 8);margin-right:calc(var(--u) * 8)}
+  .fill .icons img{width:calc(var(--u) * 28);height:calc(var(--u) * 28)}
+  .fill .qr,.fill .qr svg{width:calc(var(--u) * 260);height:calc(var(--u) * 260)}
+  .fill .qr svg{border-radius:calc(var(--u) * 10);padding:calc(var(--u) * 6)}
+  .fill .logo{width:calc(var(--u) * 160);height:calc(var(--u) * 160);border-width:calc(var(--u) * 3)}
+  .fill .bar{height:calc(var(--u) * 6)}
+  .fill .card.on.from-l{animation:none}
   body.all{background:#222;padding:24px;font-family:Oswald,sans-serif;color:#eee}
   .all #stage{position:static;display:grid;gap:18px;max-width:560px}
   .all .card{position:relative}
@@ -123,15 +146,15 @@ function qrSvg(url){
 
 const q = new URLSearchParams(location.search);
 const all = q.get("all") === "1";
-const pos = ["br","bl","tr","tl","fit"].includes(q.get("pos")) ? q.get("pos") : "br";
+const pos = ["br","bl","tr","tl","fit","fill"].includes(q.get("pos")) ? q.get("pos") : "br";
 const secs = Math.max(4, Number(q.get("secs")) || 12);
 const scale = Math.min(3, Math.max(0.3, Number(q.get("scale")) || 1));
 
-document.body.className = all ? "all" : "rotate";
+document.body.className = all ? "all" : "rotate" + (pos === "fill" ? " fill" : "");
 const stage = document.getElementById("stage");
 if (!all) {
   stage.className = "pos-" + pos;
-  stage.style.transform = pos === "fit" ? "translateY(-50%)" : "scale(" + scale + ")";
+  stage.style.transform = pos === "fit" ? "translateY(-50%)" : pos === "fill" ? "none" : "scale(" + scale + ")";
   stage.style.setProperty("--secs", secs + "s");
 }
 
@@ -161,7 +184,12 @@ const els = CARDS.map((c, k) => {
 });
 
 if (!all) {
-  const fit = () => { document.body.classList.add("measure"); stage.style.height = Math.max(...els.map(e => e.offsetHeight)) + "px"; document.body.classList.remove("measure"); };
+  /* Fill mode: the box is the window; shrink any card whose words would overflow it. */
+  const shrink = () => els.forEach(e => {
+    const t = e.querySelector(".text"); let k = 1; e.style.setProperty("--k", k);
+    while (t && t.scrollHeight > t.clientHeight + 1 && k > 0.6) { k -= 0.04; e.style.setProperty("--k", k.toFixed(2)); }
+  });
+  const fit = pos === "fill" ? shrink : () => { document.body.classList.add("measure"); stage.style.height = Math.max(...els.map(e => e.offsetHeight)) + "px"; document.body.classList.remove("measure"); };
   requestAnimationFrame(fit);
   if (document.fonts) document.fonts.ready.then(fit);
   addEventListener("resize", fit);

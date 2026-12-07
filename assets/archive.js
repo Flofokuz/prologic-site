@@ -58,6 +58,8 @@
     '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
       '<p class="lead">'+P("openLead","")+'</p>' +
       '<p class="gate-intro wb-link">Want to work it through first? The <a href="/cases/workbench/">Five Gates Workbench</a> scores each gate, runs the Throne check, and sends your answers back here.</p>' +
+      /* Fix 15: the 29-field case form waits behind one button until someone wants it. */
+      '<details class="case-open" id="case-open"><summary class="btn solid">Open the case form</summary>' +
       '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
       '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
         '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
@@ -90,12 +92,13 @@
           '<label>Email<input type="email" name="email" required autocomplete="email"></label></fieldset>' +
         '<label class="chk agree"><input type="checkbox" name="Agreed to the Rules of the Hall" value="Yes" required>I\'m sticking to the Rules of the Hall: systems and roles, public sources, no private info.</label>' +
         '<div class="btns"><button type="submit" class="btn solid">'+P("sendBtn","Send the case")+'</button></div>' +
-      '</form>' +
+      '</form></details>' +
       '<p class="sent" id="case-sent" tabindex="-1" hidden>'+P("sentNote","")+'</p></section>' +
     '<section aria-labelledby="h-back" data-nav="off" class="next-door"><h2 id="h-back">Back to the Hall</h2>' +
       '<p class="lead">New to the offices, the Five Gates or the loops? The Hall of the Empty Throne lays out the whole method.</p>' +
       '<div class="btns"><a class="btn solid" href="/archive/">The Hall of the Empty Throne</a><a class="btn ghost" href="/home/">The Crossroads</a></div></section>' +
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
+    if(/^#(open-case|case-open|case-form)$/.test(location.hash)){ var co0=document.getElementById("case-open"); if(co0) co0.open=true; }
     if(location.hash === "#case-sent"){
       var s0=document.getElementById("case-sent"); s0.hidden=false;
       document.getElementById("case-form").hidden=true; setTimeout(function(){s0.focus();},300);
@@ -104,6 +107,7 @@
     try{
       var qp = new URLSearchParams(location.search), f = document.getElementById("case-form");
       if(f && qp.get("case")){
+        var co = document.getElementById("case-open"); if(co) co.open = true;
         var put = function(name, v){ var el = f.querySelector('[name="'+name+'"]'); if(el && v) el.value = v.slice(0, 2000); };
         put("Case", qp.get("case")); put("Who pays", qp.get("pays")); put("Who benefits", qp.get("benefits"));
         put("Who consents", qp.get("consents")); put("Who checks", qp.get("checks"));
@@ -120,7 +124,11 @@
     return;
   }
 
+  /* Fix 15: a short summary and a jump list at the top; the longest sections fold; repeated buttons cut. */
+  function fold(label, inner){ return '<details class="afold"><summary>'+label+'</summary>'+inner+'</details>'; }
   root.innerHTML =
+    '<nav class="arch-jump" aria-labelledby="arch-jump-h" data-noref><p class="aj-sum" data-voice="claude"><b id="arch-jump-h">On this page:</b> how any system splits into eight offices, how a case gets handed along, the five questions that test it, and the two ways it can go.</p>' +
+      '<ul><li><a href="#h-start">Start here</a></li><li><a href="#h-throne">The Empty Throne</a></li><li><a href="#h-offices">The eight offices</a></li><li><a href="#h-chain">Chain of handling</a></li><li><a href="#h-gates">The Five Gates</a></li><li><a href="#h-loops">The two loops</a></li><li><a href="#h-cases">The Casebook</a></li><li><a href="#h-glossary">Glossary</a></li></ul></nav>' +
     '<section aria-labelledby="h-start" data-nav-label="Start here"><h2 id="h-start">'+P("startH","Start here")+'</h2>' +
       '<p class="lead">'+P("startLead","")+'</p>' +
       '<ol class="arch-steps">'+start+'</ol>' +
@@ -139,12 +147,12 @@
 
     '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
       '<p class="lead">'+P("officesLead","")+'</p>' +
-      '<div class="offices">'+offices+'</div>' +
+      fold('Show the eight offices', '<div class="offices">'+offices+'</div>') +
       '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/table/roles/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
 
     '<section aria-labelledby="h-chain" data-nav-label="Chain of handling"><h2 id="h-chain">The chain of handling</h2>' +
       '<p class="lead">'+P("chainLead","")+'</p>' +
-      '<ol class="chain">'+chain+'</ol></section>' +
+      fold('Show the chain, step by step', '<ol class="chain">'+chain+'</ol>') + '</section>' +
 
     '<section aria-labelledby="h-gates" data-nav-label="The Five Gates"><h2 id="h-gates">The Five Gates</h2>' +
       '<p class="lead">'+P("seatsLead","")+'</p>' +
@@ -155,16 +163,28 @@
 
     '<section aria-labelledby="h-cases" data-nav-label="The Casebook"><h2 id="h-cases">The Casebook</h2>' +
       '<p class="lead">The cases live in their own room. That is where we run the method on real situations, side by side with you, and where you can open one of your own.</p>' +
-      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a><a class="btn ghost" href="/cases/#open-case">Open a case</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a></div></section>' +
 
     '<section aria-labelledby="h-glossary" data-nav-label="Glossary"><h2 id="h-glossary">'+P("glossH","Glossary")+'</h2>' +
-      '<dl class="gloss">'+gloss+'</dl></section>' +
+      fold('Show the glossary', '<dl class="gloss">'+gloss+'</dl>') + '</section>' +
 
     '<section aria-labelledby="h-next" data-nav="off" class="next-door"><h2 id="h-next">'+P("nextH","Next door")+'</h2>' +
       '<p class="lead">'+P("nextLead","")+'</p>' +
-      '<div class="btns"><a class="btn solid" href="/home/">The Crossroads</a><a class="btn ghost" href="/quests/">The Quest Board</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/home/">Home <small>(The Crossroads)</small></a></div></section>' +
 
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
+
+  /* A link to anything inside a folded section opens that fold first. */
+  function openFor(hash){
+    if(!hash || hash.length < 2) return;
+    var t = document.getElementById(decodeURIComponent(hash.slice(1))); if(!t) return;
+    var d = t.closest ? t.closest("details.afold") : null;
+    if(!d && /^#h-(offices|chain|glossary)$/.test(hash)){ var sec = t.closest("section"); d = sec && sec.querySelector("details.afold"); }
+    if(d){ d.open = true; return t; }
+  }
+  var t0 = openFor(location.hash); if(t0) setTimeout(function(){ t0.scrollIntoView(); }, 80);
+  window.addEventListener("hashchange", function(){ openFor(location.hash); });
+  root.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openFor(a.getAttribute("href")); });
 
 
   /* ---------- the switch ---------- */

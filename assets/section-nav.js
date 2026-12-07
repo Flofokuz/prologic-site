@@ -63,6 +63,16 @@
   "@media (max-width:"+(WIDE-1)+"px){.snav-rail{display:none}.snav-pill{display:inline-flex}}",
   /* pages with a sticky bottom button (Home internet) lift the Quest Log; lift the pill with it */
   "@media (max-width:640px){body.ql-lift .snav-pill{bottom:78px}body.ql-lift .snav-sheet{bottom:134px}}",
+  /* narrow screens: the sections pill joins the Quest Log button in one control at the bottom right */
+  ".corner-dock{position:fixed;z-index:60;right:16px;bottom:16px;display:flex;align-items:stretch;max-width:calc(100vw - 32px);border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.5)}",
+  ".corner-dock .snav-pill{position:static;max-width:190px;border-radius:999px 0 0 999px;border-right:0;box-shadow:none}",
+  ".corner-dock .snav-pill:not(.on){display:none!important}",
+  ".corner-dock .ql-tray{position:static;box-shadow:none}",
+  ".corner-dock .snav-pill.on+.ql-tray{border-radius:0 999px 999px 0}",
+  ".corner-dock~.snav-sheet,.snav-sheet.docked{left:auto;right:16px}",
+  "@media (max-width:640px){body.ql-lift .corner-dock{bottom:78px}}",
+  "@media (max-width:420px){.corner-dock .snav-pill .snav-cur{display:none}.corner-dock .snav-pill{padding:9px 12px}}",
+  "@media print{.corner-dock{display:none!important}}",
   "@media (min-width:"+WIDE+"px){.snav-pill,.snav-sheet{display:none!important}}",
   "@media (prefers-reduced-motion:reduce){.snav,.snav *{transition:none!important}}",
   "@media print{.snav{display:none!important}}"
@@ -144,6 +154,18 @@
     }
     window.addEventListener("scroll",function(){if(!ticking){ticking=true; requestAnimationFrame(update);}},{passive:true});
     window.addEventListener("resize",update);
+    /* Fold the pill and the Quest Log button into one control in the bottom right corner.
+       The Quest Log script may load before or after this one, so wait for its button. */
+    function dock(){
+      var tray=document.querySelector(".ql-tray"); if(!tray||tray.parentNode.classList.contains("corner-dock")) return !!tray;
+      var d=document.createElement("div"); d.className="corner-dock"; d.setAttribute("role","group"); d.setAttribute("aria-label","Page tools"); d.setAttribute("data-noref","");
+      document.body.appendChild(d); d.appendChild(pill); d.appendChild(tray); sheet.classList.add("docked");
+      return true;
+    }
+    if(!dock()&&window.MutationObserver){
+      var mo=new MutationObserver(function(){if(dock()) mo.disconnect();});
+      mo.observe(document.body,{childList:true}); setTimeout(function(){mo.disconnect();},15000);
+    }
     /* two frames so the first appearance fades in instead of snapping */
     requestAnimationFrame(function(){requestAnimationFrame(update);});
   }

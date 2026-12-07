@@ -7,9 +7,14 @@
    • Hidden, it shrinks to a small "Offers" tab; tapping it brings it back.
    • Pause and hide are remembered in this browser.
    • Phones and tablets: starts as the tab, above the section-menu pill.
+   • Site feedback (assets/site-feedback.js, loaded from here): on a device's
+     first visit a Site feedback card pops up first. OK slides it into this
+     corner and the cards start rotating; Close leaves just the Offers tab.
+     The Site feedback card also takes its turn in the rotation, and the
+     Feedback button under the cards opens the feedback panel any time.
    Add to a page:
      <script src="/assets/stream-cards.js" defer></script>
-     <script src="/assets/showcase.js" defer></script>
+     <script src="/assets/showcase.js?v=1207q" defer></script>
    ===================================================================== */
 (function () {
   "use strict";
@@ -17,7 +22,27 @@
   window.PrologicShowcase = true;
 
   var all = (window.PROLOGIC_CARDS || []).filter(function (c) { return (c.where || "both") !== "stream"; });
-  if (!all.length) return;
+  /* The site feedback card leads the rotation (site only; it opens the feedback panel instead of a link). */
+  all.unshift({
+    tag: "Site feedback",
+    head: "Is the site <em>easy on the eyes</em>, or too much?",
+    body: "Tell Flofokuz what works and what feels like clutter.",
+    cta: "Give feedback",
+    action: "feedback",
+    voice: "claude",
+    page: "Site feedback",
+    color: "#ff8c00"
+  });
+
+  /* Load the feedback card and panel. Until a visitor answers the pop-up, the corner stays empty. */
+  var FB_KEY = "prologic.feedback.v1";
+  var asking = (function () { try { return !(JSON.parse(localStorage.getItem(FB_KEY) || "{}") || {}).choice; } catch (e) { return false; } })();
+  if (!window.PrologicFeedback) {
+    var fs = document.createElement("script");
+    fs.src = "/assets/site-feedback.js?v=1207q";
+    fs.defer = true;
+    (document.head || document.documentElement).appendChild(fs);
+  }
 
   var KEY = "prologic.showcase.v1";
   var SECS = 9;
@@ -34,7 +59,7 @@
 
   var css =
     ".sc-box{position:fixed;left:16px;bottom:16px;z-index:58;width:min(340px,calc(100vw - 32px));font-family:Oswald,'Arial Narrow',system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}" +
-    ".sc-box.sc-off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}" +
+    ".sc-box.sc-off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}.sc-box.sc-now{transition:none}" +
     /* Same look and page markers as the stream overlay cards (/cards/): a colored band naming the page, three looks taking turns. */
     ".sc-card{--acc:#51bf57;display:block;position:relative;text-decoration:none;background:#0b0b0b;color:#f4f4f0;border:2px solid var(--acc);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}" +
     ".sc-card::before{content:'';position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none}" +
@@ -42,6 +67,8 @@
     ".sc-card.sc-v3{background:#f4f4f0;color:#111;border-width:3px}.sc-v3 .sc-tag{color:#333}.sc-v3 .sc-head em{color:#000;background:linear-gradient(transparent 55%,var(--acc) 55%)}.sc-v3 .sc-body{color:#333}" +
     ".sc-card.sc-v4::before{opacity:.45;background:linear-gradient(115deg,var(--acc) 0%,transparent 60%)}.sc-v4 .sc-tag{color:#fff}" +
     ".sc-card:hover,.sc-card:focus-visible{border-color:#fefc8f;outline:none}" +
+    "button.sc-card{width:100%;padding:0;margin:0;text-align:left;font:inherit;cursor:pointer}" +
+    ".sc-card .sc-fade,.sc-card .sc-main,.sc-card .sc-tag,.sc-card .sc-head,.sc-card .sc-body,.sc-card .sc-bar{display:block}" +
     ".sc-band{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;background:var(--pg,var(--acc));color:#000;padding:3px 12px;font-size:12px;line-height:16px;font-weight:600;border-bottom:2px solid rgba(0,0,0,.35)}" +
     ".sc-pg{letter-spacing:.12em;text-transform:uppercase}.sc-pg:before{content:'\\25B8\\00a0'}" +
     ".sc-cta{letter-spacing:.02em}.sc-cta:after{content:' \\2192'}" +
@@ -58,13 +85,17 @@
     ".sc-btn:hover,.sc-btn:focus-visible{background:#fefc8f;color:#000;outline:none}" +
     ".sc-count{color:#fefc8f;font:600 13px/1 system-ui,sans-serif;background:rgba(0,0,0,.85);padding:6px 9px;border-radius:999px;margin:0 2px}" +
     ".sc-hide{margin-left:auto}" +
+    ".sc-fb{height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,140,0,.75);background:rgba(0,0,0,.85);color:#fefc8f;font:600 13px/1 Oswald,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}" +
+    ".sc-fb:hover,.sc-fb:focus-visible{background:#ff8c00;color:#000;outline:none}" +
     ".sc-tab{position:fixed;left:16px;bottom:16px;z-index:58;display:none;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:2px solid #51bf57;background:#0b0b0b;color:#fefc8f;font:600 14px/1 Oswald,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}" +
     ".sc-tab:hover,.sc-tab:focus-visible{border-color:#fefc8f;outline:none}" +
     ".sc-tab.sc-show{display:inline-flex}" +
     ".sc-dot{width:8px;height:8px;border-radius:50%;background:#51bf57}" +
     ".sc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}" +
-    "@media (max-width:" + (WIDE - 1) + "px){.sc-box,.sc-tab{bottom:70px}}" +
-    "@media (max-width:640px){body.ql-lift .sc-box,body.ql-lift .sc-tab{bottom:132px}}" +
+    /* One floater per corner: offers own the bottom left, the page-tools dock owns the bottom right.
+       Where the open card is too wide to sit beside the dock, it sits just above the bottom row. */
+    "@media (max-width:760px){.sc-box{bottom:70px}}" +
+    "@media (max-width:640px){body.ql-lift .sc-tab{bottom:78px}body.ql-lift .sc-box{bottom:132px}}" +
     "@media (prefers-reduced-motion:reduce){.sc-box,.sc-fade{transition:none;animation:none}}" +
     "@media print{.sc-box,.sc-tab{display:none!important}}";
 
@@ -82,12 +113,14 @@
     box.setAttribute("aria-label", "Offers");
     box.setAttribute("data-noref", "");
     box.innerHTML =
-      '<a class="sc-card" target="_blank" rel="noopener"></a>' +
+      '<div class="sc-slot"></div>' +
       '<div class="sc-ctrl">' +
       '<button type="button" class="sc-btn sc-prev" aria-label="Previous card">&#8249;</button>' +
       '<button type="button" class="sc-btn sc-play"></button>' +
       '<button type="button" class="sc-btn sc-next" aria-label="Next card">&#8250;</button>' +
-      '<span class="sc-count" aria-live="polite"></span>' +
+      '<span class="sc-count"></span>' +
+      '<span class="sc-sr" aria-live="polite" data-noref></span>' +
+      '<button type="button" class="sc-fb" data-cue="forward" aria-haspopup="dialog">Feedback</button>' +
       '<button type="button" class="sc-btn sc-hide" aria-label="Hide offers">&times;</button>' +
       "</div>";
     document.body.appendChild(box);
@@ -100,24 +133,45 @@
     tab.setAttribute("aria-label", "Show offers");
     document.body.appendChild(tab);
 
-    var card = box.querySelector(".sc-card");
+    var slot = box.querySelector(".sc-slot");
+    var card = null;
     var play = box.querySelector(".sc-play");
     var count = box.querySelector(".sc-count");
+    /* The counter is plain text. Only back and next speak, so a screen reader isn't interrupted every rotation. */
+    var said = box.querySelector(".sc-sr");
+    function announce() {
+      var c = all[i];
+      said.textContent = "";
+      setTimeout(function () { said.textContent = "Card " + (i + 1) + " of " + all.length + ": " + String(c.tag).replace(/<[^>]*>/g, ""); }, 60);
+    }
 
     function render() {
       var c = all[i];
       var pg = page(c);
-      card.href = c.url || "#";
+      var hadFocus = card && card === document.activeElement;
+      /* A link card opens its page in a new tab; the feedback card is a button that opens the panel. */
+      var want = c.action ? "BUTTON" : "A";
+      if (!card || card.tagName !== want) {
+        var el = document.createElement(want === "A" ? "a" : "button");
+        if (want === "A") { el.target = "_blank"; el.rel = "noopener"; }
+        else { el.type = "button"; el.setAttribute("aria-haspopup", "dialog"); el.setAttribute("data-cue", "forward"); }
+        slot.innerHTML = "";
+        slot.appendChild(el);
+        card = el;
+        if (hadFocus) card.focus();
+      }
+      if (want === "A") card.href = c.url || "#";
       var lk = look(c, i);
       card.className = "sc-card sc-v" + lk.look;
-      card.style.setProperty("--acc", lk.accent);
+      card.style.setProperty("--acc", c.action ? pg.color : lk.accent);
       card.style.setProperty("--pg", pg.color);
+      var v = c.voice ? ' data-voice="' + c.voice + '"' : "";
       card.innerHTML =
-        '<div class="sc-fade"><div class="sc-band"><span class="sc-pg" data-voice="claude">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></div>' +
-        '<div class="sc-main"><div class="sc-tag">' + c.tag + '</div>' +
-        '<div class="sc-head">' + c.head + '</div>' +
-        '<div class="sc-body">' + c.body + '</div></div></div>' +
-        '<div class="sc-bar' + (paused || hidden ? "" : " sc-run") + '"></div>';
+        '<span class="sc-fade"' + v + '><span class="sc-band"><span class="sc-pg" data-voice="claude">' + esc(pg.label) + '</span><span class="sc-cta">' + c.cta + '</span></span>' +
+        '<span class="sc-main"><span class="sc-tag">' + c.tag + '</span>' +
+        '<span class="sc-head">' + c.head + '</span>' +
+        '<span class="sc-body">' + c.body + '</span></span></span>' +
+        '<span class="sc-bar' + (paused || hidden ? "" : " sc-run") + '"></span>';
       count.textContent = (i + 1) + " / " + all.length;
     }
     function setPlay() {
@@ -131,10 +185,14 @@
       if (paused || hidden) return;
       timer = setInterval(function () { i = (i + 1) % all.length; render(); }, SECS * 1000);
     }
-    function go(d) { i = (i + d + all.length) % all.length; render(); start(); }
-    function showBox() {
+    function go(d) { i = (i + d + all.length) % all.length; render(); start(); announce(); }
+    function showBox(now) {
       hidden = false; st.hidden = false; put(st);
       tab.classList.remove("sc-show");
+      if (now === true) {
+        box.classList.add("sc-now");
+        setTimeout(function () { box.classList.remove("sc-now"); }, 60);
+      }
       box.classList.remove("sc-off");
       render(); start();
     }
@@ -152,7 +210,25 @@
       setPlay(); render(); start();
     });
     box.querySelector(".sc-hide").addEventListener("click", function () { hideBox(); tab.focus(); });
-    tab.addEventListener("click", showBox);
+    tab.addEventListener("click", function () { showBox(); });
+    function openFeedback(from) { if (window.PrologicFeedback) window.PrologicFeedback.open(from); }
+    box.querySelector(".sc-fb").addEventListener("click", function (e) { openFeedback(e.currentTarget); });
+    slot.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button.sc-card");
+      if (b) openFeedback(b);
+    });
+
+    /* Used by the site feedback pop-up (assets/site-feedback.js). */
+    window.PrologicShowcaseAPI = {
+      show: function (now) { asking = false; showBox(now); },
+      hide: function () { asking = false; hidden = true; st.hidden = true; put(st); stop(); box.classList.add("sc-off"); tab.classList.add("sc-show"); },
+      /* Where the corner cards sit: the box is laid out even while hidden (it is only shifted 16px down). */
+      target: function () {
+        var r = box.getBoundingClientRect();
+        return { left: r.left, bottom: box.classList.contains("sc-off") ? r.bottom - 16 : r.bottom, width: r.width };
+      },
+      focus: function () { if (card) card.focus(); }
+    };
     box.addEventListener("mouseenter", stop);
     box.addEventListener("mouseleave", start);
     box.addEventListener("focusin", stop);
@@ -161,7 +237,15 @@
 
     setPlay();
     render();
-    if (hidden) {
+    if (asking) {
+      /* Wait for the visitor's answer to the feedback pop-up. If that script never arrives, carry on as before. */
+      setTimeout(function () {
+        if (!asking || window.PrologicFeedback) return;
+        asking = false;
+        if (hidden) tab.classList.add("sc-show");
+        else { box.classList.remove("sc-off"); start(); }
+      }, 6000);
+    } else if (hidden) {
       tab.classList.add("sc-show");
     } else {
       setTimeout(function () { box.classList.remove("sc-off"); start(); }, reduce ? 0 : 1800);

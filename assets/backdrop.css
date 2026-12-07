@@ -1,22 +1,67 @@
+/* Palette, Fix 14.4: every color on the site comes from this list.
+   Six core colors, then the color bands that belong to particular pages.
+   Change a color here and every page that uses it follows. */
+:root{
+  /* core six: the whole site */
+  --p-black:#000000;
+  --p-panel:#0e0e0e;
+  --p-white:#ffffff;
+  --p-grey:#bdbdbd;
+  --p-green:#51bf57;
+  --p-yellow:#fefc8f;
+  /* flyer band: page background and Xtra Hype */
+  --p-indigo:#140a46;
+  --p-plum:#3c1228;
+  --p-orange:#ff8c00;
+  --p-navy:#16222f;
+  /* lines */
+  --p-charcoal:#2b2b2b;
+  --p-slate:#777777;
+  /* red band: Archive, Casebook, case files, The Big Steps */
+  --p-flame:#ff3b2f;
+  --p-red:#c0291d;
+  --p-rust:#7a1c12;
+  --p-red-deep:#4a110c;
+  --p-red-dark:#1a0303;
+  --p-coral:#ff8a78;
+  --p-blush:#ffd9d2;
+  /* gold band: parchment cards */
+  --p-gold:#e8c77a;
+  --p-parch:#f3e3bd;
+  --p-bronze:#a07c45;
+  --p-brown:#5a3c14;
+  --p-umber:#2a1d0c;
+  /* green band: deeper and lighter greens */
+  --p-mint:#8fe893;
+  --p-leaf:#1c7427;
+  --p-forest:#1c4a20;
+  /* teal band: The Big Steps calm side */
+  --p-teal:#7fb8a8;
+  --p-teal-pale:#bfe0d6;
+  --p-teal-dark:#16211f;
+  /* sky band: blue-pencil sketch pins (Commissions, Role Translator) */
+  --p-sky:#a4dded;
+}
+
 /* Fix 12, site background: the Xtra Hype flyer gradient behind every page that used to sit on flat black.
-   Deep indigo #140A46 at the top blending down to plum #3C1228, with a soft orange #FF8C00 glow toward the upper right.
+   Deep indigo #140A46 (--p-indigo) at the top blending down to plum #3C1228 (--p-plum), with a soft orange #FF8C00 (--p-orange) glow toward the upper right.
    It is pinned to the viewport (a fixed layer behind the page), so it does not stretch on long pages.
    Load this file last in <head>, after the page's own styles. */
-html{background:#140A46!important}
+html{background:var(--p-indigo)!important}
 body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     radial-gradient(60vmax 44vmax at 96% 0%,rgba(255,140,0,.28) 0%,rgba(255,140,0,.16) 38%,rgba(255,140,0,.06) 62%,rgba(255,140,0,0) 80%),
-    linear-gradient(180deg,#140A46 0%,#3C1228 100%)}
+    linear-gradient(180deg,var(--p-indigo) 0%,var(--p-plum) 100%)}
 
 /* Modes that are meant to look different keep their own color: the archive's "feeding" side and the Round Table's dark side. */
-body.feeding::before{background:#060000}
-html[data-flip-side=dark] body::before{background:#0b0505}
+body.feeding::before{background:var(--p-black)}
+html[data-flip-side=dark] body::before{background:var(--p-black)}
 
 /* Page heads used to paint solid black, and their banner images faded out into black.
    Now the head is see-through and the banner fades out into the gradient instead. */
 .stage,.page-head,.page-head.parch{background:transparent!important}
-.stage::before,.page-head::before{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.stage::before,.page-head::before{-webkit-mask-image:linear-gradient(180deg,var(--p-black) 62%,transparent 100%);mask-image:linear-gradient(180deg,var(--p-black) 62%,transparent 100%)}
 .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) calc(var(--bh,76%)*.2),rgba(0,0,0,.1) calc(var(--bh,76%)*.5),rgba(0,0,0,.72) calc(var(--bh,76%)*.84),rgba(0,0,0,0) calc(var(--bh,76%)*1.12))!important}
 .page-head::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.18),rgba(0,0,0,0) calc(var(--bh,100%)*.5),rgba(0,0,0,.72) calc(var(--bh,100%)*.82),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
 .page-head.lb::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.66),rgba(0,0,0,.7) calc(var(--bh,100%)*.88),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
