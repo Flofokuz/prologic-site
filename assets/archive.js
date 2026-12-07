@@ -39,7 +39,7 @@
   var chain = W.chain.map(function(c){ return '<li><b>'+olink(c[0])+'</b> '+pair(c[1], c[2]||c[1])+'</li>'; }).join("");
   var seats = W.seats.map(function(s){ return '<div class="seat"><dt>'+esc(s[0])+'</dt><dd>'+pair(s[1], s[2]||s[1])+'</dd></div>'; }).join("");
   var cases = W.cases.map(function(c){
-    return '<li class="case"><span class="c-n">'+esc(c.n)+'</span><b>'+esc(c.t)+'</b>' +
+    return '<li class="case"><span class="c-n">'+esc(c.n)+'</span><b>'+(c.u?'<a href="'+esc(c.u)+'">'+esc(c.t)+'</a>':esc(c.t))+'</b>' +
       (c.d?'<span class="c-d">'+esc(c.d)+'</span>':'') + '<span class="c-s">'+esc(c.s)+'</span></li>'; }).join("");
   var rules = W.rules.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join("");
   var gloss = W.glossary.map(function(g){ return '<div><dt>'+esc(g[0])+'</dt><dd>'+pair(g[1], g[2]||g[1])+'</dd></div>'; }).join("");
