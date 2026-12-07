@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://prologicstrategies.com/xtrahype/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prologic Strategies">
-<meta name="description" content="A live call-in show with Marcus and FloFokuz, Mondays and Fridays at 5:50 PM Eastern. Call (520) 525-8633.">
+<meta name="description" content="A live call-in show with Marcus and FloFokuz, Mondays and Fridays at 6:00 PM Eastern. Call (520) 525-8633.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -230,6 +230,7 @@ html{scroll-padding-top:86px}
 #thanks:target{display:block}#thanks{display:none;padding:12px 16px;border-radius:10px;border:1px solid var(--line,rgba(231,185,100,.3))}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207a">
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -244,7 +245,7 @@ html{scroll-padding-top:86px}
   <div class="wrap">
     <div class="title">
       <h1 class="xmark"><span class="ps">The Xtra Hype</span><span class="ff">CONNECTION</span><span class="by">PODCAST &middot; BOOGIE DOWN / BRICK CITY VIRTUAL STUDIO</span></h1>
-      <p>A live call-in show hosted by Marcus with FloFokuz, streaming on the GFTN network every Monday and Friday. We pick a topic, open the line, and work it out together: lifting spirits, calming fears, and handing the folks in the trenches the string that pulls bigger change.</p>
+      <p>A live call-in show created by Marcus and co-hosted by Marcus and Flofokuz, streaming on the GFTN network every Monday and Friday. We pick a topic, open the line, and work it out together: lifting spirits, calming fears, and handing the folks in the trenches the string that pulls bigger change.</p>
       <div class="btns"><a class="btn solid" href="tel:+15205258633">Call (520) 525-8633</a><a class="btn ghost" href="https://youtube.com/playlist?list=PLm0_IP2xF3VaD_bKAubNlrRkJ6dVQIbje" target="_blank" rel="noopener">Watch the episodes</a></div>
     </div>
   </div>
@@ -255,7 +256,7 @@ html{scroll-padding-top:86px}
     <h2 id="h-when">Two nights a week</h2>
     <p class="lead">Doors open at 5:50 PM Eastern. Part of the Grown Folk Talkn Express Yourself Progressive Podcast Network.</p>
     <div class="two">
-      <div class="card"><span class="tag live">Mondays</span><h3>The Bite-Size Podcast</h3><p>You're the panel. Callers take five to ten minutes to unpack an idea, then the room asks questions. No show on the last Monday of the month.</p></div>
+      <div class="card"><span class="tag live">Mondays</span><h3>The Bite-Sized Podcast</h3><p>You're the panel. Callers take five to ten minutes to unpack an idea, then the room asks questions. No show on the last Monday of the month.</p></div>
       <div class="card"><span class="tag live">Fridays</span><h3>Cooler Talk</h3><p>One topic, the whole room. Marcus sets it up, the line opens, and we work it through together.</p></div>
     </div>
   </section>
@@ -297,7 +298,7 @@ html{scroll-padding-top:86px}
       <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="#challenge"><b>Take the listener challenge</b></a></span>
     </div>
   </section>
-<script src="/assets/show-data.js?v=1207d"></script>
+<script src="/assets/show-data.js?v=1207e"></script>
 <script>/* Next show and Last show, from the shared show list (/assets/show-data.js). */
 (function(){
   var S=window.ShowData; if(!S) return; var e=S.esc;
@@ -307,6 +308,7 @@ html{scroll-padding-top:86px}
     h+='<span class="when">'+e(S.fmt(ep.date))+(isNext?" &middot; "+e(ep.time||"6:00 to 7:30 PM ET"):"")+" &middot; "+e(ep.show)+"</span>";
     h+="<b>"+e(ep.title)+"</b>";
     if(ep.blurb) h+="<span>"+e(isNext?ep.blurb:(ep.short||ep.blurb))+"</span>";
+    if(ep.guest&&ep.guest.url) h+='<span data-voice="claude">Find '+e(ep.guest.name)+' on Instagram: <a href="'+e(ep.guest.url)+'" target="_blank" rel="noopener"><b>'+e(ep.guest.handle||ep.guest.url)+'</b></a></span>';
     if(isNext){
       if(ep.points&&ep.points.length) h+='<ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">'+ep.points.map(function(p){return "<li><b>"+e(p[0])+"</b> "+e(p[1])+"</li>";}).join("")+"</ol>";
       h+="<span>Boogie Down/Brick City virtual studio. Call in at "+e(S.phone)+".</span>";
@@ -323,7 +325,7 @@ html{scroll-padding-top:86px}
     var n=S.next("midnight");
     if(n){
       document.getElementById("ng-when").innerHTML=(n.tonight?"Tonight &middot; ":"")+e(S.fmt(n.date))+" &middot; 6:00 PM ET &middot; "+e(n.slot.show);
-      document.getElementById("ng-name").textContent=n.slot.show==="Cooler Talk"?"Cooler Talk: topic drops soon":"The Bite-Size Podcast: you're the panel";
+      document.getElementById("ng-name").textContent=n.slot.show==="Cooler Talk"?"Cooler Talk: topic drops soon":"The Bite-Sized Podcast: you're the panel";
     }
   }
   function fillLast(){ var l=S.last(), lb=document.getElementById("last-ep"); if(l&&lb) lb.innerHTML=card(l,false); }
@@ -367,7 +369,7 @@ html{scroll-padding-top:86px}
     <h2 id="h-up">Promised on air</h2>
     <p class="lead" data-voice="claude">Things we said on the show we'd bring you. Each one lands here when it's live.</p>
     <div class="grid">
-      <div class="card"><span class="tag soon">Coming soon</span><h3>Marcus's show on technology</h3><p data-voice="claude">Marcus will lead a show of his own on technology. Date to come.</p></div>
+      <div class="card"><span class="tag soon">Coming soon</span><h3>Flofokuz's show on technology</h3><p data-voice="claude">Flofokuz will lead a show on technology. Date to come.</p></div>
       <div class="card"><span class="tag soon">Coming soon</span><h3>The four parties</h3><p data-voice="claude">A full episode on the four people in every case: the one who decides, the one affected, the witness and the bystander.</p></div>
       <div class="card"><span class="tag soon">Coming soon</span><h3>Every show's notes in one place</h3><p data-voice="claude">The notes from each episode, gathered on this page. Until then, the latest show's notes link from "Last show" above.</p></div>
       <div class="card"><span class="tag soon">Coming soon</span><h3>The Costume Closet, every week</h3><p data-voice="claude">The Costume Closet as a regular segment on the show.</p></div>
@@ -379,8 +381,11 @@ html{scroll-padding-top:86px}
     <p class="lead">The people and programs we shout out on air.</p>
     <div class="two">
       <div class="card"><h3>Grown Folk Talkn</h3><p>The Express Yourself Progressive Podcast Network, our home on the line. Shows run daily, from morning into the night.</p><a href="https://www.facebook.com/search/top?q=Grown%20Folk%20Talkn%20Express%20Yourself%20PPN" target="_blank" rel="noopener">Find the network on Facebook</a></div>
-      <div class="card"><h3>Pathfinders</h3><p>Led by Marcus, our main host: a 12-week program for people with a big idea who feel the pull to lead the way.</p><a href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a></div>
+      <div class="card"><h3>Pathfinders</h3><p>Led by Marcus, the show's creator and co-host: a 12-week program for people with a big idea who feel the pull to lead the way.</p><a href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a></div>
       <div class="card"><h3>Prologic Strategies</h3><p>Free tools for people working events, tables and streets.</p><a href="/home/#tools">Open the free tools</a></div>
+      <div class="card" data-voice="claude"><h3>The Apex Collective</h3><p>Leon's youth and family programs, garden and park learning days, and the Alpha Pack entrepreneurs' circle.</p><a href="/etan/leon/">See Leon's page</a></div>
+      <div class="card" data-voice="claude"><h3>R.O.L.E. Initiative</h3><p>Clement's reentry and fresh-start support, plus everyday tech classes for elders.</p><a href="/etan/clement/">See Clement's page</a></div>
+      <div class="card" data-voice="claude"><h3>Ground Level: now hiring</h3><p>Entry-level, commission-based sales with Prologic Strategies. We start you in the field, side by side.</p><a href="/groundlevel/">Apply at Ground Level</a></div>
       <div class="card"><h3>The Flo Zone</h3><p>Live gaming with real conversation. New gamers welcome.</p><a href="https://www.twitch.tv/flofokuz" target="_blank" rel="noopener">Watch on Twitch</a></div>
     </div>
     <div class="next" style="margin-top:14px">

@@ -24,7 +24,7 @@ window.PROLOGIC_CARDS = [
     tag: "Find us everywhere",
     head: "<em>@FloFokuz</em> everywhere you watch",
     icons: ["youtube","twitch","instagram","facebook","tiktok"],
-    body: "The Bite-Size Podcast, Mondays 6:00 to 7:30 PM ET, on the Xtra Hype Connection Network.",
+    body: "The Bite-Sized Podcast, Mondays 6:00 to 7:30 PM ET, on the Xtra Hype Connection Network.",
     cta: "youtube.com/@FloFokuz",
     url: "https://www.youtube.com/@FloFokuz",
     where: "stream"
@@ -48,14 +48,14 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Internet & phone",
     head: "Paying more than <em>$40</em> for internet or a phone line?",
-    body: "Free price check. I'll compare what you pay with what you could pay.",
+    body: "Free price check. We'll compare what you pay with what you could pay.",
     cta: "prologicstrategies.com/internet",
     url: "https://prologicstrategies.com/internet/"
   },
   {
     tag: "Food delivery",
     head: "On Medicaid? See if you qualify for <em>food delivery</em>.",
-    body: "Sign up yourself in a few minutes. I can help with the form if you want.",
+    body: "Sign up yourself in a few minutes. We can help with the form if you want.",
     cta: "Sign up here",
     url: "https://www.levelupservices.org/apply?ref=prince-taylor-8x4i3"
   },
@@ -82,3 +82,35 @@ window.PROLOGIC_CARDS = [
     where: "stream"
   }
 ];
+
+/* PAGE MARKERS: each card wears a colored band naming the site page it promotes,
+   the same on the stream (/cards/) and in the site's corner showcase.
+   Worked out from the card's url. To override on one card, add
+   page: "Label" and color: "#hex" to that card. */
+window.PROLOGIC_CARD_PAGE = function (c) {
+  if (c && c.page) return { label: c.page, color: c.color || "#51bf57" };
+  var u = String((c && c.url) || "");
+  var pages = [
+    [/\/groundlevel\//i, "Ground Level", "#ff9f43"],
+    [/\/internet\//i, "Internet", "#5fb7ff"],
+    [/\/town\//i, "Town Map", "#b388ff"],
+    [/\/cases\//i, "Casebook", "#ff6fb5"],
+    [/pathfinders/i, "Pathfinders", "#2ec4b6"],
+    [/\/quests\/|\/tech-help|levelupservices\.org/i, "Quest Board", "#e8c77a"],
+    [/\/xtrahype\/|xtra-hype-live|youtube\.com|twitch\.tv/i, "The Show", "#51bf57"],
+    [/prologicstrategies\.com\/(home\/)?(#.*)?$/i, "Home", "#fefc8f"]
+  ];
+  for (var i = 0; i < pages.length; i++) if (pages[i][0].test(u)) return { label: pages[i][1], color: pages[i][2] };
+  return { label: "Prologic Strategies", color: "#51bf57" };
+};
+
+/* CARD LOOKS: each card's color is its page's color (the same as its band and as the
+   stream images made by _tools/make_stream_cards.py), and the cards take turns through
+   five looks so neighbors never look alike: dark, tinted, side rail, light card, color sweep.
+   Add accent: "#hex" to a card to give it another color. */
+window.PROLOGIC_CARD_LOOK = function (c, k) {
+  /* Counted down the whole list, so a card looks the same on the stream and on the site. */
+  var at = (window.PROLOGIC_CARDS || []).indexOf(c);
+  if (at >= 0) k = at;
+  return { accent: (c && c.accent) || window.PROLOGIC_CARD_PAGE(c).color, look: k % 5 };
+};
