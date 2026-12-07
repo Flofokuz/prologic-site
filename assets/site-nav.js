@@ -63,8 +63,30 @@
   function here(href){var p=location.pathname.replace(/index\.html$/,""); var h=href.split("#")[0]; return h&&h===p&&href.indexOf("#")<0;}
   function a(href,label,cls){return '<a href="'+href+'"'+(cls?' class="'+cls+'"':'')+(here(href)?' aria-current="page"':'')+'>'+label+'</a>';}
 
+  /* A page with its own header and no top bar (the Sanctum) still gets the menu, so nobody is stuck there. */
+  var BAR_CSS=[
+  ".sn-bar{position:sticky;top:0;z-index:60;background:rgba(0,0,0,.94);border-bottom:2px solid #51bf57}",
+  ".sn-bar .sn-in{max-width:1320px;margin:0 auto;padding:8px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}",
+  ".sn-bar .sn-brand a{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:600 15px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.08em;white-space:nowrap}",
+  ".sn-bar .sn-brand img{width:28px;height:28px;border-radius:50%;display:block}",
+  ".sn-bar .sn-brand span span{color:#fefc8f}",
+  ".sn-bar .sitenav{font:300 1.02rem Oswald,'Arial Narrow',sans-serif;letter-spacing:.06em}",
+  ".sn-bar .sitenav a{color:#fff;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}",
+  ".sn-bar .sitenav a:hover,.sn-bar .sitenav a[aria-current]{color:#fefc8f;border-bottom-color:#fefc8f}",
+  ".sn-bar .sitenav a.act,.sn-bar .sitenav a.act:hover{color:#000;border-bottom:0}",
+  "@media (max-width:760px){.sn-bar .sn-brand a{font-size:clamp(.8rem,3.5vw,1rem)}.sn-bar .sn-brand img{width:24px;height:24px}}"
+  ].join("\n");
+  function addBar(){
+    var st=document.createElement("style"); st.textContent=BAR_CSS; document.head.appendChild(st);
+    var bar=document.createElement("div"); bar.className="sn-bar";
+    bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
+      '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a></nav></div>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    return bar.querySelector("nav.sitenav");
+  }
+
   function build(){
-    var nav=document.querySelector("nav.sitenav"); if(!nav) return;
+    var nav=document.querySelector("nav.sitenav"); if(!nav) nav=addBar();
     var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
     var cur=areaOf(location.pathname);
     nav.classList.add("sn2");

@@ -65,3 +65,34 @@ body.flip-fade main{opacity:0;transition:opacity .25s}
 main{transition:opacity .25s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.flip-float,body{transition:none}}
+/* The role vs the ruse: plain breakdown under each office's flip card */
+.bd-jump{margin:4px 0 22px;font:500 18px/1.4 var(--font-display)}
+.bd-jump a{text-decoration:none;border-bottom:1px solid currentColor}
+.breakdown{border-top:2px solid var(--green);margin:10px 0 0;padding:26px 0 6px;scroll-margin-top:20px}
+.breakdown h2{margin:0 0 12px;font:400 clamp(30px,5vw,42px)/1.1 var(--font-mark);text-transform:uppercase;color:var(--green)}
+.bd-lead{margin:0 0 16px;font:400 22px/1.5 var(--font-serif)}
+.bd-lead b{font-weight:600;color:var(--yellow)}
+.bd-facts{display:grid;gap:10px;margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.bd-facts div{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.bd-facts dt{font:600 14px/1.5 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bd-facts dd{margin:0;font:400 18px/1.5 var(--font-serif)}
+@media (max-width:560px){.bd-facts div{grid-template-columns:1fr;gap:2px}}
+.bd-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:0 0 18px}
+.bd-cols > div{padding:18px 20px;border-radius:14px;background:var(--panel)}
+.bd-role{border:1px solid var(--green)}.bd-ruse{border:1px solid var(--late)}
+.bd-cols h3{margin:0 0 10px;font:400 28px/1.15 var(--font-display);text-transform:uppercase}
+.bd-role h3{color:var(--green)}.bd-ruse h3{color:var(--late)}
+.bd-cols h3 small{display:block;margin-top:4px;font:600 13px/1.3 var(--font-body);letter-spacing:.08em;color:var(--muted)}
+.bd-cols p{margin:0 0 10px;font:400 18px/1.55 var(--font-serif)}
+.bd-cols p.bd-plain{font-size:20px;color:#fff}
+.bd-note{margin:0 0 22px;padding:12px 16px;border-left:4px solid var(--yellow);font:italic 400 18px/1.5 var(--font-serif)}
+.bd-sub{margin:22px 0 10px;font:600 15px/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bd-jobs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.bd-jobs a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:#fff;font:400 16px var(--font-display)}
+.bd-jobs a:hover{border-color:var(--yellow);color:var(--yellow)}
+.bd-small{margin:12px 0 0;font:400 16px/1.5 var(--font-body);color:var(--muted)}
+.bd-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.bd-more a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:500 18px/1.3 var(--font-display)}
+.bd-more a:hover{border-color:var(--yellow)}
+.bd-more small{display:block;margin:6px 2px 0;font:400 15px/1.4 var(--font-body);color:var(--muted)}
+.bd-more li{display:flex;flex-direction:column}

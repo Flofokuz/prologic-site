@@ -25,13 +25,18 @@
       '<img class="heal-word" src="/assets/offices/'+o.icon+'-light.jpg" alt="" width="96" height="115">' +
       '<img class="feed-word" src="/assets/offices/'+o.icon+'-dark.jpg" alt="" width="96" height="115">' +
       '<div class="o-body">' +
-        '<h3><span class="o-proper">'+esc(o.proper)+'</span> <span class="o-every">the '+esc(o.everyday)+'</span></h3>' +
+        '<h3><a class="o-link" href="/table/'+o.key+'/"><span class="o-proper">'+esc(o.proper)+'</span> <span class="o-every">the '+esc(o.everyday)+'</span></a></h3>' +
         '<p class="o-meta"><span>Seat: '+esc(o.seat)+'</span><span>'+P("homeLabel","Home:")+' '+esc(o.home)+'</span></p>' +
         '<p class="o-duty">'+pair(o.duty, o.dutyFeed||o.duty)+'</p>' +
         '<p class="o-face"><b class="h">When it heals</b><b class="f">When it feeds</b> '+pair(o.heal,o.feed)+'</p>' +
+        '<p class="o-more"><a href="/table/'+o.key+'/#breakdown">The role vs the ruse, in full</a></p>' +
       '</div></article>'; }).join("");
 
-  var chain = W.chain.map(function(c){ return '<li><b>'+esc(c[0])+'</b> '+pair(c[1], c[2]||c[1])+'</li>'; }).join("");
+  /* Every office named on the page opens its full breakdown on the Round Table. */
+  var KEY = {};
+  W.offices.forEach(function(o){ KEY[o.proper]=o.key; KEY[o.everyday]=o.key; });
+  function olink(n){ return KEY[n] ? '<a class="o-link" href="/table/'+KEY[n]+'/#breakdown">'+esc(n)+'</a>' : esc(n); }
+  var chain = W.chain.map(function(c){ return '<li><b>'+olink(c[0])+'</b> '+pair(c[1], c[2]||c[1])+'</li>'; }).join("");
   var seats = W.seats.map(function(s){ return '<div class="seat"><dt>'+esc(s[0])+'</dt><dd>'+pair(s[1], s[2]||s[1])+'</dd></div>'; }).join("");
   var cases = W.cases.map(function(c){
     return '<li class="case"><span class="c-n">'+esc(c.n)+'</span><b>'+esc(c.t)+'</b>' +
@@ -62,7 +67,8 @@
           '<label>Name the case<input type="text" name="Case" required placeholder="A school bus contract, a landlord dispute, a new city program..."></label>' +
           '<label>Where does it stand?<select name="Status" required><option value="">Pick one</option><option>Resolved (already happened)</option><option>In motion (happening now)</option><option>Upcoming (hasn\'t happened yet)</option></select></label>' +
           '<label>Which part of life does it touch?<select name="Domain" required><option value="">Pick one</option>'+domainOpts+'</select></label></fieldset>' +
-        '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div></fieldset>' +
+        '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div>' +
+          '<p class="gate-intro o-help">Not sure which office? Each one opens in a new tab, so your case stays put: '+W.offices.map(function(o){return '<a href="/table/'+o.key+'/#breakdown" target="_blank" rel="noopener">'+esc(o.proper)+'</a>';}).join(" &middot; ")+'</p></fieldset>' +
         '<fieldset><legend>'+P("legend3","")+'</legend>' +
           '<p class="gate-intro">These five questions follow the money, the say-so and the paper trail. Answer in plain words: a name, a role or a group, like &ldquo;the landlord,&rdquo; &ldquo;city council&rdquo; or &ldquo;parents at the school.&rdquo; Not sure? Leave it blank or write &ldquo;not sure.&rdquo; We work it out together.</p>' +
           '<label>1. Who pays?<small class="gate-help">Whose money, time, health or safety is on the line.</small><input type="text" name="Who pays" placeholder="e.g. the families whose kids ride the bus"></label>' +

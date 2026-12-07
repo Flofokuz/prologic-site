@@ -146,3 +146,12 @@ body:not(.feeding) .feed-word{display:none}
 .flip-stage.to-feed{background:rgba(8,0,0,.95)}
 .flip-stage.on{opacity:1}
 .flip-stage video{width:min(94vw,calc(88vh * 16 / 9));height:auto;aspect-ratio:16/9;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+/* office names open each office's full breakdown */
+.office h3 a.o-link{color:inherit;text-decoration:none}
+.office h3 a.o-link:hover .o-proper,.office h3 a.o-link:focus-visible .o-proper{text-decoration:underline}
+.o-more{margin:10px 0 0;font:600 .8rem/1.3 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+.o-more a{color:#1c7427;text-decoration:none;border-bottom:1px solid currentColor}
+body.feeding .o-more a{color:#ff8a78}
+.chain a.o-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.chain a.o-link:hover{color:var(--yellow)}
+.o-help{margin-top:12px}.o-help a{color:var(--yellow)}
