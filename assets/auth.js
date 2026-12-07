@@ -22,7 +22,7 @@
   var C = window.PrologicAuthConfig || {};
   var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
   var TABLE = "players";
-  var NAMES = { google: "Google", facebook: "Facebook", discord: "Discord", twitch: "Twitch", twitter: "X", apple: "Apple" };
+  var NAMES = { google: "Google", facebook: "Facebook", discord: "Discord", twitch: "Twitch", x: "X", twitter: "X", apple: "Apple" };
   var configured = !!(C.url && C.anonKey);
   var client = null, user = null, listeners = [], pushTimer = null, lastPushed = "", busy = false, err = "";
 

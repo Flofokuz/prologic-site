@@ -7,5 +7,5 @@
 window.PrologicAuthConfig = {
   url: "",
   anonKey: "",
-  providers: ["google", "facebook", "discord", "twitch", "twitter"]
+  providers: ["google", "facebook", "discord", "twitch", "x"]
 };
