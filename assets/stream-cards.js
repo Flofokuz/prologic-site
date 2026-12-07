@@ -104,7 +104,7 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Pathfinders",
     head: "Got a big idea? <em>Lead the way.</em>",
-    body: "A 12-week program led by Marcus, our main host.",
+    body: "A 12-week program led by Marcus, the show's creator and co-host.",
     cta: "pathfinders@proton.me",
     url: "mailto:pathfinders@proton.me?subject=Pathfinders",
     voice: "claude"
