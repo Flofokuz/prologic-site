@@ -56,14 +56,16 @@ label.f{display:grid;gap:4px;font-size:.82rem;color:var(--muted);font-weight:600
     <h1>Quest Ledger</h1>
     <p class="sub" id="who">Your real-life player sheet. Goals in, energy counted, skills tracked.</p>
   </header>
+  <nav aria-label="Views">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="today" aria-selected="true">Today</button>
     <button class="tab" role="tab" data-v="plan" aria-selected="false">Plan</button>
     <button class="tab" role="tab" data-v="sheet" aria-selected="false">Sheet</button>
     <button class="tab" role="tab" data-v="log" aria-selected="false">Log</button>
   </div>
+  </nav>
   <main id="main"></main>
-  <section class="card"><h3>Yours to keep</h3><p class="hint">No account. Your numbers stay on this device. Save a copy any time and it opens anywhere. You can save this page and run it offline, and the code is open to copy.</p></section>
+  <section class="card" aria-labelledby="h-keep"><h3 id="h-keep">Yours to keep</h3><p class="hint">No account. Your numbers stay on this device. Save a copy any time and it opens anywhere. You can save this page and run it offline, and the code is open to copy.</p></section>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -212,7 +214,7 @@ window.addEventListener("storage",function(e){if(e.key==="pls-quest"){Q=questLoa
 render();
 </script>
 <script src="/assets/questlog.js?v=1130" defer></script>
-<script src="/assets/stream-cards.js?v=1204" defer></script>
+<script src="/assets/stream-cards.js?v=1207h" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 </body>
 </html>

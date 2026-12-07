@@ -110,6 +110,7 @@
   function addBar(){
     var st=document.createElement("style"); st.textContent=BAR_CSS; document.head.appendChild(st);
     var bar=document.createElement("div"); bar.className="sn-bar";
+    if(document.querySelector("header,[role=banner]")){ bar.setAttribute("role","region"); bar.setAttribute("aria-label","Site bar"); } else bar.setAttribute("role","banner");
     bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/" title="The Crossroads (home page)"><img src="/assets/falcon-64.png" alt="" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
       '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a></nav></div>';
     document.body.insertBefore(bar, document.body.firstChild);
@@ -168,9 +169,13 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207a"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207h"; tw.defer=true; document.head.appendChild(tw);
   }
 
+  /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */
+  if(!window.PrologicAuth&&!document.querySelector('script[src*="auth.js"]')){
+    ["/assets/auth-config.js?v=1207h","/assets/auth.js?v=1207h"].forEach(function(src){ var x=document.createElement("script"); x.src=src; x.async=false; document.head.appendChild(x); });
+  }
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
     var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1205s"; cs.defer=true; document.head.appendChild(cs);

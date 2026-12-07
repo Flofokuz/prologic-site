@@ -1,9 +1,10 @@
 /* =====================================================================
    PROLOGIC PROFILE: one player profile shared by every page on the site.
    ---------------------------------------------------------------------
-   • Lives in this browser only (key "prologic.profile"). Nothing is sent
-     to a server. /profile/ is where people fill it in, save a profile
-     file, and load it back on another device.
+   • Lives in this browser (key "prologic.profile"). Nothing is sent to a
+     server unless the player signs in (assets/auth.js), and then only the
+     site side and consent. /profile/ is where people fill it in, sign in,
+     or save a profile file and load it back on another device.
    • Two sides, kept apart on purpose:
        site  = LEAVES THE DEVICE: goes into files players send Prince,
                and can be shown on the site once member profiles go live.

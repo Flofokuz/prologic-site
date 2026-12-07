@@ -219,6 +219,15 @@ html{scroll-padding-top:86px}
 .socials svg{width:24px;height:24px;fill:#fff}
 .socials .sc:hover .ic{transform:translateY(-3px) scale(1.06)}
 .socials .sc:hover .nm{color:var(--yellow)}
+.chal{background:var(--panel,#111a1c);border:1px solid var(--line,rgba(231,185,100,.3));border-radius:12px;padding:20px 22px;display:grid;gap:12px}
+.chal p{margin:0}.chal form{display:grid;gap:12px}
+.chal label{display:grid;gap:6px;font-weight:600}
+.chal input,.chal textarea{font:inherit;font-weight:400;padding:10px 12px;border-radius:8px;border:1px solid #6b7c80;background:#0b1214;color:inherit;width:100%;box-sizing:border-box}
+.chal textarea{min-height:70px;resize:vertical}
+.chal .hp{position:absolute;left:-9999px}
+.chal label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chal label.check input{width:auto;margin-top:4px}
+.chal .fine{font-size:.9rem;opacity:.85}
+#thanks:target{display:block}#thanks{display:none;padding:12px 16px;border-radius:10px;border:1px solid var(--line,rgba(231,185,100,.3))}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 </head>
@@ -235,7 +244,7 @@ html{scroll-padding-top:86px}
   <div class="wrap">
     <div class="title">
       <h1 class="xmark"><span class="ps">The Xtra Hype</span><span class="ff">CONNECTION</span><span class="by">PODCAST &middot; BOOGIE DOWN / BRICK CITY VIRTUAL STUDIO</span></h1>
-      <p>A live call-in show with Marcus and FloFokuz, streaming on the GFTN network every Monday and Friday. We pick a topic, open the line, and work it out together: lifting spirits, calming fears, and handing the folks in the trenches the string that pulls bigger change.</p>
+      <p>A live call-in show hosted by Marcus with FloFokuz, streaming on the GFTN network every Monday and Friday. We pick a topic, open the line, and work it out together: lifting spirits, calming fears, and handing the folks in the trenches the string that pulls bigger change.</p>
       <div class="btns"><a class="btn solid" href="tel:+15205258633">Call (520) 525-8633</a><a class="btn ghost" href="https://youtube.com/playlist?list=PLm0_IP2xF3VaD_bKAubNlrRkJ6dVQIbje" target="_blank" rel="noopener">Watch the episodes</a></div>
     </div>
   </div>
@@ -285,7 +294,7 @@ html{scroll-padding-top:86px}
       <b id="ng-name">Xtra Hype Connection</b>
       <span>Doors open at 5:50 PM Eastern, and the line opens at 6:00.</span>
       <span>Call (520) 525-8633, or text &ldquo;call me&rdquo; to that number for access.</span>
-      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>
+      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="#challenge"><b>Take the listener challenge</b></a></span>
     </div>
   </section>
 <script src="/assets/show-data.js?v=1207d"></script>
@@ -302,7 +311,7 @@ html{scroll-padding-top:86px}
       if(ep.points&&ep.points.length) h+='<ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">'+ep.points.map(function(p){return "<li><b>"+e(p[0])+"</b> "+e(p[1])+"</li>";}).join("")+"</ol>";
       h+="<span>Boogie Down/Brick City virtual studio. Call in at "+e(S.phone)+".</span>";
       if(ep.after) h+="<span>Stay locked in after the show: <b>"+e(ep.after)+"</b>.</span>";
-      h+="<span>"+(ep.notes?'<a href="'+e(ep.notes)+'" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; ':"")+'<a href="'+e(S.seat)+'" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/challenge/"><b>Take the listener challenge</b></a></span>';
+      h+="<span>"+(ep.notes?'<a href="'+e(ep.notes)+'" target="_blank" rel="noopener">Follow along with the show notes</a> &middot; ':"")+'<a href="'+e(S.seat)+'" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="#challenge"><b>Take the listener challenge</b></a></span>';
     } else {
       h+='<span><a href="'+e(ep.replay||S.replays)+'" target="_blank" rel="noopener">'+(ep.replay?"Watch the replay":"Watch the replays on YouTube")+"</a></span>";
     }
@@ -322,6 +331,27 @@ html{scroll-padding-top:86px}
 })();
 </script>
 
+  <section class="chal" id="challenge" aria-labelledby="h-chal">
+    <h2 id="h-chal">Listener Challenge</h2>
+      <p id="thanks" tabindex="-1" role="status"><b>Got it, thank you!</b> Your answer is in. We may read some on the next show (first names only).</p>
+      <p>From <b>Creating and Working from a Foundation to Support Our Seniors</b> (Fri, Dec 4): what are you seeing with the seniors in your family or neighborhood, and what has actually helped? Feedback on the show is welcome too.</p>
+      <form action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">
+        <input type="hidden" name="_subject" value="Xtra-Hype Listener Challenge / Feedback (prologicstrategies.com/xtrahype)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://prologicstrategies.com/xtrahype/#thanks">
+        <input type="hidden" name="Episode" value="Fri Dec 4, 2026: Creating and Working from a Foundation to Support Our Seniors">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_blacklist" value="web development services, SEO services, backlinks, rank your website, crypto investment, casino, viagra">
+        <label>First name or handle (optional)<input name="Name" autocomplete="given-name"></label>
+        <label>What are you seeing with the seniors in your life (healthcare costs, prescriptions, cost of living)?<textarea name="Seeing_with_seniors"></textarea></label>
+        <label>A way of helping, or a local program, that has actually made a difference<textarea name="What_helped"></textarea></label>
+        <label>Feedback on the show (optional)<textarea name="Feedback"></textarea></label>
+        <label class="check"><input type="checkbox" name="OK_to_read_on_air" value="Yes" style="width:auto"> <span>It's OK to read my answer on the show, first name only.</span></label>
+        <div class="btns"><button class="btn solid" type="submit">Send it in</button></div>
+        <p class="fine">Rather text? Send it to the show line: (520) 525-8633. Answers go only to the hosts.</p>
+      </form>
+    </section>
+
   <section aria-labelledby="h-last">
     <h2 id="h-last">Last show</h2>
     <div class="next" id="last-ep">
@@ -333,12 +363,23 @@ html{scroll-padding-top:86px}
     </div>
   </section>
 
+  <section aria-labelledby="h-up" id="coming-up">
+    <h2 id="h-up">Promised on air</h2>
+    <p class="lead" data-voice="claude">Things we said on the show we'd bring you. Each one lands here when it's live.</p>
+    <div class="grid">
+      <div class="card"><span class="tag soon">Coming soon</span><h3>Marcus's show on technology</h3><p data-voice="claude">Marcus will lead a show of his own on technology. Date to come.</p></div>
+      <div class="card"><span class="tag soon">Coming soon</span><h3>The four parties</h3><p data-voice="claude">A full episode on the four people in every case: the one who decides, the one affected, the witness and the bystander.</p></div>
+      <div class="card"><span class="tag soon">Coming soon</span><h3>Every show's notes in one place</h3><p data-voice="claude">The notes from each episode, gathered on this page. Until then, the latest show's notes link from "Last show" above.</p></div>
+      <div class="card"><span class="tag soon">Coming soon</span><h3>The Costume Closet, every week</h3><p data-voice="claude">The Costume Closet as a regular segment on the show.</p></div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-by">
     <h2 id="h-by">Brought to you by</h2>
     <p class="lead">The people and programs we shout out on air.</p>
     <div class="two">
       <div class="card"><h3>Grown Folk Talkn</h3><p>The Express Yourself Progressive Podcast Network, our home on the line. Shows run daily, from morning into the night.</p><a href="https://www.facebook.com/search/top?q=Grown%20Folk%20Talkn%20Express%20Yourself%20PPN" target="_blank" rel="noopener">Find the network on Facebook</a></div>
-      <div class="card"><h3>Pathfinders</h3><p>Marcus's 12-week program for people with a big idea who feel the pull to lead the way.</p><a href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a></div>
+      <div class="card"><h3>Pathfinders</h3><p>Led by Marcus, our main host: a 12-week program for people with a big idea who feel the pull to lead the way.</p><a href="mailto:pathfinders@proton.me?subject=Pathfinders">Email pathfinders@proton.me</a></div>
       <div class="card"><h3>Prologic Strategies</h3><p>Free tools for people working events, tables and streets.</p><a href="/home/#tools">Open the free tools</a></div>
       <div class="card"><h3>The Flo Zone</h3><p>Live gaming with real conversation. New gamers welcome.</p><a href="https://www.twitch.tv/flofokuz" target="_blank" rel="noopener">Watch on Twitch</a></div>
     </div>
@@ -362,9 +403,9 @@ html{scroll-padding-top:86px}
 </main>
 <script>/*emFix*/document.querySelectorAll('a.em-link').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e+(a.dataset.q||'');if(!a.dataset.keep)a.textContent=e;});</script>
 <script src="/assets/questlog.js?v=1130" defer></script>
-<script src="/assets/stream-cards.js?v=1204" defer></script>
+<script src="/assets/stream-cards.js?v=1207h" defer></script>
 <script src="/assets/showcase.js?v=1204" defer></script>
 <script src="/assets/section-nav.js?v=1205s" defer></script>
-<script src="/assets/site-nav.js?v=1207f" defer></script>
+<script src="/assets/site-nav.js?v=1207h" defer></script>
 </body>
 </html>

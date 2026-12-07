@@ -13,7 +13,7 @@
    • Gate kinds:
        free     taken right here (save a profile, share, start a streak)
        auto     counted from something you did elsewhere (forge StrateGems)
-       money    a gift; money steps stack (2, 3, 5, 8). No payment link yet,
+       money    a gift; money steps stack (2, 3, 5, 8). soon: true parks a step (shown, not counted) until a payment link exists,
                 so these are shown but not counted. Colour: yellow (one-time).
        confirm  Flofokuz signs it off in person (quests, referrals, vetting)
    • Loaded on every page by site-nav.js. The tour opens by itself only on a
@@ -31,12 +31,12 @@
       { id: "profile", kind: "free", label: "Save your profile", href: "/profile/" } ] },
     { n: 3, key: "herald", name: "Herald", line: "You spread the word.", gates: [
       { id: "share", kind: "free", label: "Share the site or a StrateGem card", act: "share" },
-      { id: "give3", kind: "money", label: "Give $2 three times", total: "$6 total" } ] },
+      { id: "give3", kind: "money", soon: true, label: "Give $2 three times", total: "$6 total" } ] },
     { n: 4, key: "regular", name: "Regular", line: "You show up. Your streak multiplies your points.", gates: [
       { id: "streak", kind: "free", label: "Start a daily streak", act: "streak" },
-      { id: "give4", kind: "money", label: "Give $5 twice", total: "$16 total, stacked" } ] },
-    { n: 5, key: "patron", name: "Patron", pivot: "Second Pivot", perk: "KOTR perk", line: "The full quest board opens: Gigs, Offers and Commissions.", gates: [
-      { id: "give5", kind: "money", label: "Give $8 more", total: "$24 total, stacked" },
+      { id: "give4", kind: "money", soon: true, label: "Give $5 twice", total: "$16 total, stacked" } ] },
+    { n: 5, key: "patron", name: "Patron", pivot: "Second Pivot", perk: "Knowledge of the Role/Ruse (KOTR) perk", line: "The full quest board opens: Gigs, Offers and Commissions.", gates: [
+      { id: "give5", kind: "money", soon: true, label: "Give $8 more", total: "$24 total, stacked" },
       { id: "forge5", kind: "auto", label: "Forge 5 StrateGems", href: "/playtest/strategems/" },
       { id: "referral", kind: "confirm", label: "Bring someone who becomes a Guest" },
       { id: "firstquest", kind: "confirm", label: "Finish a first quest that gets signed off", href: "/quests/" } ] },
@@ -62,7 +62,7 @@
     { rung: 4, name: "The Archive", href: "/archive/", line: "The lore of the Empty Throne." },
     { rung: 4, name: "The Round Table offices", href: "/table/", line: "The eight offices, light side and dark." },
     { rung: 4, name: "The Casebook", href: "/cases/", line: "Real cases, run through the offices." },
-    { rung: 5, name: "KOTR", line: "A perk for Patrons." },
+    { rung: 5, name: "Knowledge of the Role/Ruse", line: "KOTR, the Patron perk." },
     { rung: 5, name: "Gigs", line: "Paid work on the quest board." },
     { rung: 5, name: "Offers", line: "Members list their own services." },
     { rung: 5, name: "Commissions", href: "/commissions/", line: "Art and work by commission." },
@@ -82,7 +82,7 @@
     { key: "give", label: "I want to help", lead: 5, stops: [
       { name: "The Quest Board", href: "/quests/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
       { name: "The Round Table offices", href: "/table/", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
-      { name: "Patron", href: "/town/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the KOTR perk." } ] },
+      { name: "Patron", href: "/town/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the Knowledge of the Role/Ruse (KOTR) perk." } ] },
     { key: "know", label: "I know someone who needs help or can help", lead: 3, stops: [
       { name: "StrateGem cards", href: "/playtest/strategems/", rung: 3, line: "Make a card that sums up their problem and send it. Sharing makes you a Herald." },
       { name: "The Casebook", href: "/cases/", rung: 4, line: "Send them here to open a case of their own." },
@@ -213,9 +213,21 @@
   var styled = false;
   function style() { if (styled) return; styled = true; var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* Rung changes are read out by screen readers through one live region that
+     is on the page from the start (a region added at the same moment as its
+     text is often missed). The toast itself is the visual version. */
+  var live = null;
+  function liveRegion() {
+    if (live || !document.body) return live;
+    live = document.createElement("p"); live.id = "tw-live"; live.setAttribute("aria-live", "polite");
+    live.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    document.body.appendChild(live); return live;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", liveRegion); else liveRegion();
   function toast(text, href) {
     style();
-    var t = document.createElement("div"); t.className = "tw-toast"; t.setAttribute("role", "status");
+    var r = liveRegion(); if (r) { r.textContent = ""; setTimeout(function () { r.textContent = text; }, 60); }
+    var t = document.createElement("div"); t.className = "tw-toast";
     t.innerHTML = esc(text) + (href && location.pathname !== href ? '<a href="' + href + '">See the Town Map</a>' : "");
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
   }

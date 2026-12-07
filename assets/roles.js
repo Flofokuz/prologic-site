@@ -11,15 +11,17 @@
    L: which layer of the trace the job sits in (see ROLE_LAYERS below).
    STATUS: first draft by Claude, for FloFokuz to review and correct.
    ===================================================================== */
+// light / dark: the virtue on the Role side and the vice on the Ruse side,
+// the same pair each office page shows. Flip switches read both from here.
 window.ROLE_OFFICES = {
-  ombud:        { name: "Ombud",        everyday: "Safe Ear",        does: "Hears it first and gets the story straight." },
-  settler:      { name: "Settler",      everyday: "Officer",         does: "Makes the final call." },
-  peacekeeper:  { name: "Peacekeeper",  everyday: "Cooler",          does: "Gets people to the table and brings the heat down." },
-  steward:      { name: "Steward",      everyday: "Clerk",           does: "Keeps the stores and gets resources where they go." },
-  monitor:      { name: "Monitor",      everyday: "Referee",         does: "Watches the rails and calls what it sees." },
-  checker:      { name: "Checker",      everyday: "Agent",           does: "Verifies skill, trust and conditions, and moves the operation." },
-  recordkeeper: { name: "Recordkeeper", everyday: "Recorder",        does: "Keeps the record from every other office." },
-  breaker:      { name: "Breaker",      everyday: "Pressure Tester", does: "Finds where the system cracks." }
+  ombud:        { name: "Ombud",        everyday: "Safe Ear",        does: "Hears it first and gets the story straight.", light: "Clean intent", dark: "Lust" },
+  settler:      { name: "Settler",      everyday: "Officer",         does: "Makes the final call.", light: "Patience", dark: "Wrath" },
+  peacekeeper:  { name: "Peacekeeper",  everyday: "Cooler",          does: "Gets people to the table and brings the heat down.", light: "Temperance", dark: "Gluttony" },
+  steward:      { name: "Steward",      everyday: "Clerk",           does: "Keeps the stores and gets resources where they go.", light: "Generosity", dark: "Greed" },
+  monitor:      { name: "Monitor",      everyday: "Referee",         does: "Watches the rails and calls what it sees.", light: "Diligence", dark: "Sloth" },
+  checker:      { name: "Checker",      everyday: "Agent",           does: "Verifies skill, trust and conditions, and moves the operation.", light: "Kindness", dark: "Envy" },
+  recordkeeper: { name: "Recordkeeper", everyday: "Recorder",        does: "Keeps the record from every other office.", light: "Humility", dark: "Vainglory" },
+  breaker:      { name: "Breaker",      everyday: "Pressure Tester", does: "Finds where the system cracks.", light: "Hope", dark: "Despair" }
 };
 
 window.ROLE_LAYERS = {

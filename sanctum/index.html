@@ -56,7 +56,7 @@ main{padding:22px 0}.page{display:none}.page.on{display:block}
 @media(max-width:820px){.split{grid-template-columns:1fr}}
 .listbox{max-height:70vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .row{display:block;width:100%;font:inherit;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:48px}
-.row:hover,.row[aria-selected=true]{background:rgba(254,252,143,.10)}.row small{display:block;color:var(--soft);font-size:13px}
+.row:hover,.row[aria-pressed=true]{background:rgba(254,252,143,.10)}.row small{display:block;color:var(--soft);font-size:13px}
 .detail{background:rgba(14,14,14,.92);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,28px);min-height:300px}
 .detail h2{font-size:32px}.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}.meta dt{color:var(--soft)}.meta dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -380,7 +380,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 .tray .pins{display:flex;gap:6px;overflow-x:auto;flex:1}.pin{flex:none;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;display:flex;gap:6px;align-items:center}
 .pin button{font:inherit;border:0;background:transparent;color:var(--soft);cursor:pointer;min-width:28px;min-height:28px}
 </style>
-<div class="tray" aria-label="Pinned items"><span class="small" style="flex:none">Pinned</span><div class="pins" id="pins"></div><a class="btn solid" href="#desk" style="text-decoration:none;flex:none;display:flex;align-items:center">Side by side</a></div>
+<div class="tray" role="region" aria-label="Pinned items"><span class="small" style="flex:none">Pinned</span><div class="pins" id="pins"></div><a class="btn solid" href="#desk" style="text-decoration:none;flex:none;display:flex;align-items:center">Side by side</a></div>
 
 <script>
 {
@@ -732,7 +732,7 @@ const drawBooks=()=>{
  const avail=SECS.filter(s=>B.some(b=>b.s===s&&canonOK(b)));if(!avail.includes(sec))sec=avail[0];
  $('secChips').innerHTML=bq?'':avail.map(s=>`<button class="chip" data-sec="${esc(s)}" aria-pressed="${sec===s}">${esc(s)}</button>`).join('');
  const list=B.filter(b=>canonOK(b)&&(bq?(b.n+' '+b.note).toLowerCase().includes(bq):b.s===sec));
- $('bookList').innerHTML=list.length?list.map(b=>`<button class="row" data-book="${esc(b.id)}" aria-selected="${bsel===b.id}">${esc(b.n)} ${(b.c||'').split('').map(c=>`<span class="bd">${c}</span>`).join('')}<small>${esc(b.d)}</small></button>`).join(''):'<p class="small" style="padding:14px">No books match.</p>';
+ $('bookList').innerHTML=list.length?list.map(b=>`<button class="row" data-book="${esc(b.id)}" aria-pressed="${bsel===b.id}">${esc(b.n)} ${(b.c||'').split('').map(c=>`<span class="bd">${c}</span>`).join('')}<small>${esc(b.d)}</small></button>`).join(''):'<p class="small" style="padding:14px">No books match.</p>';
  show($('bookDetail'),'book',find('book',bsel));};
 $('bq').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();drawBooks()});
 
@@ -740,13 +740,13 @@ $('bq').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();draw
 let cfg=Object.keys(CFG)[0],psel=null;
 const drawProphets=()=>{
  $('cfgChips').innerHTML=[...Object.keys(CFG),'Everyone'].map(k=>`<button class="chip" data-cfg="${esc(k)}" aria-pressed="${cfg===k}">${esc(k)}</button>`).join('');
- $('cfgList').innerHTML=cfg==='Everyone'?P.map(p=>`<button class="row" data-prophet="${esc(p.id)}" aria-selected="${psel===p.id}">${esc(p.n)}<small>${esc(p.alt==='—'?'':p.alt)}</small></button>`).join(''):
+ $('cfgList').innerHTML=cfg==='Everyone'?P.map(p=>`<button class="row" data-prophet="${esc(p.id)}" aria-pressed="${psel===p.id}">${esc(p.n)}<small>${esc(p.alt==='—'?'':p.alt)}</small></button>`).join(''):
  CFG[cfg].map(([g,d,ns])=>`<div style="padding:12px 14px;border-bottom:1px solid var(--line)"><b>${esc(g)}</b><p class="small" style="margin:4px 0 8px">${esc(d)}</p><div class="chips" style="margin:0">${ns.map(n=>`<button class="chip" data-prophet="${esc(n)}" aria-pressed="${psel===n}">${esc(n)}</button>`).join('')}</div></div>`).join('');
  show($('prophetDetail'),'prophet',find('prophet',psel));};
 
 /* faults page */
 let fsel=F[0].id;
-const drawFaults=()=>{$('faultList').innerHTML=F.map(f=>`<button class="row" data-fault="${esc(f.id)}" aria-selected="${fsel===f.id}">${esc(f.t)}<small>${esc(f.ref)}</small></button>`).join('');show($('faultDetail'),'fault',find('fault',fsel));};
+const drawFaults=()=>{$('faultList').innerHTML=F.map(f=>`<button class="row" data-fault="${esc(f.id)}" aria-pressed="${fsel===f.id}">${esc(f.t)}<small>${esc(f.ref)}</small></button>`).join('');show($('faultDetail'),'fault',find('fault',fsel));};
 
 /* lane web */
 let lsel=null,nsel=null,trace=null;
@@ -892,6 +892,6 @@ drawBooks();drawProphets();drawFaults();drawPins();route();
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
 @media(max-width:600px){thead{display:none}tr{display:grid;padding-block:8px}td{border:0;padding:2px 0}}
 </style>
-<script src="/assets/site-nav.js?v=1207f" defer></script>
+<script src="/assets/site-nav.js?v=1207h" defer></script>
 </body>
 </html>

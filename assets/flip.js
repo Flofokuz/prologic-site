@@ -5,20 +5,21 @@
      the page (it scrolls away with the page). A second one, .flip-float,
      floats at the bottom center and only shows once the top one has
      scrolled out of view.
-   • The flip: tiles build up over the screen, the side changes behind
-     them, then the tiles crumble away. No flashes.
+   • The flip: the heart clip from the archive's switch plays over the
+     screen (heart-flip.js) and the side changes behind it, the same on
+     every page with a switch.
    • Sound: an eerie low "do do do" going dark, bright "ling ling ling"
      coming back. Made in the browser, no sound files. The speaker
      button (data-flip-sound) mutes it; the choice is remembered.
    • Each side is any element with data-side="light" or data-side="dark".
      The page opens on the light side, or the dark side with #dark.
-   • Reduced motion: a quick fade instead of the tiles.
+   • Pages can render side content later: use class="sd-light" / "sd-dark"
+     (shown by CSS from html[data-flip-side]) instead of data-side.
    ===================================================================== */
 (function () {
   "use strict";
   var root = document.documentElement;
   var KEY = "prologic.flip.sound";
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var busy = false, ctx = null;
 
   function soundOn() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
@@ -35,7 +36,8 @@
       if (t) t.textContent = to === "dark" ? "Flip to the dark side" : "Back to the light side";
     });
     var live = document.getElementById("flip-live");
-    if (live) live.textContent = "Showing the " + s + " side.";
+    if (live && live.dataset.ready) live.textContent = "Showing the " + s + " side." + (live.dataset[s] ? " " + live.dataset[s] : "");
+    if (live) live.dataset.ready = "1";
   }
 
   /* ---------- sound ---------- */
@@ -95,47 +97,15 @@
     });
   }
 
-  /* ---------- the tiles ---------- */
-  function tiles(to, done) {
-    var cols = window.innerWidth < 700 ? 6 : 10, rows = window.innerWidth < 700 ? 9 : 6;
-    var wrap = document.createElement("div");
-    wrap.className = "flip-tiles flip-to-" + to;
-    wrap.style.gridTemplateColumns = "repeat(" + cols + ",1fr)";
-    wrap.style.gridTemplateRows = "repeat(" + rows + ",1fr)";
-    var list = [];
-    for (var i = 0; i < cols * rows; i++) {
-      var t = document.createElement("i");
-      var r = Math.floor(i / cols);
-      t.style.setProperty("--d", (r * 55 + Math.random() * 160) + "ms");
-      t.style.setProperty("--x", (Math.random() * 60 - 30) + "px");
-      t.style.setProperty("--r", (Math.random() * 50 - 25) + "deg");
-      wrap.appendChild(t); list.push(t);
-    }
-    document.body.appendChild(wrap);
-    requestAnimationFrame(function () {
-      wrap.classList.add("flip-build");
-      setTimeout(function () {
-        done();
-        wrap.classList.remove("flip-build");
-        wrap.classList.add("flip-crumble");
-        list.forEach(function (t) { t.style.setProperty("--d", (Math.random() * 420) + "ms"); });
-        setTimeout(function () { wrap.remove(); busy = false; }, 1500);
-      }, rows * 55 + 160 + 520);
-    });
-  }
-
   function flip() {
     if (busy) return;
     busy = true;
     var to = side() === "dark" ? "light" : "dark";
     if (soundOn()) { if (to === "dark") darkSound(); else lightSound(); }
     if (history.replaceState) history.replaceState(null, "", to === "dark" ? "#dark" : location.pathname + location.search);
-    if (reduce) {
-      document.body.classList.add("flip-fade");
-      setTimeout(function () { apply(to); document.body.classList.remove("flip-fade"); busy = false; }, 250);
-      return;
-    }
-    tiles(to, function () { apply(to); });
+    /* the same heart clip as the archive's switch (heart-flip.js): forward going dark, reversed coming back */
+    if (window.PrologicHeartFlip) { PrologicHeartFlip.play(to === "dark", function () { apply(to); }, function () { busy = false; }); return; }
+    apply(to); busy = false;
   }
 
   function paintSound() {
@@ -147,7 +117,12 @@
     });
   }
 
+  function need() {
+    if (window.PrologicHeartFlip || document.querySelector('script[src*="heart-flip.js"]')) return;
+    var x = document.createElement("script"); x.src = "/assets/heart-flip.js?v=1207g"; document.head.appendChild(x);
+  }
   function init() {
+    need();
     apply(location.hash === "#dark" ? "dark" : "light");
     document.querySelectorAll("[data-flip]").forEach(function (b) { b.addEventListener("click", flip); });
     document.querySelectorAll("[data-flip-sound]").forEach(function (b) { b.addEventListener("click", function () { setSound(!soundOn()); }); });

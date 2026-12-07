@@ -15,7 +15,7 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Get on the line",
     head: "Call or text <em>&ldquo;call me&rdquo;</em> to <span class=\"nw\">(520) 525-8633</span>",
-    body: "Live from the Boogie Down / Brick City Virtual Studio, Mondays and Fridays at 6 PM ET.",
+    body: "Live from the Boogie Down / Brick City Virtual Studio, Mondays and Fridays at 6:00 PM ET.",
     cta: "Save your seat for the next show",
     url: "https://cal.com/flo-fokuz-yriw4c/xtra-hype-live",
     where: "stream"
@@ -24,7 +24,7 @@ window.PROLOGIC_CARDS = [
     tag: "Find us everywhere",
     head: "<em>@FloFokuz</em> everywhere you watch",
     icons: ["youtube","twitch","instagram","facebook","tiktok"],
-    body: "The Bite-Sized Podcast, Mondays 6&ndash;8 PM, on the Xtra Hype Connection Network.",
+    body: "The Bite-Size Podcast, Mondays 6:00 to 7:30 PM ET, on the Xtra Hype Connection Network.",
     cta: "youtube.com/@FloFokuz",
     url: "https://www.youtube.com/@FloFokuz",
     where: "stream"

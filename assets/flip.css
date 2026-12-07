@@ -96,3 +96,5 @@ main{transition:opacity .25s}
 .bd-more a:hover{border-color:var(--yellow)}
 .bd-more small{display:block;margin:6px 2px 0;font:400 15px/1.4 var(--font-body);color:var(--muted)}
 .bd-more li{display:flex;flex-direction:column}
+/* side content rendered by script: shown from the page's side */
+html:not([data-flip-side=dark]) .sd-dark,html[data-flip-side=dark] .sd-light{display:none!important}

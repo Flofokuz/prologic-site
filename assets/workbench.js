@@ -433,13 +433,24 @@
     }).join("");
   }
   window.selectOffice = function (k) { S.selected = k; renderCourt(); renderDetail(); renderLedger(); };
+  /* Switching loops plays the same heart clip as every other switch on the
+     site (heart-flip.js): forward into Feeding, reversed back to Healing. */
   window.setCourtMode = function (m) {
+    var to = m === "feeding" ? "feeding" : "healing";
+    if (to === S.mode || !window.PrologicHeartFlip) return applyCourtMode(to);
+    if (PrologicHeartFlip.busy()) return;
+    PrologicHeartFlip.play(to === "feeding", function () { applyCourtMode(to); });
+  };
+  function applyCourtMode(m) {
+    var was = S.mode;
     S.mode = m === "feeding" ? "feeding" : "healing";
     var h = $("btn-mode-healing"), f = $("btn-mode-feeding");
     h.className = "loop-switch-btn" + (S.mode === "healing" ? " active-healing" : ""); h.setAttribute("aria-pressed", S.mode === "healing");
     f.className = "loop-switch-btn" + (S.mode === "feeding" ? " active-feeding" : ""); f.setAttribute("aria-pressed", S.mode === "feeding");
     renderCourt(); renderDetail();
-  };
+    var live = $("court-live");
+    if (live && was !== S.mode) live.textContent = S.mode === "feeding" ? "Showing the feeding loop, the Ruse side." : "Showing the healing loop, the Role side.";
+  }
 
   /* ---------- wiring ---------- */
   window.onCaseMetaChange = function () {
