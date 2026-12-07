@@ -329,6 +329,20 @@
    "area": "system",
    "status": "live",
    "sitemap": false
+  },
+  {
+   "path": "/privacy/",
+   "name": "Privacy policy (draft for review, not linked yet)",
+   "area": "system",
+   "status": "live",
+   "sitemap": false
+  },
+  {
+   "path": "/terms/",
+   "name": "Terms of use (draft for review, not linked yet)",
+   "area": "system",
+   "status": "live",
+   "sitemap": false
   }
  ]
 }

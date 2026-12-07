@@ -40,6 +40,17 @@ Short chimes for people who navigate by ear, made in the browser with no sound f
 A control can ask for a set cue with `data-cue="forward|reverse|bypass|intro|none"`; a switch whose "on" means the Ruse side takes `data-cue-ruse`. While cues are on, the flip's own sound steps aside so the two don't stack.
 To take the feature off the site: delete the "Sound cues" lines in `assets/site-nav.js` and the `audio-cues.js` script line on the pages that load it directly (front door, 404, tools and games).
 
+## Stream card images
+
+The offer cards live in `assets/stream-cards.js` (one list feeds the corner showcase on site pages and the `/cards/` browser-source overlay). For the Stream Kit's ad rotator, make still images from the same list:
+
+```
+pip install pillow qrcode
+python3 _tools/make_stream_cards.py --out stream-kit/cards --fonts <folder with ArchivoBlack-Regular.ttf and Oswald-VF.ttf>
+```
+
+Each card that isn't `where: "site"` becomes a 1080x1350 PNG (the Stream Kit ad master size): text 44px or bigger, top-right corner kept clear for the watermark, QR code to the card's link bottom-right. Both fonts are free from Google Fonts. Rerun it whenever the list changes.
+
 ## Sign-in (Google, Facebook, Discord, Twitch, X)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
 
@@ -51,7 +62,7 @@ What syncs: the public side of the profile, consent, Town progress and StrateGem
 3. Authentication > URL Configuration: **Site URL** `https://prologicstrategies.com`; **Redirect URLs** add `https://prologicstrategies.com/**`.
 4. Every provider below asks for one **callback URL**: `https://<ref>.supabase.co/auth/v1/callback` (Supabase shows it on each provider's page under Authentication > Sign In / Providers).
 
-Google, Facebook and X each ask for a privacy policy page (X also a terms page). The site doesn't have one yet; it needs to exist before those three can go live.
+Google, Facebook and X each ask for a privacy policy page (X also a terms page). Drafts are at `https://prologicstrategies.com/privacy/` and `https://prologicstrategies.com/terms/`. They're hidden from search and not linked from the menu until Flofokuz approves the wording; once approved, drop the yellow draft note and the `noindex` line from each, then paste those two URLs into the provider forms.
 
 ### 2. Providers (each one: make an app there, paste its ID and secret into Supabase, switch it on)
 - **Google** (YouTube viewers): console.cloud.google.com > new project > Google Auth Platform: Branding (name "Prologic Strategies", logo, site, privacy page), Audience (External), Data Access (add `openid`). Clients > Create client > Web application. Authorized JavaScript origins `https://prologicstrategies.com`; Authorized redirect URIs = the callback URL. Copy Client ID and Client Secret into Supabase > Google.
