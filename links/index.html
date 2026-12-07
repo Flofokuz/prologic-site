@@ -46,6 +46,19 @@
 .terms{background:rgba(255,90,90,.08);border:1px solid rgba(255,90,90,.4);border-radius:10px;padding:10px 12px;color:#fff}
 .terms ul{margin:6px 0 0;padding-left:1.2em}
 .tbd{background:var(--yellow);color:#000;padding:0 4px;border-radius:4px}
+.tldr{background:var(--yellow);color:#000;border-radius:10px;padding:10px 12px;font-size:.95rem;line-height:1.45}
+.tldr b:first-child{font:700 .75rem/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.terms li{margin:4px 0}
+.terms mark,.exit mark{background:var(--yellow);color:#000;padding:0 4px;border-radius:4px;font-weight:600}
+.exit{display:grid;gap:8px}
+.exit-h{font:600 .78rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.opt{border-radius:10px;padding:10px 12px;color:#fff;border:1px solid var(--line);border-left:6px solid var(--o)}
+.opt.keep{--o:var(--green);background:rgba(81,191,87,.1)}
+.opt.end{--o:var(--red);background:rgba(255,90,90,.1)}
+.opt .tag{display:inline-block;font:700 .7rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;background:var(--o);color:#000;padding:4px 8px;border-radius:999px;margin-bottom:6px}
+.opt strong{display:block;font:400 1.05rem/1.2 var(--font-serif);margin-bottom:4px}
+.opt p{margin:4px 0 0;color:#fff}
+.opt .ex{color:var(--muted);font-size:.9rem}
 dialog{background:var(--panel);color:#fff;border:1px solid var(--red);border-radius:14px;max-width:420px;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h3{margin:0 0 8px;font:400 1.3rem/1.2 var(--font-serif)}
@@ -115,12 +128,16 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
           <label><input type="radio" name="tb-way" value="monthly" checked> <span>$25 a month on autopay, 3 payments, <b>$75 total</b></span></label>
           <label><input type="radio" name="tb-way" value="upfront"> <span>Pay the whole block now, <b>$65 total</b>, you save $10</span></label>
         </fieldset>
+        <div class="tldr"><b>TL;DR</b>3 months. <b>$25 a month ($75 total)</b> or <b>$65 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
-          <li class="t-monthly">$25 is charged today and again on the same date for the next 2 months. $75 total.</li>
+          <li class="t-monthly"><mark>$25 today</mark>, then $25 on the same date for the next 2 months. <mark>$75 total.</mark></li>
           <li class="t-upfront" hidden>One payment today covers all 3 months.</li>
-          <li>The block ends after 3 months. Nothing renews unless you sign up again.</li>
-          <li>Stopping early: you choose when you stop. <b>Keep it as credit:</b> what you've paid stays on file for later sessions, good for 6 months, no fee. <b>Or end the block:</b> you keep this month, I keep 10% of what's left on the block, and the rest comes back. Paid up front and stopping after month one: $36 back. Paying monthly: future charges stop, with one $5 fee.</li>
+          <li><mark>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
         </ul></div>
+        <div class="exit" data-voice="claude"><span class="exit-h">Stopping early? You pick</span>
+          <div class="opt keep"><span class="tag">Option A · No fee</span><strong>Keep it as credit</strong><p>What you've paid stays on file for later sessions. <mark>Good for 6 months.</mark></p></div>
+          <div class="opt end"><span class="tag">Option B · 10% fee</span><strong>End the block</strong><p>You keep this month's sessions. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $65 up front, stopping after month one: <b>$36 back</b>.<br>Paying monthly: future charges stop, with <b>one $5 fee</b>.</p></div>
+        </div>
         <label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $25 a month for 3 months, $75 total, charged automatically.</span></label>
         <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label>
         <button class="btn go" type="button" disabled>Continue to payment</button>
@@ -133,12 +150,16 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
           <label><input type="radio" name="hx-way" value="monthly" checked> <span>$50 a month on autopay, 3 payments, <b>$150 total</b></span></label>
           <label><input type="radio" name="hx-way" value="upfront"> <span>Pay the whole block now, <b>$125 total</b>, you save $25</span></label>
         </fieldset>
+        <div class="tldr"><b>TL;DR</b>3 months. <b>$50 a month ($150 total)</b> or <b>$125 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
-          <li class="t-monthly">$50 is charged today and again on the same date for the next 2 months. $150 total.</li>
+          <li class="t-monthly"><mark>$50 today</mark>, then $50 on the same date for the next 2 months. <mark>$150 total.</mark></li>
           <li class="t-upfront" hidden>One payment today covers all 3 months.</li>
-          <li>The block ends after 3 months. Nothing renews unless you sign up again.</li>
-          <li>Stopping early: you choose when you stop. <b>Keep it as credit:</b> what you've paid stays on file for later edits, good for 6 months, no fee. <b>Or end the block:</b> you keep this month's edits, I keep 10% of what's left on the block, and the rest comes back. Paid up front and stopping after month one: $67.50 back. Paying monthly: future charges stop, with one $10 fee.</li>
+          <li><mark>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
         </ul></div>
+        <div class="exit" data-voice="claude"><span class="exit-h">Stopping early? You pick</span>
+          <div class="opt keep"><span class="tag">Option A · No fee</span><strong>Keep it as credit</strong><p>What you've paid stays on file for later edits. <mark>Good for 6 months.</mark></p></div>
+          <div class="opt end"><span class="tag">Option B · 10% fee</span><strong>End the block</strong><p>You keep this month's edits. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $125 up front, stopping after month one: <b>$67.50 back</b>.<br>Paying monthly: future charges stop, with <b>one $10 fee</b>.</p></div>
+        </div>
         <label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $50 a month for 3 months, $150 total, charged automatically.</span></label>
         <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label>
         <button class="btn go" type="button" disabled>Continue to payment</button>
