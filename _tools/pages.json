@@ -51,6 +51,13 @@
    "sitemap": true
   },
   {
+   "path": "/town/",
+   "name": "The Town Map (ladder and fog map)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/cases/",
    "name": "The Casebook",
    "area": "grounds",

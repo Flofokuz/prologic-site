@@ -8,11 +8,14 @@
    The door for the area you're in stays lit. */
 (function(){
   "use strict";
+  /* The Crossroads is the home page: the bar shows it first, with a house, and the brand links there too. */
+  var HOME=["/home/","Crossroads"];
+  var HOUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M3.8 6.3V13.5h3V9.8h2.4v3.7h3V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   var QUICK=["/quests/","Quest Board","qlink"];
   var AREAS=[
     /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
     {key:"grounds",label:"The Grounds",short:"Grounds",links:[
-      ["","Start here"],["/home/","The Crossroads"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
+      ["","Start here"],["/home/","The Crossroads (home)"],["/town/","The Town Map"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
       ["","The show and the network"],["/xtrahype/","Xtra Hype"],["/etan/","The Extended Team"],["/about/","About"],
       ["","Work with us"],["/GroundLevel/","Join the team"],["/internet/","Internet"],["/commissions/","Commissions"],
       ["","Tools and games"],["/home/#tools","Free tools"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/playtest/","Playtest games"]
@@ -51,6 +54,10 @@
   ".sitenav.sn2 .sn-drop .sn-grp{display:grid;gap:2px;align-content:start}",
   ".sitenav.sn2 .sn-drop.sn-cols{grid-template-columns:repeat(2,minmax(200px,1fr));gap:4px 10px}",
   ".sitenav.sn2 .sn-burger-wrap{display:none}",
+  ".sitenav.sn2 a.sn-home{display:inline-flex;align-items:center;gap:6px}",
+  ".sitenav.sn2 a.sn-home svg{width:15px;height:15px;flex:none}",
+  ".sitenav.sn2 a.sn-home small{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#51bf57);border:1px solid rgba(81,191,87,.6);border-radius:999px;padding:1px 6px;line-height:1.3}",
+  "@media (max-width:1000px){.sitenav.sn2 a.sn-home small{display:none}}",
   "@media (max-width:760px){",
   /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
   " .topbar header.top,header.top{flex-wrap:nowrap!important;gap:10px!important;padding:8px 0!important}",
@@ -61,7 +68,9 @@
   " .sitenav.sn2 a.act{padding:5px 12px}",
   " html{scroll-padding-top:70px}",
   " .sitenav.sn2{width:auto;gap:10px;font-size:1rem}",
-  " .sitenav.sn2 > a:not(.act),.sitenav.sn2 > .sn-door{display:none}",
+  " .sitenav.sn2 > a:not(.act):not(.sn-home),.sitenav.sn2 > .sn-door{display:none}",
+  " .sitenav.sn2 a.sn-home .sn-hl{display:none}",
+  " .sitenav.sn2 a.sn-home svg{width:20px;height:20px}",
   " .sitenav.sn2 .sn-burger-wrap{display:block}",
   " .sn-drop{position:fixed;top:56px;right:12px;left:12px;min-width:0}",
   " .sitenav.sn2 .sn-drop a{padding:12px 12px;font-size:1.1rem}",
@@ -101,7 +110,7 @@
   function addBar(){
     var st=document.createElement("style"); st.textContent=BAR_CSS; document.head.appendChild(st);
     var bar=document.createElement("div"); bar.className="sn-bar";
-    bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
+    bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/" title="The Crossroads (home page)"><img src="/assets/falcon-64.png" alt="" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
       '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a></nav></div>';
     document.body.insertBefore(bar, document.body.firstChild);
     return bar.querySelector("nav.sitenav");
@@ -112,7 +121,8 @@
     var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
     var cur=areaOf(location.pathname);
     nav.classList.add("sn2");
-    var html=a(QUICK[0],QUICK[1],QUICK[2]);
+    var html='<a href="'+HOME[0]+'" class="sn-home" title="The Crossroads is the home page" aria-label="The Crossroads, home page"'+(here(HOME[0])?' aria-current="page"':'')+'>'+HOUSE+'<span class="sn-hl">'+HOME[1]+'</span><small>Home</small></a>';
+    html+=a(QUICK[0],QUICK[1],QUICK[2]);
     AREAS.forEach(function(ar){
       var isHere=ar.key===cur;
       if(ar.links.length===1){
@@ -155,6 +165,11 @@
     if(window.PrologicGlide&&!reduce) window.PrologicGlide(t); else t.scrollIntoView();
     if(history.pushState) history.pushState(null,"",u.hash);
   });
+
+  /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
+  if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207a"; tw.defer=true; document.head.appendChild(tw);
+  }
 
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){

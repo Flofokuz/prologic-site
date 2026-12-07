@@ -125,7 +125,7 @@
 
   <h1>Your Player Profile</h1>
   <p class="lead">One profile for every Prologic page, game and quest. It's split in two so you always know what leaves your device and what never does.</p>
-  <div class="notice"><b>Nothing is saved on our servers.</b> Your profile lives in this browser only. To use it on another phone or computer, save a profile file below and load it there. Clearing your browser data erases it.</div>
+  <div class="notice"><b>Nothing is saved on our servers.</b> Your profile lives in this browser only. <span data-voice="claude">So does your rung on the <a href="/town/">Town Map</a>, your points and your streak, until real sign-in exists.</span> To use it on another phone or computer, save a profile file below and load it there. Clearing your browser data erases it.</div>
 
   <form id="pform" novalidate>
   <section class="side danger" aria-labelledby="h-site">
@@ -169,6 +169,7 @@ window.bsToast=function(text,bad,btn){
 try{var _p=sessionStorage.getItem("bs-after-load");if(_p){sessionStorage.removeItem("bs-after-load");addEventListener("load",function(){bsToast(_p)})}}catch(e){}
 </script>
 <script src="/assets/profile.js"></script>
+<script src="/assets/town.js?v=1207a"></script>
 <script>
 {
 const PP=window.PrologicProfile,$=id=>document.getElementById(id),msg=t=>{$("msg").textContent=t};
@@ -181,7 +182,7 @@ function fill(p){document.querySelectorAll("[data-s]").forEach(x=>{x.value=p.sit
 function read(){const p=PP.blank();document.querySelectorAll("[data-s]").forEach(x=>{p.site[x.dataset.s]=x.value});document.querySelectorAll("[data-l]").forEach(x=>{p.local[x.dataset.l]=x.value});
  p.consent={answers:$("c-answers").checked,showTag:$("c-show").checked};return p}
 fill(PP.get());
-$("pform").addEventListener("submit",e=>{e.preventDefault();if(PP.save(read())){fill(PP.get());msg("Saved in this browser. Games and quests on this site will use it.");bsToast("Profile saved on this device.",0,e.submitter||document.querySelector("#pform .b.main"))}else{msg("This browser wouldn't save it. Try saving a profile file instead.");bsToast("This browser wouldn't save it. Try saving a profile file instead.",1)}});
+$("pform").addEventListener("submit",e=>{e.preventDefault();if(PP.save(read())){if(window.PrologicTown)PrologicTown.refresh();fill(PP.get());msg("Saved in this browser. Games and quests on this site will use it.");bsToast("Profile saved on this device.",0,e.submitter||document.querySelector("#pform .b.main"))}else{msg("This browser wouldn't save it. Try saving a profile file instead.");bsToast("This browser wouldn't save it. Try saving a profile file instead.",1)}});
 $("dl").addEventListener("click",()=>{PP.save(read());const p=PP.get(),txt=JSON.stringify(Object.assign({kind:"prologic.profile"},p),null,2);
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="prologic-profile-"+((p.site.tag||"player").replace(/\W+/g,"-").toLowerCase())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);msg("Profile file saved. Keep it private.");bsToast("Profile file downloaded. Check your downloads, and keep it private.",0,$("dl"))});
 $("up").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
@@ -193,21 +194,23 @@ $("clr").addEventListener("click",()=>{if($("clr").dataset.sure){PP.clear();fill
 /* ---------- The Big Steps: the climb and one backup for everything ---------- */
 {
 const $=id=>document.getElementById(id),PP=window.PrologicProfile;
-const KEEP=k=>k==="prologic.profile"||k==="prologic.questlog.v1"||k==="pls-quest"||k==="pls-flow"||k==="tree_app_data"||k.indexOf("floup-")===0;
+const KEEP=k=>k==="prologic.profile"||k==="prologic.town"||k==="prologic.town.forged"||k==="prologic.questlog.v1"||k==="pls-quest"||k==="pls-flow"||k==="tree_app_data"||k.indexOf("floup-")===0;
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 function climb(){
   const q=J("pls-quest"),ql=J("prologic.questlog.v1")||[],fl=J("pls-flow")||[],tr=J("tree_app_data");
   let xp=0;try{(q&&q.log||[]).forEach(l=>{xp+=+l.xp||0})}catch(e){}
   let tools=0;["pls-quest","pls-flow","tree_app_data"].forEach(k=>{if(localStorage.getItem(k)!=null)tools++});
   try{for(let i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf("floup-")===0){tools++;break}}catch(e){}
+  const T=window.PrologicTown,rn=T?T.rung():1;
   const rows=[
+    [String(rn)+" of 8","Rung: "+(T?T.RUNGS[rn-1].name:"Wanderer"),'<a href="/town/">Town Map</a>'],
     [PP.has()?"✓":"—",PP.has()?"Player profile set":"No player profile yet",PP.has()?"":'<a href="#pform">Make one below</a>'],
     [String(Array.isArray(ql)?ql.length:0),"Quest Log items",'<a href="/quests/">Quest Board</a>'],
     [String(xp),"XP earned",'<a href="/quest/">Quest Ledger</a>'],
     [String(tools)+" of 4","Free tools in use",'<a href="/os/">Your tools</a>']];
   $("climb").innerHTML=rows.map(r=>`<li><b>${r[0]}</b>${r[1]}${r[2]?"<br>"+r[2]:""}</li>`).join("");
 }
-climb();window.addEventListener("storage",climb);
+climb();window.addEventListener("storage",climb);if(window.PrologicTown)PrologicTown.onChange(climb);
 const m=t=>{$("all-msg").textContent=t};
 $("all-dl").addEventListener("click",()=>{const o={app:"prologic-everything",v:1,saved:new Date().toISOString(),keys:{}};
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEEP(k))o.keys[k]=localStorage.getItem(k)}}catch(e){}
@@ -220,7 +223,7 @@ $("all-up").addEventListener("change",e=>{const f=e.target.files&&e.target.files
  catch(x){m("That file isn't a Prologic backup.");bsToast("That file isn't a Prologic backup.",1)}e.target.value=""};r.readAsText(f)});
 }
 </script>
-<script src="/assets/site-nav.js?v=1207d" defer></script>
+<script src="/assets/site-nav.js?v=1207f" defer></script>
 <script src="/assets/questlog.js?v=1130" defer></script>
 </body>
 </html>
