@@ -12,7 +12,7 @@
   var AREAS=[
     /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
     {key:"grounds",label:"The Grounds",short:"Grounds",links:[
-      ["","Start here"],["/home/","The Crossroads"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
+      ["","Start here"],["/home/","The Crossroads"],["/town/","The Town Map"],["/quests/","Quest Board"],["/profile/","The Big Steps"],
       ["","The show and the network"],["/xtrahype/","Xtra Hype"],["/etan/","The Extended Team"],["/about/","About"],
       ["","Work with us"],["/GroundLevel/","Join the team"],["/internet/","Internet"],["/commissions/","Commissions"],
       ["","Tools and games"],["/home/#tools","Free tools"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/playtest/","Playtest games"]
@@ -155,6 +155,11 @@
     if(window.PrologicGlide&&!reduce) window.PrologicGlide(t); else t.scrollIntoView();
     if(history.pushState) history.pushState(null,"",u.hash);
   });
+
+  /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
+  if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1207a"; tw.defer=true; document.head.appendChild(tw);
+  }
 
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){

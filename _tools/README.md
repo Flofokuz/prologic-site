@@ -15,3 +15,6 @@ The open-quest count on the home page counts the cards on the Quest Board by its
 
 Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push too (Actions tab, "Site check").
 Folders that start with `_` are not published, so this folder stays private to the repo.
+
+## The ladder and the Town Map
+`assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/town/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until real sign-in exists.

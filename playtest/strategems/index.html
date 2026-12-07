@@ -367,7 +367,7 @@ function renderCase(){
   <label for="gr${i}">Remedy</label><textarea id="gr${i}" data-gr="${i}">${esc(g.remedy)}</textarea>
   <div class="row"><button type="button" data-gload="${i}">Load to sliders</button><button type="button" data-gdel="${i}">Remove</button></div></div>`;}).join(""):`<p style="color:var(--muted)">No gems yet. Set the sliders for a fault, then add the StrateGem or the Crest.</p>`;
 }
-function addGem(l){const c=curCase();c.gems.push({lens:l,lead:c.gems.length===0,v:pickV(l),fault:"",remedy:""});saveCases();renderCase();$("caseMsg").textContent="";}
+function addGem(l){const c=curCase();c.gems.push({lens:l,lead:c.gems.length===0,v:pickV(l),fault:"",remedy:""});saveCases();if(l==="S"){try{localStorage.setItem("prologic.town.forged",String((parseInt(localStorage.getItem("prologic.town.forged")||"0",10)||0)+1))}catch(e){}if(window.PrologicTown)PrologicTown.refresh();}renderCase();$("caseMsg").textContent="";}
 $("addS").addEventListener("click",()=>addGem("S"));
 $("addC").addEventListener("click",()=>addGem("C"));
 $("caseSel").addEventListener("change",e=>{cur=e.target.value;delArmed=false;renderCase();});
@@ -385,7 +385,7 @@ $("hand").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.gdel){c.gems.splice(+b.dataset.gdel,1);if(c.gems.length&&!c.gems.some(g=>g.lead))c.gems[0].lead=true;saveCases();renderCase();}});
 $("copyCase").addEventListener("click",async()=>{const c=curCase(),gs=[...c.gems].sort((a,b)=>(b.lead?1:0)-(a.lead?1:0));
  const t=c.title+"\n"+gs.map(g=>(g.lead?"LEAD: ":"- ")+nameOf(g.lens,g.v)+", "+bearOf(g.v)+" ("+codeOf(g.lens,g.v)+")"+(g.fault?"\n  Fault: "+g.fault:"")+(g.remedy?"\n  Remedy: "+g.remedy:"")).join("\n")+"\n\nCut with StrateGems by Prologic Strategies. Real-life, gamified.";
- try{await navigator.clipboard.writeText(t);$("caseMsg").textContent="Case copied.";$("caseMsg").style.color="#6fc283";}catch(e){$("caseMsg").textContent="Copy isn't allowed here; select the text by hand.";$("caseMsg").style.color="";}});
+ try{await navigator.clipboard.writeText(t);try{const k="prologic.town";let o=JSON.parse(localStorage.getItem(k)||"null");if(!o||o.v!==1)o={v:1};o.shared=true;localStorage.setItem(k,JSON.stringify(o))}catch(e){}if(window.PrologicTown)PrologicTown.refresh();$("caseMsg").textContent="Case copied.";$("caseMsg").style.color="#6fc283";}catch(e){$("caseMsg").textContent="Copy isn't allowed here; select the text by hand.";$("caseMsg").style.color="";}});
 document.addEventListener("input",e=>{const id=e.target.id||"";if(!id.startsWith("r-"))return;const k=id.slice(2);if(!(k in st.v))return;st.v[k]=+e.target.value;render();});
 
 const start=data=>{if(data&&data.v&&typeof data.v.block==="number"){st=Object.assign(st,data);}
