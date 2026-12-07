@@ -44,13 +44,22 @@ header h1{font-size:clamp(28px,4vw,42px)}
 <header><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline">
 <div><p class="small" style="margin:0;letter-spacing:.08em">PROLOGIC STRATEGIES · F.I.E.L.D.</p><h1>The Sanctum</h1></div>
+<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a room below. Anything you pin lands in Side by side, ready to compare.</p>
 
 </div>
-<nav class="tabs" aria-label="Pages" id="tabs"></nav>
+<p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Jump to a room:</p><nav class="tabs" aria-labelledby="jump-l" id="tabs"></nav>
 </div></header>
 
 <style>
 main{padding:22px 0}.page{display:none}.page.on{display:block}
+/* Fix 15: a one-line summary and a labelled jump list up top; long Melanin sections fold */
+.sumline{max-width:70ch;margin:6px 0 0;font-size:17px;line-height:1.45}
+.mfold{margin:18px 0;border-top:1px solid var(--line)}
+.mfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px}
+.mfold>summary::-webkit-details-marker{display:none}
+.mfold>summary::after{content:"+";font-size:24px;color:var(--wax);margin-left:auto}
+.mfold[open]>summary::after{content:"\2212"}
+.mfold>summary h2{margin:10px 0}
 .intro{max-width:72ch;margin:0 0 16px}
 .split{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.split{grid-template-columns:1fr}}
@@ -261,14 +270,14 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 <div class="detail"><h2>The selenium check</h2><p>Selenium does sit inside a few of the body's proteins, but no melanin is built on it. The "eumelanin is selenium, pheomelanin is sulfur" pairing is half right: the sulfur part is real, the selenium part has no basis in pigment chemistry. Where the claim started is not yet traced.</p></div>
 </div>
 
-<h2 class="mh">2 · Across skin tones</h2>
+<details class="mfold"><summary><h2 class="mh">2 · Across skin tones</h2></summary>
 <div class="desk">
 <div class="detail"><h2>Same crew, different output</h2><p>People of every skin tone have about the same number of pigment cells. What differs is how much pigment they make and how it is packed: darker skin has larger melanosomes (pigment packets) spread evenly through the skin; lighter skin has smaller ones in clusters.</p></div>
 <div class="detail"><h2>The ratio surprise</h2><p>Careful chemical studies (Del Bino, Ito and colleagues, 2015 and 2022) found skin melanin runs roughly <b>three-quarters eumelanin, one-quarter pheomelanin, whatever the skin tone</b>. Light skin simply has less of both. Older studies found more variation, so treat this as the strongest current evidence, not the final word.</p></div>
 <div class="detail"><h2>A slope, not a line</h2><p>Dozens of genes (MC1R, SLC24A5, SLC45A2, OCA2, TYR and more) each nudge the result, so colour varies smoothly within every group as well as between them. Tanning is the body raising its own shield on demand.</p></div>
 </div>
 
-<h2 class="mh">3 · The lenses</h2>
+</details><details class="mfold"><summary><h2 class="mh">3 · The lenses</h2></summary>
 <p class="intro">Each lens below: what it teaches, the real thing it hooks onto, where it breaks from the evidence, and the fault-line question it opens.</p>
 <div class="desk">
 <div class="detail lens"><h2>Melanin theory</h2><p class="small" style="margin:4px 0 8px">Frances Cress Welsing (Cress Theory, 1970; The Isis Papers, 1991), Richard King, Llaila Afrika, Anthony Browder</p>
@@ -303,7 +312,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 <div class="trad"><b>Fault line</b><span>Episode One. If the image flows up from us, whoever holds the brush paints God.</span></div></div>
 </div>
 
-<h2 class="mh">4 · Questions for the episode</h2>
+</details><details class="mfold"><summary><h2 class="mh">4 · Questions for the episode</h2></summary>
 <ol class="qs">
 <li>If darkness is the body's shield, why did so many scriptures and stories make light the holy one?</li>
 <li>Gnostics put the spark of light inside dark matter; melanin theory makes the darkness itself divine. Could both be describing the same thing from opposite sides?</li>
@@ -311,7 +320,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 <li>Song of Songs 1:5: is "black" an apology or a boast? One Hebrew letter decides.</li>
 <li>Miriam objects to Moses's Cushite wife and is struck "white as snow." What is that story saying about colour?</li>
 <li>What colour has God been painted, by whom, and when?</li>
-</ol>
+</ol></details>
 <p class="small" style="max-width:80ch">Science summaries from published pigment research (Del Bino et al., 2015 and 2022; Ortiz de Montellano, 1993) and standard references; belief summaries describe what each tradition teaches, not endorsements. Check before publishing.</p>
 </section>
 
@@ -380,7 +389,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 .tray .pins{display:flex;gap:6px;overflow-x:auto;flex:1}.pin{flex:none;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;display:flex;gap:6px;align-items:center}
 .pin button{font:inherit;border:0;background:transparent;color:var(--soft);cursor:pointer;min-width:28px;min-height:28px}
 </style>
-<div class="tray" role="region" aria-label="Pinned items"><span class="small" style="flex:none">Pinned</span><div class="pins" id="pins"></div><a class="btn solid" href="#desk" style="text-decoration:none;flex:none;display:flex;align-items:center">Side by side</a></div>
+<div class="tray" role="region" aria-label="Pinned items"><a class="small" href="#desk" style="flex:none" title="Open Side by side">Pinned</a><div class="pins" id="pins"></div></div>
 
 <script>
 {
@@ -892,6 +901,6 @@ drawBooks();drawProphets();drawFaults();drawPins();route();
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
 @media(max-width:600px){thead{display:none}tr{display:grid;padding-block:8px}td{border:0;padding:2px 0}}
 </style>
-<script src="/assets/site-nav.js?v=1207i" defer></script>
+<script src="/assets/site-nav.js?v=1207q" defer></script>
 </body>
 </html>

@@ -124,7 +124,11 @@
     return;
   }
 
+  /* Fix 15: a short summary and a jump list at the top; the longest sections fold; repeated buttons cut. */
+  function fold(label, inner){ return '<details class="afold"><summary>'+label+'</summary>'+inner+'</details>'; }
   root.innerHTML =
+    '<nav class="arch-jump" aria-labelledby="arch-jump-h" data-noref><p class="aj-sum" data-voice="claude"><b id="arch-jump-h">On this page:</b> how any system splits into eight offices, how a case gets handed along, the five questions that test it, and the two ways it can go.</p>' +
+      '<ul><li><a href="#h-start">Start here</a></li><li><a href="#h-throne">The Empty Throne</a></li><li><a href="#h-offices">The eight offices</a></li><li><a href="#h-chain">Chain of handling</a></li><li><a href="#h-gates">The Five Gates</a></li><li><a href="#h-loops">The two loops</a></li><li><a href="#h-cases">The Casebook</a></li><li><a href="#h-glossary">Glossary</a></li></ul></nav>' +
     '<section aria-labelledby="h-start" data-nav-label="Start here"><h2 id="h-start">'+P("startH","Start here")+'</h2>' +
       '<p class="lead">'+P("startLead","")+'</p>' +
       '<ol class="arch-steps">'+start+'</ol>' +
@@ -143,12 +147,12 @@
 
     '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
       '<p class="lead">'+P("officesLead","")+'</p>' +
-      '<div class="offices">'+offices+'</div>' +
+      fold('Show the eight offices', '<div class="offices">'+offices+'</div>') +
       '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/table/roles/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
 
     '<section aria-labelledby="h-chain" data-nav-label="Chain of handling"><h2 id="h-chain">The chain of handling</h2>' +
       '<p class="lead">'+P("chainLead","")+'</p>' +
-      '<ol class="chain">'+chain+'</ol></section>' +
+      fold('Show the chain, step by step', '<ol class="chain">'+chain+'</ol>') + '</section>' +
 
     '<section aria-labelledby="h-gates" data-nav-label="The Five Gates"><h2 id="h-gates">The Five Gates</h2>' +
       '<p class="lead">'+P("seatsLead","")+'</p>' +
@@ -159,16 +163,28 @@
 
     '<section aria-labelledby="h-cases" data-nav-label="The Casebook"><h2 id="h-cases">The Casebook</h2>' +
       '<p class="lead">The cases live in their own room. That is where we run the method on real situations, side by side with you, and where you can open one of your own.</p>' +
-      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a><a class="btn ghost" href="/cases/#open-case">Open a case</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a></div></section>' +
 
     '<section aria-labelledby="h-glossary" data-nav-label="Glossary"><h2 id="h-glossary">'+P("glossH","Glossary")+'</h2>' +
-      '<dl class="gloss">'+gloss+'</dl></section>' +
+      fold('Show the glossary', '<dl class="gloss">'+gloss+'</dl>') + '</section>' +
 
     '<section aria-labelledby="h-next" data-nav="off" class="next-door"><h2 id="h-next">'+P("nextH","Next door")+'</h2>' +
       '<p class="lead">'+P("nextLead","")+'</p>' +
-      '<div class="btns"><a class="btn solid" href="/home/">The Crossroads</a><a class="btn ghost" href="/quests/">The Quest Board</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/home/">Home <small>(The Crossroads)</small></a></div></section>' +
 
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
+
+  /* A link to anything inside a folded section opens that fold first. */
+  function openFor(hash){
+    if(!hash || hash.length < 2) return;
+    var t = document.getElementById(decodeURIComponent(hash.slice(1))); if(!t) return;
+    var d = t.closest ? t.closest("details.afold") : null;
+    if(!d && /^#h-(offices|chain|glossary)$/.test(hash)){ var sec = t.closest("section"); d = sec && sec.querySelector("details.afold"); }
+    if(d){ d.open = true; return t; }
+  }
+  var t0 = openFor(location.hash); if(t0) setTimeout(function(){ t0.scrollIntoView(); }, 80);
+  window.addEventListener("hashchange", function(){ openFor(location.hash); });
+  root.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openFor(a.getAttribute("href")); });
 
 
   /* ---------- the switch ---------- */

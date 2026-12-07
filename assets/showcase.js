@@ -14,7 +14,7 @@
      Feedback button under the cards opens the feedback panel any time.
    Add to a page:
      <script src="/assets/stream-cards.js" defer></script>
-     <script src="/assets/showcase.js" defer></script>
+     <script src="/assets/showcase.js?v=1207q" defer></script>
    ===================================================================== */
 (function () {
   "use strict";
@@ -39,7 +39,7 @@
   var asking = (function () { try { return !(JSON.parse(localStorage.getItem(FB_KEY) || "{}") || {}).choice; } catch (e) { return false; } })();
   if (!window.PrologicFeedback) {
     var fs = document.createElement("script");
-    fs.src = "/assets/site-feedback.js?v=1207";
+    fs.src = "/assets/site-feedback.js?v=1207q";
     fs.defer = true;
     (document.head || document.documentElement).appendChild(fs);
   }

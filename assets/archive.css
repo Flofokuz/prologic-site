@@ -181,3 +181,15 @@ body.both .office{grid-template-columns:96px 96px 1fr}
 .case-open>summary::-webkit-details-marker{display:none}
 .case-open>summary::after{content:" +";margin-left:6px}
 .case-open[open]>summary::after{content:" \2212"}
+
+/* Fix 15: the Archive's summary, jump list and folded sections */
+.arch-jump{margin:8px 0 26px;padding:14px 18px;border:1px solid var(--p-charcoal);border-radius:12px;background:var(--p-panel)}
+.arch-jump .aj-sum{margin:0 0 8px;max-width:70ch}
+.arch-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.arch-jump a{display:inline-block;padding:6px 0;min-height:24px}
+.afold{margin-top:10px}
+.afold>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--p-slate);border-radius:999px;font-weight:600;list-style:none}
+.afold>summary::-webkit-details-marker{display:none}
+.afold>summary::after{content:"+";font-size:1.2em}
+.afold[open]>summary::after{content:"\2212"}
+.afold[open]>summary{margin-bottom:16px}
