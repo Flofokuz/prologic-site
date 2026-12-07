@@ -112,11 +112,14 @@ html.going body{visibility:hidden}
   var REVEAL_MS=reduce?2000:2800;   // when the falcon is fully in
   setTimeout(function(){revealed=true;}, REVEAL_MS);
   function remember(){try{sessionStorage.setItem("ps-entered","1");}catch(e){}}
-  function enter(){ if(leaving) return; leaving=true; remember(); location.href="/home/"; }
+  /* sound cues (if the visitor turned them on): the swell as the intro opens, a click on the way in */
+  function cue(n){ if(window.PrologicAudioCues) PrologicAudioCues.cue(n); }
+  function on(){ return !!(window.PrologicAudioCues&&PrologicAudioCues.enabled()); }
+  function enter(){ if(leaving) return; leaving=true; remember(); cue("bypass"); setTimeout(function(){ location.href="/home/"; }, on()?170:0); }
   /* first tap during the eye: skip ahead to the falcon. Next tap (or any tap once revealed): go in. */
   function act(e){
     if(e && e.target.closest && e.target.closest("a")){ remember(); return; }
-    if(!revealed){ s.classList.add("go"); revealed=true; return; }
+    if(!revealed){ s.classList.add("go"); revealed=true; cue("intro"); return; }
     enter();
   }
   s.addEventListener("click",act);
@@ -135,5 +138,7 @@ html.going body{visibility:hidden}
   window.addEventListener("pageshow",function(e){ if(e.persisted){ leaving=false; s.classList.add("go"); revealed=true; } });
 })();
 </script>
+<!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
+<script src="/assets/audio-cues.js?v=1207i" defer></script>
 </body>
 </html>

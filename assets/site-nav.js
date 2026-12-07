@@ -11,6 +11,7 @@
   /* The Crossroads is the home page: the bar shows it first, with a house, and the brand links there too. */
   var HOME=["/home/","Crossroads"];
   var HOUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M3.8 6.3V13.5h3V9.8h2.4v3.7h3V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var SPEAKER='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var QUICK=["/quests/","Quest Board","qlink"];
   var AREAS=[
     /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
@@ -58,6 +59,13 @@
   ".sitenav.sn2 a.sn-home svg{width:15px;height:15px;flex:none}",
   ".sitenav.sn2 a.sn-home small{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#51bf57);border:1px solid rgba(81,191,87,.6);border-radius:999px;padding:1px 6px;line-height:1.3}",
   "@media (max-width:1000px){.sitenav.sn2 a.sn-home small{display:none}}",
+  ".sitenav.sn2 button.sn-cues{gap:5px}",
+  ".sitenav.sn2 button.sn-cues svg{width:15px;height:15px;transform:none}",
+  ".sitenav.sn2 button.sn-cues .sn-ct + .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+  ".sitenav.sn2 button.sn-cues small{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:1px 6px;line-height:1.3}",
+  ".sitenav.sn2 button.sn-cues[aria-pressed=true]{color:var(--yellow,#fefc8f)}",
+  ".sitenav.sn2 button.sn-cues[aria-pressed=true] small{color:#000;background:var(--yellow,#fefc8f);border-color:var(--yellow,#fefc8f)}",
+  "@media (max-width:1000px){.sitenav.sn2 button.sn-cues .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}",
   "@media (max-width:760px){",
   /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
   " .topbar header.top,header.top{flex-wrap:nowrap!important;gap:10px!important;padding:8px 0!important}",
@@ -137,8 +145,11 @@
       '<div class="sn-drop" id="sn-all">'+AREAS.map(function(ar){
         return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+ar.label+'</p>'+items(ar.links);
       }).join("")+'</div></div>';
+    /* Sound cues: an opt-in accessibility option, off until pressed (audio-cues.js). */
+    html+='<button type="button" class="sn-cues" data-cues-toggle aria-pressed="false">'+SPEAKER+'<span class="sn-ct">Sound cues</span><span class="sn-ct"> for links and switches</span><small class="cue-st" aria-hidden="true">off</small></button>';
     html+=a(ACTION[0],ACTION[1],"act");
     nav.innerHTML=html;
+    if(window.PrologicAudioCues) PrologicAudioCues.paint();
 
     var pairs=[].map.call(nav.querySelectorAll(".sn-more"),function(w){return {btn:w.querySelector("button"),dd:w.querySelector(".sn-drop"),wrap:w};});
     function close(except){pairs.forEach(function(x){ if(x!==except){x.dd.classList.remove("open"); x.btn.setAttribute("aria-expanded","false");} });}
@@ -166,6 +177,11 @@
     if(window.PrologicGlide&&!reduce) window.PrologicGlide(t); else t.scrollIntoView();
     if(history.pushState) history.pushState(null,"",u.hash);
   });
+
+  /* Sound cues for people who navigate by ear (off until they turn it on). */
+  if(!window.PrologicAudioCues&&!document.querySelector('script[src*="audio-cues.js"]')){
+    var ac=document.createElement("script"); ac.src="/assets/audio-cues.js?v=1207i"; ac.async=false; document.head.appendChild(ac);
+  }
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
