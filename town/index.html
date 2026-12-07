@@ -38,6 +38,7 @@
 .rungs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rung{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel)}
 .rung.now{border:2px solid var(--green)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rung.fog{border-style:dashed;background:repeating-linear-gradient(135deg,#0e0e0e 0 12px,#141414 12px 24px)}
 .rung.fog .rhead,.rung.fog .rline{opacity:.75}
 .rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 4px}
@@ -105,7 +106,7 @@
     <h2 id="h-rungs">Jump to here</h2>
     <p class="sub" data-voice="claude">Every rung has a jump. Taking the jump is the promotion. Money steps are coming soon; when they open they stack: $6 in all by Herald, $16 by Regular, $24 by Patron.</p>
     <ol class="rungs" id="rungs"></ol>
-    <p class="key" aria-label="Colour key"><span style="--c:#51bf57">Free</span><span style="--c:#fefc8f">Paid, one time</span><span style="--c:#ff3b2f">Monthly subscription</span><span style="--c:#8a8f99">Signed off by Flofokuz</span></p>
+    <p class="key"><span class="sr-only">Colour key, each gate also says its cost in words: </span><span style="--c:#51bf57">Free</span><span style="--c:#fefc8f">Paid, one time</span><span style="--c:#ff3b2f">Monthly subscription</span><span style="--c:#8a8f99">Signed off by Flofokuz</span></p>
   </section>
 
   <section aria-labelledby="h-streak">
@@ -123,7 +124,7 @@
 </main>
 
 <script src="/assets/profile.js"></script>
-<script src="/assets/town.js?v=1207b"></script>
+<script src="/assets/town.js?v=1207h"></script>
 <script src="/assets/auth-config.js?v=1207g"></script>
 <script src="/assets/auth.js?v=1207g"></script>
 <script>
@@ -206,6 +207,6 @@
   if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
 })();
 </script>
-<script src="/assets/site-nav.js?v=1207g" defer></script>
+<script src="/assets/site-nav.js?v=1207h" defer></script>
 </body>
 </html>

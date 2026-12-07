@@ -213,9 +213,21 @@
   var styled = false;
   function style() { if (styled) return; styled = true; var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* Rung changes are read out by screen readers through one live region that
+     is on the page from the start (a region added at the same moment as its
+     text is often missed). The toast itself is the visual version. */
+  var live = null;
+  function liveRegion() {
+    if (live || !document.body) return live;
+    live = document.createElement("p"); live.id = "tw-live"; live.setAttribute("aria-live", "polite");
+    live.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+    document.body.appendChild(live); return live;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", liveRegion); else liveRegion();
   function toast(text, href) {
     style();
-    var t = document.createElement("div"); t.className = "tw-toast"; t.setAttribute("role", "status");
+    var r = liveRegion(); if (r) { r.textContent = ""; setTimeout(function () { r.textContent = text; }, 60); }
+    var t = document.createElement("div"); t.className = "tw-toast";
     t.innerHTML = esc(text) + (href && location.pathname !== href ? '<a href="' + href + '">See the Town Map</a>' : "");
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
   }

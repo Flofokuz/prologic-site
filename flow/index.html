@@ -21,6 +21,7 @@ h1{font-size:1.9rem;line-height:1.1;margin:0}h2{font-size:1.2rem;margin:0}h3{fon
 .sub{color:var(--muted);margin:4px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:600 1rem system-ui,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
@@ -55,12 +56,14 @@ label.f{display:grid;gap:4px;font-size:.82rem;color:var(--muted);font-weight:600
     <h1>Flow State Calculator</h1>
     <p class="sub">Five quick reads on this moment. One clear next move.</p>
   </header>
+  <nav aria-label="Views">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="check" aria-selected="true">Check in</button>
     <button class="tab" role="tab" data-v="pattern" aria-selected="false">Pattern</button>
   </div>
+  </nav>
   <main id="main"></main>
-  <section class="card"><h3>Yours to keep</h3><p class="hint">No account. Your check-ins stay on this device. Save a copy any time. You can save this page and run it offline, and the code is open to copy.</p></section>
+  <section class="card" aria-labelledby="h-keep"><h3 id="h-keep">Yours to keep</h3><p class="hint">No account. Your check-ins stay on this device. Save a copy any time. You can save this page and run it offline, and the code is open to copy.</p></section>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -102,7 +105,7 @@ function vCheck(){
   if(result){var p=PATHS[result.path];
     h+='<section class="card"><div class="row"><h2>Your pathway: '+p[0]+'</h2><span class="pill gold">energy '+result.energy+' of 10</span></div><p style="margin:0">'+p[1]+'</p><div class="item"><b>Do this now</b><span>'+p[2]+'</span></div><div class="item"><b>Then</b><span>'+p[3]+' <a href="/quest/">Open Quest Ledger</a></span></div>'+
     '<label class="f">One line about this moment (optional)<input id="note" maxlength="160" placeholder="What set this off, or what helped"></label><div class="row"><button class="btn gold" id="again">Check in again</button><span class="hint">Saved on this device.</span></div></section>';}
-  else{h+='<section class="card"><p class="hint">Answer from your gut. 1 is the low end, 5 is the high end.</p>';
+  else{h+='<section class="card"><h2 class="sr-only">Check in</h2><p class="hint">Answer from your gut. 1 is the low end, 5 is the high end.</p>';
     REALMS.forEach(function(r){h+='<div class="q"><h3>'+r[1]+' · '+r[2]+'</h3><div class="scale">'+[1,2,3,4,5].map(function(n){return '<button class="btn" data-k="'+r[0]+'" data-n="'+n+'" aria-pressed="'+(ans[r[0]]===n)+'">'+n+'</button>';}).join("")+'</div><div class="ends"><span>'+r[3]+'</span><span>'+r[4]+'</span></div></div>';});
     h+='<button class="btn gold" id="go" '+(ORDER.every(function(k){return ans[k];})?'':'disabled')+'>Show my pathway</button></section>';}
   h+='<section class="card"><p class="hint">This is a self-check, not medical or mental health care. If you are in crisis or feel unsafe, reach out to a professional or a crisis line.</p></section>';
