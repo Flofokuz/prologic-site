@@ -255,7 +255,7 @@ html{scroll-padding-top:86px}
     <h2 id="h-when">Two nights a week</h2>
     <p class="lead">Doors open at 5:50 PM Eastern. Part of the Grown Folk Talkn Express Yourself Progressive Podcast Network.</p>
     <div class="two">
-      <div class="card"><span class="tag live">Mondays</span><h3>The Bite-Size Podcast</h3><p>You're the panel. Callers take five to ten minutes to unpack an idea, then the room asks questions. No show on the last Monday of the month.</p></div>
+      <div class="card"><span class="tag live">Mondays</span><h3>The Bite-Sized Podcast</h3><p>You're the panel. Callers take five to ten minutes to unpack an idea, then the room asks questions. No show on the last Monday of the month.</p></div>
       <div class="card"><span class="tag live">Fridays</span><h3>Cooler Talk</h3><p>One topic, the whole room. Marcus sets it up, the line opens, and we work it through together.</p></div>
     </div>
   </section>
@@ -297,7 +297,7 @@ html{scroll-padding-top:86px}
       <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="#challenge"><b>Take the listener challenge</b></a></span>
     </div>
   </section>
-<script src="/assets/show-data.js?v=1207d"></script>
+<script src="/assets/show-data.js?v=1207e"></script>
 <script>/* Next show and Last show, from the shared show list (/assets/show-data.js). */
 (function(){
   var S=window.ShowData; if(!S) return; var e=S.esc;
@@ -307,6 +307,7 @@ html{scroll-padding-top:86px}
     h+='<span class="when">'+e(S.fmt(ep.date))+(isNext?" &middot; "+e(ep.time||"6:00 to 7:30 PM ET"):"")+" &middot; "+e(ep.show)+"</span>";
     h+="<b>"+e(ep.title)+"</b>";
     if(ep.blurb) h+="<span>"+e(isNext?ep.blurb:(ep.short||ep.blurb))+"</span>";
+    if(ep.guest&&ep.guest.url) h+='<span data-voice="claude">Find '+e(ep.guest.name)+' on Instagram: <a href="'+e(ep.guest.url)+'" target="_blank" rel="noopener"><b>'+e(ep.guest.handle||ep.guest.url)+'</b></a></span>';
     if(isNext){
       if(ep.points&&ep.points.length) h+='<ol style="margin:6px 0 4px;padding-left:1.2em;display:grid;gap:4px">'+ep.points.map(function(p){return "<li><b>"+e(p[0])+"</b> "+e(p[1])+"</li>";}).join("")+"</ol>";
       h+="<span>Boogie Down/Brick City virtual studio. Call in at "+e(S.phone)+".</span>";
@@ -323,7 +324,7 @@ html{scroll-padding-top:86px}
     var n=S.next("midnight");
     if(n){
       document.getElementById("ng-when").innerHTML=(n.tonight?"Tonight &middot; ":"")+e(S.fmt(n.date))+" &middot; 6:00 PM ET &middot; "+e(n.slot.show);
-      document.getElementById("ng-name").textContent=n.slot.show==="Cooler Talk"?"Cooler Talk: topic drops soon":"The Bite-Size Podcast: you're the panel";
+      document.getElementById("ng-name").textContent=n.slot.show==="Cooler Talk"?"Cooler Talk: topic drops soon":"The Bite-Sized Podcast: you're the panel";
     }
   }
   function fillLast(){ var l=S.last(), lb=document.getElementById("last-ep"); if(l&&lb) lb.innerHTML=card(l,false); }

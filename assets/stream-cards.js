@@ -24,7 +24,7 @@ window.PROLOGIC_CARDS = [
     tag: "Find us everywhere",
     head: "<em>@FloFokuz</em> everywhere you watch",
     icons: ["youtube","twitch","instagram","facebook","tiktok"],
-    body: "The Bite-Size Podcast, Mondays 6:00 to 7:30 PM ET, on the Xtra Hype Connection Network.",
+    body: "The Bite-Sized Podcast, Mondays 6:00 to 7:30 PM ET, on the Xtra Hype Connection Network.",
     cta: "youtube.com/@FloFokuz",
     url: "https://www.youtube.com/@FloFokuz",
     where: "stream"
