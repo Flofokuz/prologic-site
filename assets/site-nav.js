@@ -1,11 +1,26 @@
 /* Top bar: one list for the whole site, so every page shows the same menu.
-   Edit the list here and every page follows. The page's own links stay as a fallback if this doesn't load. */
+   Edit the lists here and every page follows. The page's own links stay as a fallback if this doesn't load.
+   The site has three areas, and the menu has a door for each:
+     The Grounds  - the practical tools and the tangible environment: things people use.
+     The Archive  - the lore: the offices, the seats, the Throne of Context.
+     The Sanctum  - kept apart from both.
+   The door for the area you're in stays lit. */
 (function(){
   "use strict";
-  var MAIN=[["/quests/","Quest Board","qlink"],["/xtrahype/","Xtra Hype",""],["/internet/","Internet","netlink"]];
-  var MORE=[["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/table/","The Round Table"],["/archive/","The Empty Throne"],["/sanctum/","The Sanctum"],["/cases/","The Casebook"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]];
+  var QUICK=["/quests/","Quest Board","qlink"];
+  var AREAS=[
+    {key:"grounds",label:"The Grounds",short:"Grounds",links:[["/home/","The Crossroads"],["/quests/","Quest Board"],["/xtrahype/","Xtra Hype"],["/internet/","Internet"],["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/cases/","The Casebook"],["/table/roles/","The Role Translator"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]]},
+    {key:"archive",label:"The Archive",short:"Archive",links:[["/archive/","The Hall of the Empty Throne"],["/table/","The Round Table"],["/table/throne/","The Throne of Context"]]},
+    {key:"sanctum",label:"The Sanctum",short:"Sanctum",links:[["/sanctum/","The Sanctum"]]}
+  ];
   var ACTION=["/home/#pullup","Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function areaOf(p){
+    if(/^\/sanctum\//i.test(p)) return "sanctum";
+    if(/^\/archive\//i.test(p)||(/^\/table\//i.test(p)&&!/^\/table\/roles\//i.test(p))) return "archive";
+    return "grounds";
+  }
 
   var CSS=[
   ".sitenav.sn2{display:flex;align-items:center;flex-wrap:nowrap;gap:6px 18px;width:auto}",
@@ -13,17 +28,19 @@
   ".sitenav.sn2 .sn-more{position:relative}",
   ".sitenav.sn2 button{font:inherit;letter-spacing:inherit;color:#fff;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}",
   ".sitenav.sn2 button:hover,.sitenav.sn2 button[aria-expanded=true]{color:var(--yellow,#fefc8f);border-bottom-color:var(--yellow,#fefc8f)}",
+  ".sitenav.sn2 .sn-door.here > button,.sitenav.sn2 > a.sn-door.here{color:var(--yellow,#fefc8f);border-bottom-color:rgba(254,252,143,.55)}",
   ".sitenav.sn2 button svg{width:12px;height:12px;transition:transform .3s ease}",
   ".sitenav.sn2 button[aria-expanded=true] svg{transform:rotate(180deg)}",
   ".sitenav.sn2 a.act{color:#000;background:var(--yellow,#fefc8f);border-radius:999px;padding:5px 14px;border-bottom:0;font-weight:500}",
   ".sitenav.sn2 a.act:hover{color:#000;filter:brightness(1.08)}",
-  ".sitenav.sn2 a.netlink{color:var(--green,#51bf57)}",
-  ".sn-drop{position:absolute;z-index:70;top:calc(100% + 10px);right:0;min-width:210px;display:grid;gap:2px;padding:8px;background:var(--panel,#0e0e0e);border:1px solid rgba(254,252,143,.38);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}",
+  ".sn-drop{position:absolute;z-index:70;top:calc(100% + 10px);right:0;min-width:210px;max-height:calc(100vh - 90px);overflow-y:auto;display:grid;gap:2px;padding:8px;background:var(--panel,#0e0e0e);border:1px solid rgba(254,252,143,.38);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}",
   ".sn-drop.open{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}",
   ".sitenav.sn2 .sn-drop a{display:block;padding:10px 12px;border-radius:8px;border-bottom:0;white-space:nowrap}",
   ".sitenav.sn2 .sn-drop a:hover,.sitenav.sn2 .sn-drop a[aria-current]{background:rgba(255,255,255,.06)}",
-  ".sitenav.sn2 .sn-burger{display:none}",
-  ".sitenav.sn2 .sn-drop .sn-phone{display:none}",
+  ".sitenav.sn2 .sn-drop .sn-area{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#51bf57);padding:10px 12px 2px;margin:0}",
+  ".sitenav.sn2 .sn-drop .sn-area.here::after{content:' \\00b7  you are here';color:var(--yellow,#fefc8f);letter-spacing:.08em}",
+  ".sitenav.sn2 .sn-drop .sn-area:first-child{padding-top:4px}",
+  ".sitenav.sn2 .sn-burger-wrap{display:none}",
   "@media (max-width:760px){",
   /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
   " .topbar header.top,header.top{flex-wrap:nowrap!important;gap:10px!important;padding:8px 0!important}",
@@ -34,11 +51,10 @@
   " .sitenav.sn2 a.act{padding:5px 12px}",
   " html{scroll-padding-top:70px}",
   " .sitenav.sn2{width:auto;gap:10px;font-size:1rem}",
-  " .sitenav.sn2 > a:not(.act),.sitenav.sn2 .sn-more > button.sn-label{display:none}",
-  " .sitenav.sn2 .sn-burger{display:inline-flex}",
-  " .sitenav.sn2 .sn-drop .sn-phone{display:block}",
+  " .sitenav.sn2 > a:not(.act),.sitenav.sn2 > .sn-door{display:none}",
+  " .sitenav.sn2 .sn-burger-wrap{display:block}",
   " .sn-drop{position:fixed;top:56px;right:12px;left:12px;min-width:0}",
-  " .sitenav.sn2 .sn-drop a{padding:14px 12px;font-size:1.1rem}",
+  " .sitenav.sn2 .sn-drop a{padding:12px 12px;font-size:1.1rem}",
   "}",
   "@media (prefers-reduced-motion:reduce){.sn-drop,.sitenav.sn2 button svg{transition:none!important}}"
   ].join("\n");
@@ -50,18 +66,39 @@
   function build(){
     var nav=document.querySelector("nav.sitenav"); if(!nav) return;
     var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
-    var drop=MAIN.map(function(m){return a(m[0],m[1],"sn-phone");}).join("")+MORE.map(function(m){return a(m[0],m[1]);}).join("");
+    var cur=areaOf(location.pathname);
     nav.classList.add("sn2");
-    nav.innerHTML=MAIN.map(function(m){return a(m[0],m[1],m[2]);}).join("")+
-      '<div class="sn-more"><button type="button" class="sn-label" aria-expanded="false" aria-controls="sn-drop">More'+CHEV+'</button>'+
-      '<button type="button" class="sn-burger" aria-expanded="false" aria-controls="sn-drop">Menu'+CHEV+'</button>'+
-      '<div class="sn-drop" id="sn-drop">'+drop+'</div></div>'+a(ACTION[0],ACTION[1],"act");
-    var dd=nav.querySelector(".sn-drop"), btns=nav.querySelectorAll(".sn-more > button");
-    function open(v){dd.classList.toggle("open",v); for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-expanded",v?"true":"false");}
-    for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",function(e){e.stopPropagation(); open(!dd.classList.contains("open"));});
-    document.addEventListener("click",function(e){if(!nav.contains(e.target)) open(false);});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dd.classList.contains("open")){open(false); btns[0].offsetParent?btns[0].focus():btns[1].focus();}});
-    dd.addEventListener("click",function(e){if(e.target.closest("a")) open(false);});
+    var html=a(QUICK[0],QUICK[1],QUICK[2]);
+    AREAS.forEach(function(ar){
+      var isHere=ar.key===cur;
+      if(ar.links.length===1){
+        html+='<a href="'+ar.links[0][0]+'" class="sn-door'+(isHere?' here':'')+'"'+(here(ar.links[0][0])?' aria-current="page"':'')+'>'+ar.short+'</a>';
+        return;
+      }
+      html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'">'+ar.short+CHEV+'</button>'+
+        '<div class="sn-drop" id="sn-'+ar.key+'" role="group" aria-label="'+ar.label+'">'+ar.links.map(function(l){return a(l[0],l[1]);}).join("")+'</div></div>';
+    });
+    html+='<div class="sn-more sn-burger-wrap"><button type="button" class="sn-burger" aria-expanded="false" aria-controls="sn-all">Menu'+CHEV+'</button>'+
+      '<div class="sn-drop" id="sn-all">'+AREAS.map(function(ar){
+        return '<p class="sn-area'+(ar.key===cur?' here':'')+'">'+ar.label+'</p>'+ar.links.map(function(l){return a(l[0],l[1]);}).join("");
+      }).join("")+'</div></div>';
+    html+=a(ACTION[0],ACTION[1],"act");
+    nav.innerHTML=html;
+
+    var pairs=[].map.call(nav.querySelectorAll(".sn-more"),function(w){return {btn:w.querySelector("button"),dd:w.querySelector(".sn-drop"),wrap:w};});
+    function close(except){pairs.forEach(function(x){ if(x!==except){x.dd.classList.remove("open"); x.btn.setAttribute("aria-expanded","false");} });}
+    pairs.forEach(function(x){
+      x.btn.addEventListener("click",function(e){
+        e.stopPropagation(); var v=!x.dd.classList.contains("open"); close(x);
+        x.dd.classList.toggle("open",v); x.btn.setAttribute("aria-expanded",v?"true":"false");
+      });
+      x.dd.addEventListener("click",function(e){if(e.target.closest("a")) close();});
+    });
+    document.addEventListener("click",function(e){if(!nav.contains(e.target)) close();});
+    document.addEventListener("keydown",function(e){
+      if(e.key!=="Escape") return;
+      pairs.forEach(function(x){ if(x.dd.classList.contains("open")){ close(); x.btn.focus(); } });
+    });
   }
 
   /* Links to a spot on the same page glide there instead of jumping. */

@@ -25,8 +25,8 @@ window.ARCHIVE = {
     hintA:    ["The switch at the bottom of your screen flips the whole room.",
                "The switch at the bottom of your screen can still pull you back to the light. Probably."],
     officesH: ["The eight offices", "The eight offices, hollowed out"],
-    officesLead:["Every job, anywhere, is one of these hats or a mix of them. The spectrum is small, but the combinations multiply.",
-               "Same hats. Same seats. Nobody home inside them. Every job, anywhere, can be worn this way, and the hunger multiplies."],
+    officesLead:["Every job, anywhere, is one of these hats or a mix of them. The spectrum is small, but the combinations multiply. The office names are working names for now.",
+               "Same hats. Same seats. Nobody home inside them. Every job, anywhere, can be worn this way, and the hunger multiplies. The office names are working names for now."],
     chainLead:["How a case moves around the table, from the field to the record.",
                "How a case gets passed around the table until it disappears, from the field to a record nobody reads."],
     seatsLead:["Every case gets the same five questions before anything else.",
@@ -71,7 +71,7 @@ window.ARCHIVE = {
   },
 
   throne: {
-    heal: "The highest seat at the table belongs to no one. It's a code, not a person: context is king. Nobody sits in it, so everybody answers to the same standard. The truly worthy would never want to sit there.",
+    heal: "The Throne of Context: the highest seat at the table, and it belongs to no one. It is a seat, but not one of the eight offices, and no jobs are assigned to it. It's a code, not a person: context is king. Nobody sits in it, so everybody answers to the same standard. The truly worthy would never want to sit there.",
     feed: "The land turned to wasteland when kings sat in the chair and the rest kept quiet. Whoever takes the throne for themselves loses their bearings: shallow water, marble tiles, no way home without someone to pull them back."
   },
 
@@ -86,7 +86,7 @@ window.ARCHIVE = {
       feed: "A listening post that buries complaints, or plays friendly to get people to incriminate themselves." },
     { key: "settler", proper: "Settler", everyday: "Officer", icon: "settler", seat: "Right Hand · Sending Side",
       home: "Order and justice · Governance and power",
-      duty: "Makes the final determination.",
+      duty: "Makes the final determination. Issues final rulings.",
       dutyFeed: "Made the determination before the case ever arrived.",
       heal: "Decides by the context and the record, the same way for everybody.",
       feed: "Decides by who's asking, and protects the office from looking bad." },
@@ -173,7 +173,7 @@ window.ARCHIVE = {
   glossary: [
     ["Office", "One of the eight roles that keep any group running. Also called a hat or a knight.", "One of the eight roles, worn hollow by whoever sits in it. Also called a hat or a knight."],
     ["Seat", "Where an office sits at the round table, and the duty that comes with it.", "Where an office sits at the round table, and the hunger that comes with it."],
-    ["The Empty Throne", "The highest seat. It belongs to no one: context is king, and everyone answers to it.", "The highest seat. Someone always tries to sit in it. The context goes dark, and the land goes to waste around them."],
+    ["The Empty Throne", "The Throne of Context, the highest seat. It belongs to no one: context is king, and everyone answers to it. A seat at the table, but not one of the eight offices.", "The highest seat. Someone always tries to sit in it. The context goes dark, and the land goes to waste around them."],
     ["The Hand", "The case, or person, in motion as it passes from seat to seat.", "The case, or person, passed from seat to seat until it vanishes."],
     ["The Five Gates", "Who pays, who benefits, who consents, who checks, and the Hand.", "Who pays, who benefits, who consents, who checks, and the Hand. The questions the dark hopes you skip."],
     ["Chain of handling", "The order a case moves through the offices, from the field to the record.", "The order a case gets passed around until it is lost, from the field to a record nobody reads."],
