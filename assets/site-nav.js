@@ -9,7 +9,7 @@
   "use strict";
   var QUICK=["/quests/","Quest Board","qlink"];
   var AREAS=[
-    {key:"grounds",label:"The Grounds",short:"Grounds",links:[["/home/","The Crossroads"],["/quests/","Quest Board"],["/xtrahype/","Xtra Hype"],["/internet/","Internet"],["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/cases/","The Casebook"],["/table/roles/","The Role Translator"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]]},
+    {key:"grounds",label:"The Grounds",short:"Grounds",links:[["/home/","The Crossroads"],["/quests/","Quest Board"],["/xtrahype/","Xtra Hype"],["/internet/","Internet"],["/GroundLevel/","Join the team"],["/profile/","The Big Steps"],["/cases/","The Casebook"],["/cases/workbench/","The Five Gates Workbench"],["/table/roles/","The Role Translator"],["/home/#tools","Free tools"],["/playtest/","Playtest games"],["/commissions/","Commissions"],["/about/","About"]]},
     {key:"archive",label:"The Archive",short:"Archive",links:[["/archive/","The Hall of the Empty Throne"],["/table/","The Round Table"],["/table/throne/","The Throne of Context"]]},
     {key:"sanctum",label:"The Sanctum",short:"Sanctum",links:[["/sanctum/","The Sanctum"]]}
   ];

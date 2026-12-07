@@ -57,6 +57,7 @@
 
     '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
       '<p class="lead">'+P("openLead","")+'</p>' +
+      '<p class="gate-intro wb-link">Want to work it through first? The <a href="/cases/workbench/">Five Gates Workbench</a> scores each gate, runs the Throne check, and sends your answers back here.</p>' +
       '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
       '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
         '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
@@ -99,6 +100,23 @@
       var s0=document.getElementById("case-sent"); s0.hidden=false;
       document.getElementById("case-form").hidden=true; setTimeout(function(){s0.focus();},300);
     }
+    /* a case sent over from the Five Gates Workbench arrives as ?case=...&pays=... and fills the form */
+    try{
+      var qp = new URLSearchParams(location.search), f = document.getElementById("case-form");
+      if(f && qp.get("case")){
+        var put = function(name, v){ var el = f.querySelector('[name="'+name+'"]'); if(el && v) el.value = v.slice(0, 2000); };
+        put("Case", qp.get("case")); put("Who pays", qp.get("pays")); put("Who benefits", qp.get("benefits"));
+        put("Who consents", qp.get("consents")); put("Who checks", qp.get("checks"));
+        put("Who moves the issue (the Hand)", qp.get("moves")); put("Story", qp.get("story"));
+        var dm = qp.get("domain"), ds = f.querySelector('[name="Domain"]');
+        if(ds && dm) for(var i=0;i<ds.options.length;i++) if(ds.options[i].text === dm) ds.selectedIndex = i;
+        var lp = f.querySelector('[name="Loop"][value="'+(qp.get("loop")||"").replace(/[^A-Za-z ]/g,"")+'"]'); if(lp) lp.checked = true;
+        (qp.get("offices")||"").split(",").forEach(function(k){
+          var o = W.offices.filter(function(x){ return x.key === k; })[0];
+          var cb = o && f.querySelector('[name="Office: '+o.proper+'"]'); if(cb) cb.checked = true;
+        });
+      }
+    }catch(e){}
     return;
   }
 
