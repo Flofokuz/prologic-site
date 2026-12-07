@@ -79,6 +79,10 @@
         '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>Booking</dt><dd>' + (safeUrl(a.calLink) ? 'Open now' : 'Opens soon') + '</dd></dl>' +
         '<div class="btns"><a class="btn ghost" href="/etan/' + esc(a.id) + '/">See their page</a>' + bookBtn(a) + siteBtn(a) + '</div></article>';
     }).join('');
+    /* Flofokuz first, above the affiliates. */
+    cards = '<article class="quest" id="aff-flofokuz" data-ref="Founder: Flofokuz"><p class="real">Prologic Strategies</p><h3 class="lore">Flofokuz</h3>' +
+      '<p>Flofokuz, founder and organizer of this site and its operations.</p>' +
+      '<div class="btns"><a class="btn ghost" href="/about/" data-voice="claude">About Flofokuz</a></div></article>' + cards;
     cards += '<article class="quest" id="aff-you" data-ref="Joining the Extended Team"><p class="real">Open seat</p><h3 class="lore">Your Name Here</h3>' +
       '<p>Your skill or service people in the network need. Get your own page and booking link. Your clients are always yours</p>' +
       '<div class="btns"><a class="btn solid" href="/home/#pullup">Pull up and ask</a></div></article>';

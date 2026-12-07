@@ -48,14 +48,14 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Internet & phone",
     head: "Paying more than <em>$40</em> for internet or a phone line?",
-    body: "Free price check. I'll compare what you pay with what you could pay.",
+    body: "Free price check. We'll compare what you pay with what you could pay.",
     cta: "prologicstrategies.com/internet",
     url: "https://prologicstrategies.com/internet/"
   },
   {
     tag: "Food delivery",
     head: "On Medicaid? See if you qualify for <em>food delivery</em>.",
-    body: "Sign up yourself in a few minutes. I can help with the form if you want.",
+    body: "Sign up yourself in a few minutes. We can help with the form if you want.",
     cta: "Sign up here",
     url: "https://www.levelupservices.org/apply?ref=prince-taylor-8x4i3"
   },
