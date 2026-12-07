@@ -1,0 +1,27 @@
+/* Fix 12, site background: the Xtra Hype flyer gradient behind every page that used to sit on flat black.
+   Deep indigo #140A46 at the top blending down to plum #3C1228, with a soft orange #FF8C00 glow toward the upper right.
+   It is pinned to the viewport (a fixed layer behind the page), so it does not stretch on long pages.
+   Load this file last in <head>, after the page's own styles. */
+html{background:#140A46!important}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 44vmax at 96% 0%,rgba(255,140,0,.28) 0%,rgba(255,140,0,.16) 38%,rgba(255,140,0,.06) 62%,rgba(255,140,0,0) 80%),
+    linear-gradient(180deg,#140A46 0%,#3C1228 100%)}
+
+/* Modes that are meant to look different keep their own color: the archive's "feeding" side and the Round Table's dark side. */
+body.feeding::before{background:#060000}
+html[data-flip-side=dark] body::before{background:#0b0505}
+
+/* Page heads used to paint solid black, and their banner images faded out into black.
+   Now the head is see-through and the banner fades out into the gradient instead. */
+.stage,.page-head,.page-head.parch{background:transparent!important}
+.stage::before,.page-head::before{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.stage::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) calc(var(--bh,76%)*.2),rgba(0,0,0,.1) calc(var(--bh,76%)*.5),rgba(0,0,0,.72) calc(var(--bh,76%)*.84),rgba(0,0,0,0) calc(var(--bh,76%)*1.12))!important}
+.page-head::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.18),rgba(0,0,0,0) calc(var(--bh,100%)*.5),rgba(0,0,0,.72) calc(var(--bh,100%)*.82),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
+.page-head.lb::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.66),rgba(0,0,0,.7) calc(var(--bh,100%)*.88),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
+
+/* The green wave under each head was a green shape with a black one laid over it.
+   The black layer is gone; the green band is cut out with a mask so the gradient shows below it. */
+.wave .w2{display:none}
+.wave{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202400%20110'%20preserveAspectRatio='none'%3E%3Cpath%20fill-rule='evenodd'%20d='M0%200H2400V110H0Z%20M0%2076%20Q150%2034%20300%2076%20T600%2076%20T900%2076%20T1200%2076%20T1500%2076%20T1800%2076%20T2100%2076%20T2400%2076%20V110%20H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202400%20110'%20preserveAspectRatio='none'%3E%3Cpath%20fill-rule='evenodd'%20d='M0%200H2400V110H0Z%20M0%2076%20Q150%2034%20300%2076%20T600%2076%20T900%2076%20T1200%2076%20T1500%2076%20T1800%2076%20T2100%2076%20T2400%2076%20V110%20H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
