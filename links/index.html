@@ -59,6 +59,16 @@
 .opt strong{display:block;font:400 1.05rem/1.2 var(--font-serif);margin-bottom:4px}
 .opt p{margin:4px 0 0;color:#fff}
 .opt .ex{color:var(--muted);font-size:.9rem}
+ .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:#fff;color:#000;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
+.plan input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lane-tag{display:inline-block;font:700 .7rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;background:var(--lane);color:#000;padding:4px 8px;border-radius:999px;justify-self:start}
+.exit h4{margin:0;font:600 .78rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.exit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt h5{margin:0 0 4px;font:400 1.05rem/1.2 var(--font-serif);color:#fff}
+.confirm-set{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0}
+.status{font-size:.9rem;color:#fff;min-height:1.2em}
 dialog{background:var(--panel);color:#fff;border:1px solid var(--red);border-radius:14px;max-width:420px;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h3{margin:0 0 8px;font:400 1.3rem/1.2 var(--font-serif)}
@@ -67,6 +77,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to bookings</a>
 <div class="topbar"><div class="wrap">
   <header class="top">
     <div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
@@ -82,28 +93,28 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
   <div class="wrap">
     <div class="title">
       <p class="lore-sign"><i data-voice="claude">Every door in one place</i><span>Book with Prologic</span></p>
-      <h1 class="amark"><span class="ps" data-voice="claude">Pick your</span><span class="ff" data-voice="claude">LANE</span></h1>
+      <h1 class="amark" aria-label="Pick your lane"><span class="ps" data-voice="claude">Pick your</span><span class="ff" data-voice="claude">LANE</span></h1>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <p class="lk-say" data-voice="claude">Start free. Free calls book straight onto my calendar. Paid sessions only book once they're paid, so nobody holds a paid spot they haven't paid for, and every monthly plan spells out the full commitment before you pay a cent.</p>
-  <ul class="key" aria-label="Color key">
-    <li><span class="dot g"></span>Free</li>
-    <li><span class="dot y"></span>Paid once</li>
-    <li><span class="dot r"></span>Monthly plan, 3-month block</li>
+  <ul class="key" aria-label="Three kinds of booking">
+    <li><span class="dot g" aria-hidden="true"></span>Free</li>
+    <li><span class="dot y" aria-hidden="true"></span>Paid once</li>
+    <li><span class="dot r" aria-hidden="true"></span>Monthly plan, 3-month block</li>
   </ul>
 
   <section class="lane g" aria-labelledby="h-free">
     <h2 id="h-free">Free</h2>
     <p data-voice="claude">No card, no catch. Book a time and show up.</p>
     <div class="cards">
-      <article class="card"><h3>Tech Help Assessment</h3><span class="price">Free · 30-min phone call</span><p data-voice="claude">A quick call: tell me what your phone, tablet or computer is doing. I'll tell you what's wrong and what it takes to fix it.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/tech-help">Book free</a></article>
-      <article class="card"><h3>Free Telecom Audit</h3><span class="price">Free · 30 min</span><p data-voice="claude">Bring your internet or phone bill. I'll check whether you're overpaying.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/free-telecom-audit">Book free</a></article>
-      <article class="card"><h3>Prologic Strategy Consult</h3><span class="price">Free · 45 min</span><p data-voice="claude">A first conversation about your business, project or idea.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/strategy-consult">Book free</a></article>
-      <article class="card"><h3>Street Team Opportunity</h3><span class="price">Free · 20 min</span><p data-voice="claude">Find out how to earn with the Prologic street team.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/street-team">Book free</a></article>
-      <article class="card"><h3>Xtra Hype Connection, live</h3><span class="price">Free · Mon &amp; Fri, 6 PM ET</span><p data-voice="claude">Save a seat for the live show.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live">Save a seat</a></article>
+      <article class="card"><span class="lane-tag">Free</span><h3>Tech Help Assessment</h3><span class="price">Free · 30-min phone call</span><p data-voice="claude">A quick call: tell me what your phone, tablet or computer is doing. I'll tell you what's wrong and what it takes to fix it.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/tech-help">Book free</a></article>
+      <article class="card"><span class="lane-tag">Free</span><h3>Free Telecom Audit</h3><span class="price">Free · 30 min</span><p data-voice="claude">Bring your internet or phone bill. I'll check whether you're overpaying.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/free-telecom-audit">Book free</a></article>
+      <article class="card"><span class="lane-tag">Free</span><h3>Prologic Strategy Consult</h3><span class="price">Free · 45 min</span><p data-voice="claude">A first conversation about your business, project or idea.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/strategy-consult">Book free</a></article>
+      <article class="card"><span class="lane-tag">Free</span><h3>Street Team Opportunity</h3><span class="price">Free · 20 min</span><p data-voice="claude">Find out how to earn with the Prologic street team.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/street-team">Book free</a></article>
+      <article class="card"><span class="lane-tag">Free</span><h3>Xtra Hype Connection, live</h3><span class="price">Free · Mon &amp; Fri, 6 PM ET</span><p data-voice="claude">Save a seat for the live show.</p><a class="btn" href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live">Save a seat</a></article>
     </div>
   </section>
 
@@ -111,9 +122,9 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
     <h2 id="h-once">Paid once</h2>
     <p data-voice="claude">One price, paid when you book. Nothing repeats.</p>
     <div class="cards">
-      <article class="card" data-pay=""><h3>HypeFX single edit</h3><span class="price">$30 · one edit</span><p data-voice="claude">One hype edit of your athlete's highlights. Every clip of a minor needs a parent's written OK first.</p><a class="btn" aria-disabled="true">Pay &amp; book</a><span class="soon">Opening soon</span></article>
-      <article class="card" data-pay=""><h3>Business setup, one week</h3><span class="price">$75 · one build week</span><p data-voice="claude">Booking link, posting schedule and a simple page, set up for your business in one week.</p><a class="btn" aria-disabled="true">Pay &amp; book</a><span class="soon">Opening soon</span></article>
-      <article class="card" data-pay=""><h3>Business setup, four weeks</h3><span class="price">$280 · one project, paid once</span><p data-voice="claude">Four build weeks on one project, paid once. No retainer.</p><a class="btn" aria-disabled="true">Pay &amp; book</a><span class="soon">Opening soon</span></article>
+      <article class="card" data-pay=""><span class="lane-tag">One-time payment</span><h3>HypeFX single edit</h3><span class="price">$30 · one edit</span><p data-voice="claude">One hype edit of your athlete's highlights. Every clip of a minor needs a parent's written OK first.</p><a class="btn" role="link" aria-disabled="true">Pay &amp; book<span class="sr"> (not open yet)</span></a><span class="soon">Opening soon</span></article>
+      <article class="card" data-pay=""><span class="lane-tag">One-time payment</span><h3>Business setup, one week</h3><span class="price">$75 · one build week</span><p data-voice="claude">Booking link, posting schedule and a simple page, set up for your business in one week.</p><a class="btn" role="link" aria-disabled="true">Pay &amp; book<span class="sr"> (not open yet)</span></a><span class="soon">Opening soon</span></article>
+      <article class="card" data-pay=""><span class="lane-tag">One-time payment</span><h3>Business setup, four weeks</h3><span class="price">$280 · one project, paid once</span><p data-voice="claude">Four build weeks on one project, paid once. No retainer.</p><a class="btn" role="link" aria-disabled="true">Pay &amp; book<span class="sr"> (not open yet)</span></a><span class="soon">Opening soon</span></article>
     </div>
   </section>
 
@@ -122,53 +133,55 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
     <p data-voice="claude">Every plan runs in a 3-month block. Pay monthly on autopay, or pay the whole block up front for less. Read the commitment, tick both boxes, and confirm once more before you pay.</p>
     <div class="cards">
       <article class="card plan" data-plan="Tech Buddy" data-month="25" data-upfront="65" data-pay-monthly="" data-pay-upfront="">
-        <h3>Tech Buddy</h3><span class="price">$25 a month · 3-month block</span>
+        <span class="lane-tag">Monthly plan</span><h3>Tech Buddy</h3><span class="price">$25 a month · 3-month block</span>
         <p data-voice="claude">Phone, tablet and computer help when you need it, virtual. Home visits are an add-on.</p>
         <fieldset><legend>How you pay</legend>
           <label><input type="radio" name="tb-way" value="monthly" checked> <span>$25 a month on autopay, 3 payments, <b>$75 total</b></span></label>
           <label><input type="radio" name="tb-way" value="upfront"> <span>Pay the whole block now, <b>$65 total</b>, you save $10</span></label>
         </fieldset>
-        <div class="tldr"><b>TL;DR</b>3 months. <b>$25 a month ($75 total)</b> or <b>$65 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
+        <div class="tldr"><b><span aria-hidden="true">TL;DR</span><span class="sr">Short version: </span></b>3 months. <b>$25 a month ($75 total)</b> or <b>$65 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
-          <li class="t-monthly"><mark>$25 today</mark>, then $25 on the same date for the next 2 months. <mark>$75 total.</mark></li>
+          <li class="t-monthly"><mark><span class="sr">Important: </span>$25 today</mark>, then $25 on the same date for the next 2 months. <mark><span class="sr">Important: </span>$75 total.</mark></li>
           <li class="t-upfront" hidden>One payment today covers all 3 months.</li>
-          <li><mark>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
+          <li><mark><span class="sr">Important: </span>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
         </ul></div>
-        <div class="exit" data-voice="claude"><span class="exit-h">Stopping early? You pick</span>
-          <div class="opt keep"><span class="tag">Option A · No fee</span><strong>Keep it as credit</strong><p>What you've paid stays on file for later sessions. <mark>Good for 6 months.</mark></p></div>
-          <div class="opt end"><span class="tag">Option B · 10% fee</span><strong>End the block</strong><p>You keep this month's sessions. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $65 up front, stopping after month one: <b>$36 back</b>.<br>Paying monthly: future charges stop, with <b>one $5 fee</b>.</p></div>
-        </div>
-        <label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $25 a month for 3 months, $75 total, charged automatically.</span></label>
-        <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label>
+        <div class="exit" data-voice="claude"><h4>Stopping early? You pick one of two options</h4><ul>
+          <li class="opt keep"><span class="tag">Option A · No fee</span><h5>Keep it as credit</h5><p>What you've paid stays on file for later sessions. <mark><span class="sr">Important: </span>Good for 6 months.</mark></p></li>
+          <li class="opt end"><span class="tag">Option B · 10% fee</span><h5>End the block</h5><p>You keep this month's sessions. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $65 up front, stopping after month one: <b>$36 back</b>.<br>Paying monthly: future charges stop, with <b>one $5 fee</b>.</p></li>
+        </ul></div>
+        <fieldset class="confirm-set"><legend>Confirm before paying</legend><label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $25 a month for 3 months, $75 total, charged automatically.</span></label>
+          <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label></fieldset>
         <button class="btn go" type="button" disabled>Continue to payment</button>
+        <p class="status" role="status" aria-live="polite"></p>
         <span class="soon">Opening soon</span>
       </article>
       <article class="card plan" data-plan="HypeFX season pack" data-month="50" data-upfront="125" data-pay-monthly="" data-pay-upfront="">
-        <h3>HypeFX season pack</h3><span class="price">$50 a month · 2 edits a month · 3-month block</span>
+        <span class="lane-tag">Monthly plan</span><h3>HypeFX season pack</h3><span class="price">$50 a month · 2 edits a month · 3-month block</span>
         <p data-voice="claude">Two hype edits a month through the season. Sign up by the 7th; edits drop on the 14th and the 28th.</p>
         <fieldset><legend>How you pay</legend>
           <label><input type="radio" name="hx-way" value="monthly" checked> <span>$50 a month on autopay, 3 payments, <b>$150 total</b></span></label>
           <label><input type="radio" name="hx-way" value="upfront"> <span>Pay the whole block now, <b>$125 total</b>, you save $25</span></label>
         </fieldset>
-        <div class="tldr"><b>TL;DR</b>3 months. <b>$50 a month ($150 total)</b> or <b>$125 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
+        <div class="tldr"><b><span aria-hidden="true">TL;DR</span><span class="sr">Short version: </span></b>3 months. <b>$50 a month ($150 total)</b> or <b>$125 up front</b>. It ends by itself after 3 months. Stop early anytime and pick: keep it as credit, or get the rest back minus 10%.</div>
         <div class="terms" data-voice="claude"><b>What you're agreeing to</b><ul>
-          <li class="t-monthly"><mark>$50 today</mark>, then $50 on the same date for the next 2 months. <mark>$150 total.</mark></li>
+          <li class="t-monthly"><mark><span class="sr">Important: </span>$50 today</mark>, then $50 on the same date for the next 2 months. <mark><span class="sr">Important: </span>$150 total.</mark></li>
           <li class="t-upfront" hidden>One payment today covers all 3 months.</li>
-          <li><mark>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
+          <li><mark><span class="sr">Important: </span>Ends after 3 months.</mark> Nothing renews unless you sign up again.</li>
         </ul></div>
-        <div class="exit" data-voice="claude"><span class="exit-h">Stopping early? You pick</span>
-          <div class="opt keep"><span class="tag">Option A · No fee</span><strong>Keep it as credit</strong><p>What you've paid stays on file for later edits. <mark>Good for 6 months.</mark></p></div>
-          <div class="opt end"><span class="tag">Option B · 10% fee</span><strong>End the block</strong><p>You keep this month's edits. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $125 up front, stopping after month one: <b>$67.50 back</b>.<br>Paying monthly: future charges stop, with <b>one $10 fee</b>.</p></div>
-        </div>
-        <label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $50 a month for 3 months, $150 total, charged automatically.</span></label>
-        <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label>
+        <div class="exit" data-voice="claude"><h4>Stopping early? You pick one of two options</h4><ul>
+          <li class="opt keep"><span class="tag">Option A · No fee</span><h5>Keep it as credit</h5><p>What you've paid stays on file for later edits. <mark><span class="sr">Important: </span>Good for 6 months.</mark></p></li>
+          <li class="opt end"><span class="tag">Option B · 10% fee</span><h5>End the block</h5><p>You keep this month's edits. I keep <mark>10% of what's left</mark>, and the rest comes back to you.</p><p class="ex">Paid $125 up front, stopping after month one: <b>$67.50 back</b>.<br>Paying monthly: future charges stop, with <b>one $10 fee</b>.</p></li>
+        </ul></div>
+        <fieldset class="confirm-set"><legend>Confirm before paying</legend><label><input type="checkbox" class="ok1"> <span class="ok1-text">I understand I'm paying $50 a month for 3 months, $150 total, charged automatically.</span></label>
+          <label><input type="checkbox" class="ok2"> <span>I understand the plan stops after 3 months unless I sign up again.</span></label></fieldset>
         <button class="btn go" type="button" disabled>Continue to payment</button>
+        <p class="status" role="status" aria-live="polite"></p>
         <span class="soon">Opening soon</span>
       </article>
     </div>
   </section>
 
-  <dialog id="confirm" aria-labelledby="c-h">
+  <dialog id="confirm" aria-labelledby="c-h" aria-describedby="c-body">
     <h3 id="c-h">One last check</h3>
     <p id="c-body"></p>
     <div class="row"><button class="btn ghost" type="button" id="c-back">Go back</button><a class="btn r" id="c-pay" aria-disabled="true">Yes, take me to pay</a></div>
@@ -181,14 +194,14 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 // Yellow cards: the button turns on once data-pay holds the Square link.
 document.querySelectorAll('.lane.y .card').forEach(function(c){
   var url=c.dataset.pay, b=c.querySelector('.btn'), s=c.querySelector('.soon');
-  if(url){b.href=url;b.removeAttribute('aria-disabled');if(s)s.hidden=true;}
+  if(url){b.href=url;b.removeAttribute('aria-disabled');b.removeAttribute('role');var x=b.querySelector('.sr');if(x)x.remove();if(s)s.hidden=true;}
 });
 // Red cards: two ticks, then a final confirm that repeats the total, then Square.
 var dlg=document.getElementById('confirm'), cBody=document.getElementById('c-body'), cPay=document.getElementById('c-pay');
 document.getElementById('c-back').onclick=function(){dlg.close();};
 document.querySelectorAll('.plan').forEach(function(c){
   var m=+c.dataset.month, ok1=c.querySelector('.ok1'), ok2=c.querySelector('.ok2'), go=c.querySelector('.go'),
-      soon=c.querySelector('.soon'), t1=c.querySelector('.ok1-text');
+      soon=c.querySelector('.soon'), t1=c.querySelector('.ok1-text'), st=c.querySelector('.status');
   function way(){return c.querySelector('input[type=radio]:checked').value;}
   function link(){return way()==='monthly'?c.dataset.payMonthly:c.dataset.payUpfront;}
   function sync(){
@@ -199,8 +212,9 @@ document.querySelectorAll('.plan').forEach(function(c){
     t1.textContent=up?'I understand I\'m paying $'+u+' once today for all 3 months.':'I understand I\'m paying $'+m+' a month for 3 months, $'+(m*3)+' total, charged automatically.';
     var live=!!link(); if(soon)soon.hidden=live;
     go.disabled=!(ok1.checked&&ok2.checked&&live);
+    st.textContent=!live?'Payment opens soon. You can still read every term now.':(ok1.checked&&ok2.checked?'Both boxes ticked. You can continue to payment.':'Tick both boxes to continue.');
   }
-  c.querySelectorAll('input[type=radio]').forEach(function(r){r.onchange=function(){ok1.checked=false;sync();};});
+  c.querySelectorAll('input[type=radio]').forEach(function(r){r.onchange=function(){var was=ok1.checked;ok1.checked=false;sync();if(was)st.textContent='Payment choice changed. Please tick the first box again.';};});
   ok1.onchange=ok2.onchange=sync; sync();
   go.onclick=function(){
     var up=way()==='upfront';
