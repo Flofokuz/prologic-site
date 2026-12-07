@@ -93,22 +93,25 @@
   .slide .cap small{display:block;font:600 clamp(11px,3vw,20px) Oswald,sans-serif;color:#fefc8f;letter-spacing:.18em}
   /* Fill mode: the card is the whole browser source. Every size below is in u, one 762nd of
      the box width (or one 378th of its height, whichever is smaller), so a 762 x 378 source shows
-     the design at 1:1 and any other size scales with it. --k shrinks a card's text if it runs long. */
+     the design at 1:1 and any other size scales with it. --k sizes each card's words to fill the space
+     beside the QR code: short cards get big type, long ones shrink just enough to fit. */
   body.fill{--u:min(calc(100vw / 762),calc(100vh / 378));overflow:hidden;width:100vw;height:100vh}
   .pos-fill{position:absolute!important;inset:0;width:auto!important}
   .fill .card{border-width:calc(var(--u) * 4);border-radius:calc(var(--u) * 16);display:flex;flex-direction:column;box-shadow:none}
   .fill .card.v2{border-left-width:calc(var(--u) * 16)}
-  .fill .band{font-size:calc(var(--u) * 22);line-height:1.2;padding:calc(var(--u) * 6) calc(var(--u) * 18);border-bottom-width:calc(var(--u) * 3);flex:none}
-  .fill .main{flex:1;min-height:0;gap:calc(var(--u) * 22);padding:calc(var(--u) * 12) calc(var(--u) * 22) calc(var(--u) * 16)}
-  .fill .text{align-self:center;max-height:100%;overflow:hidden}
-  .fill .tag{font-size:calc(var(--u) * 23 * var(--k,1));line-height:1.2;margin-bottom:calc(var(--u) * 6)}
-  .fill .head{font-size:calc(var(--u) * 46 * var(--k,1));line-height:1.08;margin-bottom:calc(var(--u) * 10)}
-  .fill .body{font-size:calc(var(--u) * 29 * var(--k,1));line-height:1.25}
+  .fill .band{font-size:calc(var(--u) * 24);line-height:1.2;padding:calc(var(--u) * 5) calc(var(--u) * 16);border-bottom-width:calc(var(--u) * 3);flex:none}
+  .fill .main{flex:1;min-height:0;align-items:stretch;gap:calc(var(--u) * 16);padding:calc(var(--u) * 10) calc(var(--u) * 16) calc(var(--u) * 14)}
+  .fill .text{display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
+  .fill.measuring .text{justify-content:flex-start}
+  .fill .qr,.fill .logo{align-self:center}
+  .fill .tag{font-size:calc(var(--u) * 22 * var(--k,1));line-height:1.15;margin-bottom:calc(var(--u) * 6 * var(--k,1))}
+  .fill .head{font-size:calc(var(--u) * 48 * var(--k,1));line-height:1.05;margin-bottom:calc(var(--u) * 10 * var(--k,1))}
+  .fill .body{font-size:calc(var(--u) * 30 * var(--k,1));line-height:1.2}
   .fill .icons{gap:calc(var(--u) * 8);margin-right:calc(var(--u) * 8)}
-  .fill .icons img{width:calc(var(--u) * 28);height:calc(var(--u) * 28)}
-  .fill .qr,.fill .qr svg{width:calc(var(--u) * 260);height:calc(var(--u) * 260)}
+  .fill .icons img{width:calc(var(--u) * 28 * var(--k,1));height:calc(var(--u) * 28 * var(--k,1))}
+  .fill .qr,.fill .qr svg{width:calc(var(--u) * 290);height:calc(var(--u) * 290)}
   .fill .qr svg{border-radius:calc(var(--u) * 10);padding:calc(var(--u) * 6)}
-  .fill .logo{width:calc(var(--u) * 160);height:calc(var(--u) * 160);border-width:calc(var(--u) * 3)}
+  .fill .logo{width:calc(var(--u) * 200);height:calc(var(--u) * 200);border-width:calc(var(--u) * 3)}
   .fill .bar{height:calc(var(--u) * 6)}
   .fill .card.on.from-l{animation:none}
   body.all{background:#222;padding:24px;font-family:Oswald,sans-serif;color:#eee}
@@ -184,11 +187,19 @@ const els = CARDS.map((c, k) => {
 });
 
 if (!all) {
-  /* Fill mode: the box is the window; shrink any card whose words would overflow it. */
-  const shrink = () => els.forEach(e => {
-    const t = e.querySelector(".text"); let k = 1; e.style.setProperty("--k", k);
-    while (t && t.scrollHeight > t.clientHeight + 1 && k > 0.6) { k -= 0.04; e.style.setProperty("--k", k.toFixed(2)); }
-  });
+  /* Fill mode: the box is the window. Each card's words get the largest size (--k, from 0.5 to 2)
+     that still fits the space beside the QR code, so no card looks empty and none spills. */
+  const shrink = () => {
+    document.body.classList.add("measuring");
+    els.forEach(e => {
+      const t = e.querySelector(".text"); if (!t) return;
+      const fits = k => { e.style.setProperty("--k", k); return t.scrollHeight <= t.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1; };
+      let lo = 0.5, hi = 2;
+      if (fits(hi)) lo = hi; else for (let n = 0; n < 12; n++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+      e.style.setProperty("--k", (lo * 0.97).toFixed(3));
+    });
+    document.body.classList.remove("measuring");
+  };
   const fit = pos === "fill" ? shrink : () => { document.body.classList.add("measure"); stage.style.height = Math.max(...els.map(e => e.offsetHeight)) + "px"; document.body.classList.remove("measure"); };
   requestAnimationFrame(fit);
   if (document.fonts) document.fonts.ready.then(fit);
