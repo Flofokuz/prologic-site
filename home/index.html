@@ -277,15 +277,44 @@ html{scroll-padding-top:86px}
   <section aria-labelledby="h-next" data-nav-label="Next up">
     <h2 id="h-next">Next up</h2>
     <p class="lead">Come through, or catch it here afterward.</p>
-    <div class="next">
-      <span class="when">Monday, December 7, 2026 &middot; doors at 5:50 PM Eastern</span>
-      <b>Xtra Hype Connection: Bite-Size</b>
-      <span>The Monday show where the callers are the panel. Bring something you've got cooking and take five to ten minutes to unpack it.</span>
+    <!-- The date below works itself out: see the script right after this section.
+         Schedule: every Monday except the last Monday of the month, and every Friday, 6:00 PM Eastern.
+         Without JavaScript, visitors see the plain schedule. -->
+    <div class="next" id="next-show">
+      <span class="when" id="ns-when">Mondays and Fridays &middot; doors at 5:50 PM, live at 6:00 PM Eastern &middot; no show on the last Monday of the month</span>
+      <b id="ns-name">Xtra Hype Connection</b>
+      <span id="ns-blurb">Bite-Size on Mondays, where the callers are the panel. Cooler Talk on Fridays: one topic, the whole room.</span>
       <span>Boogie Down/Brick City Virtual Studio. Call <a href="tel:+15205258633">(520) 525-8633</a> and press star 6 to talk.</span>
       <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save your seat</a> &middot; <a href="/xtrahype/">How the show works</a></span>
     </div>
     <p class="last"><b>Last show, Friday, November 13:</b> Cooler Talk, &ldquo;The Pathfinders Blueprint: Speak with Purpose, Listen with Intent.&rdquo; <a href="https://www.youtube.com/watch?v=ec7iAEIRplI" target="_blank" rel="noopener">Watch the replay</a></p>
   </section>
+<script>/* Next up: works out the next show from the schedule, in Eastern time (daylight saving included).
+   Mondays (except the last Monday of the month) and Fridays at 6:00 PM. Once 6:00 PM passes, it moves to the following show. */
+(function(){
+  var when=document.getElementById("ns-when"), name=document.getElementById("ns-name"), blurb=document.getElementById("ns-blurb");
+  if(!when||!name||!blurb||!window.Intl) return;
+  var o={}; try{
+    new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+  }catch(e){return;}
+  var y=+o.year, m=+o.month-1, d=+o.day, mins=(+o.hour%24)*60+(+o.minute);
+  var SHOWS={
+    1:{name:"Xtra Hype Connection: Bite-Size",blurb:"The Monday show where the callers are the panel. Bring something you've got cooking and take five to ten minutes to unpack it."},
+    5:{name:"Xtra Hype Connection: Cooler Talk",blurb:"The Friday show. One topic, the whole room: Marcus sets it up, the line opens, and we work it through together."}
+  };
+  for(var i=0;i<15;i++){
+    if(i===0 && mins>=18*60) continue;
+    var c=new Date(Date.UTC(y,m,d+i,12)), dow=c.getUTCDay();
+    var lastMon=dow===1 && new Date(Date.UTC(c.getUTCFullYear(),c.getUTCMonth(),c.getUTCDate()+7,12)).getUTCMonth()!==c.getUTCMonth();
+    if(dow===5||(dow===1&&!lastMon)){
+      var day=c.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"});
+      when.innerHTML=(i===0?"Tonight &middot; ":"")+day+" &middot; doors at 5:50 PM, live at 6:00 PM Eastern";
+      name.textContent=SHOWS[dow].name; blurb.textContent=SHOWS[dow].blurb;
+      return;
+    }
+  }
+})();
+</script>
 
   <section aria-label="Quest board" style="padding-top:6px">
   <a class="qstrip" href="/quests/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small>6 open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
