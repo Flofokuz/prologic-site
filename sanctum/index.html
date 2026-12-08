@@ -53,7 +53,17 @@ header h1{font-size:clamp(28px,4vw,42px)}
 .tab[aria-current=page] .tf{display:block}
 .tab[aria-current=page]::after{content:"";position:absolute;left:22%;right:22%;bottom:-6px;height:3px;border-radius:3px;background:var(--wax)}
 .tab:focus-visible{outline-offset:3px}
+/* With seven rooms the plaques sit in one row on a wide screen. */
+.tab{flex-basis:calc((100% - 48px) / 7)}
 @media(max-width:1100px){.tab{flex-basis:calc((100% - 24px) / 4)}}
+/* The view switch inside a room that has two views (the tree and its phrase lanes, your desk and journal...) */
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
+.views[hidden]{display:none}
+.views .vl{font:300 14px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:6px}
+.views .view{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;color:var(--soft);text-decoration:none;font:300 16px/1.2 Oswald,'Arial Narrow',sans-serif;letter-spacing:.05em}
+.views .view:hover{color:var(--ink);border-color:var(--wax)}
+.views .view[aria-current=page]{color:#000;background:var(--wax);border-color:var(--wax);font-weight:400}
+.views .view[aria-current=page]::before{content:"\25CF";font-size:10px;margin-right:8px}
 /* phones: one row that slides sideways; the open room is scrolled into view */
 @media(max-width:700px){
  .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 16px;margin-inline:-2px;
@@ -65,7 +75,7 @@ header h1{font-size:clamp(28px,4vw,42px)}
 <header><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline">
 <div><p class="small" style="margin:0;letter-spacing:.08em">PROLOGIC STRATEGIES · F.I.E.L.D.</p><h1>The Sanctum</h1></div>
-<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a room below. Anything you pin lands in Side by side, ready to compare.</p>
+<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a room below. Anything you pin lands on your desk, side by side, ready to compare.</p>
 
 </div>
 <p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Jump to a room:</p><nav class="tabs" aria-labelledby="jump-l" id="tabs"></nav>
@@ -103,6 +113,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 @media(max-width:560px){.trad{grid-template-columns:1fr}}
 </style>
 <main><div class="wrap">
+<nav class="views" id="views" aria-labelledby="views-l" hidden></nav>
 
 <section class="page" id="p-books">
 <p class="intro">Every book in every major Bible, plus texts outside every canon. Pick a canon and a section, then open a book. Badges: <b>T</b> Tanakh, <b>P</b> Protestant, <b>C</b> Catholic, <b>O</b> Orthodox, <b>E</b> Ethiopian.</p>
@@ -745,13 +756,25 @@ const laneHits=name=>{const n=N.find(x=>x.label===name||x.label.endsWith(name));
 const show=(el,type,o)=>{el.innerHTML=o?R_[type](o)+`<div style="margin-top:14px">${pinBtn(type,o.id)}</div>`:'<p class="small">Choose something from the list.</p>'};
 
 /* pages and routing */
-const PAGES=[['books','The books'],['tree','The tree'],['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image'],['desk','Side by side'],['journal','Journal'],['send','Pull up'],['bags','Your bags'],['sources','Manuscripts']];
+/* Rooms, and the views inside each. Rooms that looked up the same thing two ways are one room now, with a switch
+   between its views at the top of the page (the old addresses, like #web or #journal, still open the right view). */
+const ROOMS=[['books','The books',[['books','The books']]],
+ ['tree','The tree',[['tree','The tree'],['web','Phrase lanes']]],
+ ['prophets','Prophets',[['prophets','Prophets']]],
+ ['sources','Manuscripts',[['sources','The manuscripts'],['faults','Fault lines']]],
+ ['melanin','Melanin & the Image',[['melanin','Melanin & the Image']]],
+ ['desk','Your desk',[['desk','Side by side'],['journal','Journal']]],
+ ['send','Carry out',[['send','Pull up'],['bags','Your bags']]]];
+const PAGES=ROOMS.flatMap(r=>r[2]);
+const roomOf=k=>ROOMS.find(r=>r[2].some(v=>v[0]===k));
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const FLAME='<svg class="tf" viewBox="0 0 9 14" aria-hidden="true"><path d="M4.5 0C5.6 2.6 8.6 4.6 8.6 8.6A4.1 4.1 0 0 1 .4 8.6C.4 6.2 2 5 2.6 3.2c.5 1.4 1.3 2 1.9 2.2C4.9 3.8 4.6 1.9 4.5 0z" fill="currentColor"/></svg>';
-$('tabs').innerHTML=PAGES.map(([k,t],i)=>`<a class="tab" href="#${k}" data-p="${k}"><span class="tn" aria-hidden="true">${ROMAN[i]||i+1}</span><span class="tt">${FLAME}${t}</span></a>`).join('');
-const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';
+$('tabs').innerHTML=ROOMS.map(([k,t],i)=>`<a class="tab" href="#${k}" data-p="${k}"><span class="tn" aria-hidden="true">${ROMAN[i]||i+1}</span><span class="tt">${FLAME}${t}</span></a>`).join('');
+const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';const room=roomOf(k);
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
- document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.p===k&&t.setAttribute('aria-current','page'));
+ document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.p===room[0]&&t.setAttribute('aria-current','page'));
+ const vs=$('views');vs.hidden=room[2].length<2;
+ vs.innerHTML=room[2].length<2?'':`<span class="vl" id="views-l">${room[1]}:</span>`+room[2].map(([v,t])=>`<a class="view" href="#${v}"${v===k?' aria-current="page"':''}>${t}</a>`).join('');
  const on=document.querySelector('.tab[aria-current]'),strip=$('tabs');if(on&&strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:Math.max(0,on.offsetLeft-strip.offsetLeft-24),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  if(k==='desk')drawDesk();if(k==='journal')drawJournal();if(k==='tree')fitTree();if(k==='web')drawGraph();if(k==='send')drawSheet();if(k==='bags')drawBags();};
 window.addEventListener('hashchange',route);
