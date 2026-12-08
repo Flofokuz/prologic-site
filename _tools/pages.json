@@ -135,20 +135,6 @@
    "sitemap": true
   },
   {
-   "path": "/win/",
-   "name": "W.I.N. Workforce Board",
-   "area": "grounds",
-   "status": "live",
-   "sitemap": true
-  },
-  {
-   "path": "/win/desk/",
-   "name": "W.I.N. desk (admin, behind sign-in)",
-   "area": "tool",
-   "status": "live",
-   "sitemap": false
-  },
-  {
    "path": "/about/",
    "name": "About FloFokuz",
    "area": "grounds",

@@ -19,7 +19,7 @@
     {key:"grounds",label:"Tools and services|The Grounds",short:"Tools|The Grounds",links:[
       ["","Start here"],["/home/","Home|The Crossroads"],["/town/","Member levels|The Town Map"],["/quests/","Jobs|Quest Board"],["/profile/","Your progress|The Big Steps"],
       ["","The show and the network"],["/xtrahype/","Live show|Xtra Hype"],["/etan/","Our network|The Extended Team"],["/about/","About"],
-      ["","Work with us"],["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],["/win/","Workforce board|W.I.N."],
+      ["","Work with us"],["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],
       ["","Tools and games"],["/about/#tools","Free tools"],["/cases/","Case studies|The Casebook"],["/cases/workbench/","Fix a system|Five Gates Workbench"],["/table/roles/","Job title decoder|Role Translator"],["/playtest/","Games|Playtest"]
     ]},
     {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/archive/","Roles explained|Hall of the Empty Throne"],["/table/","The eight offices|The Round Table"],["/table/throne/","The empty seat|Throne of Context"]]},
