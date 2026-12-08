@@ -173,7 +173,8 @@
     document.head.appendChild(s);
   }
 
-  window.PrologicAuth = { configured: configured, user: function () { return user; }, signIn: signIn, signOut: signOut, sync: sync,
+  /* client(): the one Supabase client, for pages that read their own tables (the W.I.N. desk). */
+  window.PrologicAuth = { configured: configured, user: function () { return user; }, client: function () { return client; }, signIn: signIn, signOut: signOut, sync: sync,
     onChange: function (fn) { listeners.push(fn); }, _merge: merge, _mergeTown: mergeTown };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
