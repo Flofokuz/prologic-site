@@ -1,11 +1,13 @@
 /* Top bar: one list for the whole site, so every page shows the same menu.
    Edit the lists here and every page follows. The page's own links stay as a fallback if this doesn't load.
    Adding a page to the site? Also list it in _tools/pages.json; the site check fails until you do, so nothing gets buried.
-   The site has three areas, and the menu has a door for each:
-     The Grounds  - the practical tools and the tangible environment: things people use.
-     The Archive  - the lore: the offices, the seats, the Throne of Context.
-     The Sanctum  - kept apart from both.
-   The door for the area you're in stays lit. */
+   The menu has a tab for each part of town:
+     The Campus      - start here: home, member levels, jobs, your progress.
+     The Guildhall   - work with us.
+     The Auditorium  - tools and games, with the Sanctum (the curriculum) beside them.
+     The show and the network - its town name goes in SHOW_NAME below.
+     The Archive     - the lore: the offices, the seats, the Throne of Context.
+   The tab for the part you're in stays lit, and says so in words. */
 (function(){
   "use strict";
   /* The Crossroads is the home page: the bar shows it first, with a house, and the brand links there too. */
@@ -14,24 +16,30 @@
   var SPEAKER='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   /* Plain words first, the lore name second: write a label as "Plain|Lore" and the menu shows the lore as a subtitle. */
   var QUICK=["/quests/","Jobs|Quest Board","qlink"];
+  /* The show and the network's town name. Fill it in (for example "The Broadcast Tower") and the tab and its menu heading follow. */
+  var SHOW_NAME="";
   var AREAS=[
-    /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
-    {key:"grounds",label:"Tools and services|The Grounds",short:"Tools|The Grounds",links:[
-      ["","Start here"],["/home/","Home|The Crossroads"],["/town/","Member levels|The Town Map"],["/quests/","Jobs|Quest Board"],["/profile/","Your progress|The Big Steps"],
-      ["","The show and the network"],["/xtrahype/","Live show|Xtra Hype"],["/etan/","Our network|The Extended Team"],["/about/","About"],
-      ["","Work with us"],["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],["/win/","Workforce board|W.I.N."],
-      ["","Tools and games"],["/about/#tools","Free tools"],["/cases/","Case studies|The Casebook"],["/cases/workbench/","Fix a system|Five Gates Workbench"],["/table/roles/","Job title decoder|Role Translator"],["/playtest/","Games|Playtest"]
-    ]},
-    {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/archive/","Roles explained|Hall of the Empty Throne"],["/table/","The eight offices|The Round Table"],["/table/throne/","The empty seat|Throne of Context"]]},
-    {key:"sanctum",label:"Study room|The Sanctum",short:"Study|The Sanctum",links:[["/sanctum/","Study room|The Sanctum"]]}
+    {key:"campus",label:"Start here|The Campus",short:"Start here|Campus",links:[
+      ["/home/","Home|The Crossroads"],["/town/","Member levels|The Town Map"],["/quests/","Jobs|Quest Board"],["/profile/","Your progress|The Big Steps"]]},
+    {key:"guildhall",label:"Work with us|The Guildhall",short:"Work with us|Guildhall",links:[
+      ["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],["/win/","Workforce board|W.I.N."]]},
+    {key:"auditorium",label:"Tools and games|The Auditorium",short:"Tools and games|Auditorium",links:[
+      ["/about/#tools","Free tools"],["/cases/","Case studies|The Casebook"],["/cases/workbench/","Fix a system|Five Gates Workbench"],["/table/roles/","Job title decoder|Role Translator"],["/playtest/","Games|Playtest"],["/sanctum/","Study room|The Sanctum"]]},
+    {key:"show",label:"The show and the network"+(SHOW_NAME?"|"+SHOW_NAME:""),short:"Show and network"+(SHOW_NAME?"|"+SHOW_NAME.replace(/^The /,""):""),links:[
+      ["/xtrahype/","Live show|Xtra Hype"],["/etan/","Our network|The Extended Team"],["/about/","About"]]},
+    {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/archive/","Roles explained|Hall of the Empty Throne"],["/table/","The eight offices|The Round Table"],["/table/throne/","The empty seat|Throne of Context"]]}
   ];
   var ACTION=["/home/#pullup","Contact|Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+  /* Which tab you're under: the one holding the longest link that the page's address starts with (/etan/leon/ is under /etan/). */
   function areaOf(p){
-    if(/^\/sanctum\//i.test(p)) return "sanctum";
-    if(/^\/archive\//i.test(p)||(/^\/table\//i.test(p)&&!/^\/table\/roles\//i.test(p))) return "archive";
-    return "grounds";
+    var best="",len=0;
+    AREAS.forEach(function(ar){ ar.links.forEach(function(l){
+      var h=l[0]; if(!h||h.indexOf("#")>=0) return;
+      if(p.toLowerCase().indexOf(h.toLowerCase())===0&&h.length>len){best=ar.key;len=h.length;}
+    }); });
+    return best;
   }
 
   var CSS=[
@@ -76,6 +84,13 @@
   ".sitenav.sn2 button.sn-cues[aria-pressed=true]{color:var(--yellow,#fefc8f)}",
   ".sitenav.sn2 button.sn-cues[aria-pressed=true] small{color:#000;background:var(--yellow,#fefc8f);border-color:var(--yellow,#fefc8f)}",
   "@media (max-width:1000px){.sitenav.sn2 button.sn-cues .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}",
+  /* When the tabs don't fit beside the brand, the bar tightens by itself (fit() below): first the sound-cue words go
+     (the speaker and its on/off stay), then the tabs fold into the Menu button, as on a phone. */
+  ".sitenav.sn2.sn-tight button.sn-cues .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+  ".sitenav.sn2.sn-compact > a:not(.act):not(.sn-home),.sitenav.sn2.sn-compact > .sn-door{display:none}",
+  ".sitenav.sn2.sn-compact a.sn-home .sn-hl{display:none}",
+  ".sitenav.sn2.sn-compact a.sn-home svg{width:20px;height:20px}",
+  ".sitenav.sn2.sn-compact .sn-burger-wrap{display:block}",
   "@media (max-width:760px){",
   /* one row on phones: brand left, Menu + Pull up right (pages' own CSS used to wrap it into two rows) */
   " .topbar header.top,header.top{flex-wrap:nowrap!important;gap:10px!important;padding:8px 0!important}",
@@ -151,7 +166,7 @@
         html+='<a href="'+ar.links[0][0]+'" class="sn-door'+(isHere?' here':'')+'"'+(here(ar.links[0][0])?' aria-current="page"':'')+'>'+lbl(ar.short)+'</a>';
         return;
       }
-      html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'"><span class="sn-st">'+lbl(ar.short)+'</span>'+CHEV+'</button>'+
+      html+='<div class="sn-more sn-door'+(isHere?' here':'')+'"><button type="button" aria-expanded="false" aria-controls="sn-'+ar.key+'"><span class="sn-st">'+lbl(ar.short)+'</span>'+(isHere?'<span class="sn-vh">, you are here</span>':'')+CHEV+'</button>'+
         '<div class="sn-drop'+(grouped(ar.links)?' sn-cols':'')+'" id="sn-'+ar.key+'" role="group" aria-label="'+txt(ar.label)+'">'+items(ar.links)+'</div></div>';
     });
     html+='<div class="sn-more sn-burger-wrap"><button type="button" class="sn-burger" aria-expanded="false" aria-controls="sn-all">Menu'+CHEV+'</button>'+
@@ -164,6 +179,25 @@
     nav.innerHTML=html;
     if(window.PrologicAudioCues) PrologicAudioCues.paint();
 
+    /* Fit the bar to the screen: try it whole, then without the sound-cue words, then folded into Menu. */
+    var row=nav.parentElement, STEPS=["","sn-tight","sn-tight sn-compact"];
+    function crowded(){
+      if(!nav.offsetWidth) return false;
+      var r=row.getBoundingClientRect(), n=nav.getBoundingClientRect(), prev=nav.previousElementSibling;
+      return nav.scrollWidth>nav.clientWidth+1||row.scrollWidth>row.clientWidth+1||n.right>Math.min(r.right,document.documentElement.clientWidth)+1||
+        (prev&&prev.offsetWidth&&prev.getBoundingClientRect().right>n.left+1);
+    }
+    function fit(){
+      for(var i=0;i<STEPS.length;i++){
+        nav.classList.remove("sn-tight","sn-compact");
+        if(STEPS[i]) STEPS[i].split(" ").forEach(function(c){nav.classList.add(c);});
+        if(!crowded()) break;
+      }
+    }
+    var fitQ=0;
+    window.addEventListener("resize",function(){ if(!fitQ) fitQ=requestAnimationFrame(function(){fitQ=0; fit();}); });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+
     var pairs=[].map.call(nav.querySelectorAll(".sn-more"),function(w){return {btn:w.querySelector("button"),dd:w.querySelector(".sn-drop"),wrap:w};});
     function close(except){pairs.forEach(function(x){ if(x!==except){x.dd.classList.remove("open"); x.btn.setAttribute("aria-expanded","false");} });}
     pairs.forEach(function(x){
@@ -174,6 +208,7 @@
       x.dd.addEventListener("click",function(e){if(e.target.closest("a")) close();});
     });
     document.addEventListener("click",function(e){if(!nav.contains(e.target)) close();});
+    fit();
     document.addEventListener("keydown",function(e){
       if(e.key!=="Escape") return;
       pairs.forEach(function(x){ if(x.dd.classList.contains("open")){ close(); x.btn.focus(); } });

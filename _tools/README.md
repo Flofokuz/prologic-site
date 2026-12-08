@@ -11,6 +11,7 @@ Three lists drive the site. Change the list, and every page that uses it follows
 The open-quest count on the home page counts the cards on the Quest Board by itself.
 
 **Adding a page:** add it to `_tools/pages.json` (and to `sitemap.xml` if it's public), then link it from the menu or a hub page.
+**The menu's tabs:** the Campus, the Guildhall, the Auditorium (with the Sanctum), the show and the network, and the Archive, each a list in `AREAS` in `assets/site-nav.js`. The show and the network's town name goes in `SHOW_NAME` at the top of that list. When the tabs don't fit beside the brand, the bar folds them into Menu by itself.
 **Adding an episode:** copy a block in `assets/show-data.js`, change the date and words.
 
 Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push too (Actions tab, "Site check").
