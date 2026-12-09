@@ -229,7 +229,8 @@ html{scroll-padding-top:86px}
 .socials .sc:hover .nm{color:var(--yellow)}
 .socials .nm{text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover){body .quest.ql-host>.ql-pin{opacity:0;transition:opacity .2s}body .quest.ql-host:hover>.ql-pin,body .quest.ql-host:focus-within>.ql-pin,body .quest.ql-host>.ql-pin[aria-pressed=true]{opacity:1}}
-/* Quick paid sessions (yellow: paid one time). Shown as coming soon until a pay-first booking link exists. */
+/* Quick paid sessions (yellow: paid one time). The Button-Up pays through a Square link that sends people to its hidden cal.com event. */
+.quest .sessions-note{margin:0;font-size:.9rem;opacity:.85}
 .quest .soon-tag{justify-self:start;font:600 .8rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.12em;background:var(--p-umber);color:var(--p-parch);padding:6px 12px;border-radius:999px}
 .quest ul{margin:0;padding-left:1.1em;line-height:1.45}
 .sessions-lead{max-width:62ch;margin:0 0 14px}
@@ -302,9 +303,9 @@ html{scroll-padding-top:86px}
       <article class="quest"><p class="real">Book the Extended Team</p><h3 class="lore">The Allied Guilds</h3><p>Need something outside our lane? People in our circle take bookings directly: youth programs and events, grant writing, reentry support, elder tech classes and hands-on tech repair.</p><dl><dt>Who</dt><dd>Leon, Clement, Ronnie and more coming</dd><dt>How</dt><dd>Each has their own page and calendar</dd><dt>Reward</dt><dd>The right person for the job</dd></dl><div class="btns"><a class="btn solid" href="/etan/">Meet the Extended Team</a></div></article>
     </div>
     <h2 class="crier-h" id="sessions" style="margin-top:34px" data-voice="claude">Quick paid sessions</h2>
-    <p class="sessions-lead" data-voice="claude">Paid one time, and paid before you book. Booking opens here once online payment is set up.</p>
+    <p class="sessions-lead" data-voice="claude">Paid one time, and paid before you book. One-time session booking opens here once prices are set.</p>
     <div class="board">
-      <article class="quest soon"><p class="real" data-voice="prince">30-minute &ldquo;Button-Up&rdquo; Consultation</p><h3 class="lore" data-voice="claude">The Button-Up</h3><p data-voice="claude">Your first sit-down with us. In 30 minutes we get you buttoned up: where you are, where you want to go, and the first moves to get there.</p><dl><dt>Time</dt><dd data-voice="prince">30 minutes</dd><dt>Price</dt><dd><span data-voice="prince">$15</span>, <span data-voice="claude">paid before you book</span></dd></dl><p class="soon-tag" data-voice="claude">Booking coming soon</p></article>
+      <article class="quest"><p class="real" data-voice="prince">30-minute &ldquo;Button-Up&rdquo; Consultation</p><h3 class="lore" data-voice="claude">The Button-Up</h3><p data-voice="claude">Your first sit-down with us. In 30 minutes we get you buttoned up: where you are, where you want to go, and the first moves to get there.</p><dl><dt>Time</dt><dd data-voice="prince">30 minutes</dd><dt>Price</dt><dd><span data-voice="prince">$15</span>, <span data-voice="claude">paid before you book</span></dd></dl><div class="btns"><a class="btn solid" href="https://square.link/u/AW5NVFeW" target="_blank" rel="noopener" data-voice="claude">Pay $15 and book</a></div><p class="sessions-note" data-voice="claude">After you pay, you pick your time on the next page.</p></article>
       <article class="quest soon"><p class="real" data-voice="claude">One-time sessions</p><h3 class="lore" data-voice="claude">The Hourglass</h3><p data-voice="prince">For those seeking specific, non-recurring services, we offer one-time bookings ranging from 15 minutes to 1-hour sessions:</p><ul data-voice="prince"><li>Marketing and customer service consultations</li><li>Strategy and vision planning</li><li>Recruitment and collaboration discussions</li></ul><dl><dt>Time</dt><dd data-voice="prince">15 minutes to 1 hour</dd><dt>Price</dt><dd data-voice="claude">Set when booking opens, paid before you book</dd></dl><p class="soon-tag" data-voice="claude">Booking coming soon</p></article>
     </div>
     <div class="now">
