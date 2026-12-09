@@ -1,7 +1,7 @@
 /* =====================================================================
    PROLOGIC SIGN-IN: one account that carries your progress to any device.
    ---------------------------------------------------------------------
-   • Uses Supabase Auth (Google, Facebook, Discord, Twitch, X). Settings live
+   • Uses Supabase Auth (Google, Facebook, Discord, Twitch, and an emailed link). Settings live
      in /assets/auth-config.js; while url and anonKey are empty, sign-in is
      off and everything stays in this browser, as before.
    • What it saves to your account: the SITE side of your profile (and your
@@ -13,7 +13,7 @@
      longer streak), then saved to both.
    • Pages use:  <div data-auth-ui></div>      sign-in buttons / signed-in line
                  <span data-when="in|out">     text shown only when signed in / out
-                 PrologicAuth.configured, .user(), .signIn(p), .signOut(), .sync()
+                 PrologicAuth.configured, .user(), .signIn(p), .emailLink(addr), .signOut(), .sync()
    • Table setup: _tools/supabase-setup.sql
    ===================================================================== */
 (function () {
@@ -24,7 +24,8 @@
   var TABLE = "players";
   var NAMES = { google: "Google", facebook: "Facebook", discord: "Discord", twitch: "Twitch", x: "X", twitter: "X", apple: "Apple" };
   var configured = !!(C.url && C.anonKey);
-  var client = null, user = null, listeners = [], pushTimer = null, lastPushed = "", busy = false, err = "";
+  var READY = C.ready || C.providers || [];
+  var client = null, user = null, listeners = [], pushTimer = null, lastPushed = "", busy = false, err = "", note = "";
 
   /* ---------- show/hide text for signed in and signed out ---------- */
   var st = document.createElement("style");
@@ -32,7 +33,10 @@
     ".pl-auth{display:grid;gap:10px}.pl-auth .pl-btns{display:flex;flex-wrap:wrap;gap:8px}" +
     ".pl-auth button{font:inherit;cursor:pointer;border-radius:999px;padding:9px 16px;border:1px solid rgba(255,255,255,.35);background:#111;color:#fff}" +
     ".pl-auth button:hover{border-color:#fefc8f;color:#fefc8f}.pl-auth button.pl-main{background:#fefc8f;color:#000;border-color:#fefc8f}" +
-    ".pl-auth small{color:rgba(255,255,255,.7)}.pl-auth .pl-err{color:#ff8a80}";
+    ".pl-auth button[disabled]{cursor:not-allowed;opacity:.55}.pl-auth button[disabled]:hover{border-color:rgba(255,255,255,.35);color:#fff}" +
+    ".pl-auth form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.pl-auth label{display:grid;gap:4px;flex:1 1 220px}" +
+    ".pl-auth input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#111;color:#fff}" +
+    ".pl-auth small{color:rgba(255,255,255,.7)}.pl-auth .pl-err{color:#ff8a80}.pl-auth .pl-ok{color:#b9f6ca}";
   (document.head || document.documentElement).appendChild(st);
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -107,9 +111,19 @@
     if (!client) return Promise.resolve(false);
     var back = location.origin + location.pathname + location.search.replace(/([?&])(code|error[^=]*)=[^&]*/g, "$1");
     return client.auth.signInWithOAuth({ provider: p, options: { redirectTo: back } }).then(function (r) {
-      if (r && r.error) { err = "Sign-in with " + (NAMES[p] || p) + " isn't working yet. Try another, or tell us."; render(); }
+      if (r && r.error) { err = "Sign-in with " + (NAMES[p] || p) + " isn't working yet." + (C.email ? " Use your email for now." : " Try another, or tell us."); render(); }
       return r;
     });
+  }
+  /* Email link: Supabase sends a one-time link that opens this same page signed in. */
+  function emailLink(addr) {
+    if (!client) { err = "Sign-in is still loading. Try again in a moment."; render(); return Promise.resolve(false); }
+    err = ""; note = "Sending your link…"; render();
+    var back = location.origin + location.pathname;
+    return client.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: back } }).then(function (r) {
+      if (r && r.error) { note = ""; err = "That link didn't send. Email sign-in isn't open to everyone yet; please try again soon."; render(); return false; }
+      note = "Check " + addr + " for a sign-in link. It opens this page."; render(); return true;
+    }, function () { note = ""; err = "That link didn't send. Try again in a moment."; render(); return false; });
   }
   function signOut() { if (!client) return Promise.resolve(); return client.auth.signOut().then(function () { user = null; set(); }); }
   function set() {
@@ -132,12 +146,26 @@
         return;
       }
       var ps = (C.providers || ["google"]).filter(function (p) { return NAMES[p]; });
-      box.innerHTML = "<p><b>Sign in to keep your progress on every device.</b> Use the account you found us on.</p>" +
-        '<div class="pl-btns">' + ps.map(function (p, i) { return '<button type="button" data-auth-in="' + p + '"' + (i === 0 ? ' class="pl-main"' : "") + ">Continue with " + NAMES[p] + "</button>"; }).join("") + "</div>" +
-        "<small>Found us on YouTube? Use Google. On Instagram? Use Facebook. We only get your name and email from them, never your password.</small>" +
+      var live = ps.filter(function (p) { return READY.indexOf(p) > -1; }), soon = ps.filter(function (p) { return READY.indexOf(p) < 0; });
+      var mail = C.email ? '<form data-auth-email novalidate><label><small>' + (live.length ? "Or get a sign-in link by email" : "Get a sign-in link by email") + '</small>' +
+        '<input type="email" name="email" autocomplete="email" required aria-label="Your email"></label>' +
+        '<button type="submit"' + (live.length ? "" : ' class="pl-main"') + ">Email me a link</button></form>" : "";
+      box.innerHTML = "<p><b>Sign in to keep your progress on every device.</b> " + (live.length ? "Use the account you found us on." : "Use your email for now; the other sign-in buttons are coming soon.") + "</p>" +
+        (live.length ? '<div class="pl-btns">' + live.map(function (p, i) { return '<button type="button" data-auth-in="' + p + '"' + (i === 0 ? ' class="pl-main"' : "") + ">Continue with " + NAMES[p] + "</button>"; }).join("") + "</div>" : "") +
+        mail +
+        (soon.length ? '<div class="pl-btns">' + soon.map(function (p) { return '<button type="button" disabled aria-disabled="true">' + NAMES[p] + " (coming soon)</button>"; }).join("") + "</div>" : "") +
+        (live.length ? "<small>Found us on YouTube? Use Google. On Instagram? Use Facebook. We only get your name and email from them, never your password.</small>" : "<small>We send a one-time link; there's no password to remember.</small>") +
+        (note ? '<small class="pl-ok" role="status">' + esc(note) + "</small>" : "") +
         (err ? '<small class="pl-err" role="status">' + esc(err) + "</small>" : "");
     });
   }
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !f.hasAttribute || !f.hasAttribute("data-auth-email")) return;
+    e.preventDefault();
+    var em = f.elements.namedItem("email"), v = em.value.trim();
+    if (!v || !em.checkValidity()) { em.setAttribute("aria-invalid", "true"); em.focus(); note = ""; err = "Add a full email address."; render(); return; }
+    emailLink(v);
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-auth-in],[data-auth-out],[data-auth-sync]"); if (!b) return;
     if (b.hasAttribute("data-auth-in")) signIn(b.getAttribute("data-auth-in"));
@@ -174,7 +202,7 @@
   }
 
   /* client(): the one Supabase client, for pages that read their own tables (the W.I.N. desk). */
-  window.PrologicAuth = { configured: configured, user: function () { return user; }, client: function () { return client; }, signIn: signIn, signOut: signOut, sync: sync,
+  window.PrologicAuth = { configured: configured, user: function () { return user; }, client: function () { return client; }, signIn: signIn, emailLink: emailLink, signOut: signOut, sync: sync,
     onChange: function (fn) { listeners.push(fn); }, _merge: merge, _mergeTown: mergeTown };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

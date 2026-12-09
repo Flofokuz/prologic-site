@@ -65,8 +65,7 @@
   /* ---------- sign-in and the admin check ---------- */
   function gate(u) {
     var na = $("#notAdmin");
-    if (!u) { admin = false; checkedFor = ""; $("#desk").hidden = true; $("#emailIn").hidden = false; na.hidden = true; return; }
-    $("#emailIn").hidden = true;
+    if (!u) { admin = false; checkedFor = ""; $("#desk").hidden = true; na.hidden = true; return; }
     if (checkedFor === u.id) return;
     checkedFor = u.id; db = A.client();
     say("Checking your access…");
@@ -85,20 +84,6 @@
     }, function () { checkedFor = ""; say("The desk couldn't reach W.I.N. Check that _tools/win-setup.sql has been run, then refresh the page.", false); });
   }
   $("#notAdmin").addEventListener("click", function (e) { if (e.target.id === "recheck") { checkedFor = ""; gate(A.user()); } });
-
-  $("#emailIn").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = e.target, em = f.elements.namedItem("email");
-    if (!em.value.trim() || !em.checkValidity()) { em.setAttribute("aria-invalid", "true"); em.focus(); say("Add a full email address.", false); return; }
-    em.removeAttribute("aria-invalid");
-    var c = A && A.client();
-    if (!c) { say("Sign-in is still loading. Try again in a moment.", false); return; }
-    say("Sending a sign-in link…");
-    c.auth.signInWithOtp({ email: em.value.trim(), options: { emailRedirectTo: location.origin + "/win/desk/" } }).then(function (r) {
-      if (r && r.error) { say("That link didn't send. Email sign-in may be switched off in Supabase; try a button above.", false); return; }
-      say("Check that inbox for a sign-in link. It opens this page.");
-    }, function () { say("That link didn't send. Try again, or use a button above.", false); });
-  });
 
   /* ---------- loading ---------- */
   function loadAll() {
@@ -288,7 +273,7 @@
   $("#reload").addEventListener("click", function () { if (admin) loadAll(); });
 
   /* ---------- start ---------- */
-  if (!A || !A.configured) { say("Sign-in isn't switched on for this site yet. See _tools/README.md.", false); $("#emailIn").hidden = true; return; }
+  if (!A || !A.configured) { say("Sign-in isn't switched on for this site yet. See _tools/README.md.", false); return; }
   A.onChange(gate);
   if (A.user()) gate(A.user());
 })();

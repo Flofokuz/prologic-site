@@ -51,6 +51,8 @@ What syncs: the public side of the profile, consent, Town progress and StrateGem
 3. Authentication > URL Configuration: **Site URL** `https://prologicstrategies.com`; **Redirect URLs** add `https://prologicstrategies.com/**`.
 4. Every provider below asks for one **callback URL**: `https://<ref>.supabase.co/auth/v1/callback` (Supabase shows it on each provider's page under Authentication > Sign In / Providers).
 
+**Coming soon / going live:** `assets/auth-config.js` lists every button in `providers`, but only the ones in `ready` can be pressed; the rest show "(coming soon)" and people use the **Email me a link** box instead (`email: true`). To make a button live, switch it on in Supabase, then add its name to `ready`. Email links reach the public only after custom SMTP (Resend) is set up in Supabase.
+
 Google and Facebook each ask for a privacy policy page. The site doesn't have one yet; it needs to exist before those two can go live.
 
 ### 2. Providers (each one: make an app there, paste its ID and secret into Supabase, switch it on)
