@@ -62,7 +62,7 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Tech Buddy",
     head: "Phone or tablet <em>acting up?</em>",
-    body: "Free 30-minute check on Zoom. Plans from $10 a month after that.",
+    body: "Free 30-minute check on Zoom. Plans from $25 a month after that.",
     cta: "Book the free check",
     url: "https://cal.com/flo-fokuz-yriw4c/tech-help"
   },
