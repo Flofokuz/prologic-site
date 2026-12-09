@@ -311,6 +311,17 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 })();
 </script>
 
+  <!-- Music and motion: hidden until something is uploaded at /master/ (code: /assets/media.js).
+       The player waits for a press of Play; the move loop is silent and has its own pause button. -->
+  <section id="music" aria-labelledby="h-music" data-media-section data-nav="off" hidden>
+    <h2 id="h-music" data-voice="claude">Now playing</h2>
+    <div class="pm-row">
+      <div data-music></div>
+      <figure data-loop="home" hidden></figure>
+    </div>
+  </section>
+<script src="/assets/media.js?v=1209a" defer></script>
+
   <section aria-label="Quest board" style="padding-top:6px">
   <a class="qstrip" href="/quests/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small><span id="q-count">7</span> open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
   <script>/* The quest count follows the Quest Board itself, so it never drifts. */

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master desk: music and motion · Prologic Strategies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1207q">
+<link rel="stylesheet" href="/assets/win.css?v=1208a">
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+<link rel="stylesheet" href="/assets/media-desk.css?v=1209a">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+    <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/win/desk/">W.I.N. desk</a></nav>
+  </header>
+</div></div>
+
+<!-- data-voice marks who wrote each line: "claude" = Claude's draft, to rework.
+     The master desk only opens for an account on the win_admins list (the same list as the W.I.N. desk).
+     Row and file rules: _tools/media-setup.sql. Code: /assets/media-desk.js. The site player: /assets/media.js. -->
+<main id="main" class="win desk md" data-noref>
+<div class="wrap">
+  <h1>Master desk</h1>
+  <p class="lede" data-voice="claude">Music and motion for the site. What you upload here is the only thing the site's player and move loops play.</p>
+  <p id="deskMsg" class="msg" role="status" aria-live="polite"></p>
+
+  <section id="gate" class="desk-gate" aria-labelledby="h-gate">
+    <h2 id="h-gate" data-voice="claude">Sign in</h2>
+    <div data-auth-ui></div>
+    <form id="emailIn" novalidate>
+      <label class="f"><span data-voice="claude">Or get a sign-in link by email</span>
+        <input type="email" name="email" autocomplete="email" required></label>
+      <button class="wbtn" type="submit" data-voice="claude">Email me a link</button>
+    </form>
+    <div id="notAdmin" hidden></div>
+  </section>
+
+  <div id="desk" hidden>
+    <nav aria-label="Desk sections"><ul class="jump" data-voice="claude">
+      <li><a class="wbtn" href="#music">Music</a></li>
+      <li><a class="wbtn" href="#maker">Make a loop</a></li>
+      <li><a class="wbtn" href="#loops">Loops on the site</a></li>
+    </ul></nav>
+
+    <section id="music" class="win-sec" aria-labelledby="h-music">
+      <h2 id="h-music" data-voice="claude">Music</h2>
+      <form id="trackForm" class="md-panel" novalidate>
+        <label class="f"><span data-voice="claude">Song file</span>
+          <span class="hint" data-voice="claude">MP3 works everywhere. M4A, OGG and WAV work too, up to 20 MB. A WAV is ten times bigger than an MP3, so export MP3 from Resolve when you can.</span>
+          <input type="file" name="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/wav,audio/x-wav,audio/webm,.mp3,.m4a,.aac,.ogg,.oga,.wav" required></label>
+        <div class="md-two">
+          <label class="f"><span data-voice="claude">Title</span><input type="text" name="title" maxlength="120" required></label>
+          <label class="f"><span data-voice="claude">Artist</span><input type="text" name="artist" maxlength="120" value="FloFokuz"></label>
+        </div>
+        <p class="hint" id="trackInfo" aria-live="polite"></p>
+        <p><button class="wbtn gold" type="submit" data-voice="claude">Upload the song</button></p>
+      </form>
+      <div id="trackList"></div>
+    </section>
+
+    <section id="maker" class="win-sec" aria-labelledby="h-maker">
+      <h2 id="h-maker" data-voice="claude">Make a loop</h2>
+      <p class="hint" data-voice="claude">Pick any clip, even a full-size export from Resolve or your phone. Choose where the move starts and how long it runs, and the desk makes a small, silent loop and a still picture right here in your browser. Keep this tab in front while it records.</p>
+      <div class="md-panel">
+        <label class="f"><span data-voice="claude">Video or GIF</span>
+          <input type="file" id="loopFile" accept="video/mp4,video/webm,video/quicktime,image/gif,.mp4,.webm,.mov,.m4v,.gif"></label>
+        <div id="makerBody" hidden>
+          <video id="srcVid" class="md-src" controls muted playsinline preload="auto"></video>
+          <div class="md-two">
+            <label class="f"><span data-voice="claude">Start at</span>
+              <input type="range" id="startAt" min="0" max="0" step="0.1" value="0">
+              <span class="hint" id="startTxt">0:00.0</span></label>
+            <fieldset class="picks"><legend data-voice="claude">Length</legend>
+              <label><input type="radio" name="len" value="3"> 3 seconds</label>
+              <label><input type="radio" name="len" value="5" checked> 5 seconds</label>
+              <label><input type="radio" name="len" value="8"> 8 seconds</label>
+              <label><input type="radio" name="len" value="10"> 10 seconds</label>
+            </fieldset>
+          </div>
+          <div class="md-two">
+            <fieldset class="picks"><legend data-voice="claude">Shape</legend>
+              <label><input type="radio" name="shape" value="as" checked> As shot</label>
+              <label><input type="radio" name="shape" value="square"> Square</label>
+              <label><input type="radio" name="shape" value="tall"> Tall (9:16)</label>
+            </fieldset>
+            <fieldset class="picks"><legend data-voice="claude">Size</legend>
+              <label><input type="radio" name="size" value="360"> Small (fastest)</label>
+              <label><input type="radio" name="size" value="480" checked> Medium</label>
+              <label><input type="radio" name="size" value="720"> Large</label>
+            </fieldset>
+          </div>
+          <p><button class="wbtn" type="button" id="useFrame" data-voice="claude">Start from the frame on screen</button>
+             <button class="wbtn gold" type="button" id="makeLoop" data-voice="claude">Make the loop</button></p>
+          <p class="hint" id="makeInfo" aria-live="polite"></p>
+        </div>
+        <form id="loopForm" hidden novalidate>
+          <div class="md-result">
+            <video id="outVid" class="md-out" muted playsinline loop autoplay></video>
+            <img id="outGif" class="md-out" alt="" hidden>
+            <img id="outPoster" class="md-poster" alt="The still picture people see before the loop plays">
+          </div>
+          <p class="hint" id="outInfo"></p>
+          <div class="md-two">
+            <label class="f"><span data-voice="claude">What's the move?</span>
+              <span class="hint" data-voice="claude">Shows under the loop, and screen readers read it.</span>
+              <input type="text" name="label" maxlength="120" required></label>
+            <label class="f"><span data-voice="claude">Where it plays</span><select name="spot" id="spotPick"></select></label>
+          </div>
+          <p><button class="wbtn gold" type="submit" data-voice="claude">Put it on the site</button>
+             <button class="wbtn" type="button" id="redo" data-voice="claude">Start over</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="loops" class="win-sec" aria-labelledby="h-loops">
+      <h2 id="h-loops" data-voice="claude">Loops on the site</h2>
+      <div id="loopList"></div>
+    </section>
+
+    <p><button class="wbtn" type="button" id="reload" data-voice="claude">Refresh the desk</button></p>
+  </div>
+</div>
+</main>
+<script src="/assets/auth-config.js?v=1208a"></script>
+<script src="/assets/auth.js?v=1208a"></script>
+<script src="/assets/media.js?v=1209a"></script>
+<script src="/assets/media-desk.js?v=1209a" defer></script>
+</body>
+</html>
