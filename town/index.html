@@ -80,6 +80,13 @@
 .msg{min-height:1.4em;color:var(--yellow);font-weight:600;margin:8px 0 0}
 @media(max-width:560px){.me{grid-template-columns:1fr}.me .badge{margin:0 auto}}
 [data-when=in]{display:none}html.pl-in [data-when=in]{display:inline}html.pl-in [data-when=out]{display:none}
+/* Free Membership Benefits, from the old site (green = free) */
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.perks li{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.perks p{margin:0}
+.perks .ptag{justify-self:start;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.perks .ptag.on{color:var(--green)}
+.perks a{color:var(--yellow);font-weight:600}
 </style>
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
 </head>
@@ -119,6 +126,16 @@
     <h2 id="h-map">The map</h2>
     <p class="sub" data-voice="claude">What each rung opens. Places in the fog still let you peek in; the fog just shows how far you've come.</p>
     <div class="map" id="map"></div>
+  </section>
+
+  <section aria-labelledby="h-perks">
+    <h2 id="h-perks" data-voice="prince">Free Membership Benefits</h2>
+    <p class="sub" data-voice="claude">Free for every member, from the first rung. Green on the key means free.</p>
+    <ul class="perks">
+      <li><span class="ptag on" data-voice="claude">Open now</span><p data-voice="prince">Exclusive newsletters with insights, updates, and actionable tips.</p><a href="/home/#contact" data-voice="claude">Get on the list</a></li>
+      <li><span class="ptag" data-voice="claude">Coming soon</span><p data-voice="prince">Priority access to live chats and community events.</p></li>
+      <li><span class="ptag" data-voice="claude">Coming soon</span><p data-voice="prince">Earn Plumes through engagement for discounts on premium services.</p></li>
+    </ul>
   </section>
 
   <div class="note"><b>Where your progress lives.</b> <span data-when="out">Your rung, points and streak save only in this browser until you sign in. Clear your browser data and they're gone. To carry them to another device, <a href="/profile/">sign in on your profile page</a>, or use Save everything there.</span><span data-when="in">You're signed in, so your rung, points and streak are saved to your account and follow you to any device. <a href="/profile/">Your profile</a></span></div>
