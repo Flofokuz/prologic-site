@@ -12,6 +12,6 @@ window.PrologicAuthConfig = {
   url: "https://bddktxzyrwjuvdpipktn.supabase.co",
   anonKey: "sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu",
   providers: ["google", "facebook", "discord", "twitch"],
-  ready: [],
+  ready: ["google", "discord"],
   email: true
 };
