@@ -322,6 +322,16 @@ section.more details[open]{padding-bottom:18px}
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fillLast); else fillLast();
 })();
 </script>
+  <!-- Music and motion: hidden until something is uploaded at /master/ (code: /assets/media.js).
+       The player waits for a press of Play; the move loop is silent and has its own pause button. -->
+  <section id="music" aria-labelledby="h-music" data-media-section data-nav="off" hidden>
+    <h2 id="h-music" data-voice="claude">Now playing</h2>
+    <div class="pm-row">
+      <div data-music></div>
+      <figure data-loop="show" hidden></figure>
+    </div>
+  </section>
+<script src="/assets/media.js?v=1209a" defer></script>
   <section aria-labelledby="h-doors" id="doors">
     <h2 id="h-doors" data-voice="claude">Two ways in</h2>
     <p class="lead" data-voice="claude">Listening in and being interviewed are two different doors with two different lists. Pick the one that fits.</p>

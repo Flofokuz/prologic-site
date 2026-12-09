@@ -92,3 +92,20 @@ To remove an admin: `delete from public.win_admins where user_id = '<account ID>
 ### Resume reading
 The resume is read in the visitor's browser (pdf.js for PDF, mammoth for .docx, a plain text pass for old .doc), and the boxes are filled in for them to check. Nothing is read on a server. Scanned or photo resumes have no text to read, so those people fill in the boxes themselves; the file still goes with the form.
 
+
+## Music and motion (/master/)
+The site's music player and its short pose or move loops play only what you upload at **/master/** (the master desk). Nothing shows on the site until something is uploaded: the "Now playing" spot on the home page and the show page stays hidden until then. Code: `assets/media.js` (the player and the loop spots), `assets/media-desk.js` (the desk). Rules: `_tools/media-setup.sql`.
+
+### 1. Setup (once)
+1. In the **W.I.N. Database** Supabase project: SQL Editor > New query > paste all of `_tools/media-setup.sql` > Run. It makes the `site_tracks` and `site_loops` tables, the public `site-media` bucket (25 MB per file; audio, short video, GIF and pictures only) and the rules: anyone can play what's marked as on the site, and only accounts on `win_admins` can upload, change or delete. Running it again is safe.
+2. Admins are the same list as the W.I.N. desk. If you're already on it, you're done. If not, open https://prologicstrategies.com/master/, sign in, and run the one line the desk shows.
+
+### 2. Day to day
+- **Music:** pick a song file (MP3 is best, up to 20 MB), check the title and artist, press **Upload the song**. New songs go to the top. **Move up** / **Move down** set the play order, **Hide from the site** takes a song off without deleting it, **Delete** (pressed twice) removes it for good.
+- **Make a loop:** pick any clip, even a full export from Resolve or a phone video. Slide **Start at** (or pause the clip and press **Start from the frame on screen**), choose 3, 5, 8 or 10 seconds, a shape (as shot, square, or tall 9:16) and a size, then **Make the loop**. The desk plays that stretch once and records a small silent loop plus a still picture, right in the browser. Keep the tab in front while it records. Name the move, pick where it plays, press **Put it on the site**. A clip that's already small (6 MB or less, 15 seconds or less) can go up as it is, and so can a GIF (GIFs are much heavier than MP4).
+- Chrome, Opera and Edge make MP4 loops, which play everywhere. A browser that can only make WebM gets a warning: older iPhones show the still picture instead.
+
+### 3. How the site plays them
+- **Player:** waits for a press of Play (browsers block sound until then). It plays the songs in order, shows on the phone's lock screen, and when a visitor moves to another page with a player it picks the song up where it was.
+- **Loops:** silent, start on their own when they scroll into view and pause when they leave it. Visitors who asked their device for less motion, or to save data, see the still picture and a **Play the move** button. Every loop has a **Pause the move** button and its name written under it. A spot with several loops plays each one three times, then the next.
+- **Adding a spot:** add a line to `SPOTS` at the top of `assets/media.js`, then put `<figure data-loop="name" hidden></figure>` on the page (inside a `<section data-media-section data-nav="off" hidden>` if the whole section should wait for uploads) and load `/assets/media.js`.

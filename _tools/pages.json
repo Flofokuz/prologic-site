@@ -149,6 +149,13 @@
    "sitemap": false
   },
   {
+   "path": "/master/",
+   "name": "Master desk: music and motion (admin, behind sign-in)",
+   "area": "tool",
+   "status": "live",
+   "sitemap": false
+  },
+  {
    "path": "/about/",
    "name": "About FloFokuz",
    "area": "grounds",
