@@ -40,7 +40,7 @@ Short chimes for people who navigate by ear, made in the browser with no sound f
 A control can ask for a set cue with `data-cue="forward|reverse|bypass|intro|none"`; a switch whose "on" means the Ruse side takes `data-cue-ruse`. While cues are on, the flip's own sound steps aside so the two don't stack.
 To take the feature off the site: delete the "Sound cues" lines in `assets/site-nav.js` and the `audio-cues.js` script line on the pages that load it directly (front door, 404, tools and games).
 
-## Sign-in (Google, Facebook, Discord, Twitch, X)
+## Sign-in (Google, Facebook, Discord, Twitch)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
 
 What syncs: the public side of the profile, consent, Town progress and StrateGems forged. The private (local) side of the profile never leaves the browser.
@@ -51,14 +51,14 @@ What syncs: the public side of the profile, consent, Town progress and StrateGem
 3. Authentication > URL Configuration: **Site URL** `https://prologicstrategies.com`; **Redirect URLs** add `https://prologicstrategies.com/**`.
 4. Every provider below asks for one **callback URL**: `https://<ref>.supabase.co/auth/v1/callback` (Supabase shows it on each provider's page under Authentication > Sign In / Providers).
 
-Google, Facebook and X each ask for a privacy policy page (X also a terms page). The site doesn't have one yet; it needs to exist before those three can go live.
+Google and Facebook each ask for a privacy policy page. The site doesn't have one yet; it needs to exist before those two can go live.
 
 ### 2. Providers (each one: make an app there, paste its ID and secret into Supabase, switch it on)
 - **Google** (YouTube viewers): console.cloud.google.com > new project > Google Auth Platform: Branding (name "Prologic Strategies", logo, site, privacy page), Audience (External), Data Access (add `openid`). Clients > Create client > Web application. Authorized JavaScript origins `https://prologicstrategies.com`; Authorized redirect URIs = the callback URL. Copy Client ID and Client Secret into Supabase > Google.
 - **Facebook** (Facebook and Instagram followers): developers.facebook.com > Create app > use case "Authenticate and request data from users with Facebook Login". Facebook Login > Settings > Valid OAuth Redirect URIs = the callback URL. App settings > Basic: add the privacy policy URL, copy App ID and App Secret into Supabase > Facebook. Switch the app to Live.
 - **Discord**: discord.com/developers/applications > New Application > OAuth2 > Redirects: add the callback URL. Copy Client ID and (reset) Client Secret into Supabase > Discord.
 - **Twitch**: dev.twitch.tv/console/apps > Register Your Application: OAuth Redirect URL = the callback URL, Category "Website Integration", Client Type "Confidential". Copy Client ID and New Secret into Supabase > Twitch.
-- **X**: developer.x.com > Create Project and app > App settings > User authentication settings > Set up: turn on "Request email from users", Type of App "Web App", Callback URL = the callback URL, plus website, terms and privacy URLs. Keys and tokens: copy the OAuth 2.0 Client ID and Client Secret into Supabase > **X / Twitter (OAuth 2.0)** (not the older "Twitter").
+- X sign-in was taken off on purpose (Dec 9, 2026).
 - TikTok and Instagram have no built-in Supabase sign-in. Instagram people can use Facebook; TikTok would need a custom provider later.
 
 ### 3. Turn it on
