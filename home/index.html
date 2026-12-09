@@ -225,6 +225,18 @@ html{scroll-padding-top:86px}
 button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 .toolsline{margin:0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .toolsline b{color:var(--yellow)}
+/* Old-site one-liners, carried over from the Wix site (Dec 9) */
+.motto ul{list-style:none;margin:20px 0 0;padding:14px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;border-top:2px solid var(--green);border-bottom:2px solid var(--green)}
+.motto li{font:300 clamp(1.05rem,2.6vw,1.4rem)/1.3 var(--font-display);letter-spacing:.04em;text-align:center;padding:0 18px;color:var(--p-white)}
+.motto li:nth-child(2){color:var(--yellow);text-transform:uppercase;font-weight:400}
+@media (min-width:900px){.motto li+li{border-left:1px solid var(--p-charcoal)}}
+/* Our Services, from the old site */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.svc-col{background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;padding:20px 22px}
+.svc-col h3{margin:0 0 10px;font:400 1.3rem/1.2 var(--font-display);letter-spacing:.02em;color:var(--yellow)}
+.svc-col ul{margin:0;padding-left:1.1em;font-family:var(--font-serif);display:grid;gap:8px}
+.svc-go{margin:14px 0 0;font-family:var(--font-serif)}
+.xhc-logo{display:block;width:100%;max-width:300px;height:auto;border-radius:12px;margin:0 0 14px;border:1px solid rgba(254,252,143,.38)}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
@@ -253,6 +265,13 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
   <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
 </div>
 <div class="wrap">
+  <section class="motto" aria-label="The Prologic Difference">
+    <ul>
+      <li data-voice="prince">Your catalyst for leadership, creativity, and entrepreneurial success.</li>
+      <li data-voice="prince">Experience The Prologic Difference</li>
+      <li data-voice="prince">Building Tomorrow&rsquo;s Leaders, Working Today&rsquo;s World, Using Time-Tested Skills</li>
+    </ul>
+  </section>
   <section aria-labelledby="h-meet" data-nav-label="Meet FloFokuz">
     <div class="meet">
       <div>
@@ -279,6 +298,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
   <section aria-labelledby="h-next" data-nav-label="Next up">
     <h2 id="h-next">Next up</h2>
     <p class="lead">Come through, or catch it here afterward.</p>
+    <img class="xhc-logo" src="/assets/xhc-logo.webp" alt="The Xtra Hype Connection podcast logo: a winged emblem over a cracked green egg" width="600" height="337" loading="lazy">
     <!-- Next up and Last show fill themselves in from /assets/show-data.js (the one list of shows and episodes).
          Add an episode there and this box, the show page and the Quest Board all follow.
          Without JavaScript, visitors see the plain schedule below. -->
@@ -312,7 +332,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 </script>
 
   <section aria-label="Quest board" style="padding-top:6px">
-  <a class="qstrip" href="/quests/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small><span id="q-count">7</span> open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
+  <a class="qstrip" href="/quests/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small><span id="q-count">8</span> open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
   <script>/* The quest count follows the Quest Board itself, so it never drifts. */
   (function(){var c=document.getElementById("q-count"); if(!c||!window.fetch) return;
     fetch("/quests/",{cache:"no-cache"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var n=(t.match(/<article class="quest"/g)||[]).length; if(n) c.textContent=n;}).catch(function(){});})();
@@ -325,6 +345,30 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <p>Entry-level, commission-based sales on our street, door-to-door and events team. No Prior Experience Necessary. You start in the field, side by side, in a spot you choose.</p>
       <div class="btns"><a class="btn solid" href="/GroundLevel/">Apply at Ground Level</a></div>
     </div>
+  </section>
+
+
+  <section id="services" aria-labelledby="h-services" data-nav-label="Our services">
+    <h2 id="h-services" data-voice="prince">Our Services</h2>
+    <div class="svc">
+      <div class="svc-col">
+        <h3 data-voice="prince">Leadership &amp; Entrepreneurial Empowerment</h3>
+        <ul>
+          <li data-voice="prince"><b>Vision Workshops:</b> Develop leadership skills and craft a clear path for your goals.</li>
+          <li data-voice="prince"><b>Personalized Coaching:</b> One-on-one sessions to refine your entrepreneurial strategy.</li>
+          <li data-voice="prince"><b>Team A.L.I.V.E. Mentorship:</b> Join our exclusive program to ignite your leadership spark.</li>
+        </ul>
+      </div>
+      <div class="svc-col">
+        <h3 data-voice="claude">Brand and marketing</h3>
+        <ul>
+          <li data-voice="prince"><b>Custom Website Design:</b> Our team creates visually appealing, user-friendly websites optimized for all devices.</li>
+          <li data-voice="prince"><b>Brand Identity Package:</b> Our branding service helps businesses develop a strong visual identity, including logo design, color schemes, and branding guidelines.</li>
+          <li data-voice="prince"><b>Digital Marketing Campaigns:</b> This service manages targeted online advertising campaigns across social media and search engines to attract and engage potential customers.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="svc-go" data-voice="claude">Ask about any of these when you <a href="/home/#pullup">pull up</a>, or see the quick paid sessions on the <a href="/quests/#sessions">Quest Board</a>.</p>
   </section>
 
 
