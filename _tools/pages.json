@@ -37,6 +37,13 @@
    "sitemap": true
   },
   {
+   "path": "/techbuddy/",
+   "name": "Tech Buddy: tech help and beginner classes",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/GroundLevel/",
    "name": "Ground Level: join the team",
    "area": "grounds",
