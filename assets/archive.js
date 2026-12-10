@@ -61,7 +61,7 @@
       /* Fix 15: the 29-field case form waits behind one button until someone wants it. */
       '<details class="case-open" id="case-open"><summary class="btn solid">Open the case form</summary>' +
       '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
-      '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
+      '<form class="case-form" id="case-form" data-count="Case suggestion" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
         '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
         '<input type="hidden" name="_template" value="table">' +
         '<input type="hidden" name="_next" value="https://prologicstrategies.com/cases/#case-sent">' +
