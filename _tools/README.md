@@ -17,11 +17,11 @@ Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push 
 Folders that start with `_` are not published, so this folder stays private to the repo.
 
 ## The ladder and the Town Map
-`assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/town/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until they sign in (see Sign-in below).
+`assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/gameplan/ground-level/tour/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until they sign in (see Sign-in below).
 
 ## Screen readers
 Marcus leads Pathfinders, so the site has to work by ear and by keyboard.
-`_tools/a11y_check.js` loads every page with its scripts and runs axe-core over it; GitHub runs it after the site check. To run it yourself: `npm install --no-save jsdom@24 axe-core@4 && node _tools/a11y_check.js` (or name pages: `node _tools/a11y_check.js /town/ /archive/`).
+`_tools/a11y_check.js` loads every page with its scripts and runs axe-core over it; GitHub runs it after the site check. To run it yourself: `npm install --no-save jsdom@24 axe-core@4 && node _tools/a11y_check.js` (or name pages: `node _tools/a11y_check.js /gameplan/ground-level/tour/ /study/hall/`).
 House rules it can't fully check:
 - Never say something by color alone. Write the state in words too (the Town gates say their cost; the Archive side-by-side labels each line Role or Ruse).
 - Every switch says what it does and announces the side it lands on.
@@ -62,9 +62,9 @@ Google, Facebook and X each ask for a privacy policy page (X also a terms page).
 - TikTok and Instagram have no built-in Supabase sign-in. Instagram people can use Facebook; TikTok would need a custom provider later.
 
 ### 3. Turn it on
-The Project URL and publishable key are already in `assets/auth-config.js` (`url`, `anonKey`), so the sign-in buttons show on /profile/ and /town/ as soon as this is live. Remove from `providers` any you didn't set up, because a button for a provider that isn't switched on comes back with an error. Push, then test on /profile/: each button should leave for the provider, come back signed in, and "Sync now" should save. A button that comes back with an error usually means that provider's callback URL or secret doesn't match.
+The Project URL and publishable key are already in `assets/auth-config.js` (`url`, `anonKey`), so the sign-in buttons show on /gameplan/ground-level/pocket/ and /gameplan/ground-level/tour/ as soon as this is live. Remove from `providers` any you didn't set up, because a button for a provider that isn't switched on comes back with an error. Push, then test on /gameplan/ground-level/pocket/: each button should leave for the provider, come back signed in, and "Sync now" should save. A button that comes back with an error usually means that provider's callback URL or secret doesn't match.
 
-## W.I.N. Workforce Board (/win/ and /win/desk/)
+## W.I.N. Workforce Board (/gameplan/win/ and /gameplan/win/desk/)
 The board lives in the same **W.I.N. Database** Supabase project as sign-in. Visitors can only add sign-ups and orders, and upload a resume into a private bucket; they can read only cards that have been approved. Only accounts on the `win_admins` list can read everything, approve, edit or take down cards, and work orders. The rules are in `_tools/win-setup.sql`.
 
 What's public: a card shows its code (like W-CARE-001), kind of work, headline, skills, past jobs, level and when the person can work. Never a name, phone, email, address or resume. Those stay in `win_intake` and the `win-resumes` bucket, which only admins can read.
@@ -72,11 +72,11 @@ What's public: a card shows its code (like W-CARE-001), kind of work, headline, 
 ### 1. Tables (once)
 1. In the W.I.N. Database project: SQL Editor > New query > paste all of `_tools/supabase-setup.sql` > Run (sign-in's `players` table, if you haven't already).
 2. New query > paste all of `_tools/win-setup.sql` > Run. This makes `win_admins`, `win_intake`, `win_listings`, `win_orders`, the `win_is_admin()` check, the private `win-resumes` bucket (5 MB, PDF and Word only) and all their row rules. Running it again is safe.
-3. Authentication > URL Configuration: make sure **Redirect URLs** has `https://prologicstrategies.com/**` (it covers /win/desk/).
+3. Authentication > URL Configuration: make sure **Redirect URLs** has `https://prologicstrategies.com/**` (it covers /gameplan/win/desk/).
 4. Sign-in for the desk: switch on at least one provider from the Sign-in section above, or Authentication > Sign In / Providers > **Email** (the desk has an "Email me a link" box that uses it).
 
 ### 2. Put yourself on the admin list (once)
-1. Open https://prologicstrategies.com/win/desk/ and sign in.
+1. Open https://prologicstrategies.com/gameplan/win/desk/ and sign in.
 2. The desk says the account isn't on the admin list yet and shows the exact line to run, with your account ID filled in. It looks like:
    `insert into public.win_admins (user_id, note) values ('<your account ID>', 'Flofokuz');`
 3. Run that line in the SQL Editor, then press **Refresh the desk**.
@@ -86,7 +86,7 @@ To remove an admin: `delete from public.win_admins where user_id = '<account ID>
 - **Review:** each sign-up shows the private details in a red box labeled "Only Flofokuz sees this", the resume (a link that works for an hour), and the public card to edit. **Approve and post** puts the card on the board; **Hold** and **Not now** keep it off.
 - **Orders:** set the status (New, Matching, Meet set, Filled, Closed), note which cards you matched, add private notes. Clients never get anyone's contact details from the board; W.I.N. sets up the meet.
 - **On the board:** edit a card, or **Take down** / **Put back up**.
-- **Who's sending people:** counts the "Who sent you?" answers. A link like `https://prologicstrategies.com/win/?ref=CODE` (or `/GroundLevel/?ref=CODE`) fills that box in for the visitor, so a FloUp referral code can ride along.
+- **Who's sending people:** counts the "Who sent you?" answers. A link like `https://prologicstrategies.com/gameplan/win/?ref=CODE` (or `/gameplan/ground-level/join-the-team/?ref=CODE`) fills that box in for the visitor, so a FloUp referral code can ride along.
 - Ground Level applicants who tick "Also list me on the W.I.N. board" show up in Review marked "From Ground Level", with their About me and resume. Their application still emails through FormSubmit as before.
 
 ### Resume reading

@@ -25,17 +25,17 @@
       '<img class="heal-word" src="/assets/offices/'+o.icon+'-light.jpg" alt="" width="96" height="115">' +
       '<img class="feed-word" src="/assets/offices/'+o.icon+'-dark.jpg" alt="" width="96" height="115">' +
       '<div class="o-body">' +
-        '<h3><a class="o-link" href="/table/'+o.key+'/"><span class="o-proper">'+esc(o.proper)+'</span> <span class="o-every">the '+esc(o.everyday)+'</span></a></h3>' +
+        '<h3><a class="o-link" href="/study/hall/offices/'+o.key+'/"><span class="o-proper">'+esc(o.proper)+'</span> <span class="o-every">the '+esc(o.everyday)+'</span></a></h3>' +
         '<p class="o-meta"><span>Seat: '+esc(o.seat)+'</span><span>'+P("homeLabel","Home:")+' '+esc(o.home)+'</span></p>' +
         '<p class="o-duty">'+pair(o.duty, o.dutyFeed||o.duty)+'</p>' +
         '<p class="o-face"><b class="h">When it heals</b><b class="f">When it feeds</b> '+pair(o.heal,o.feed)+'</p>' +
-        '<p class="o-more"><a href="/table/'+o.key+'/#breakdown">The role vs the ruse, in full</a></p>' +
+        '<p class="o-more"><a href="/study/hall/offices/'+o.key+'/#breakdown">The role vs the ruse, in full</a></p>' +
       '</div></article>'; }).join("");
 
   /* Every office named on the page opens its full breakdown on the Round Table. */
   var KEY = {};
   W.offices.forEach(function(o){ KEY[o.proper]=o.key; KEY[o.everyday]=o.key; });
-  function olink(n){ return KEY[n] ? '<a class="o-link" href="/table/'+KEY[n]+'/#breakdown">'+esc(n)+'</a>' : esc(n); }
+  function olink(n){ return KEY[n] ? '<a class="o-link" href="/study/hall/offices/'+KEY[n]+'/#breakdown">'+esc(n)+'</a>' : esc(n); }
   var chain = W.chain.map(function(c){ return '<li><b>'+olink(c[0])+'</b> '+pair(c[1], c[2]||c[1])+'</li>'; }).join("");
   var seats = W.seats.map(function(s){ return '<div class="seat"><dt>'+esc(s[0])+'</dt><dd>'+pair(s[1], s[2]||s[1])+'</dd></div>'; }).join("");
   var cases = W.cases.map(function(c){
@@ -48,7 +48,7 @@
     return '<label class="chk"><input type="checkbox" name="Office: '+esc(o.proper)+'" value="Yes">'+esc(o.proper)+' / '+esc(o.everyday)+'</label>'; }).join("") +
     '<label class="chk"><input type="checkbox" name="Office: not sure" value="Yes">Not sure yet</label>';
 
-  /* The Casebook (/cases/) has its own room: no switch, one voice, no lore flip. */
+  /* The Casebook (/study/casebook/) has its own room: no switch, one voice, no lore flip. */
   if(document.body.getAttribute("data-page") === "cases"){
     root.innerHTML =
     '<section aria-labelledby="h-cases" data-nav-label="Casebook"><h2 id="h-cases">'+P("casesH","The casebook")+'</h2>' +
@@ -57,21 +57,21 @@
 
     '<section aria-labelledby="h-open" data-nav-label="Open a case" id="open-case"><h2 id="h-open">'+P("openH","Open a case")+'</h2>' +
       '<p class="lead">'+P("openLead","")+'</p>' +
-      '<p class="gate-intro wb-link">Want to work it through first? The <a href="/cases/workbench/">Five Gates Workbench</a> scores each gate, runs the Throne check, and sends your answers back here.</p>' +
+      '<p class="gate-intro wb-link">Want to work it through first? The <a href="/study/casebook/workbench/">Five Gates Workbench</a> scores each gate, runs the Throne check, and sends your answers back here.</p>' +
       /* Fix 15: the 29-field case form waits behind one button until someone wants it. */
       '<details class="case-open" id="case-open"><summary class="btn solid">Open the case form</summary>' +
       '<div class="rules"><h3>Rules of the Hall</h3><ul>'+rules+'</ul></div>' +
       '<form class="case-form" id="case-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">' +
         '<input type="hidden" name="_subject" value="New case request from the Hall of the Empty Throne">' +
         '<input type="hidden" name="_template" value="table">' +
-        '<input type="hidden" name="_next" value="https://prologicstrategies.com/cases/#case-sent">' +
+        '<input type="hidden" name="_next" value="https://prologicstrategies.com/study/casebook/#case-sent">' +
         '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<fieldset><legend>'+P("legend1","")+'</legend>' +
           '<label>Name the case<input type="text" name="Case" required placeholder="A school bus contract, a landlord dispute, a new city program..."></label>' +
           '<label>Where does it stand?<select name="Status" required><option value="">Pick one</option><option>Resolved (already happened)</option><option>In motion (happening now)</option><option>Upcoming (hasn\'t happened yet)</option></select></label>' +
           '<label>Which part of life does it touch?<select name="Domain" required><option value="">Pick one</option>'+domainOpts+'</select></label></fieldset>' +
         '<fieldset><legend>'+P("legend2","")+'</legend><div class="chk-grid">'+officeChecks+'</div>' +
-          '<p class="gate-intro o-help">Not sure which office? Each one opens in a new tab, so your case stays put: '+W.offices.map(function(o){return '<a href="/table/'+o.key+'/#breakdown" target="_blank" rel="noopener">'+esc(o.proper)+'</a>';}).join(" &middot; ")+'</p></fieldset>' +
+          '<p class="gate-intro o-help">Not sure which office? Each one opens in a new tab, so your case stays put: '+W.offices.map(function(o){return '<a href="/study/hall/offices/'+o.key+'/#breakdown" target="_blank" rel="noopener">'+esc(o.proper)+'</a>';}).join(" &middot; ")+'</p></fieldset>' +
         '<fieldset><legend>'+P("legend3","")+'</legend>' +
           '<p class="gate-intro">These five questions follow the money, the say-so and the paper trail. Answer in plain words: a name, a role or a group, like &ldquo;the landlord,&rdquo; &ldquo;city council&rdquo; or &ldquo;parents at the school.&rdquo; Not sure? Leave it blank or write &ldquo;not sure.&rdquo; We work it out together.</p>' +
           '<label>1. Who pays?<small class="gate-help">Whose money, time, health or safety is on the line.</small><input type="text" name="Who pays" placeholder="e.g. the families whose kids ride the bus"></label>' +
@@ -96,7 +96,7 @@
       '<p class="sent" id="case-sent" tabindex="-1" hidden>'+P("sentNote","")+'</p></section>' +
     '<section aria-labelledby="h-back" data-nav="off" class="next-door"><h2 id="h-back">Back to the Hall</h2>' +
       '<p class="lead">New to the offices, the Five Gates or the loops? The Hall of the Empty Throne lays out the whole method.</p>' +
-      '<div class="btns"><a class="btn solid" href="/archive/">The Hall of the Empty Throne</a><a class="btn ghost" href="/home/">The Crossroads</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/study/hall/">The Hall of the Empty Throne</a><a class="btn ghost" href="/home/">The Crossroads</a></div></section>' +
     '<footer>&copy; '+new Date().getFullYear()+' Prologic Strategies LLC &middot; Bronx, New York</footer>';
     if(/^#(open-case|case-open|case-form)$/.test(location.hash)){ var co0=document.getElementById("case-open"); if(co0) co0.open=true; }
     if(location.hash === "#case-sent"){
@@ -148,7 +148,7 @@
     '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
       '<p class="lead">'+P("officesLead","")+'</p>' +
       fold('Show the eight offices', '<div class="offices">'+offices+'</div>') +
-      '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/table/roles/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
+      '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/study/hall/role-translator/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
 
     '<section aria-labelledby="h-chain" data-nav-label="Chain of handling"><h2 id="h-chain">The chain of handling</h2>' +
       '<p class="lead">'+P("chainLead","")+'</p>' +
@@ -163,7 +163,7 @@
 
     '<section aria-labelledby="h-cases" data-nav-label="The Casebook"><h2 id="h-cases">The Casebook</h2>' +
       '<p class="lead">The cases live in their own room. That is where we run the method on real situations, side by side with you, and where you can open one of your own.</p>' +
-      '<div class="btns"><a class="btn solid" href="/cases/">Go to the Casebook</a></div></section>' +
+      '<div class="btns"><a class="btn solid" href="/study/casebook/">Go to the Casebook</a></div></section>' +
 
     '<section aria-labelledby="h-glossary" data-nav-label="Glossary"><h2 id="h-glossary">'+P("glossH","Glossary")+'</h2>' +
       fold('Show the glossary', '<dl class="gloss">'+gloss+'</dl>') + '</section>' +

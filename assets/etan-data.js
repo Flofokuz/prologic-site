@@ -6,14 +6,14 @@
    TO ADD A NEW AFFILIATE (about 5 minutes):
      1. Copy one of the blocks below, paste it at the end of the list,
         and fill in the fields.
-     2. Copy the folder /etan/_new/ and rename the copy to the same
-        "id" you used (example: /etan/marcus/).
+     2. Copy the folder /network/team/_new/ and rename the copy to the same
+        "id" you used (example: /network/team/marcus/).
      3. In that copy's index.html, change data-affiliate="CHANGE-ME"
         to the same id. Done — the hub card and the booking page
         build themselves.
 
    FIELDS
-     id         short web name, lowercase, no spaces (becomes /etan/id/)
+     id         short web name, lowercase, no spaces (becomes /network/team/id/)
      name       the name on the page (a placeholder is fine for now)
      alias      nickname / handle, or "" for none
      lore       their quest-board title (the fun name)
@@ -73,7 +73,7 @@ window.ETAN = [
     draft: true
   },
   {
-    id: "lowkey",
+    id: "ronnie",
     name: "Ronnie",
     alias: "Lowkey",
     lore: "The Lion's Workshop",

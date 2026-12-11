@@ -3,8 +3,8 @@
    ---------------------------------------------------------------------
    Every page that mentions the show reads from here:
      /home/      "Next up" and "Last show"
-     /xtrahype/  "Next show" (featured episode) and "Last show"
-     /quests/    The Bellman's Post
+     /network/xtra-hype/  "Next show" (featured episode) and "Last show"
+     /gameplan/quest-board/    The Bellman's Post
    To add an episode: copy one block in EPISODES, change the date and words, save.
    It shows as the featured "Next show" until midnight Eastern on its date,
    then becomes the "Last show" everywhere once that night's show is over.

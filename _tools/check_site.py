@@ -96,7 +96,7 @@ for rel, s in pages.items():
     if 'site-nav.js' in s: graph[rel] |= menu_keys
 etan = open('assets/etan-data.js', encoding='utf-8').read()
 for i in re.findall(r'\bid:\s*"([a-z0-9_-]+)"', etan):
-    if page_key(f'/etan/{i}/'): graph['/etan/'].add(f'/etan/{i}/')
+    if page_key(f'/network/team/{i}/'): graph['/network/team/'].add(f'/network/team/{i}/')
 
 # 4. buried pages: anything live that you can't click to from the front door
 seen, q = {'/'}, deque(['/'])

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Role Translator · The Round Table · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/study/hall/role-translator/">
+<meta property="og:url" content="https://prologicstrategies.com/study/hall/role-translator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta name="description" content="Type any job or title and see which of the eight offices it is made of, or pick an office and see every job that runs on it.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/flip.css?v=1207g">
+<style>
+.rt-modes{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.rt-modes button{font:500 1rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--p-white);cursor:pointer}
+.rt-modes button[aria-pressed="true"]{background:var(--yellow);color:var(--p-black);border-color:var(--yellow)}
+.rt-box{display:grid;gap:8px;max-width:640px}
+.rt-box[hidden]{display:none}
+.rt-box label{font:500 1rem var(--font-display);letter-spacing:.04em;color:var(--muted)}
+.rt-box input,.rt-box select{font:1.15rem var(--font-serif);padding:12px 14px;border-radius:10px;border:1px solid var(--p-charcoal);background:var(--p-black);color:var(--p-white)}
+.rt-results{display:grid;gap:14px;margin:20px 0 30px}
+.rt-card{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.rt-card h3{margin:0 0 4px;font:400 1.35rem/1.15 var(--font-mark);color:var(--green);text-transform:uppercase}
+.rt-card .aka{margin:0 0 10px;color:var(--muted);font:italic .95rem var(--font-serif)}
+.rt-card .note{margin:10px 0 0;font:1rem/1.5 var(--font-serif)}
+.mix{display:grid;gap:8px}
+.mix a{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-decoration:none;color:var(--p-white)}
+.mix img{width:44px;height:53px;object-fit:cover;border-radius:6px}
+.mix .lab{font:500 1rem var(--font-display);letter-spacing:.03em}
+.mix .lab small{color:var(--muted);font-weight:300}
+.mix .lab{display:block}
+.bar{display:block;height:10px;border-radius:6px;background:var(--p-charcoal);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:6px}
+.rt-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rt-list li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.rt-list button{all:unset;cursor:pointer;font:500 1.05rem var(--font-display);color:var(--p-white)}
+.rt-list button:hover,.rt-list button:focus-visible{color:var(--yellow);text-decoration:underline}
+.rt-list .w{font:600 .8rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);white-space:nowrap}
+.rt-empty{color:var(--muted);font-family:var(--font-serif)}
+.layer h3 small{display:block;font:300 .95rem var(--font-serif);text-transform:none;color:var(--muted);margin-top:4px}
+.rt-card .lay{display:inline-block;margin:0 0 8px;font:600 .75rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--p-black);background:var(--green);padding:3px 8px;border-radius:5px}
+.rt-draft{margin:24px 0;padding:12px 16px;border-left:4px solid var(--p-sky);background:var(--p-panel);font:.95rem/1.5 var(--font-serif);color:var(--p-white)}
+.rt-legend{font:.95rem var(--font-serif);color:var(--muted)}
+</style>
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+    <header class="top">
+      <div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+      <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/network/xtra-hype/">The show</a><a href="/study/hall/offices/" aria-current="page">The Round Table</a><a href="/gameplan/quest-board/">Quest Board</a><a href="/gameplan/ground-level/join-the-team/">Join the team</a><a href="/home/#pullup">Pull up</a></nav>
+    </header>
+</div></div><main id="main"><div class="wrap">
+  <div class="office-bar flip-top"><div class="kicker">The Round Table · The Role Translator</div>
+    <div class="flip-controls">
+      <button type="button" class="sound-btn" data-flip-sound><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button type="button" class="flip-btn" data-flip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span class="flip-label">Flip to the dark side</span></button>
+    </div>
+  </div>
+  <p id="flip-live" class="sr" aria-live="polite" data-light="Each office shows its Knight and its virtue." data-dark="Each office shows its Shadow and its vice."></p>
+  <h1>The Role Translator</h1>
+  <p>Every job title comes down to eight offices. This starter list has 80 jobs, all first drafts. Type any job and see which offices it is made of. Or pick an office and see every job that runs on it. Once you can see the offices, you can trace who does what in the systems you deal with every day.</p>
+  <div class="rt-modes" role="group" aria-label="Search direction">
+    <button type="button" id="m-job" aria-pressed="true">Job &rarr; Offices</button>
+    <button type="button" id="m-off" aria-pressed="false">Office &rarr; Jobs</button>
+    <button type="button" id="m-lay" aria-pressed="false">Follow the trace</button>
+  </div>
+  <div class="rt-box" id="box-job">
+    <label for="q">Type a job, title or role</label>
+    <input id="q" type="search" list="jobs" autocomplete="off" placeholder="e.g. nurse, landlord, union steward">
+    <datalist id="jobs"></datalist>
+  </div>
+  <div class="rt-box" id="box-off" hidden>
+    <label for="off">Pick an office</label>
+    <select id="off"></select>
+  </div>
+  <div class="rt-box" id="box-lay" hidden>
+    <p class="rt-legend" style="margin:0">Follow a case the way it moves: from whoever writes the rules, to the person you meet at the door, to the paperwork, the call, the appeal, the goods, the money, and the watchers on the outside.</p>
+  </div>
+  <p class="rt-legend">The bars show how much of each office is in the job: a full bar is the main office it sits in.</p>
+  <div class="rt-results" id="out" aria-live="polite"></div>
+  <p class="rt-draft"><b>First draft.</b> This starter list and its office mixes were drafted by Claude for FloFokuz to review. Don't see your job, or think a mix is off? <a href="/home/#pullup" style="color:#9fd3ec">Pull up and tell us</a>. Every job sent in helps build the full map.</p>
+  <p><a href="/study/hall/offices/" style="color:var(--yellow)">&larr; Back to the Round Table</a> &middot; <a href="/study/hall/" style="color:var(--yellow)">The Hall of the Empty Throne</a></p>
+  <footer>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York</footer>
+</div></main>
+<script src="/assets/roles.js?v=1207g"></script>
+<script>
+(function(){
+  var O=window.ROLE_OFFICES, R=window.ROLES, LY=window.ROLE_LAYERS||{}, out=document.getElementById("out");
+  var q=document.getElementById("q"), off=document.getElementById("off");
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  var dl=document.getElementById("jobs");
+  R.forEach(function(r){ var o=document.createElement("option"); o.value=r.t; dl.appendChild(o); });
+  off.innerHTML='<option value="">Choose one of the eight</option>'+Object.keys(O).map(function(k){return '<option value="'+k+'">'+O[k].name+' (the '+O[k].everyday+')</option>';}).join("");
+  function card(r){
+    var keys=Object.keys(r.o).sort(function(a,b){return r.o[b]-r.o[a];});
+    return '<article class="rt-card">'+(r.L&&LY[r.L]?'<span class="lay">'+r.L+' &middot; '+esc(LY[r.L].name)+'</span>':'')+'<h3>'+esc(r.t)+'</h3>'+(r.aka&&r.aka.length?'<p class="aka">Also: '+esc(r.aka.join(", "))+'</p>':'')+
+      '<div class="mix">'+keys.map(function(k){var w=r.o[k];return '<a href="/study/hall/offices/'+k+'/"><img class="sd-light" src="/assets/offices/'+k+'-light.jpg" alt=""><img class="sd-dark" src="/assets/offices/'+k+'-dark.jpg" alt=""><span><span class="lab">'+O[k].name+' <small>the '+O[k].everyday+' &middot; '+esc(O[k].does)+' <span class="sd-light">Light side: '+esc(O[k].light)+'.</span><span class="sd-dark">Dark side: '+esc(O[k].dark)+'.</span></small></span><span class="bar"><i style="width:'+(w/3*100)+'%"></i></span></span></a>';}).join("")+'</div>'+
+      '<p class="note">'+esc(r.n)+'</p></article>';
+  }
+  function norm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+  function searchJob(){
+    var s=norm(q.value); if(!s){out.innerHTML='';return;}
+    var hits=R.map(function(r){var hay=[r.t].concat(r.aka||[]).map(norm);var sc=0;hay.forEach(function(h,i){if(h===s)sc=Math.max(sc,i?90:100);else if(h.indexOf(s)===0)sc=Math.max(sc,70);else if(h.indexOf(s)>-1)sc=Math.max(sc,50);});return {r:r,sc:sc};}).filter(function(x){return x.sc;}).sort(function(a,b){return b.sc-a.sc;}).slice(0,6);
+    out.innerHTML=hits.length?hits.map(function(x){return card(x.r);}).join(""):'<p class="rt-empty">Not on the map yet. <a href="/home/#pullup" style="color:var(--yellow)">Send it in</a> and we\'ll break it down.</p>';
+  }
+  function searchOff(){
+    var k=off.value; if(!k){out.innerHTML='';return;}
+    var list=R.filter(function(r){return r.o[k];}).sort(function(a,b){return b.o[k]-a.o[k]||a.t.localeCompare(b.t);});
+    var lbl={3:"Main office",2:"Big part",1:"Smaller part"};
+    out.innerHTML='<article class="rt-card"><h3>'+O[k].name+' &middot; the '+O[k].everyday+'</h3><p class="aka">'+esc(O[k].does)+' <span class="sd-light">Light side: '+esc(O[k].light)+'.</span><span class="sd-dark">Dark side: '+esc(O[k].dark)+'.</span> <a href="/study/hall/offices/'+k+'/" style="color:var(--yellow)">Open the office</a></p><ul class="rt-list">'+
+      list.map(function(r){return '<li><button type="button" data-job="'+esc(r.t)+'">'+esc(r.t)+'</button><span class="w">'+lbl[r.o[k]]+'</span></li>';}).join("")+'</ul></article>';
+  }
+  function showLayers(){
+    out.innerHTML=Object.keys(LY).map(function(n){
+      var list=R.filter(function(r){return String(r.L)===n;}).sort(function(a,b){return a.t.localeCompare(b.t);});
+      return '<article class="rt-card layer"><h3>'+n+'. '+esc(LY[n].name)+'<small>'+esc(LY[n].does)+'</small></h3><ul class="rt-list">'+
+        list.map(function(r){var top=Object.keys(r.o).sort(function(a,b){return r.o[b]-r.o[a];})[0];return '<li><button type="button" data-job="'+esc(r.t)+'">'+esc(r.t)+'</button><span class="w">'+O[top].name+'</span></li>';}).join("")+'</ul></article>';
+    }).join("");
+  }
+  /* an office link opens that office on the side this page is showing */
+  out.addEventListener("click",function(e){var a=e.target.closest('a[href^="/study/hall/offices/"]');if(a)a.setAttribute("href",a.getAttribute("href").split("#")[0]+(document.documentElement.getAttribute("data-flip-side")==="dark"?"#dark":""));});
+  out.addEventListener("click",function(e){var b=e.target.closest("[data-job]");if(!b)return;setMode("job");q.value=b.getAttribute("data-job");searchJob();q.focus();});
+  q.addEventListener("input",searchJob); off.addEventListener("change",searchOff);
+  function setMode(m){
+    ["job","off","lay"].forEach(function(k){document.getElementById("m-"+k).setAttribute("aria-pressed",m===k);document.getElementById("box-"+k).hidden=m!==k;});
+    if(m==="job")searchJob();else if(m==="off")searchOff();else showLayers();
+  }
+  document.getElementById("m-job").onclick=function(){setMode("job");};
+  document.getElementById("m-off").onclick=function(){setMode("off");};
+  document.getElementById("m-lay").onclick=function(){setMode("lay");};
+  var p=new URLSearchParams(location.search);
+  if(p.get("office")&&O[p.get("office")]){off.value=p.get("office");setMode("off");}
+  else if(p.get("job")){q.value=p.get("job");searchJob();}
+  else if(p.get("trace")!==null){setMode("lay");}
+})();
+</script>
+<script src="/assets/questlog.js?v=1207q" defer></script>
+<script src="/assets/stream-cards.js?v=1207h" defer></script>
+<script src="/assets/showcase.js?v=1207q" defer></script>
+<script src="/assets/flip.js?v=1207i" defer></script>
+<script src="/assets/site-nav.js?v=1207q" defer></script>
+</body>
+</html>

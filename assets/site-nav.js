@@ -13,24 +13,24 @@
   var HOUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M3.8 6.3V13.5h3V9.8h2.4v3.7h3V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   var SPEAKER='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   /* Plain words first, the lore name second: write a label as "Plain|Lore" and the menu shows the lore as a subtitle. */
-  var QUICK=["/quests/","Jobs|Quest Board","qlink"];
+  var QUICK=["/gameplan/quest-board/","Jobs|Quest Board","qlink"];
   var AREAS=[
     /* Grounds is sorted into groups: an entry like ["","Start here"] starts a new group. */
     {key:"grounds",label:"Tools and services|The Grounds",short:"Tools|The Grounds",links:[
-      ["","Start here"],["/home/","Home|The Crossroads"],["/town/","Member levels|The Town Map"],["/quests/","Jobs|Quest Board"],["/profile/","Your progress|The Big Steps"],
-      ["","The show and the network"],["/xtrahype/","Live show|Xtra Hype"],["/etan/","Our network|The Extended Team"],["/about/","About"],
-      ["","Work with us"],["/GroundLevel/","Join the team|Ground Level"],["/internet/","Internet"],["/commissions/","Artist jobs|Commissions"],["/win/","Workforce board|W.I.N."],
-      ["","Tools and games"],["/about/#tools","Free tools"],["/cases/","Case studies|The Casebook"],["/cases/workbench/","Fix a system|Five Gates Workbench"],["/table/roles/","Job title decoder|Role Translator"],["/playtest/","Games|Playtest"]
+      ["","Start here"],["/home/","Home|The Crossroads"],["/gameplan/ground-level/tour/","Member levels|The Town Map"],["/gameplan/quest-board/","Jobs|Quest Board"],["/gameplan/ground-level/pocket/","Your progress|The Big Steps"],
+      ["","The show and the network"],["/network/xtra-hype/","Live show|Xtra Hype"],["/network/team/","Our network|The Extended Team"],["/network/team/flofokuz/","About"],
+      ["","Work with us"],["/gameplan/ground-level/join-the-team/","Join the team|Ground Level"],["/gameplan/services/internet/","Internet"],["/network/commissions/","Artist jobs|Commissions"],["/gameplan/win/","Workforce board|W.I.N."],
+      ["","Tools and games"],["/network/team/flofokuz/#tools","Free tools"],["/study/casebook/","Case studies|The Casebook"],["/study/casebook/workbench/","Fix a system|Five Gates Workbench"],["/study/hall/role-translator/","Job title decoder|Role Translator"],["/workshop/playtest/","Games|Playtest"]
     ]},
-    {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/archive/","Roles explained|Hall of the Empty Throne"],["/table/","The eight offices|The Round Table"],["/table/throne/","The empty seat|Throne of Context"]]},
-    {key:"sanctum",label:"Study room|The Sanctum",short:"Study|The Sanctum",links:[["/sanctum/","Study room|The Sanctum"]]}
+    {key:"archive",label:"How roles work|The Archive",short:"Roles|The Archive",links:[["/study/hall/","Roles explained|Hall of the Empty Throne"],["/study/hall/offices/","The eight offices|The Round Table"],["/study/hall/empty-throne/","The empty seat|Throne of Context"]]},
+    {key:"sanctum",label:"Study room|The Sanctum",short:"Study|The Sanctum",links:[["/study/sanctum/","Study room|The Sanctum"]]}
   ];
   var ACTION=["/home/#pullup","Contact|Pull up"];
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function areaOf(p){
-    if(/^\/sanctum\//i.test(p)) return "sanctum";
-    if(/^\/archive\//i.test(p)||(/^\/table\//i.test(p)&&!/^\/table\/roles\//i.test(p))) return "archive";
+    if(/^\/study\/sanctum\//i.test(p)) return "sanctum";
+    if(/^\/study\/hall\//i.test(p)&&!/^\/study\/hall\/role-translator\//i.test(p)) return "archive";
     return "grounds";
   }
 
