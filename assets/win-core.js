@@ -1,7 +1,7 @@
 /* =====================================================================
    W.I.N. CORE: the shared pieces of the W.I.N. Workforce Board.
    ---------------------------------------------------------------------
-   Used by /win/ (the board, the order form, the skills form), /win/desk/
+   Used by /gameplan/win/ (the board, the order form, the skills form), /gameplan/win/desk/
    (Flofokuz's desk) and the Ground Level form ("Also list me on the
    W.I.N. board").
    • Storage is the "W.I.N. Database" Supabase project, set in
@@ -133,7 +133,7 @@
     }).then(function () { return id; });
   }
 
-  /* "Who sent you?" can come in on the link: /win/?ref=CODE (a FloUp referral code or a name). */
+  /* "Who sent you?" can come in on the link: /gameplan/win/?ref=CODE (a FloUp referral code or a name). */
   function refFromUrl() {
     try { var v = new URLSearchParams(location.search).get("ref"); return v ? v.slice(0, 200) : ""; } catch (e) { return ""; }
   }

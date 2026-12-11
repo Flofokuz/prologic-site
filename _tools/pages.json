@@ -16,301 +16,301 @@
    "sitemap": true
   },
   {
-   "path": "/quests/",
+   "path": "/gameplan/quest-board/",
    "name": "The Quest Board",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/xtrahype/",
+   "path": "/network/xtra-hype/",
    "name": "The Xtra Hype Connection",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/internet/",
+   "path": "/gameplan/services/internet/",
    "name": "Internet offer",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/techbuddy/",
+   "path": "/gameplan/services/tech-buddy/",
    "name": "Tech Buddy: tech help and beginner classes",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/GroundLevel/",
+   "path": "/gameplan/ground-level/join-the-team/",
    "name": "Ground Level: join the team",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/profile/",
+   "path": "/gameplan/ground-level/pocket/",
    "name": "The Big Steps (player profile)",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/town/",
+   "path": "/gameplan/ground-level/tour/",
    "name": "The Town Map (ladder and fog map)",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/cases/",
+   "path": "/study/casebook/",
    "name": "The Casebook",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/cases/workbench/",
+   "path": "/study/casebook/workbench/",
    "name": "The Five Gates Workbench",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/cases/dangerous-ai-in-fiction/",
+   "path": "/study/casebook/dangerous-ai-in-fiction/",
    "name": "Case file CF-002: the most dangerous AI in fiction",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/cases/ai-whistleblower/",
+   "path": "/study/casebook/ai-whistleblower/",
    "name": "Case file CF-003: the AI whistleblower",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/roles/",
+   "path": "/study/hall/role-translator/",
    "name": "The Role Translator",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/playtest/",
+   "path": "/workshop/playtest/",
    "name": "Playtest games",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/playtest/blockage/",
+   "path": "/workshop/playtest/blockage/",
    "name": "Blockage (playtest)",
    "area": "game",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/playtest/driftown/",
+   "path": "/workshop/playtest/driftown/",
    "name": "Driftown (playtest)",
    "area": "game",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/playtest/falcon-trials/",
+   "path": "/workshop/playtest/falcon-trials/",
    "name": "Falcon Trials (playtest)",
    "area": "game",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/playtest/strategems/",
+   "path": "/workshop/playtest/strategems/",
    "name": "StrateGems (playtest)",
    "area": "game",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/commissions/",
+   "path": "/network/commissions/",
    "name": "Commissions",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/win/",
+   "path": "/gameplan/win/",
    "name": "W.I.N. Workforce Board",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/win/desk/",
+   "path": "/gameplan/win/desk/",
    "name": "W.I.N. desk (admin, behind sign-in)",
    "area": "tool",
    "status": "live",
    "sitemap": false
   },
   {
-   "path": "/about/",
+   "path": "/network/team/flofokuz/",
    "name": "About FloFokuz",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/etan/",
+   "path": "/network/team/",
    "name": "The Extended Team",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/etan/leon/",
+   "path": "/network/team/leon/",
    "name": "Leon: The Apex Collective",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/etan/clement/",
+   "path": "/network/team/clement/",
    "name": "Clement (Extended Team)",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/etan/lowkey/",
+   "path": "/network/team/ronnie/",
    "name": "Lowkey (Extended Team)",
    "area": "grounds",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/tree/",
+   "path": "/workshop/os/tree/",
    "name": "T.R.E.E.",
    "area": "tool",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/floup/",
+   "path": "/workshop/os/floup/",
    "name": "FloUp Lead Ledger",
    "area": "tool",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/quest/",
+   "path": "/workshop/os/quest-ledger/",
    "name": "Quest Ledger",
    "area": "tool",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/flow/",
+   "path": "/workshop/os/flow-state/",
    "name": "Flow State Calculator",
    "area": "tool",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/os/",
+   "path": "/workshop/os/",
    "name": "Prologic OS",
    "area": "tool",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/archive/",
+   "path": "/study/hall/",
    "name": "The Hall of the Empty Throne",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/",
+   "path": "/study/hall/offices/",
    "name": "The Round Table",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/throne/",
+   "path": "/study/hall/empty-throne/",
    "name": "The Throne of Context",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/steward/",
+   "path": "/study/hall/offices/steward/",
    "name": "Steward",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/settler/",
+   "path": "/study/hall/offices/settler/",
    "name": "Settler",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/recordkeeper/",
+   "path": "/study/hall/offices/recordkeeper/",
    "name": "Recordkeeper",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/checker/",
+   "path": "/study/hall/offices/checker/",
    "name": "Checker",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/monitor/",
+   "path": "/study/hall/offices/monitor/",
    "name": "Monitor",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/ombud/",
+   "path": "/study/hall/offices/ombud/",
    "name": "Ombud",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/peacekeeper/",
+   "path": "/study/hall/offices/peacekeeper/",
    "name": "Peacekeeper",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/table/breaker/",
+   "path": "/study/hall/offices/breaker/",
    "name": "Breaker",
    "area": "archive",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/sanctum/",
+   "path": "/study/sanctum/",
    "name": "The Sanctum",
    "area": "sanctum",
    "status": "live",
    "sitemap": true
   },
   {
-   "path": "/cards/",
+   "path": "/network/xtra-hype/cards/",
    "name": "Stream cards (OBS overlay)",
    "area": "overlay",
    "status": "live",
@@ -318,28 +318,28 @@
   },
   {
    "path": "/show/",
-   "name": "old address -> /xtrahype/",
+   "name": "old address -> /network/xtra-hype/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/steps/",
-   "name": "old address -> /profile/",
+   "name": "old address -> /gameplan/ground-level/pocket/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/challenge/",
-   "name": "old address -> /quests/#challenge",
+   "name": "old address -> /network/xtra-hype/#challenge",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/groundlevel/",
-   "name": "old address -> /GroundLevel/",
+   "name": "old address -> /gameplan/ground-level/join-the-team/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
@@ -349,6 +349,307 @@
    "name": "Page not found",
    "area": "system",
    "status": "live",
+   "sitemap": false
+  },
+  {
+   "path": "/GroundLevel/",
+   "name": "old address -> /gameplan/ground-level/join-the-team/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/town/",
+   "name": "old address -> /gameplan/ground-level/tour/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/profile/",
+   "name": "old address -> /gameplan/ground-level/pocket/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/win/desk/",
+   "name": "old address -> /gameplan/win/desk/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/win/",
+   "name": "old address -> /gameplan/win/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/quests/",
+   "name": "old address -> /gameplan/quest-board/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/internet/",
+   "name": "old address -> /gameplan/services/internet/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/techbuddy/",
+   "name": "old address -> /gameplan/services/tech-buddy/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/etan/lowkey/",
+   "name": "old address -> /network/team/ronnie/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/etan/leon/",
+   "name": "old address -> /network/team/leon/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/etan/clement/",
+   "name": "old address -> /network/team/clement/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/etan/",
+   "name": "old address -> /network/team/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/about/",
+   "name": "old address -> /network/team/flofokuz/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/xtrahype/",
+   "name": "old address -> /network/xtra-hype/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/cards/",
+   "name": "old address -> /network/xtra-hype/cards/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/commissions/",
+   "name": "old address -> /network/commissions/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/os/",
+   "name": "old address -> /workshop/os/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/flow/",
+   "name": "old address -> /workshop/os/flow-state/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/quest/",
+   "name": "old address -> /workshop/os/quest-ledger/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/floup/",
+   "name": "old address -> /workshop/os/floup/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/tree/",
+   "name": "old address -> /workshop/os/tree/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/playtest/driftown/",
+   "name": "old address -> /workshop/playtest/driftown/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/playtest/strategems/",
+   "name": "old address -> /workshop/playtest/strategems/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/playtest/falcon-trials/",
+   "name": "old address -> /workshop/playtest/falcon-trials/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/playtest/blockage/",
+   "name": "old address -> /workshop/playtest/blockage/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/playtest/",
+   "name": "old address -> /workshop/playtest/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/archive/",
+   "name": "old address -> /study/hall/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/throne/",
+   "name": "old address -> /study/hall/empty-throne/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/roles/",
+   "name": "old address -> /study/hall/role-translator/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/breaker/",
+   "name": "old address -> /study/hall/offices/breaker/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/checker/",
+   "name": "old address -> /study/hall/offices/checker/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/monitor/",
+   "name": "old address -> /study/hall/offices/monitor/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/ombud/",
+   "name": "old address -> /study/hall/offices/ombud/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/peacekeeper/",
+   "name": "old address -> /study/hall/offices/peacekeeper/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/recordkeeper/",
+   "name": "old address -> /study/hall/offices/recordkeeper/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/settler/",
+   "name": "old address -> /study/hall/offices/settler/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/steward/",
+   "name": "old address -> /study/hall/offices/steward/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/table/",
+   "name": "old address -> /study/hall/offices/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/cases/ai-whistleblower/",
+   "name": "old address -> /study/casebook/ai-whistleblower/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/cases/dangerous-ai-in-fiction/",
+   "name": "old address -> /study/casebook/dangerous-ai-in-fiction/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/cases/workbench/",
+   "name": "old address -> /study/casebook/workbench/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/cases/",
+   "name": "old address -> /study/casebook/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/sanctum/",
+   "name": "old address -> /study/sanctum/",
+   "area": "redirect",
+   "status": "redirect",
    "sitemap": false
   }
  ]

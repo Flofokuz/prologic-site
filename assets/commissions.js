@@ -7,9 +7,9 @@
      and a blue pin, so it never passes as finished or human-made work.
    • The pin sits top LEFT so it never collides with the Quest Log pin
      (top right, gold). Hover, focus or tap it: a tip shows the piece's
-     name and commission status, with a link to /commissions/.
+     name and commission status, with a link to /network/commissions/.
    • ONE LIST below runs the whole system: the pins across the site AND
-     the gallery on /commissions/. When an artist's piece goes live,
+     the gallery on /network/commissions/. When an artist's piece goes live,
      change that entry's status to "done" and add the artist's name.
      "done" pieces get no blue: they're finished.
        status: "open"     open for commission (blue pin + border)
@@ -20,25 +20,25 @@
   if (window.Commissions) return;
 
   var BLUE = '#a4dded';
-  var PAGE = '/commissions/';
+  var PAGE = '/network/commissions/';
 
   /* where: the page it lives on ("" = a page that isn't built yet) */
   var PIECES = [
     { id: 'six-doors',      file: '/assets/banner.webp',                  name: 'The Six Doors',              where: '/home/',        place: 'Home banner' },
-    { id: 'mirror',         file: '/assets/about-banner.webp',            name: 'The Mirror',                 where: '/about/',       place: 'About banner' },
-    { id: 'quest-board',    file: '/assets/quest-banner.webp',            name: 'The Campus Quest Board',     where: '/quests/',      place: 'Quest Board banner' },
-    { id: 'studio',         file: '/assets/show-banner.webp',             name: 'The Studio',                 where: '/xtrahype/',    place: 'Xtra Hype show banner' },
-    { id: 'proving-ground', file: '/assets/banners/proving-ground.webp',  name: 'The Proving Ground',         where: '/GroundLevel/', place: 'Ground Level banner' },
-    { id: 'big-steps',      file: '/assets/banners/big-steps.webp',       name: 'The Big Steps',              where: '/profile/',     place: 'Big Steps banner' },
-    { id: 'porter',         file: '/assets/banners/porter.webp',          name: 'The Porter at The Portal',   where: '/profile/',     place: 'The Portal, on The Big Steps' },
-    { id: 'hall-of-allies', file: '/assets/banners/hall-of-allies.webp',  name: 'The Hall of Allies',         where: '/etan/',        place: 'Network banner' },
+    { id: 'mirror',         file: '/assets/about-banner.webp',            name: 'The Mirror',                 where: '/network/team/flofokuz/',       place: 'About banner' },
+    { id: 'quest-board',    file: '/assets/quest-banner.webp',            name: 'The Campus Quest Board',     where: '/gameplan/quest-board/',      place: 'Quest Board banner' },
+    { id: 'studio',         file: '/assets/show-banner.webp',             name: 'The Studio',                 where: '/network/xtra-hype/',    place: 'Xtra Hype show banner' },
+    { id: 'proving-ground', file: '/assets/banners/proving-ground.webp',  name: 'The Proving Ground',         where: '/gameplan/ground-level/join-the-team/', place: 'Ground Level banner' },
+    { id: 'big-steps',      file: '/assets/banners/big-steps.webp',       name: 'The Big Steps',              where: '/gameplan/ground-level/pocket/',     place: 'Big Steps banner' },
+    { id: 'porter',         file: '/assets/banners/porter.webp',          name: 'The Porter at The Portal',   where: '/gameplan/ground-level/pocket/',     place: 'The Portal, on The Big Steps' },
+    { id: 'hall-of-allies', file: '/assets/banners/hall-of-allies.webp',  name: 'The Hall of Allies',         where: '/network/team/',        place: 'Network banner' },
     { id: 'crossroads',     file: '/assets/banners/crossroads.webp',      name: 'The Crossroads Inn',         where: '',              place: 'Crossroads, coming soon' },
     { id: 'criers-tower',   file: '/assets/banners/criers-tower.webp',    name: "The Crier's Tower",          where: '',              place: 'Broadcast wing, coming soon' },
     { id: 'criers-stage',   file: '/assets/banners/criers-tower-stage.webp', name: "The Crier's Tower Stage", where: '',              place: 'Broadcast wing, coming soon' },
-    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '/archive/',   place: 'Hall of the Empty Throne banner' },
-    { id: 'feeding-hall',   file: '/assets/banners/feeding-hall.webp',    name: 'The Feeding Hall',           where: '/archive/',   place: 'Hall of the Empty Throne banner, Feeding side' },
+    { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '/study/hall/',   place: 'Hall of the Empty Throne banner' },
+    { id: 'feeding-hall',   file: '/assets/banners/feeding-hall.webp',    name: 'The Feeding Hall',           where: '/study/hall/',   place: 'Hall of the Empty Throne banner, Feeding side' },
     { id: 'feeding-hall-full', file: '/assets/banners/feeding-hall-full.webp', name: 'The Feeding Hall, full hall', where: '',         place: 'Lore wing, coming soon' },
-    { id: 'switch-heart',   file: '/assets/hearts/heart-cultivated.webp', name: 'The Switch Heart (Cultivated / Corrupted)', where: '/archive/', place: 'Hall of the Empty Throne, plays when the switch flips' },
+    { id: 'switch-heart',   file: '/assets/hearts/heart-cultivated.webp', name: 'The Switch Heart (Cultivated / Corrupted)', where: '/study/hall/', place: 'Hall of the Empty Throne, plays when the switch flips' },
     { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'Lore wing, coming soon' },
     { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'Tools wing, coming soon' },
     { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' }
