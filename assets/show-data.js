@@ -58,7 +58,20 @@
     { date: "2026-12-07", show: "Bite-Sized",
       title: "Special guest William Washington",
       blurb: "Poet, activist, IG host and author.",
-      guest: { name: "William Washington", handle: "@one.on.poetry", url: "https://www.instagram.com/one.on.poetry/" } }
+      guest: { name: "William Washington", handle: "@one.on.poetry", url: "https://www.instagram.com/one.on.poetry/" } },
+    { date: "2026-12-11", show: "Cooler Talk",
+      title: "When Tragedy Happens: Where Does the Law's Job End and the Family or Community's Job Begin?",
+      blurb: "Open Mic Night. The fatal Brooklyn subway and platform attack on chef Jacky Jie Cai Liang raises hard questions about public safety, youth violence and justice. Marcus and FloFokuz open the line on where the courts' job ends and the job of home, family and community begins.",
+      short: "Open Mic Night on the Brooklyn subway tragedy: where the courts' job ends and home and community take over.",
+      points: [
+        ["Accountability vs. responsibility.", "Where legal accountability in the courts ends, and personal, parental and moral responsibility at home begins."],
+        ["Roles in the aftermath.", "What parents, law enforcement, transit officials and neighborhood leaders should each do to prevent tragedies like this."],
+        ["Administering correction.", "When young people do severe harm, who is best equipped to correct it: the state, the family, or community-led interventions?"]
+      ],
+      img: "/assets/ep-law-and-community.webp",
+      alt: "Episode banner. Xtra-Hype Connection Open Mic Night: When Tragedy Happens, where does the law's job end and the community's begin? Remembering chef Jacky Jie Cai Liang. Friday, December 11, 2026, 6:00 to 7:30 PM EST. Call in at (520) 525-8633, or text CALL ME for an automatic callback. Hosts Marcus and FloFokuz, from the Boogie Down/Brick City Virtual Studio. Stay tuned at 8:00 PM EST for Thine Will Be Done with host Ed.",
+      notes: "https://docs.google.com/document/d/19v44fCgqh6At85eVt5HpDPIeOY4JEuN0lMAE0mNjgeQ/edit",
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
