@@ -40,14 +40,20 @@ header h1{font-size:clamp(28px,4vw,42px)}
 .tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px}
 .tab{flex:none;font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;display:flex;align-items:center}
 .tab[aria-current=page]{background:var(--card);border-color:var(--line);color:var(--wax)}.tab{color:var(--soft)}
+/* doors: 3 groups of rooms, so the header follows the 3-5 doors rule */
+.doors{display:flex;flex-wrap:wrap;gap:8px}
+.door{font:inherit;font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.04em;text-transform:uppercase;min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:12px;color:var(--soft);text-decoration:none;display:flex;align-items:center;gap:8px}
+.door[aria-current=true]{border-color:var(--wax);color:#000;background:var(--wax)}
+.door small{font-family:inherit;font-size:13px;text-transform:none;letter-spacing:0;opacity:.8}
 </style>
 <header><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline">
 <div><p class="small" style="margin:0;letter-spacing:.08em">PROLOGIC STRATEGIES · F.I.E.L.D.</p><h1>The Sanctum</h1></div>
-<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a room below. Anything you pin lands in Side by side, ready to compare.</p>
+<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a door, then a room. Anything you pin lands in Side by side, ready to compare.</p>
 
 </div>
-<p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Jump to a room:</p><nav class="tabs" aria-labelledby="jump-l" id="tabs"></nav>
+<p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Pick a door:</p><nav class="doors" aria-labelledby="jump-l" id="doors"></nav>
+<p class="small" id="rooms-l" style="margin:10px 0 4px"></p><nav class="tabs" aria-labelledby="rooms-l" id="tabs"></nav>
 </div></header>
 
 <style>
@@ -326,7 +332,7 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 
 <section class="page" id="p-desk">
 <p class="intro">Your reading desk. Anything you pin (a book, prophet, lane, text or verse) lands here side by side. Write a note under any of them and it goes into your journal.</p>
-<div class="desk" id="desk"></div>
+<div class="desk" id="deskGrid"></div>
 </section>
 
 <section class="page" id="p-journal">
@@ -724,11 +730,18 @@ const laneHits=name=>{const n=N.find(x=>x.label===name||x.label.endsWith(name));
 const show=(el,type,o)=>{el.innerHTML=o?R_[type](o)+`<div style="margin-top:14px">${pinBtn(type,o.id)}</div>`:'<p class="small">Choose something from the list.</p>'};
 
 /* pages and routing */
-const PAGES=[['books','The books'],['tree','The tree'],['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image'],['desk','Side by side'],['journal','Journal'],['send','Pull up'],['bags','Your bags'],['sources','Manuscripts']];
-$('tabs').innerHTML=PAGES.map(([k,t])=>`<a class="tab" href="#${k}" data-p="${k}">${t}</a>`).join('');
-const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';
+/* Door names are placeholders (data-voice="claude"): Flofokuz renames them. Room addresses (#books etc.) are unchanged. */
+const DOORS=[['library','The Library',[['books','The books'],['tree','The tree'],['sources','Manuscripts']]],
+ ['readings','The Readings',[['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image']]],
+ ['yourdesk','Your Desk',[['desk','Side by side'],['journal','Journal'],['bags','Your bags'],['send','Pull up']]]];
+const PAGES=DOORS.flatMap(d=>d[2]);
+const doorOf=k=>DOORS.find(d=>d[2].some(r=>r[0]===k));
+$('doors').innerHTML=DOORS.map(([id,t,rs])=>`<a class="door" href="#${rs[0][0]}" data-door="${id}" data-voice="claude">${t} <small>· ${rs.length} rooms</small></a>`).join('');
+const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';const d=doorOf(k);
+ document.querySelectorAll('.door').forEach(a=>a.dataset.door===d[0]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ $('rooms-l').textContent=`Rooms in ${d[1]}:`;
+ $('tabs').innerHTML=d[2].map(([r,t])=>`<a class="tab" href="#${r}" data-p="${r}"${r===k?' aria-current="page"':''}>${t}</a>`).join('');
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
- document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.p===k&&t.setAttribute('aria-current','page'));
  if(k==='desk')drawDesk();if(k==='journal')drawJournal();if(k==='tree')fitTree();if(k==='web')drawGraph();if(k==='send')drawSheet();if(k==='bags')drawBags();};
 window.addEventListener('hashchange',route);
 
@@ -803,7 +816,7 @@ $('graph').addEventListener('keydown',e=>{const g=e.target.closest('[data-node]'
 /* desk and journal */
 const savePins=()=>{store.set('field.pins',pins);drawPins()};
 const drawPins=()=>{$('pins').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);return o?`<span class="pin">${esc(titleOf(p.type,o))}<button data-unpin="${i}" aria-label="Unpin ${esc(titleOf(p.type,o))}">✕</button></span>`:''}).join(''):'<span class="small">Nothing pinned yet. Use "Pin to the desk" on anything.</span>'};
-const drawDesk=()=>{$('desk').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);if(!o)return '';return `<article class="detail">${R_[p.type](o)}<label class="small" for="dn${i}" style="display:block;margin-top:12px">Note to journal</label><textarea id="dn${i}" rows="3"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn solid" data-note="${i}">Save note</button><button class="btn" data-unpin="${i}">Unpin</button></div></article>`}).join(''):'<p class="small">Nothing pinned yet. Open a book, prophet, lane, text or verse and tap "Pin to the desk."</p>'};
+const drawDesk=()=>{$('deskGrid').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);if(!o)return '';return `<article class="detail">${R_[p.type](o)}<label class="small" for="dn${i}" style="display:block;margin-top:12px">Note to journal</label><textarea id="dn${i}" rows="3"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn solid" data-note="${i}">Save note</button><button class="btn" data-unpin="${i}">Unpin</button></div></article>`}).join(''):'<p class="small">Nothing pinned yet. Open a book, prophet, lane, text or verse and tap "Pin to the desk."</p>'};
 const saveJ=()=>store.set('field.journal',journal);
 const stamp=()=>new Date().toLocaleString();
 const drawJournal=()=>{$('jlist').innerHTML=journal.length?journal.map((j,i)=>`<article style="border-top:1px solid var(--line);padding:12px 0"><p class="small" style="margin:0">${esc(j.at)}${j.ref?' · on <b>'+esc(j.ref)+'</b>':''}</p><p style="margin:6px 0;white-space:pre-wrap">${esc(j.text)}</p><button class="btn" data-jdel="${i}">Delete</button></article>`).join(''):'<p class="small">No notes yet.</p>'};
