@@ -26,7 +26,7 @@ APPS = {  # download name: page folder
 }
 EXTRA_IN_ZIP = {"prologic-os": "workshop/os", "README": "workshop/take-home"}
 OUT = os.path.join(ROOT, "_downloads")
-DROP = ("questlog.js", "stream-cards.js", "showcase.js", "audio-cues.js", "site-nav.js", "section-nav.js")
+DROP = ("questlog.js", "stream-cards.js", "showcase.js", "audio-cues.js", "site-nav.js", "section-nav.js", "downloads-status.js")
 
 def asset(path):
     return open(os.path.join(ROOT, path.split("?")[0].lstrip("/")), encoding="utf-8").read()
@@ -64,6 +64,7 @@ def build(name, folder, siblings=None):
             'Get the newest version at <a href="' + SITE + '/' + folder + '/">prologicstrategies.com</a>.</p>')
     s = s.replace("</header>", "</header>\n" + note, 1) if 'data-ps-frame' in s else s
     s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    s = re.sub(r'<html([^>]*)>', lambda m: '<html' + m.group(1) + ' class="dl-live">' if 'class=' not in m.group(1) else m.group(0), s, count=1)
     return "<!-- Offline copy of " + SITE + "/" + folder + "/ , built by _tools/build_downloads.py. Edit the page, not this file. -->\n" + s
 
 def toolkit(files):
