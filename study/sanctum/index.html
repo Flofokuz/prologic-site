@@ -731,7 +731,7 @@ const show=(el,type,o)=>{el.innerHTML=o?R_[type](o)+`<div style="margin-top:14px
 
 /* pages and routing */
 /* Door names are placeholders (data-voice="claude"): Flofokuz renames them. Room addresses (#books etc.) are unchanged. */
-const DOORS=[['library','The Library',[['books','The books'],['tree','The tree'],['sources','Manuscripts']]],
+const DOORS=[['bookshelf','The Bookshelf',[['books','The books'],['tree','The tree'],['sources','Manuscripts']]],
  ['readings','The Readings',[['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image']]],
  ['yourdesk','Your Desk',[['desk','Side by side'],['journal','Journal'],['bags','Your bags'],['send','Pull up']]]];
 const PAGES=DOORS.flatMap(d=>d[2]);
