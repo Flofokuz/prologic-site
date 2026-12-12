@@ -30,6 +30,13 @@
    "sitemap": true
   },
   {
+   "path": "/allies/",
+   "name": "Allies (draft partner-outreach page, not in the menu yet)",
+   "area": "grounds",
+   "status": "draft",
+   "sitemap": false
+  },
+  {
    "path": "/gameplan/services/",
    "name": "Services (internet, Tech Buddy, quick paid sessions)",
    "area": "grounds",
