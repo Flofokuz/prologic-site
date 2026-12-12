@@ -1,8 +1,8 @@
 /* =====================================================================
-   W.I.N. WORKFORCE BOARD (/win/): the cubby wall, the pinned cards, the
+   W.I.N. WORKFORCE BOARD (/gameplan/win/): the cubby wall, the pinned cards, the
    order form and the skills form with the resume scrubber.
    ---------------------------------------------------------------------
-   • Cards come from win_listings (approved by Flofokuz at /win/desk/).
+   • Cards come from win_listings (approved by Flofokuz at /gameplan/win/desk/).
      Visitors only ever see skills, past jobs, kind of work and when they
      can work: never a name or contact detail.
    • The cubby wall filters the cards; the result is read out from a live

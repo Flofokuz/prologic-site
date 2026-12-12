@@ -2,7 +2,7 @@
    STREAM CARDS: the one list of offer cards.
    ---------------------------------------------------------------------
    Used in two places:
-     • /cards/  (hidden page) rotates them in the corner of the stream.
+     • /network/xtra-hype/cards/  (hidden page) rotates them in the corner of the stream.
        Add it in Meld as a browser source. Each card shows a QR code
        for its link, made automatically.
      • The corner showcase on site pages (assets/showcase.js), where
@@ -50,7 +50,7 @@ window.PROLOGIC_CARDS = [
     head: "Paying more than <em>$40</em> for internet or a phone line?",
     body: "Free price check. We'll compare what you pay with what you could pay.",
     cta: "prologicstrategies.com/internet",
-    url: "https://prologicstrategies.com/internet/"
+    url: "https://prologicstrategies.com/gameplan/services/internet/"
   },
   {
     tag: "Food delivery",
@@ -62,7 +62,7 @@ window.PROLOGIC_CARDS = [
   {
     tag: "Tech Buddy",
     head: "Phone or tablet <em>acting up?</em>",
-    body: "Free 30-minute check on Zoom. Plans from $10 a month after that.",
+    body: "Free 30-minute check on Zoom. Plans from $25 a month after that.",
     cta: "Book the free check",
     url: "https://cal.com/flo-fokuz-yriw4c/tech-help"
   },
@@ -78,26 +78,26 @@ window.PROLOGIC_CARDS = [
     head: "Your comments get <em>a shout-out</em> at the end of the show.",
     body: "Keep it real, keep it going. The top voices tonight get named on air.",
     cta: "Catch the show",
-    url: "https://prologicstrategies.com/xtrahype/",
+    url: "https://prologicstrategies.com/network/xtra-hype/",
     where: "stream"
   }
 ];
 
 /* PAGE MARKERS: each card wears a colored band naming the site page it promotes,
-   the same on the stream (/cards/) and in the site's corner showcase.
+   the same on the stream (/network/xtra-hype/cards/) and in the site's corner showcase.
    Worked out from the card's url. To override on one card, add
    page: "Label" and color: "#hex" to that card. */
 window.PROLOGIC_CARD_PAGE = function (c) {
   if (c && c.page) return { label: c.page, color: c.color || "#51bf57" };
   var u = String((c && c.url) || "");
   var pages = [
-    [/\/groundlevel\//i, "Ground Level", "#ff9f43"],
+    [/\/ground-level\//i, "Ground Level", "#ff9f43"],
     [/\/internet\//i, "Internet", "#5fb7ff"],
-    [/\/town\//i, "Town Map", "#b388ff"],
-    [/\/cases\//i, "Casebook", "#ff6fb5"],
+    [/\/ground-level\/tour\//i, "Town Map", "#b388ff"],
+    [/\/casebook\//i, "Casebook", "#ff6fb5"],
     [/pathfinders/i, "Pathfinders", "#2ec4b6"],
-    [/\/quests\/|\/tech-help|levelupservices\.org/i, "Quest Board", "#e8c77a"],
-    [/\/xtrahype\/|xtra-hype-live|youtube\.com|twitch\.tv/i, "The Show", "#51bf57"],
+    [/\/quest-board\/|\/tech-help|levelupservices\.org/i, "Quest Board", "#e8c77a"],
+    [/\/xtra-hype\/|xtra-hype-live|youtube\.com|twitch\.tv/i, "The Show", "#51bf57"],
     [/prologicstrategies\.com\/(home\/)?(#.*)?$/i, "Home", "#fefc8f"]
   ];
   for (var i = 0; i < pages.length; i++) if (pages[i][0].test(u)) return { label: pages[i][1], color: pages[i][2] };

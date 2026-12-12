@@ -2,7 +2,7 @@
    PROLOGIC TOWN: the ladder, the front door tour, jump-ins and the fog map.
    ---------------------------------------------------------------------
    One list for the whole site. Edit RUNGS, PLACES or DOORS here and the
-   Town Map (/town/), the front door tour and the rung toasts all follow.
+   Town Map (/gameplan/ground-level/tour/), the front door tour and the rung toasts all follow.
 
    • Progress lives in this browser only (key "prologic.town"), next to the
      player profile ("prologic.profile"). Nothing is sent anywhere until real
@@ -28,7 +28,7 @@
   var RUNGS = [
     { n: 1, key: "wanderer", name: "Wanderer", line: "Everyone starts here. Look around; nothing is off limits.", gates: [] },
     { n: 2, key: "guest", name: "Guest", pivot: "First Pivot", line: "You've signed the guestbook: your profile is saved.", gates: [
-      { id: "profile", kind: "free", label: "Save your profile", href: "/profile/" } ] },
+      { id: "profile", kind: "free", label: "Save your profile", href: "/gameplan/ground-level/pocket/" } ] },
     { n: 3, key: "herald", name: "Herald", line: "You spread the word.", gates: [
       { id: "share", kind: "free", label: "Share the site or a StrateGem card", act: "share" },
       { id: "give3", kind: "money", soon: true, label: "Give $2 three times", total: "$6 total" } ] },
@@ -37,11 +37,11 @@
       { id: "give4", kind: "money", soon: true, label: "Give $5 twice", total: "$16 total, stacked" } ] },
     { n: 5, key: "patron", name: "Patron", pivot: "Second Pivot", perk: "Knowledge of the Role/Ruse (KOTR) perk", line: "The full quest board opens: Gigs, Offers and Commissions.", gates: [
       { id: "give5", kind: "money", soon: true, label: "Give $8 more", total: "$24 total, stacked" },
-      { id: "forge5", kind: "auto", label: "Forge 5 StrateGems", href: "/playtest/strategems/" },
+      { id: "forge5", kind: "auto", label: "Forge 5 StrateGems", href: "/workshop/playtest/strategems/" },
       { id: "referral", kind: "confirm", label: "Bring someone who becomes a Guest" },
-      { id: "firstquest", kind: "confirm", label: "Finish a first quest that gets signed off", href: "/quests/" } ] },
+      { id: "firstquest", kind: "confirm", label: "Finish a first quest that gets signed off", href: "/gameplan/quest-board/" } ] },
     { n: 6, key: "adventurer", name: "Adventurer", line: "You took a quest and got it signed off.", gates: [
-      { id: "questsigned", kind: "confirm", label: "Take a quest and get it signed off", href: "/quests/" } ] },
+      { id: "questsigned", kind: "confirm", label: "Take a quest and get it signed off", href: "/gameplan/quest-board/" } ] },
     { n: 7, key: "member", name: "Party Member", line: "You made it this far and joined a party. You haven't posted a quest yet.", gates: [
       { id: "party", kind: "confirm", label: "Join a party" } ] },
     { n: 8, key: "leader", name: "Party Leader", fog: true, line: "You post quests. Opens after vetting.", gates: [
@@ -51,46 +51,46 @@
   /* What each rung opens. No href = not built yet ("being built"). */
   var PLACES = [
     { rung: 1, name: "The Crossroads", href: "/home/", line: "Everything that's on this week." },
-    { rung: 1, name: "About", href: "/about/", line: "Who Flofokuz is and why we do this." },
-    { rung: 1, name: "The show", href: "/xtrahype/", line: "The Xtra Hype Connection, live call-in." },
-    { rung: 1, name: "The arcade", href: "/playtest/", line: "Free tries at the games we're testing." },
-    { rung: 2, name: "Your profile", href: "/profile/", line: "One profile for every page and game." },
+    { rung: 1, name: "About", href: "/network/team/flofokuz/", line: "Who Flofokuz is and why we do this." },
+    { rung: 1, name: "The show", href: "/network/xtra-hype/", line: "The Xtra Hype Connection, live call-in." },
+    { rung: 1, name: "The arcade", href: "/workshop/playtest/", line: "Free tries at the games we're testing." },
+    { rung: 2, name: "Your profile", href: "/gameplan/ground-level/pocket/", line: "One profile for every page and game." },
     { rung: 2, name: "Flo's List", line: "Find people by what they share on their profiles." },
-    { rung: 2, name: "The Quest Board", href: "/quests/", line: "Read quests and take one." },
-    { rung: 3, name: "StrateGem cards", href: "/playtest/strategems/", line: "Make a card that sums up a problem." },
-    { rung: 3, name: "FloUp referrals", href: "/floup/", line: "Keep track of who you point our way." },
-    { rung: 4, name: "The Archive", href: "/archive/", line: "The lore of the Empty Throne." },
-    { rung: 4, name: "The Round Table offices", href: "/table/", line: "The eight offices, light side and dark." },
-    { rung: 4, name: "The Casebook", href: "/cases/", line: "Real cases, run through the offices." },
+    { rung: 2, name: "The Quest Board", href: "/gameplan/quest-board/", line: "Read quests and take one." },
+    { rung: 3, name: "StrateGem cards", href: "/workshop/playtest/strategems/", line: "Make a card that sums up a problem." },
+    { rung: 3, name: "FloUp referrals", href: "/workshop/os/floup/", line: "Keep track of who you point our way." },
+    { rung: 4, name: "The Archive", href: "/study/hall/", line: "The lore of the Empty Throne." },
+    { rung: 4, name: "The Round Table offices", href: "/study/hall/#round-table", line: "The eight offices, light side and dark." },
+    { rung: 4, name: "The Casebook", href: "/study/casebook/", line: "Real cases, run through the offices." },
     { rung: 5, name: "Knowledge of the Role/Ruse", line: "KOTR, the Patron perk." },
     { rung: 5, name: "Gigs", line: "Paid work on the quest board." },
     { rung: 5, name: "Offers", line: "Members list their own services." },
-    { rung: 5, name: "Commissions", href: "/commissions/", line: "Art and work by commission." },
+    { rung: 5, name: "Commissions", href: "/network/commissions/", line: "Art and work by commission." },
     { rung: 6, name: "The guild halls", line: "Where each guild meets." },
-    { rung: 6, name: "The Five Gates Workbench", href: "/cases/workbench/", line: "Work a case through the Five Gates." },
+    { rung: 6, name: "The Five Gates Workbench", href: "/study/casebook/workbench/", line: "Work a case through the Five Gates." },
     { rung: 7, name: "Join a party", line: "Team up on bigger quests." },
-    { rung: 7, name: "The Sanctum", href: "/sanctum/", line: "Kept apart from the rest of town." },
+    { rung: 7, name: "The Sanctum", href: "/study/sanctum/", line: "Kept apart from the rest of town." },
     { rung: 8, name: "Post quests", line: "Put your own quests on the board." }
   ];
 
   /* The four front doors. lead = which rung's jump shows first on the Town Map. */
   var DOORS = [
     { key: "need", label: "I need help", lead: 2, stops: [
-      { name: "The show", href: "/xtrahype/", rung: 1, line: "Call in live to the Xtra Hype Connection, Mondays and Fridays, and talk it through on air." },
-      { name: "The Quest Board", href: "/quests/", rung: 2, line: "Free bill checks, strategy sessions and tech help. Read it now; take a quest once you're a Guest." },
-      { name: "The Casebook", href: "/cases/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." } ] },
+      { name: "The show", href: "/network/xtra-hype/", rung: 1, line: "Call in live to the Xtra Hype Connection, Mondays and Fridays, and talk it through on air." },
+      { name: "The Quest Board", href: "/gameplan/quest-board/", rung: 2, line: "Free bill checks, strategy sessions and tech help. Read it now; take a quest once you're a Guest." },
+      { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." } ] },
     { key: "give", label: "I want to help", lead: 5, stops: [
-      { name: "The Quest Board", href: "/quests/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
-      { name: "The Round Table offices", href: "/table/", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
-      { name: "Patron", href: "/town/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the Knowledge of the Role/Ruse (KOTR) perk." } ] },
+      { name: "The Quest Board", href: "/gameplan/quest-board/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
+      { name: "The Round Table offices", href: "/study/hall/#round-table", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
+      { name: "Patron", href: "/gameplan/ground-level/tour/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the Knowledge of the Role/Ruse (KOTR) perk." } ] },
     { key: "know", label: "I know someone who needs help or can help", lead: 3, stops: [
-      { name: "StrateGem cards", href: "/playtest/strategems/", rung: 3, line: "Make a card that sums up their problem and send it. Sharing makes you a Herald." },
-      { name: "The Casebook", href: "/cases/", rung: 4, line: "Send them here to open a case of their own." },
-      { name: "FloUp referrals", href: "/floup/", rung: 3, line: "Keep track of who you've pointed our way. A referral who becomes a Guest can make you a Patron." } ] },
+      { name: "StrateGem cards", href: "/workshop/playtest/strategems/", rung: 3, line: "Make a card that sums up their problem and send it. Sharing makes you a Herald." },
+      { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Send them here to open a case of their own." },
+      { name: "FloUp referrals", href: "/workshop/os/floup/", rung: 3, line: "Keep track of who you've pointed our way. A referral who becomes a Guest can make you a Patron." } ] },
     { key: "look", label: "Just looking around", lead: 2, stops: [
       { name: "The Crossroads", href: "/home/", rung: 1, line: "The town square: what's on this week and where everything is." },
-      { name: "The show", href: "/xtrahype/", rung: 1, line: "Catch the Xtra Hype Connection live, or watch the replays." },
-      { name: "The arcade", href: "/playtest/", rung: 1, line: "Free tries at the games we're building." } ] }
+      { name: "The show", href: "/network/xtra-hype/", rung: 1, line: "Catch the Xtra Hype Connection live, or watch the replays." },
+      { name: "The arcade", href: "/workshop/playtest/", rung: 1, line: "Free tries at the games we're building." } ] }
   ];
 
   /* ---------- state ---------- */
@@ -179,7 +179,7 @@
     if (hasProfile() && !s.firstPoint) { s.firstPoint = true; s.points += 1; s.log.push({ d: today(), what: "Signed the guestbook", pts: 1 }); trim(s); }
     if (r > (s.best || 1)) { news = r; s.best = r; }
     write(s);
-    if (news) toast("You're a " + R(news).name + " now." + (R(news).pivot ? " " + R(news).pivot + "." : ""), "/town/");
+    if (news) toast("You're a " + R(news).name + " now." + (R(news).pivot ? " " + R(news).pivot + "." : ""), "/gameplan/ground-level/tour/");
     listeners.forEach(function (fn) { try { fn(s); } catch (e) {} });
   }
 
@@ -296,7 +296,7 @@
         '<h2 id="tw-h">You\'re our Guest.</h2>' +
         '<p data-voice="claude">' + (already ? "Your profile is already saved, so you're a Guest." : "That's your first point and your Guest badge.") +
         " The Town Map shows every rung, what each one opens, and how to jump straight to it" + (door && door.lead !== 2 ? ", starting with " + esc(lead.name) : "") + ".</p>" +
-        '<a class="tw-btn main" href="/town/">See the Town Map</a><button type="button" class="tw-skip" data-tw="close">Close</button>', ".tw-btn");
+        '<a class="tw-btn main" href="/gameplan/ground-level/tour/">See the Town Map</a><button type="button" class="tw-skip" data-tw="close">Close</button>', ".tw-btn");
     }
     card.addEventListener("click", function (e) {
       var b = e.target.closest("[data-tw],[data-door]"); if (!b) return;
