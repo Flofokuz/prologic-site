@@ -276,7 +276,7 @@
 
   /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */
   if(!window.PrologicAuth&&!document.querySelector('script[src*="auth.js"]')){
-    ["/assets/auth-config.js?v=1207h","/assets/auth.js?v=1207h"].forEach(function(src){ var x=document.createElement("script"); x.src=src; x.async=false; document.head.appendChild(x); });
+    ["/assets/auth-config.js?v=1212a","/assets/auth.js?v=1212a"].forEach(function(src){ var x=document.createElement("script"); x.src=src; x.async=false; document.head.appendChild(x); });
   }
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
