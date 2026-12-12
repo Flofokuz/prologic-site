@@ -118,7 +118,7 @@
     style(); close();
     panel = document.createElement("section");
     panel.className = "pl-panel lane-" + L.lane;
-    panel.style.setProperty("--pl", "var(--lane-" + L.lane + ",#7fb8a8)");
+    panel.style.setProperty("--pl", "var(--lane-" + L.lane + ",#39ff14)");
     panel.setAttribute("aria-label", label);
     document.body.appendChild(panel); document.body.classList.add("pl-on");
     return panel;
