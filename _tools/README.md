@@ -92,3 +92,9 @@ To remove an admin: `delete from public.win_admins where user_id = '<account ID>
 ### Resume reading
 The resume is read in the visitor's browser (pdf.js for PDF, mammoth for .docx, a plain text pass for old .doc), and the boxes are filled in for them to check. Nothing is read on a server. Scanned or photo resumes have no text to read, so those people fill in the boxes themselves; the file still goes with the form.
 
+
+## Offline copies of the tools (/downloads/)
+Each tool and game page has a **Download** button in its Prologic header. It saves one self-contained file that works without the site (T.R.E.E. still needs internet for its chart, and Driftown for its styles). The copies are built from the pages: after changing a tool, run `python3 _tools/build_downloads.py`. GitHub runs it with `--check` and fails if a copy is out of date. A copy keeps its own saves on the device it's opened on; each tool's Backup moves saves between copies.
+
+## Tools and games frame
+`assets/app-brand.css` gives every tool and game the same Prologic header (falcon, wordmark, Workshop tag, Download, back link) and footer, and re-skins each app's own colors onto the master look. `assets/new-tab.js` opens tools, games and other websites in a new tab (and says so to screen readers); moving around the site stays in the same tab. site-nav.js loads it on every page.

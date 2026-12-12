@@ -48,9 +48,11 @@ label.f{display:grid;gap:4px;font-size:.82rem;color:var(--muted);font-weight:600
 .days{display:grid;gap:10px}
 .felt{display:flex;gap:6px;flex-wrap:wrap}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app-brand.css?v=1211b">
 </head>
-<body>
-<nav class="top"><a class="brand" href="/home/">PROLOGIC STRATEGIES</a><a href="/home/#tools">Tools</a><a href="/workshop/os/">OS</a><a href="/home/#pullup">Pull up</a></nav>
+<body class="ps-skin ps-os">
+<header class="ps-appbar" data-ps-frame><a class="ps-brand" href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">Quest Ledger</span></span><span class="ps-acts"><a class="ps-dl" href="/downloads/quest-ledger.html" download="quest-ledger-prologic.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-vh"> Quest Ledger to use offline</span></a><a href="/workshop/">The Workshop</a></span></header>
 <div class="wrap">
   <header>
     <h1>Quest Ledger</h1>
@@ -218,5 +220,7 @@ render();
 <script src="/assets/showcase.js?v=1207q" defer></script>
 <!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
 <script src="/assets/audio-cues.js?v=1207i" defer></script>
+<footer class="ps-appfoot" data-ps-frame>A free tool from Prologic Strategies, Bronx, New York &middot; <a href="/home/">prologicstrategies.com</a></footer>
+<script src="/assets/new-tab.js?v=1211a" defer></script>
 </body>
 </html>

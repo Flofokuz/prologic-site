@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 _tools/check_site.py
+      # Offline copies of the tools (/downloads/) must match their pages.
+      - run: python3 _tools/build_downloads.py --check
       # Screen reader check: every page, loaded with its scripts, run through axe-core.
       # Fails on any serious or critical problem (missing names, labels, alt text, bad ARIA).
       - uses: actions/setup-node@v4

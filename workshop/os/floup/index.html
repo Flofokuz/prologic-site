@@ -77,6 +77,7 @@ form.panel[hidden]{display:none}
 label.f{display:grid;gap:4px;font-size:.85rem;color:var(--muted);font-weight:600}
 input,select,textarea{font:16px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
 textarea{resize:vertical;min-height:64px}
+.r-range{border:0;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wrap}.r-range label{display:flex;gap:8px;align-items:center;min-height:44px}.r-range input{width:20px;height:20px}
 .form-actions{display:flex;gap:8px;flex-wrap:wrap}
 .form-actions .primary{width:auto;flex:1}
 .conflict{border:1px solid var(--due);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}
@@ -172,9 +173,11 @@ tfoot td{font-weight:600}
   window.claude = { use: async function(name){ return name === 'db' ? db : null; } };
 })();
 </script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app-brand.css?v=1211b">
 </head>
-<body>
-<nav style="background:#121417;padding:10px 20px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative;z-index:50"><a href="/home/" style="color:#d9a441;text-decoration:none;letter-spacing:.06em">PROLOGIC STRATEGIES</a><a href="/home/#tools" style="color:#ece8df;text-decoration:none">Tools</a><a href="/home/#pullup" style="color:#ece8df;text-decoration:none">Pull up</a></nav>
+<body class="ps-skin ps-floup">
+<header class="ps-appbar" data-ps-frame><a class="ps-brand" href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">FloUp Lead Ledger</span></span><span class="ps-acts"><a class="ps-dl" href="/downloads/floup.html" download="floup-prologic.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-vh"> FloUp Lead Ledger to use offline</span></a><a href="/workshop/">The Workshop</a></span></header>
 <div class="wrap">
   <header>
     <div>
@@ -295,13 +298,31 @@ tfoot td{font-weight:600}
         </div>
       </form>
 
-      <div class="panel">
-        <h2 class="h2">Tonight's text to Vic</h2>
-        <textarea id="vic-text" readonly aria-label="Message for Vic"></textarea>
-        <div class="form-actions">
-          <button class="primary" type="button" id="vic-copy">Copy message</button>
+      <div class="panel" id="report">
+        <h2 class="h2">Your report</h2>
+        <p class="small">Built from your numbers and the calls you logged. Name it and say who it's for; that goes on everything you copy, download or print.</p>
+        <label class="f" for="r-title">Report title
+          <input id="r-title" type="text" maxlength="80" placeholder="Daily numbers">
+        </label>
+        <div class="row2">
+          <label class="f" for="r-to">For (manager, team lead, or a title)
+            <input id="r-to" type="text" maxlength="80" placeholder="e.g. Manager, Team lead, or a name">
+          </label>
+          <label class="f" for="r-from">From (your name)
+            <input id="r-from" type="text" maxlength="80" autocomplete="name">
+          </label>
         </div>
-        <p class="small" id="vic-status">Built from today's numbers and the calls you logged.</p>
+        <fieldset class="r-range"><legend class="small">Covers</legend>
+          <label><input type="radio" name="r-range" value="day" checked> Today</label>
+          <label><input type="radio" name="r-range" value="week"> Last 7 days</label>
+        </fieldset>
+        <textarea id="vic-text" readonly aria-label="Your report, ready to send" rows="7"></textarea>
+        <div class="form-actions">
+          <button class="primary" type="button" id="vic-copy">Copy report</button>
+          <button class="btn accent" type="button" id="r-dl">Download (.txt)</button>
+          <button class="btn accent" type="button" id="r-print">Print or save as PDF</button>
+        </div>
+        <p class="small" id="vic-status" role="status">Your title, names and choices stay on this device.</p>
       </div>
 
       <section aria-labelledby="h-week">
@@ -510,15 +531,61 @@ tfoot td{font-weight:600}
       if(noteRows.length) h+='<div class="list" style="margin-top:10px">'+noteRows.map(function(r){ return '<div class="card"><p class="meta">'+esc(niceDate(r.date))+(r.spot?" · "+esc(r.spot):"")+'</p><p>'+esc(r.notes)+'</p></div>'; }).join("")+'</div>';
       $("week").innerHTML=h;
     }
-    var todays=state.tally.filter(function(r){ return r.date===t; }), ct=callsToday();
-    if(todays.length||ct.length){
-      var s=sumRows(todays), spots=todays.map(function(r){ return r.spot; }).filter(Boolean);
-      var parts=[];
-      if(todays.length) parts.push((s.doors?s.doors+" approached, ":"")+s.opened+" stopped, "+s.convos+" real conversations, "+s.names+" lead"+(s.names===1?"":"s")+", "+s.sales+" sale"+(s.sales===1?"":"s"));
-      if(ct.length){ var talked=ct.filter(function(c){ return c.disposition==="callback"||c.disposition==="sold"||c.disposition==="notint"; }).length; parts.push(ct.length+" follow-up call"+(ct.length===1?"":"s")+" ("+talked+" reached)"); }
-      $("vic-text").value="Numbers for "+niceDate(t)+": "+parts.join(". ")+"."+(spots.length?" Spots: "+spots.join(", ")+".":"");
-      $("vic-copy").disabled=false;
-    } else { $("vic-text").value=""; $("vic-text").placeholder="Log today's numbers or calls and your message for Vic shows up here."; $("vic-copy").disabled=true; }
+    renderReport();
+  }
+
+  /* ---------- Report: titled, addressed, exported ---------- */
+  var REP={title:"",to:"",from:"",range:"day"};
+  try{ var rp=JSON.parse(localStorage.getItem("floup-report")||"{}"); ["title","to","from","range"].forEach(function(k){ if(typeof rp[k]==="string") REP[k]=rp[k]; }); }catch(e){}
+  function saveRep(){ try{ localStorage.setItem("floup-report",JSON.stringify(REP)); }catch(e){} }
+  function reportData(){
+    var t=today(), start=REP.range==="week"?addDays(t,-6):t;
+    var rows=state.tally.filter(function(r){ return r.date>=start&&r.date<=t; }).sort(function(x,y){ return x.date.localeCompare(y.date); });
+    var calls=state.calls.filter(function(c){ if(!c.at) return false; var d=ymd(new Date(c.at)); return d>=start&&d<=t; });
+    var reached=calls.filter(function(c){ return c.disposition==="callback"||c.disposition==="sold"||c.disposition==="notint"; }).length;
+    return {t:t,start:start,rows:rows,tot:sumRows(rows),calls:calls.length,reached:reached,
+      spots:rows.map(function(r){ return r.spot; }).filter(function(v,i,a){ return v&&a.indexOf(v)===i; }),
+      notes:rows.filter(function(r){ return r.notes; })};
+  }
+  function reportTitle(){ return REP.title.trim()||"Daily numbers"; }
+  function period(d){ return d.start===d.t?niceDate(d.t):niceDate(d.start)+" to "+niceDate(d.t); }
+  function reportText(d){
+    var s=d.tot, L=[reportTitle()+" \u00b7 "+period(d)];
+    if(REP.to.trim()) L.push("For: "+REP.to.trim());
+    if(REP.from.trim()) L.push("From: "+REP.from.trim());
+    L.push("");
+    if(d.rows.length) L.push((s.doors?s.doors+" approached, ":"")+s.opened+" stopped, "+s.convos+" real conversations, "+s.names+" lead"+(s.names===1?"":"s")+", "+s.sales+" sale"+(s.sales===1?"":"s")+".");
+    if(d.calls) L.push(d.calls+" follow-up call"+(d.calls===1?"":"s")+" ("+d.reached+" reached).");
+    if(d.spots.length) L.push("Spots: "+d.spots.join(", ")+".");
+    if(d.notes.length){ L.push(""); L.push("What worked:"); d.notes.forEach(function(r){ L.push("- "+(REP.range==="week"?niceDate(r.date)+": ":"")+r.notes); }); }
+    L.push(""); L.push("Made with FloUp \u00b7 Prologic Strategies");
+    return L.join("\n");
+  }
+  function renderReport(){
+    if(!$("vic-text")) return;
+    var d=reportData(), has=d.rows.length||d.calls;
+    $("vic-text").value=has?reportText(d):"";
+    $("vic-text").placeholder="Log numbers or calls and your report shows up here.";
+    ["vic-copy","r-dl","r-print"].forEach(function(id){ $(id).disabled=!has; });
+  }
+  function fileName(ext){ return (reportTitle().replace(/[^A-Za-z0-9 _-]+/g,"").trim().replace(/\s+/g,"-")||"report")+"-"+today()+"."+ext; }
+  function printReport(){
+    var d=reportData(), s=d.tot;
+    var rows=d.rows.map(function(r){ return "<tr><td>"+esc(niceDate(r.date))+"</td><td>"+esc(r.spot||"")+"</td><td>"+num(r.doors)+"</td><td>"+num(r.opened)+"</td><td>"+num(r.convos)+"</td><td>"+num(r.names)+"</td><td>"+num(r.sales)+"</td></tr>"; }).join("");
+    var notes=d.notes.map(function(r){ return "<li><b>"+esc(niceDate(r.date))+(r.spot?" \u00b7 "+esc(r.spot):"")+"</b> "+esc(r.notes)+"</li>"; }).join("");
+    var li=document.querySelector(".ps-brand img"), logo=li?li.src:"";
+    var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+esc(reportTitle())+'</title><style>'+
+      'body{font:15px/1.5 Helvetica,Arial,sans-serif;color:#111;margin:32px;max-width:760px}header{display:flex;align-items:center;gap:12px;border-bottom:4px solid #51bf57;padding-bottom:12px;margin-bottom:18px}'+
+      'header img{width:44px;height:44px}header .b{font:600 13px/1.2 Helvetica,Arial,sans-serif;letter-spacing:.14em}header .b span{color:#2d8a33}h1{font-size:26px;margin:0 0 4px}.meta{color:#444;margin:0 0 16px}'+
+      'table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#eef7ee}tfoot td{font-weight:700}footer{margin-top:28px;color:#555;font-size:12px;border-top:1px solid #ccc;padding-top:8px}'+
+      '@media print{body{margin:14mm}}</style></head><body><header>'+(logo?'<img src="'+logo+'" alt="">':'')+'<div class="b">PROLOGIC <span>STRATEGIES</span><br>FloUp Lead Ledger</div></header>'+
+      '<h1>'+esc(reportTitle())+'</h1><p class="meta">'+esc(period(d))+(REP.to.trim()?' \u00b7 For: '+esc(REP.to.trim()):'')+(REP.from.trim()?' \u00b7 From: '+esc(REP.from.trim()):'')+'</p>'+
+      (rows?'<table><thead><tr><th>Day</th><th>Spot</th><th>Approached</th><th>Stopped</th><th>Convos</th><th>Leads</th><th>Sales</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Total</td><td></td><td>'+s.doors+'</td><td>'+s.opened+'</td><td>'+s.convos+'</td><td>'+s.names+'</td><td>'+s.sales+'</td></tr></tfoot></table>':'')+
+      (d.calls?'<p><b>Follow-up calls:</b> '+d.calls+' ('+d.reached+' reached)</p>':'')+(notes?'<h2 style="font-size:17px">What worked</h2><ul>'+notes+'</ul>':'')+
+      '<footer>Made with FloUp, a free tool from Prologic Strategies \u00b7 prologicstrategies.com</footer><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    var w=window.open("","_blank");
+    if(!w){ toast("Your browser blocked the print window. Use Download instead."); return; }
+    w.document.open(); w.document.write(html); w.document.close();
   }
 
   function renderSnaps(){
@@ -730,11 +797,20 @@ tfoot td{font-weight:600}
     if(state.pending!=="t:"+id){ armPending("t:"+id); return; }
     state.pending=null; await remove("tally",id);
   });
+  $("r-title").value=REP.title; $("r-to").value=REP.to; $("r-from").value=REP.from;
+  [].forEach.call(document.querySelectorAll('input[name="r-range"]'),function(r){ r.checked=r.value===REP.range; r.addEventListener("change",function(){ if(r.checked){ REP.range=r.value; saveRep(); renderReport(); } }); });
+  [["r-title","title"],["r-to","to"],["r-from","from"]].forEach(function(x){ $(x[0]).addEventListener("input",function(){ REP[x[1]]=$(x[0]).value; saveRep(); renderReport(); }); });
   $("vic-copy").addEventListener("click",async function(){
     var txt=$("vic-text").value; if(!txt) return;
-    try{ await navigator.clipboard.writeText(txt); $("vic-status").textContent="Copied. Paste it into your text to Vic."; toast("Copied for Vic."); }
-    catch(e){ $("vic-text").focus(); $("vic-text").select(); $("vic-status").textContent="Copy didn't go through here. The message is selected, so copy it from the box."; }
+    try{ await navigator.clipboard.writeText(txt); $("vic-status").textContent="Copied. Paste it wherever you send your report."; toast("Report copied."); }
+    catch(e){ $("vic-text").focus(); $("vic-text").select(); $("vic-status").textContent="Copy didn't go through here. The report is selected, so copy it from the box."; }
   });
+  $("r-dl").addEventListener("click",function(){
+    var txt=$("vic-text").value; if(!txt) return;
+    try{ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"})); a.download=fileName("txt"); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); $("vic-status").textContent="Downloaded "+fileName("txt")+"."; }
+    catch(e){ $("vic-status").textContent="Download didn't work here. Use Copy instead."; }
+  });
+  $("r-print").addEventListener("click",printReport);
 
   // ---------- Backups ----------
   var hasCrypto=!!(window.crypto&&window.crypto.subtle);
@@ -882,5 +958,7 @@ tfoot td{font-weight:600}
 <script src="/assets/showcase.js?v=1207q" defer></script>
 <!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
 <script src="/assets/audio-cues.js?v=1207i" defer></script>
+<footer class="ps-appfoot" data-ps-frame>A free tool from Prologic Strategies, Bronx, New York &middot; <a href="/home/">prologicstrategies.com</a></footer>
+<script src="/assets/new-tab.js?v=1211a" defer></script>
 </body>
 </html>
