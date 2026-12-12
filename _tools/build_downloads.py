@@ -76,6 +76,14 @@ def toolkit(files):
             z.writestr(zi, files[nm])
     return buf.getvalue()
 
+def same_zip(a, b):
+    """Zip compression differs between machines, so compare what's inside, not the bytes."""
+    def inside(d):
+        with zipfile.ZipFile(io.BytesIO(d)) as z:
+            return {n: z.read(n) for n in z.namelist()}
+    try: return inside(a) == inside(b)
+    except zipfile.BadZipFile: return False
+
 def main():
     check = "--check" in sys.argv
     os.makedirs(OUT, exist_ok=True)
@@ -90,7 +98,7 @@ def main():
     for fn, data in want.items():
         out = os.path.join(OUT, fn)
         old = open(out, "rb").read() if os.path.exists(out) else None
-        if old != data:
+        if old != data and not (fn.endswith(".zip") and old and same_zip(old, data)):
             stale.append(fn)
             if not check:
                 open(out, "wb").write(data)
