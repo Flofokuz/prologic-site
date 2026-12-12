@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1207q">
+<link rel="stylesheet" href="/assets/site.css?v=1211a">
 <style>
 /* Tech Buddy page. Offer colors follow the site rule: green = free, yellow = paid one time, red = monthly. */
 .promise{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -157,12 +157,8 @@ form.card textarea{min-height:90px;resize:vertical}
 
   <section aria-labelledby="h-who" id="thanks">
     <div class="thanks" role="status">Got it, thank you. We'll call or text you soon.</div>
-    <h2 id="h-who">Who you're dealing with</h2>
-    <p class="lead" data-voice="claude">Tech Buddy is run by Flofokuz at Prologic Strategies, here in the Bronx. We're the neighbor who teaches, not a repair shop, and we work alongside our network:</p>
-    <div class="team">
-      <article class="card"><h3>Clement</h3><p>Runs everyday tech classes for elders. We follow his lead and fill in where he asks.</p><a href="/network/team/clement/">Clement's page</a></article>
-      <article class="card"><h3>Ronnie (Lowkey)</h3><p>Hands-on repairs when a device needs a fix we can't do on a call.</p><a href="/network/team/ronnie/">Ronnie's page</a></article>
-    </div>
+    <div class="team-strip" data-team-strip><h2 id="h-who">Who you&rsquo;re working with</h2><p><a href="/network/team/">Meet the team</a></p></div>
+    <h3 data-voice="claude">The fine print</h3>
     <p class="fine" data-voice="claude">Flofokuz is also an independent sales representative for a home internet carrier. That stays separate: classes and help calls never pitch it. If you want your bill checked, that's on the <a href="/gameplan/services/internet/">internet page</a>.</p>
   </section>
 
@@ -174,6 +170,7 @@ form.card textarea{min-height:90px;resize:vertical}
 <script src="/assets/stream-cards.js?v=1207h" defer></script>
 <script src="/assets/showcase.js?v=1207q" defer></script>
 <script src="/assets/section-nav.js?v=1207q" defer></script>
-<script src="/assets/site-nav.js?v=1207q" defer></script>
+<script src="/assets/team-strip.js?v=1211a" defer></script>
+<script src="/assets/site-nav.js?v=1211a" defer></script>
 </body>
 </html>

@@ -16,6 +16,62 @@
    "sitemap": true
   },
   {
+   "path": "/network/team/marcus/",
+   "name": "Marcus (Extended Team, Pathfinders preview)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/gameplan/services/",
+   "name": "Services (internet, Tech Buddy, quick paid sessions)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/gameplan/ground-level/bring-it-in/",
+   "name": "Bring It In (one intake door)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/gameplan/ground-level/",
+   "name": "Ground Level (orientation hub)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/",
+   "name": "The Study (wing landing)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/workshop/",
+   "name": "The Workshop (wing landing)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/network/",
+   "name": "The Network (wing landing)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/gameplan/",
+   "name": "The Gameplan (wing landing)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/gameplan/quest-board/",
    "name": "The Quest Board",
    "area": "grounds",
@@ -234,10 +290,10 @@
   },
   {
    "path": "/study/hall/offices/",
-   "name": "The Round Table",
-   "area": "archive",
-   "status": "live",
-   "sitemap": true
+   "name": "old address -> /study/hall/#round-table (Round Table folded into the Hall)",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
   },
   {
    "path": "/study/hall/empty-throne/",

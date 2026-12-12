@@ -60,7 +60,7 @@
     { rung: 3, name: "StrateGem cards", href: "/workshop/playtest/strategems/", line: "Make a card that sums up a problem." },
     { rung: 3, name: "FloUp referrals", href: "/workshop/os/floup/", line: "Keep track of who you point our way." },
     { rung: 4, name: "The Archive", href: "/study/hall/", line: "The lore of the Empty Throne." },
-    { rung: 4, name: "The Round Table offices", href: "/study/hall/offices/", line: "The eight offices, light side and dark." },
+    { rung: 4, name: "The Round Table offices", href: "/study/hall/#round-table", line: "The eight offices, light side and dark." },
     { rung: 4, name: "The Casebook", href: "/study/casebook/", line: "Real cases, run through the offices." },
     { rung: 5, name: "Knowledge of the Role/Ruse", line: "KOTR, the Patron perk." },
     { rung: 5, name: "Gigs", line: "Paid work on the quest board." },
@@ -81,7 +81,7 @@
       { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." } ] },
     { key: "give", label: "I want to help", lead: 5, stops: [
       { name: "The Quest Board", href: "/gameplan/quest-board/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
-      { name: "The Round Table offices", href: "/study/hall/offices/", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
+      { name: "The Round Table offices", href: "/study/hall/#round-table", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
       { name: "Patron", href: "/gameplan/ground-level/tour/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the Knowledge of the Role/Ruse (KOTR) perk." } ] },
     { key: "know", label: "I know someone who needs help or can help", lead: 3, stops: [
       { name: "StrateGem cards", href: "/workshop/playtest/strategems/", rung: 3, line: "Make a card that sums up their problem and send it. Sharing makes you a Herald." },
