@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    Dashboard: https://flofokuz.goatcounter.com (sign in there to see it).
    Every page loads this one line in its <head>:
-     <script src="/assets/stats.js?v=1210a" defer></script>
+     <script src="/assets/stats.js?v=1212a" defer></script>
    It loads GoatCounter's own counter (the snippet from the GoatCounter
    account) so the whole site counts the same way, from one place.
 
