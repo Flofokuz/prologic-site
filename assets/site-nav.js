@@ -4,7 +4,7 @@
    The campus has four wings and the Pocket. Each wing has a lane color AND a symbol (see .lane-* in site.css),
    and its name is always written out, so nothing is said by color alone:
      The Gameplan (teal)     - the core: Ground Level, W.I.N., the Quest Board, Services.
-     The Network  (blue)     - the team, the show, commissions.
+     The Network  (deep blue)- the team, the show, commissions.
      The Workshop (orange)   - the free tools and the games. Tandem with The Study.
      The Study    (lavender) - the Hall, the Casebook, the Sanctum. Tandem with The Workshop.
    Lane colors stay clear of the offer pay colors (green free, yellow one-time, red monthly),
@@ -99,7 +99,7 @@
   ".sitenav.sn2 button.sn-cues[aria-pressed=true] small{color:#000;background:var(--yellow,#fefc8f);border-color:var(--yellow,#fefc8f)}",
   "@media (max-width:1000px){.sitenav.sn2 button.sn-cues .sn-ct{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}",
   /* lane colors and symbols, repeated here so pages without site.css (the Sanctum, the games) still get them */
-  ".lane-gameplan{--lane:#7fb8a8;--lane-sym:'\\265F\\FE0E'}.lane-network{--lane:#5aa9ff;--lane-sym:'\\2726'}.lane-show{--lane:#ff3b2f;--lane-sym:'\\25CF'}.lane-workshop{--lane:#ff8c00;--lane-sym:'\\2699\\FE0E'}.lane-study{--lane:#b58cff;--lane-sym:'\\263D'}.lane-pocket{--lane:#ffffff;--lane-sym:'\\25CB'}",
+  ".lane-gameplan{--lane:#7fb8a8;--lane-sym:'\\265F\\FE0E'}.lane-network{--lane:#3d7bdc;--lane-sym:'\\2726'}.lane-show{--lane:#ff3b2f;--lane-sym:'\\25CF'}.lane-workshop{--lane:#ff8c00;--lane-sym:'\\2699\\FE0E'}.lane-study{--lane:#b58cff;--lane-sym:'\\263D'}.lane-pocket{--lane:#ffffff;--lane-sym:'\\25CB'}",
   ".lane-mark::before{content:var(--lane-sym);content:var(--lane-sym) / '';display:inline-block;font-style:normal}",
   ".sitenav.sn2 button.sn-camp{gap:7px}",
   ".sitenav.sn2 button.sn-camp svg{width:16px;height:16px;transform:none}",
