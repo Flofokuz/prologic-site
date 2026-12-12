@@ -260,6 +260,10 @@
     if(history.pushState) history.pushState(null,"",u.hash);
   });
 
+  /* Tools, games and other websites open in a new tab (new-tab.js). */
+  if(!window.PrologicNewTab&&!document.querySelector('script[src*="new-tab.js"]')){
+    var nt=document.createElement("script"); nt.src="/assets/new-tab.js?v=1211a"; nt.defer=true; document.head.appendChild(nt);
+  }
   /* Sound cues for people who navigate by ear (off until they turn it on). */
   if(!window.PrologicAudioCues&&!document.querySelector('script[src*="audio-cues.js"]')){
     var ac=document.createElement("script"); ac.src="/assets/audio-cues.js?v=1207i"; ac.async=false; document.head.appendChild(ac);

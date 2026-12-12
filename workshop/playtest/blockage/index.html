@@ -17,7 +17,7 @@
    PICTURE: the live card stack itself; the sealed card shows as a face-down card
    COLOUR and TYPE: card-stock white on a felt-grey table, black ink, one signal red; Barlow Condensed + Source Sans 3
    LAYOUT: round tabs across the top, one column of cards, score sheet at the end */
-:root{color-scheme:light dark;--bg:light-dark(#e7e5df,#121212);--card:light-dark(#fffefa,#1e1e1d);--ink:light-dark(#161616,#f1efe9);--mute:light-dark(#5e5a54,#a9a59d);--line:light-dark(#d8d4cb,#34332f);--red:#d7261e;--redsoft:light-dark(#fbe5e3,#3a1714);--ok:light-dark(#1d6b3a,#7fd09c);--sel:light-dark(#161616,#f1efe9);--selink:light-dark(#fffefa,#121212)}
+:root{color-scheme:dark;--bg:light-dark(#e7e5df,#121212);--card:light-dark(#fffefa,#1e1e1d);--ink:light-dark(#161616,#f1efe9);--mute:light-dark(#5e5a54,#a9a59d);--line:light-dark(#d8d4cb,#34332f);--red:#d7261e;--redsoft:light-dark(#fbe5e3,#3a1714);--ok:light-dark(#1d6b3a,#7fd09c);--sel:light-dark(#161616,#f1efe9);--selink:light-dark(#fffefa,#121212)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -79,8 +79,11 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 @media(max-width:600px){table{font-size:14px}.card{padding:16px}}
 @media(prefers-reduced-motion:no-preference){.card.new{animation:deal .35s ease-out}@keyframes deal{from{transform:translateY(14px) rotate(-1deg);opacity:0}}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app-brand.css?v=1211b">
 </head>
-<body><a href="/workshop/playtest/" style="display:inline-block;margin:12px 0 0 12px;position:relative;z-index:5;font:600 14px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;background:#000;color:#fefc8f;border:1px solid #fefc8f;text-decoration:none">&larr; All games</a>
+<body class="ps-skin ps-blockage">
+<header class="ps-appbar" data-ps-frame><a class="ps-brand" href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">Blockage</span></span><span class="ps-acts"><a class="ps-dl" href="/workshop/#downloads"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-vh"> Blockage (for members)</span></a><a href="/workshop/playtest/">All games</a></span></header>
 <div class="wrap">
   <span class="tag">MECHANICS PLAYTEST</span>
   <h1>Blockage: Blind Test Pack</h1>
@@ -354,5 +357,7 @@ renderProf();renderTeam();render();
 </script>
 <!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
 <script src="/assets/audio-cues.js?v=1207i" defer></script>
+<footer class="ps-appfoot" data-ps-frame>A free tool from Prologic Strategies, Bronx, New York &middot; <a href="/home/">prologicstrategies.com</a></footer>
+<script src="/assets/new-tab.js?v=1211a" defer></script>
 </body>
 </html>

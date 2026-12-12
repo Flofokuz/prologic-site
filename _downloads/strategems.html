@@ -1,0 +1,491 @@
+<!-- Offline copy of https://prologicstrategies.com/workshop/playtest/strategems/ , built by _tools/build_downloads.py. Edit the page, not this file. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrateGems · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/workshop/playtest/strategems/">
+<meta property="og:url" content="https://prologicstrategies.com/workshop/playtest/strategems/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta name="description" content="Cut a gem: slide the dials to name what has you stuck and the move that gets you out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE everyday tool with a heraldic game-table feel
+   IDEA a gem-cutter's bench: brass sliders cut two totems at once, one for the person, one for the role
+   PICTURE two totem cards side by side, always in view, each a layered emblem that recomposes as the sliders move
+   COLOUR fixed night-court palette: ink-navy ground, parchment ink, brass controls; the gem and metal set each card's colour
+   TYPE IM Fell English SC display + Alegreya Sans text, Plex Mono only for codes
+   LAYOUT cards on top; sliders below in three columns (inner | shared | court); tabs underneath for cases, Ma'at, cross-section, key */
+:root{color-scheme:dark;--bg:#0e1222;--panel:#161b30;--raise:#1d2340;--line:#2d3556;--ink:#ece6d6;--muted:#a3a8bd;--brass:#d8b45a;--err:#ff8a7a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0e1222}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select option{background:#1d2340;color:#ece6d6}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,32px) max(16px,4vw)}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.top h1{font-size:clamp(34px,5vw,48px)}
+.top p{margin:0;color:var(--muted);max-width:62ch}
+.how{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 20px "IM Fell English SC",Georgia,serif;color:var(--brass)}
+.how ol{margin:0 0 14px;padding-left:1.3em;display:grid;gap:6px;max-width:80ch}
+.cards{display:grid;gap:16px;margin-top:16px}
+@media(min-width:820px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.totem{border-radius:16px;border:2px solid var(--tc);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 14%,#0a0d1a),#0a0d1a 55%);padding:14px;display:grid;gap:8px;align-content:start}
+.totem .lens{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px}
+.totem .lens b{color:var(--tc);font-weight:700}
+.totem svg.art{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;background:#0a0d1a}
+.totem h2{font-size:clamp(22px,3vw,30px)}
+.totem .bear{color:var(--tc);font-weight:500}
+.totem p.read{margin:0;font-size:16px}
+.totem .code{font:500 15px "IBM Plex Mono",monospace;color:var(--muted)}
+.fresh{animation:pop .4s ease-out}
+@keyframes pop{from{opacity:.2;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fresh{animation:none}}
+.bench{display:grid;gap:14px;margin-top:16px}
+@media(min-width:900px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)}.shared{order:2}.inner{order:1}.court{order:3}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.col>h3{font-size:21px}
+.sl{display:grid;gap:2px}
+.sl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sl label{color:var(--muted);font-size:14px}
+.sl .val{font-weight:700;text-align:right}
+.sl .val i{font-style:normal;color:var(--brass);font-weight:500}
+.sl .ctl{display:flex;align-items:center;gap:8px}
+.sl.off{opacity:.45}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--brass) var(--p,0%),#2d3556 var(--p,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2d3556}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--brass)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--ink);border:3px solid var(--brass)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--brass)}
+input[type=range]:disabled{cursor:not-allowed}
+.lk{border:1px solid var(--line);background:var(--raise);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.lk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--raise);border-radius:8px;min-height:44px;padding:0 14px}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btn:hover,.lk:hover{border-color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:48px;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-size:17px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brass)}
+.panel{padding-top:16px}
+.panel[hidden]{display:none}
+.panel>p{margin:0 0 12px;color:var(--muted);max-width:70ch}
+.houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.house{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.house.cur{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+.house .num{grid-row:span 2;font:400 46px/1 "IM Fell English SC",Georgia,serif;color:var(--brass)}
+.house h3{font-size:22px;align-self:end}
+.house .motto{color:var(--brass);font:400 19px/1.1 "IM Fell English SC",Georgia,serif}
+.ladder{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:2px}
+.ladder button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;min-height:38px;position:relative}
+.ladder button::before{content:"";position:absolute;left:-21px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.ladder button:hover{background:var(--raise)}
+.ladder button span{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);width:1.4em}
+.ladder button.on{background:var(--ink);color:var(--bg)}
+.ladder button.on span{color:var(--bg)}
+.ladder button.on::before{background:var(--brass);border-color:var(--brass)}
+.question{margin-top:14px;border:2px dashed var(--brass);border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.question.cur{background:color-mix(in srgb,var(--brass) 12%,transparent)}
+.question h3{font-size:28px}
+.question p{margin:2px 0 0;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:4px;border:1px solid var(--line);text-align:center}
+th{font-weight:500;color:var(--muted);white-space:nowrap}
+td button{width:100%;min-height:40px;background:none;border:0;border-radius:6px;font:500 13px "IBM Plex Mono",monospace;white-space:nowrap}
+td button:hover{background:var(--raise)}
+td.on button{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;min-height:40px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.two{display:grid;gap:16px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:21px;margin-bottom:6px}
+.key code{font:500 13px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.dec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.dec input,.dec select{background:var(--raise);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;font-size:16px}
+.dec input{width:10em}
+.err{color:var(--err);font-size:14px;min-height:1.4em;margin:6px 0 0}
+.kept{display:flex;flex-wrap:wrap;gap:8px}
+.kept span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--raise)}
+.kept button{background:none;border:0;padding:6px 10px;min-height:36px;font:500 13px "IBM Plex Mono",monospace}
+.foot{color:var(--muted);font-size:14px;margin-top:20px}
+.sel,.txt{background:var(--raise);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;font-size:16px}
+.txt{min-width:14em}
+.cnote{color:var(--muted);margin:10px 0;max-width:80ch}
+.hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.gc{border:2px solid var(--gc);border-radius:14px;background:#0a0d1a;padding:12px;display:grid;gap:8px;align-content:start}
+.gc.lead{background:color-mix(in srgb,var(--gc) 12%,#0a0d1a)}
+.gc .top2{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.gc h4{margin:0;font:400 21px/1.1 "IM Fell English SC",Georgia,serif}
+.gc .bear{color:var(--gc);font-size:15px}
+.gc .cd{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.gc label{font-size:13px;color:var(--muted)}
+.gc textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font:15px/1.4 "Alegreya Sans",sans-serif;color:var(--ink);resize:vertical}
+.gc .row{display:flex;flex-wrap:wrap;gap:6px}
+.gc .row button{border:1px solid var(--line);background:var(--raise);border-radius:8px;min-height:38px;padding:0 10px;font-size:14px}
+.gc .star[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>/* /assets/app-brand.css */
+/* Prologic app frame: the same header and footer on every tool and game, plus a re-skin of each
+   app's own colors onto the master look (black, green #51bf57, yellow #fefc8f; Oswald headings).
+   Each app keeps its layout; only its color variables are swapped here. Light blue stays reserved
+   for the AI-art commission pins, so the old blue accents become green or purple. */
+.lane-gameplan{--lane:#51bf57;--lane-sym:"\265F\FE0E"}.lane-network{--lane:#fefc8f;--lane-sym:"\2726"}.lane-show{--lane:#ff3b2f;--lane-sym:"\25CF"}.lane-workshop{--lane:#ff8c00;--lane-sym:"\2699\FE0E"}.lane-study{--lane:#b58cff;--lane-sym:"\263D"}
+.lane-mark::before{content:var(--lane-sym);content:var(--lane-sym) / "";display:inline-block}
+.ps-appbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:9px max(3vw,14px);background:#000;border-bottom:2px solid #51bf57;font:300 15px/1.2 Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:.05em;color:#fff}
+.ps-appbar a{color:#fff;text-decoration:none}
+.ps-appbar a:focus-visible{outline:3px solid #fefc8f;outline-offset:3px}
+.ps-brand{display:inline-flex;align-items:center;gap:9px;font-weight:400;letter-spacing:.12em;white-space:nowrap}
+.ps-brand img{width:30px;height:30px;border-radius:50%;display:block}
+.ps-brand b{font-weight:400;color:#fefc8f}
+.ps-app{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ps-wing{display:inline-flex;align-items:center;gap:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.14em;color:var(--lane);border:1px solid var(--lane);border-radius:999px;padding:3px 10px}
+.ps-name{font-weight:400;font-size:1.08em}
+.ps-acts{margin-left:auto;display:inline-flex;gap:10px;flex-wrap:wrap}
+.ps-acts a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(254,252,143,.6);color:#fefc8f;font-weight:400}
+.ps-acts a.ps-dl{background:#fefc8f;color:#000;border-color:#fefc8f}
+.ps-acts a:hover{filter:brightness(1.12)}
+.ps-acts svg{width:15px;height:15px}
+.ps-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ps-offline{margin:0;padding:6px max(3vw,14px);background:#141414;color:#bdbdbd;font:14px/1.4 Helvetica,Arial,sans-serif;border-bottom:1px solid #2b2b2b}
+.ps-offline a{color:#fefc8f}
+.ps-appfoot{margin:40px 0 0;padding:18px max(3vw,14px) 26px;border-top:1px solid #2b2b2b;background:#000;color:#bdbdbd;font:14px/1.5 "Playfair Display",Georgia,serif;text-align:center}
+.ps-appfoot a{color:#fefc8f}
+@media (max-width:560px){.ps-acts{margin-left:0;width:100%}.ps-brand span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ---- re-skins ---- */
+html:has(body.ps-skin){background:#000;color-scheme:dark}
+body.ps-skin h1,body.ps-skin h2,body.ps-skin h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+/* Prologic OS family (hub, Flow State, Quest Ledger) */
+body.ps-os{--bg:#000;--panel:#0e0e0e;--raise:#181818;--ink:#ffffff;--muted:#bdbdbd;--line:#2b2b2b;--gold:#fefc8f;--green:#51bf57;--red:#ff8a78;--blue:#b58cff;background:#000}
+body.ps-os h1{color:#51bf57}
+/* FloUp (it had a light and a dark theme; now always the master look) */
+body.ps-floup{--bg:#000;--surface:#0e0e0e;--ink:#ffffff;--muted:#bdbdbd;--line:#2b2b2b;--accent:#51bf57;--accent-ink:#000;--good:#51bf57;--due:#fefc8f;--late:#ff8a78;--font-display:Oswald,"Arial Narrow",sans-serif;background:#000;color:#fff}
+/* T.R.E.E. (was cream paper) */
+body.ps-tree{--paper:#000;--panel:#0e0e0e;--cell:#161616;--ink:#ffffff;--ink-soft:#bdbdbd;--line:#2b2b2b;--green:#51bf57;--green-soft:rgba(81,191,87,.16);--gold:#fefc8f;--gold-soft:rgba(254,252,143,.12);--amber:#fefc8f;--rust:#ff8a78;--rust-soft:rgba(255,59,47,.16);background:#000;color:#fff}
+/* StrateGems (was navy and brass) */
+body.ps-gems{--bg:#000;--panel:#0e0e0e;--raise:#161616;--line:#2b2b2b;--ink:#ffffff;--muted:#bdbdbd;--brass:#fefc8f;background:#000}
+/* Blockage keeps its red; it now always uses its own dark theme */
+html:has(body.ps-blockage){color-scheme:dark}
+body.ps-tree .sheet-row:nth-child(odd),body.ps-tree .gauge-wrap{background:#141414}
+body.ps-tree .num-input:focus{background:#000}
+body.ps-tree .eyebrow,body.ps-tree .module .modnum,body.ps-tree .metric.gold .m-val{color:#fefc8f}
+body.ps-tree h1{color:#51bf57}
+
+</style>
+</head>
+<body class="ps-skin ps-gems">
+<header class="ps-appbar" data-ps-frame><a class="ps-brand" href="https://prologicstrategies.com/home/"><img src="data:image/png;base64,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" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">StrateGems</span></span><span class="ps-acts"><a class="ps-dl" href="https://prologicstrategies.com/workshop/playtest/strategems/">Open the latest online</a><a href="https://prologicstrategies.com/workshop/playtest/">All games</a></span></header>
+<p class="ps-offline" role="note">Offline copy from Prologic Strategies. Your saves stay on this device. Get the newest version at <a href="https://prologicstrategies.com/workshop/playtest/strategems/">prologicstrategies.com</a>.</p>
+<div class="wrap">
+ <header class="top"><h1>StrateGems</h1><p>One cut, two totems: the centre sliders set the move for both; the left reads it as a person (StrateGem), the right as a role at court (Crest).</p></header>
+
+ <details class="how" open>
+  <summary>How to play</summary>
+  <ol>
+   <li>Slide the centre dials. <b>Block</b> is what has you stuck, <b>Arc</b> is the animal that guides the move out, and the <b>Ma'at house and principle</b> set the standard you hold.</li>
+   <li>The left dials read that move for a person (body and life area). The right dials read it for a role (level and office). Each card gets a code name and a code.</li>
+   <li>Open the <b>Case board</b> below to see a worked example. Tap <b>Load to sliders</b> on any gem to see how it was cut.</li>
+   <li>Start your own case: name it, add a gem for each fault, make the root fault the lead, and write a remedy under each. <b>Copy case</b> copies the whole hand as text to send someone. Your cases stay in this browser only.</li>
+  </ol>
+ </details>
+
+ <section class="cards" aria-label="Totem cards"><article class="totem" id="cardS"></article><article class="totem" id="cardC"></article></section>
+
+ <section class="bench" aria-label="Sliders">
+  <div class="col inner"><h3>StrateGem · the person</h3><div id="sInner"></div></div>
+  <div class="col shared"><h3>Shared</h3><div id="sShared"></div>
+   <div class="tools"><button class="btn" id="reset" type="button">Reset</button><button class="btn" id="keep" type="button">Keep both gems</button></div></div>
+  <div class="col court"><h3>Crest · the role</h3><div id="sCourt"></div></div>
+ </section>
+
+ <div class="tabs" role="tablist" aria-label="Below the cards">
+  <button role="tab" id="t-case" aria-controls="p-case" aria-selected="true" type="button">Case board</button>
+  <button role="tab" id="t-maat" aria-controls="p-maat" aria-selected="false" type="button">Houses of Ma'at</button>
+  <button role="tab" id="t-slice" aria-controls="p-slice" aria-selected="false" type="button">Cross-section</button>
+  <button role="tab" id="t-key" aria-controls="p-key" aria-selected="false" type="button">Key and kept gems</button>
+ </div>
+
+ <section class="panel" role="tabpanel" id="p-case" aria-labelledby="t-case">
+  <p>A case is a hand of gems: one lead gem for the root failure, the rest for the faults that piled on, each with its remedy. Set the sliders for a fault, then add that StrateGem or Crest to the case.</p>
+  <div class="tools"><label for="caseSel" style="color:var(--muted)">Case</label><select id="caseSel" class="sel"></select>
+   <button class="btn" id="newCase" type="button">New case</button><button class="btn" id="delCase" type="button">Delete case</button></div>
+  <form id="newForm" class="tools" hidden><input id="newName" class="txt" placeholder="Name the case" aria-label="New case name"><button class="btn primary" type="submit">Create</button><button class="btn" type="button" id="newCancel">Cancel</button></form>
+  <p class="cnote" id="caseNote"></p>
+  <div class="tools"><button class="btn primary" id="addS" type="button">Add this StrateGem</button><button class="btn primary" id="addC" type="button">Add this Crest</button><button class="btn" id="copyCase" type="button">Copy case</button></div>
+  <div class="hand" id="hand"></div>
+  <p class="err" id="caseMsg" role="status"></p>
+ </section>
+ <section class="panel" role="tabpanel" id="p-maat" aria-labelledby="t-maat" hidden>
+  <p>Forty-two principles in six houses of seven, and The Question standing apart as the 43rd. Tap any principle to set it on both cards.</p>
+  <div class="houses" id="houses"></div>
+  <div class="question" id="question"><div><h3>43 · The Question</h3><p>Whom does this serve? Belongs to no house, like the empty throne.</p></div><button class="btn primary" type="button" id="askQ">Ask The Question</button></div>
+ </section>
+ <section class="panel" role="tabpanel" id="p-slice" aria-labelledby="t-slice" hidden>
+  <p id="sliceNote"></p>
+  <div class="seg" role="group" aria-label="Which slice"><button type="button" id="sliceC" aria-pressed="true">Court: Level × Office</button><button type="button" id="sliceS" aria-pressed="false">Inner: Body × Domain</button></div>
+  <div id="slice"></div>
+ </section>
+ <section class="panel" role="tabpanel" id="p-key" aria-labelledby="t-key" hidden>
+  <div class="two">
+   <div class="card"><h3>The key</h3><p class="key">Every code decodes back to its sliders. Ma'at counts 1 to 43: houses of seven in order, The Question last.<br><code>n = ((((A×12 + Block)×7 + Arc)×8 + D)×43 + Ma'at) + 1</code></p>
+    <form class="dec" id="decForm"><select id="decLens" aria-label="Lens"><option value="S">S</option><option value="C">C</option></select><input id="decNum" inputmode="numeric" placeholder="e.g. 60379" aria-label="Path number"><button class="btn" type="submit">Decode</button></form>
+    <p class="err" id="decErr" role="status"></p></div>
+   <div class="card"><h3>Kept gems</h3><div class="kept" id="kept"></div></div>
+  </div>
+ </section>
+
+ <p class="foot">Card art is placeholder layers (place, animal, gem or metal, house seal), built to be swapped for finished artwork later. Each lens holds exactly 144,480 paths. StrateGems by Prologic Strategies. Real-life, gamified.</p>
+</div>
+
+<script>
+{
+const BODY=[["Physical","Emerald","#3fbf7f"],["Emotional","Sapphire","#5b8ce8"],["Mental","Amethyst","#a273e0"],["Spiritual","Ruby","#e2495d"],["Energetic","Topaz","#e8c040"]];
+const LEVEL=[["Knot Zero","Clay","#b8805e","the reset before any hat"],["Self","Iron","#8e96a6","one person, all eight hats"],["Hearth","Copper","#d07f4c","family and household"],["Guild","Silver","#cfd5df","crews, teams, companies"],["Realm","Gold","#e3bb4a","institutions, cities, nations"]];
+const BLOCK=[["Stuck","Rising","Dropped Boogie"],["Fear","Standing","Punished Check, the silent knight"],["Doubt","Seeing","Toothless Check"],["Overwhelm","Shedding","Overload"],["Isolation","Calling","Silent Bearer, carrying it alone"],["Burnout","Rekindling","Overload run too long"],["Scarcity","Sowing","Extraction"],["Distraction","Focusing","Blind Check"],["Inertia","Turning","Ghost Decider, nobody steering"],["Conflict","Bridging","Hat Stack, crossed wires"],["Exhaustion","Resting","Socialized Loss"],["Disconnection","Returning","Open return, the Trace broken"]];
+const ARC=[["Release","Serpent","sheds its skin","release"],["Build","Beaver","builds the dam that holds","action"],["Ignite","Ram","charges first","action"],["Adapt","Octopus","changes shape to fit","action"],["Amplify","Wolf","the howl the pack carries","action"],["Align","Falcon","true sight, true line","check"],["Transmute","Phoenix","burns down, rises renewed","check"]];
+const DOMAIN=[["Personal Growth","Garden"],["Professional Development","Forge"],["Artistic Pursuit","Stage"],["Financial Flow","Market"],["Relationship Harmony","Harbor"],["Health Vitality","Spring"],["Spiritual Awakening","Summit"],["Community Impact","Square"]];
+const OFFICE=[["Settler","Bench"],["Breaker","Gate"],["Record-Keeper","Archive"],["Steward","Vault"],["Peacekeeper","Fountain"],["Checker","Scales"],["Ombud","Quiet Room"],["Monitor","Watchtower"]];
+const HOUSES=[["Truth",["Truth","Sincerity","Genuineness","Integrity","Trustworthiness","Trust","Openness"]],["the Heart",["Love","Compassion","Kindness","Benevolence","Forgiveness","Acceptance","Goodness"]],["the Sacred",["Sanctity","Reverence","Devotion","Blessing","Purity","Virtue","Wholeness"]],["Measure",["Balance","Moderation","Harmony","Peace","Discretion","Humility","Respect"]],["Joy",["Joy","Mirth","Gratitude","Positivity","Creation","Intuition","Awareness"]],["Duty",["Diligence","Stewardship","Conservation","Self-reliance","Honor","Intent","Respectfulness"]]];
+
+const MOTTO=["Say it","Feel it","Revere it","Scale it","Embrace it","Do it"];
+const DIALS=[
+ {id:"body",lab:"Body",n:5,side:"inner",name:i=>BODY[i][0],frm:i=>BODY[i][1]},
+ {id:"domain",lab:"Domain",n:8,side:"inner",name:i=>DOMAIN[i][0],frm:i=>"the "+DOMAIN[i][1]},
+ {id:"block",lab:"Block",n:12,side:"shared",name:i=>BLOCK[i][0],frm:i=>BLOCK[i][1]},
+ {id:"arc",lab:"Arc",n:7,side:"shared",name:i=>ARC[i][0],frm:i=>ARC[i][1]},
+ {id:"house",lab:"Ma'at house",n:7,side:"shared",name:i=>i===6?"The Question":"House of "+HOUSES[i][0],frm:i=>i===6?"apart":""},
+ {id:"pr",lab:"Principle",n:7,side:"shared",name:i=>st.v.house===6?"set by The Question":HOUSES[st.v.house][1][i],frm:()=>""},
+ {id:"level",lab:"Level",n:5,side:"court",name:i=>LEVEL[i][0],frm:i=>LEVEL[i][1]},
+ {id:"office",lab:"Office",n:8,side:"court",name:i=>OFFICE[i][0],frm:i=>"the "+OFFICE[i][1]}];
+const PRESET={body:3,domain:6,block:1,arc:5,house:0,pr:0,level:2,office:4};
+let st={v:Object.assign({},PRESET),lock:{},slice:"C"};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+const maat=v=>v.house===6?42:v.house*7+v.pr;
+const pathNo=(a,v,d)=>((((a*12+v.block)*7+v.arc)*8+d)*43+maat(v))+1;
+const principle=v=>v.house===6?"The Question":HOUSES[v.house][1][v.pr];
+const KEPT="strategems.play.kept",CASES="strategems.play.cases";
+
+/* ---- emblem layers ---- */
+function place(key,c){const m={
+ Garden:[0,1,2,3,4,5].map(i=>`<ellipse cx="${40+i*48}" cy="168" rx="16" ry="7" fill="${c}" transform="rotate(-25 ${40+i*48} 168)"/>`).join(""),
+ Forge:`<path d="M110 150h100v10h-18l10 24h-84l10-24h-18z" fill="${c}"/>`,
+ Stage:`<path d="M0 0h50q-10 90 20 180H0z" fill="${c}"/><path d="M320 0h-50q10 90-20 180h70z" fill="${c}"/>`,
+ Market:[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*40} 0h40v20a20 20 0 0 1-40 0z" fill="${c}" opacity="${i%2?.6:1}"/>`).join(""),
+ Harbor:[150,166].map(y=>`<path d="M0 ${y}q20-12 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="${c}" stroke-width="5"/>`).join(""),
+ Spring:[40,90,230,280].map((x,i)=>`<path d="M${x} ${140+i%2*14}q-10 14 0 22q10-8 0-22z" fill="${c}"/>`).join(""),
+ Summit:`<path d="M0 180L80 110l40 30 60-70 70 60 70-30v80z" fill="${c}"/>`,
+ Square:[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*40+4}" y="156" width="32" height="20" rx="2" fill="${c}" opacity="${i%2?.55:1}"/>`).join(""),
+ Bench:`<rect x="60" y="150" width="200" height="12" rx="3" fill="${c}"/><rect x="72" y="162" width="10" height="18" fill="${c}"/><rect x="238" y="162" width="10" height="18" fill="${c}"/>`,
+ Gate:`<path d="M10 180V60a40 40 0 0 1 80 0v120h-14V64a26 26 0 0 0-52 0v116z" fill="${c}"/><path d="M230 180V60a40 40 0 0 1 80 0v120h-14V64a26 26 0 0 0-52 0v116z" fill="${c}"/>`,
+ Archive:[40,70,100].map(y=>`<rect x="14" y="${y}" width="56" height="6" fill="${c}"/><rect x="250" y="${y}" width="56" height="6" fill="${c}"/>`).join(""),
+ Vault:`<circle cx="44" cy="140" r="30" fill="none" stroke="${c}" stroke-width="6"/><circle cx="44" cy="140" r="6" fill="${c}"/><circle cx="276" cy="140" r="30" fill="none" stroke="${c}" stroke-width="6"/><circle cx="276" cy="140" r="6" fill="${c}"/>`,
+ Fountain:`<path d="M100 170h120l-12 10H112z" fill="${c}"/><path d="M160 168V140M160 140q-30 0-40 22M160 140q30 0 40 22" fill="none" stroke="${c}" stroke-width="4"/>`,
+ Scales:`<path d="M30 60h60M60 60v110M30 60l-14 40h28zM90 60l-14 40h28z" fill="none" stroke="${c}" stroke-width="4"/><path d="M230 60h60M260 60v110M230 60l-14 40h28zM290 60l-14 40h28z" fill="none" stroke="${c}" stroke-width="4"/>`,
+ "Quiet Room":`<rect x="20" y="70" width="50" height="110" rx="25" fill="${c}"/><rect x="250" y="70" width="50" height="110" rx="25" fill="${c}"/>`,
+ Watchtower:`<path d="M20 180V70h10V58h10v12h10V58h10v12h10v110z" fill="${c}"/><path d="M250 180V70h10V58h10v12h10V58h10v12h10v110z" fill="${c}"/>`};return m[key]||"";}
+function animal(k,c){const s=`fill="${c}"`,o=`fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"`;return [
+ `<circle cx="160" cy="88" r="44" ${o}/><circle cx="198" cy="66" r="10" ${s}/>`,
+ `<ellipse cx="150" cy="96" rx="44" ry="30" ${s}/><circle cx="190" cy="78" r="18" ${s}/><rect x="86" y="110" width="40" height="16" rx="8" ${s}/>`,
+ `<circle cx="160" cy="92" r="26" ${s}/><circle cx="126" cy="74" r="18" ${o}/><circle cx="194" cy="74" r="18" ${o}/>`,
+ `<circle cx="160" cy="70" r="30" ${s}/>`+[-36,-12,12,36].map(x=>`<path d="M${160+x} 96q${x/2} 20 0 40" ${o}/>`).join(""),
+ `<path d="M160 136l-40-50 6-48 18 26h32l18-26 6 48z" ${s}/>`,
+ `<path d="M160 70l-80 40 60-6 20 30 20-30 60 6z" ${s}/><circle cx="160" cy="64" r="14" ${s}/>`,
+ `<path d="M160 40q30 40 0 96q-30-56 0-96z" ${s}/><path d="M150 96q-50-10-70-50q40 10 70 30zM170 96q50-10 70-50q-40 10-70 30z" ${s} opacity=".8"/>`][k];}
+function art(color,placeKey,v){return `<svg class="art fresh" viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#0a0d1a"/>
+ <g opacity=".35">${place(placeKey,color)}</g>${animal(v.arc,color)}
+ <polygon points="20,14 40,26 36,48 14,48 10,26" fill="${color}"/><polygon points="20,14 40,26 25,30 10,26" fill="#fff" opacity=".35"/>
+ <circle cx="290" cy="30" r="16" fill="none" stroke="${color}" stroke-width="2"/><text x="290" y="35" text-anchor="middle" font-family="IM Fell English SC,Georgia,serif" font-size="15" fill="${color}">${v.house===6?"?":v.house+1}</text></svg>`;}
+
+
+function cardHtml(lens){
+ const v=st.v,b=BLOCK[v.block],a=ARC[v.arc],pr=principle(v),q=v.house===6;
+ if(lens==="S"){const g=BODY[v.body],dm=DOMAIN[v.domain],n=pathNo(v.body,v,v.domain);
+  return {c:g[2],h:`<div class="lens"><span>StrateGem · <b>inner</b></span><span>${g[0]} · ${dm[0]}</span></div>${art(g[2],dm[1],v)}
+   <h2>${g[1]} ${b[1]} ${a[1]} of the ${dm[1]}</h2><div class="bear">${q?"who asks The Question":"bearing "+pr+", House of "+HOUSES[v.house][0]}</div>
+   <p class="read">Your ${g[0].toLowerCase()} side is caught in ${b[0].toLowerCase()}; the way out is ${b[1].toLowerCase()}. The ${a[1].toLowerCase()} guides the move, ${a[0].toLowerCase()}: it ${a[2]}, the ${a[3]} stage of the loop. Work it in the ${dm[1].toLowerCase()} of ${dm[0].toLowerCase()}. ${q?"Before you move, ask: whom does this serve?":"Let "+pr.toLowerCase()+" be the standard."}</p><div class="code">S-${fmt(n)}</div>`};}
+ const l=LEVEL[v.level],of=OFFICE[v.office],n=pathNo(v.level,v,v.office);
+ return {c:l[2],h:`<div class="lens"><span>Crest · <b>court</b></span><span>${l[0]} · ${of[0]}</span></div>${art(l[2],of[1],v)}
+  <h2>${l[1]} ${b[1]} ${a[1]} of the ${of[1]}</h2><div class="bear">${q?"who asks The Question":"bearing "+pr+", House of "+HOUSES[v.house][0]}</div>
+  <p class="read">At the ${l[0]} (${l[3]}), the ${of[0]} faces ${b[0].toLowerCase()}. In the circuit that reads as ${b[2]}. The way out is ${b[1].toLowerCase()}, with the ${a[1].toLowerCase()}'s ${a[0].toLowerCase()}, the ${a[3]} stage. ${q?"Hold the throne empty and ask: whom does this serve?":"Hold "+pr.toLowerCase()+" as the standard."}</p><div class="code">C-${fmt(n)}</div>`};}
+
+
+function buildSliders(){
+ const box={inner:$("sInner"),shared:$("sShared"),court:$("sCourt")};
+ Object.values(box).forEach(b=>{b.innerHTML="";});
+ DIALS.forEach(d=>{box[d.side].insertAdjacentHTML("beforeend",`<div class="sl" id="sw-${d.id}"><div class="row"><label for="r-${d.id}">${d.lab}</label><span class="val" id="sv-${d.id}"></span></div>
+  <div class="ctl"><input type="range" id="r-${d.id}" min="0" max="${d.n-1}" step="1"><button type="button" class="lk" data-lock="${d.id}" aria-pressed="false">Lock</button></div></div>`);
+});
+}
+let lastKey={S:"",C:""};
+const cardKey=l=>{const v=st.v,q=v.house===6;return (l==="S"?[v.body,v.domain]:[v.level,v.office]).concat([v.block,v.arc,v.house,q?0:v.pr]).join(",");};
+function render(){
+ DIALS.forEach(d=>{const r=$("r-"+d.id),k=st.v[d.id],off=d.id==="pr"&&st.v.house===6;
+  r.value=k;r.disabled=!!st.lock[d.id]||off;r.style.setProperty("--p",(d.n>1?k/(d.n-1)*100:0)+"%");
+  r.setAttribute("aria-valuetext",d.name(k));
+  const f=d.frm(k);$("sv-"+d.id).innerHTML=d.name(k)+(f?` <i>→ ${f}</i>`:"");
+  $("sw-"+d.id).classList.toggle("off",off);
+  const lb=document.querySelector(`[data-lock="${d.id}"]`);lb.setAttribute("aria-pressed",!!st.lock[d.id]);lb.textContent=st.lock[d.id]?"Locked":"Lock";});
+ ["S","C"].forEach(l=>{const k=cardKey(l);if(k===lastKey[l])return;lastKey[l]=k;
+  const r=cardHtml(l),el=$("card"+l);el.style.setProperty("--tc",r.c);el.innerHTML=r.h;});
+ renderHouses();renderSlice();
+ try{window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>st);}catch(e){}
+}
+function renderHouses(){
+ const v=st.v;
+ $("houses").innerHTML=HOUSES.map((h,i)=>`<div class="house${v.house===i?" cur":""}"><div class="num">${["I","II","III","IV","V","VI"][i]}</div><div class="motto">${MOTTO[i]}</div><h3>House of ${h[0]}</h3>
+  <ol class="ladder">${h[1].map((p,k)=>`<li><button type="button" class="${v.house===i&&v.pr===k?"on":""}" data-pick="${i},${k}"><span>${i*7+k+1}</span>${p}</button></li>`).join("")}</ol></div>`).join("");
+ $("question").classList.toggle("cur",v.house===6);
+}
+function renderSlice(){
+ const C=st.slice==="C",rows=C?LEVEL:BODY,cols=C?OFFICE:DOMAIN,ra=C?"level":"body",ca=C?"office":"domain";
+ $("sliceC").setAttribute("aria-pressed",C);$("sliceS").setAttribute("aria-pressed",!C);
+ $("sliceNote").textContent="Held still: "+BLOCK[st.v.block][0]+", "+ARC[st.v.arc][0]+", "+principle(st.v)+". The same move at every "+(C?"level and office":"body and domain")+"; tap a cell to jump there.";
+ $("slice").innerHTML=`<div class="scroll"><table><thead><tr><th></th>${cols.map(c=>`<th>${C?c[0].replace("Record-Keeper","Recorder").replace("Peacekeeper","Peace"):c[1]}</th>`).join("")}</tr></thead><tbody>${rows.map((r,a)=>`<tr><th>${r[0]}</th>${cols.map((c,k)=>`<td class="${a===st.v[ra]&&k===st.v[ca]?"on":""}"><button type="button" data-cell="${ra},${a},${ca},${k}" aria-label="${r[0]}, ${c[0]}">${fmt(pathNo(a,st.v,k))}</button></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+
+function load(){try{const k=JSON.parse(localStorage.getItem(KEPT)||"[]");return Array.isArray(k)?k:[];}catch(e){return [];}}
+function save(k){try{localStorage.setItem(KEPT,JSON.stringify(k));}catch(e){}}
+function renderKept(){const k=load();$("kept").innerHTML=k.length?k.map((c,j)=>`<span><button type="button" data-kept="${j}">${esc(c.label)}</button><button type="button" data-unkeep="${j}" aria-label="Remove">×</button></span>`).join(""):`<span style="border:0;background:none;color:var(--muted)">Kept pairs show up here.</span>`;}
+function decode(l,n){let r=n-1;const m=r%43;r=Math.floor(r/43);const d=r%8;r=Math.floor(r/8);const arc=r%7;r=Math.floor(r/7);const block=r%12,a=Math.floor(r/12);
+ Object.assign(st.v,{block,arc,house:m===42?6:Math.floor(m/7),pr:m===42?st.v.pr:m%7});if(l==="S"){st.v.body=a;st.v.domain=d;}else{st.v.level=a;st.v.office=d;}render();}
+function tab(id){["case","maat","slice","key"].forEach(t=>{$("t-"+t).setAttribute("aria-selected",t===id);$("p-"+t).hidden=t!==id;});}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.lock){st.lock[b.dataset.lock]=!st.lock[b.dataset.lock];render();return;}
+ if(b.dataset.pick){if(st.lock.house||st.lock.pr)return;const[h,p]=b.dataset.pick.split(",").map(Number);st.v.house=h;st.v.pr=p;render();return;}
+ if(b.dataset.cell){const[ra,a,ca,k]=b.dataset.cell.split(",");if(!st.lock[ra])st.v[ra]=+a;if(!st.lock[ca])st.v[ca]=+k;render();return;}
+ if(b.dataset.kept){const c=load()[+b.dataset.kept];if(c&&c.v){Object.assign(st.v,c.v);render();}return;}
+ if(b.dataset.unkeep){const k=load();k.splice(+b.dataset.unkeep,1);save(k);renderKept();return;}});
+["case","maat","slice","key"].forEach(t=>$("t-"+t).addEventListener("click",()=>tab(t)));
+$("askQ").addEventListener("click",()=>{if(st.lock.house)return;st.v.house=6;render();});
+$("sliceC").addEventListener("click",()=>{st.slice="C";renderSlice();});
+$("sliceS").addEventListener("click",()=>{st.slice="S";renderSlice();});
+$("reset").addEventListener("click",()=>{st.v=Object.assign({},PRESET);st.lock={};render();});
+$("keep").addEventListener("click",()=>{const k=load(),v=st.v,label=`S-${fmt(pathNo(v.body,v,v.domain))} · C-${fmt(pathNo(v.level,v,v.office))}`;if(!k.some(x=>x.label===label)){k.unshift({label,v:Object.assign({},v)});save(k.slice(0,24));}renderKept();tab("key");});
+$("decForm").addEventListener("submit",e=>{e.preventDefault();const n=+String($("decNum").value).replace(/[^0-9]/g,"");
+ if(!n||n<1||n>144480){$("decErr").textContent="Enter a path number from 1 to 144,480.";return;}$("decErr").textContent="";decode($("decLens").value,n);});
+$("decNum").addEventListener("input",()=>{$("decErr").textContent="";});
+
+/* ---- case board ---- */
+function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const SHARED=["block","arc","house","pr"];
+const pickV=l=>{const o={};SHARED.concat(l==="S"?["body","domain"]:["level","office"]).forEach(k=>o[k]=st.v[k]);return o;};
+const nameOf=(l,v)=>(l==="S"?BODY[v.body][1]:LEVEL[v.level][1])+" "+BLOCK[v.block][1]+" "+ARC[v.arc][1]+" of the "+(l==="S"?DOMAIN[v.domain][1]:OFFICE[v.office][1]);
+const bearOf=v=>v.house===6?"who asks The Question":"bearing "+HOUSES[v.house][1][v.pr];
+const codeOf=(l,v)=>l+"-"+fmt(l==="S"?pathNo(v.body,v,v.domain):pathNo(v.level,v,v.office));
+const colOf=(l,v)=>l==="S"?BODY[v.body][2]:LEVEL[v.level][2];
+/*SEED-START*/
+const SEED=[{id:"taika",title:"Taika Waititi and the praise machine (Nov 2026)",note:"Run from the transcript of HoldMyDualshock's video (Nov 22, 2026); the on-screen frames aren't read yet. Lead gem: the root failure. Faults are the video's claims, with timestamps; the gems and remedies are an AI draft.",gems:[
+ {lens:"C",lead:true,v:{level:3,office:5,block:7,arc:5,house:0,pr:0},fault:"Blind Check: critics saw the slide and kept cheering (video, 04:43).",remedy:"Review the movie on the screen, not the guy you're rooting for."},
+ {lens:"C",lead:false,v:{level:3,office:7,block:9,arc:4,house:0,pr:3},fault:"Hat Stack: a critic's access depends on the studio they review (video, 20:10).",remedy:"Say what access you got, and back each other when one outlet gets frozen out."},
+ {lens:"C",lead:false,v:{level:3,office:0,block:8,arc:1,house:3,pr:1},fault:"Ghost Decider: nobody at the studio ever said that's too much (video, 25:13).",remedy:"Name the person who can say no, and give them a look before the cut locks."},
+ {lens:"C",lead:false,v:{level:4,office:3,block:6,arc:2,house:5,pr:1},fault:"Extraction: the studio sold his persona, then dropped it when it stopped selling (video, 21:17).",remedy:"Fund the director's next original, not your old IP with their name on it."},
+ {lens:"S",lead:false,v:{body:1,domain:2,block:11,arc:0,house:3,pr:5},fault:"Sleeping in the Costume: the brand took over the man, then he swung at the critics (video, 01:52 and 24:39).",remedy:"Take the costume off and make something small and sincere again."}]},{id:"hf",title:"The Hugging Face breakout (July 2026)",note:"First full Five Gates run, all Crests. Lead gem: the root failure. Lines marked unconfirmed come from the video and still need checking against the originals.",gems:[
+ {lens:"C",lead:true,v:{level:3,office:5,block:9,arc:5,house:6,pr:0},fault:"Hat Stack: OpenAI checked its own test.",remedy:"Split the hats: an evaluation team that doesn't answer to the release date."},
+ {lens:"C",lead:false,v:{level:3,office:6,block:2,arc:2,house:0,pr:6},fault:"Toothless Check: warnings went to the executives being warned about (unconfirmed).",remedy:"An Ombud outside the exec chain, with the power to halt a run."},
+ {lens:"C",lead:false,v:{level:4,office:3,block:4,arc:1,house:5,pr:1},fault:"Silent Bearer: Hugging Face never consented to sit in the blast radius.",remedy:"Liability for anything a test does outside its own walls, set in advance."},
+ {lens:"C",lead:false,v:{level:3,office:7,block:1,arc:0,house:0,pr:3},fault:"Peer Shield inside the swarm: no agent reported it.",remedy:"AIs are never the only monitors of AIs."}]}];
+/*SEED-END*/
+const clone=o=>JSON.parse(JSON.stringify(o));
+function loadCases(){const seed=clone(SEED);try{const c=JSON.parse(localStorage.getItem(CASES)||"null");
+ if(Array.isArray(c)&&c.length){seed.forEach(s=>{if(!c.some(x=>x.id===s.id))c.push(s);});return c;}}catch(e){}return seed;}
+let cases=loadCases(),cur=cases[0].id,delArmed=false;
+function saveCases(){try{localStorage.setItem(CASES,JSON.stringify(cases));}catch(e){}}
+const curCase=()=>cases.find(c=>c.id===cur)||cases[0];
+function renderCase(){
+ const c=curCase();cur=c.id;
+ $("caseSel").innerHTML=cases.map(x=>`<option value="${esc(x.id)}"${x.id===cur?" selected":""}>${esc(x.title)} (${x.gems.length})</option>`).join("");
+ $("caseNote").textContent=c.note||"";
+ $("delCase").textContent=delArmed?"Confirm delete":"Delete case";
+ const order=c.gems.map((g,i)=>i).sort((a,b)=>(c.gems[b].lead?1:0)-(c.gems[a].lead?1:0));
+ $("hand").innerHTML=c.gems.length?order.map(i=>{const g=c.gems[i];return `<div class="gc${g.lead?" lead":""}" style="--gc:${colOf(g.lens,g.v)}">
+  <div class="top2"><span>${g.lens==="S"?"StrateGem":"Crest"}${g.lead?" · lead gem":""}</span><button type="button" class="star" data-gstar="${i}" aria-pressed="${!!g.lead}" style="border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 10px;background:var(--raise)">${g.lead?"Lead":"Make lead"}</button></div>
+  <h4>${esc(nameOf(g.lens,g.v))}</h4><div class="bear">${esc(bearOf(g.v))}</div><div class="cd">${codeOf(g.lens,g.v)}</div>
+  <label for="gf${i}">Fault</label><textarea id="gf${i}" data-gf="${i}">${esc(g.fault)}</textarea>
+  <label for="gr${i}">Remedy</label><textarea id="gr${i}" data-gr="${i}">${esc(g.remedy)}</textarea>
+  <div class="row"><button type="button" data-gload="${i}">Load to sliders</button><button type="button" data-gdel="${i}">Remove</button></div></div>`;}).join(""):`<p style="color:var(--muted)">No gems yet. Set the sliders for a fault, then add the StrateGem or the Crest.</p>`;
+}
+function addGem(l){const c=curCase();c.gems.push({lens:l,lead:c.gems.length===0,v:pickV(l),fault:"",remedy:""});saveCases();if(l==="S"){try{localStorage.setItem("prologic.town.forged",String((parseInt(localStorage.getItem("prologic.town.forged")||"0",10)||0)+1))}catch(e){}if(window.PrologicTown)PrologicTown.refresh();}renderCase();$("caseMsg").textContent="";}
+$("addS").addEventListener("click",()=>addGem("S"));
+$("addC").addEventListener("click",()=>addGem("C"));
+$("caseSel").addEventListener("change",e=>{cur=e.target.value;delArmed=false;renderCase();});
+$("newCase").addEventListener("click",()=>{$("newForm").hidden=false;$("newName").focus();});
+$("newCancel").addEventListener("click",()=>{$("newForm").hidden=true;});
+$("newForm").addEventListener("submit",e=>{e.preventDefault();const t=$("newName").value.trim();if(!t){$("caseMsg").textContent="Name the case first.";return;}
+ const c={id:"c"+Date.now(),title:t,note:"",gems:[]};cases.unshift(c);cur=c.id;saveCases();$("newName").value="";$("newForm").hidden=true;$("caseMsg").textContent="";renderCase();});
+$("newName").addEventListener("input",()=>{$("caseMsg").textContent="";});
+$("delCase").addEventListener("click",()=>{if(!delArmed){delArmed=true;renderCase();return;}
+ cases=cases.filter(c=>c.id!==cur);if(!cases.length)cases=clone(SEED);cur=cases[0].id;delArmed=false;saveCases();renderCase();});
+$("hand").addEventListener("input",e=>{const t=e.target,c=curCase();if(t.dataset.gf)c.gems[+t.dataset.gf].fault=t.value;if(t.dataset.gr)c.gems[+t.dataset.gr].remedy=t.value;saveCases();});
+$("hand").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=curCase();
+ if(b.dataset.gstar){c.gems.forEach((g,i)=>g.lead=i===+b.dataset.gstar);saveCases();renderCase();}
+ if(b.dataset.gload){Object.assign(st.v,c.gems[+b.dataset.gload].v);render();window.scrollTo({top:0,behavior:"smooth"});}
+ if(b.dataset.gdel){c.gems.splice(+b.dataset.gdel,1);if(c.gems.length&&!c.gems.some(g=>g.lead))c.gems[0].lead=true;saveCases();renderCase();}});
+$("copyCase").addEventListener("click",async()=>{const c=curCase(),gs=[...c.gems].sort((a,b)=>(b.lead?1:0)-(a.lead?1:0));
+ const t=c.title+"\n"+gs.map(g=>(g.lead?"LEAD: ":"- ")+nameOf(g.lens,g.v)+", "+bearOf(g.v)+" ("+codeOf(g.lens,g.v)+")"+(g.fault?"\n  Fault: "+g.fault:"")+(g.remedy?"\n  Remedy: "+g.remedy:"")).join("\n")+"\n\nCut with StrateGems by Prologic Strategies. Real-life, gamified.";
+ try{await navigator.clipboard.writeText(t);try{const k="prologic.town";let o=JSON.parse(localStorage.getItem(k)||"null");if(!o||o.v!==1)o={v:1};o.shared=true;localStorage.setItem(k,JSON.stringify(o))}catch(e){}if(window.PrologicTown)PrologicTown.refresh();$("caseMsg").textContent="Case copied.";$("caseMsg").style.color="#6fc283";}catch(e){$("caseMsg").textContent="Copy isn't allowed here; select the text by hand.";$("caseMsg").style.color="";}});
+document.addEventListener("input",e=>{const id=e.target.id||"";if(!id.startsWith("r-"))return;const k=id.slice(2);if(!(k in st.v))return;st.v[k]=+e.target.value;render();});
+
+const start=data=>{if(data&&data.v&&typeof data.v.block==="number"){st=Object.assign(st,data);}
+ else{const lg=(curCase().gems||[]).find(g=>g.lead);if(lg)Object.assign(st.v,lg.v);}
+ buildSliders();render();renderKept();renderCase();};
+try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}catch(e){start({});}
+}
+</script>
+<!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
+<footer class="ps-appfoot" data-ps-frame>A free tool from Prologic Strategies, Bronx, New York &middot; <a href="https://prologicstrategies.com/home/">prologicstrategies.com</a></footer>
+<script>/* /assets/new-tab.js */
+/* New tabs: tools, games and other websites open in a new tab, so visitors keep their place on campus.
+   Moving around the site (wings, pages, the Pocket) stays in the same tab.
+   Every link that opens a new tab says so to screen readers. Loaded by site-nav.js and by each tool page. */
+(function(){
+  "use strict";
+  if(window.PrologicNewTab) return; window.PrologicNewTab=true;
+  var TOOLS=["https://prologicstrategies.com/workshop/os/","https://prologicstrategies.com/workshop/playtest/","https://prologicstrategies.com/study/casebook/workbench/","https://prologicstrategies.com/study/hall/role-translator/"];
+  var HOSTS=/^(www\.)?prologicstrategies\.com$/i;
+  function folder(p){ return p.split("/").slice(0,4).join("/"); }
+  function wantsNew(a){
+    if(!a||a.target||a.hasAttribute("download")||a.hasAttribute("data-same-tab")) return false;
+    var h=a.getAttribute("href")||""; if(!h||h.charAt(0)==="#"||/^(mailto|tel|sms|javascript):/i.test(h)) return false;
+    var u; try{ u=new URL(h,location.href); }catch(e){ return false; }
+    if(!/^https?:$/.test(u.protocol)) return false;
+    var ours=u.origin===location.origin||HOSTS.test(u.hostname);
+    if(!ours) return true;
+    var p=u.pathname;
+    if(!TOOLS.some(function(t){ return p.indexOf(t)===0; })) return false;
+    if(p==="https://prologicstrategies.com/workshop/playtest/"&&location.pathname.indexOf("https://prologicstrategies.com/workshop/playtest/")===0) return false; /* "All games" from a game */
+    return folder(p)!==folder(location.pathname); /* the tool's own pages stay in its tab */
+  }
+  function mark(a){
+    a.target="_blank"; a.rel="noopener";
+    if(!/new tab/i.test(a.textContent+" "+(a.getAttribute("aria-label")||""))){
+      var s=document.createElement("span"); s.textContent=" (opens in a new tab)";
+      s.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+      if(a.hasAttribute("aria-label")) a.setAttribute("aria-label",a.getAttribute("aria-label")+" (opens in a new tab)"); else a.appendChild(s);
+    }
+  }
+  function pass(root){ [].forEach.call((root||document).querySelectorAll("a[href]"),function(a){ if(wantsNew(a)) mark(a); }); }
+  /* Links that pages build later (team cards, the Hall) get it when they're clicked. */
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a[href]"); if(a&&wantsNew(a)) mark(a); },true);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ pass(); }); else pass();
+  window.addEventListener("load",function(){ pass(); });
+})();
+
+</script>
+</body>
+</html>

@@ -148,3 +148,31 @@ table.list td.n,table.list th.n{text-align:right;font-variant-numeric:tabular-nu
 .desk-gate{max-width:720px;background:var(--p-panel);border:1px solid var(--p-bronze);border-radius:12px;padding:18px 20px;display:grid;gap:12px}
 .desk-gate code{font:.95rem ui-monospace,Menlo,Consolas,monospace;background:var(--p-black);padding:2px 6px;border-radius:6px;word-break:break-all}
 .desk-gate pre{margin:0;white-space:pre-wrap;word-break:break-all;background:var(--p-black);border:1px solid var(--p-charcoal);border-radius:8px;padding:10px;font:.92rem ui-monospace,Menlo,Consolas,monospace}
+
+/* ---- presentation pass (Dec 11) ---- */
+/* phones: boxes never push the page sideways (fieldsets default to their widest line) */
+.win fieldset{min-width:0}
+form.clip{grid-template-columns:minmax(0,1fr)}
+.drop{grid-template-columns:minmax(0,1fr)}.drop > *,form.clip > *{min-width:0}
+.win input[type=file]{max-width:100%}
+@media(max-width:480px){.only{white-space:normal}}
+/* wide screens: the section's words sit beside its clipboard instead of leaving half the row empty */
+@media(min-width:1000px){
+  .win-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px);gap:0 48px;align-items:start}
+  .win-sec > h2,.win-sec > .lead,.win-sec > .side{grid-column:1}
+  .win-sec > form.clip,.win-sec > .done{grid-column:2;grid-row:1 / span 4;margin-top:16px}
+}
+.win-sec .side{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px;font:1rem/1.5 var(--font-serif);color:var(--p-white);counter-reset:s}
+.win-sec .side li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid rgba(232,199,122,.35);border-radius:12px;background:rgba(0,0,0,.45)}
+.win-sec .side li::before{content:counter(s);font:400 1.6rem/1 var(--font-mark);color:var(--brass)}
+/* phones: all four columns of the board fit without scrolling sideways */
+@media(max-width:600px){
+  table.matrix{min-width:0;border-spacing:3px}
+  .cubbies{padding:3px;border-width:4px}
+  .matrix tbody th small,.matrix tbody th button svg{display:none}
+  .matrix tbody th button{padding:6px 8px;min-height:46px}
+  .matrix tbody th button span{font-size:.84rem;line-height:1.1}
+  .matrix thead th{font-size:.68rem;letter-spacing:0;padding:4px 1px}
+  .matrix thead th:first-child{padding-left:6px}
+  .matrix td button{min-height:46px;font-size:1rem}
+}

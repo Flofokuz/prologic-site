@@ -92,3 +92,18 @@ To remove an admin: `delete from public.win_admins where user_id = '<account ID>
 ### Resume reading
 The resume is read in the visitor's browser (pdf.js for PDF, mammoth for .docx, a plain text pass for old .doc), and the boxes are filled in for them to check. Nothing is read on a server. Scanned or photo resumes have no text to read, so those people fill in the boxes themselves; the file still goes with the form.
 
+
+## Members-only downloads
+Members (anyone signed in) can download the tools and games from the Workshop page (`/workshop/#downloads`). The ReadMe for members is the page `/workshop/take-home/`; a copy of it goes in every download.
+- **Build:** after changing a tool or the ReadMe page, run `python3 _tools/build_downloads.py`. It writes `_downloads/` (not published on the site): one file per tool and game, `README.html`, and `prologic-toolkit.zip` (everything plus Prologic OS, with the tools linking to each other). GitHub runs it with `--check` and fails if `_downloads/` is out of date.
+- **Where the files live:** the private Supabase bucket `member-downloads`. Only signed-in members can download from it, through a link that lasts two minutes (`assets/member-downloads.js`).
+- **One-time setup:**
+  1. Supabase (W.I.N. Database) > SQL Editor > New query > paste all of `_tools/member-downloads.sql` > Run.
+  2. Supabase > Project Settings > API Keys > copy a **secret** key (or the legacy service_role key).
+  3. GitHub > the repo > Settings > Secrets and variables > Actions > New repository secret: name `SUPABASE_SECRET_KEY`, value the key. Never put this key in any file.
+  4. GitHub > Actions > "Member downloads" > Run workflow. After that it runs by itself whenever `_downloads/` changes on main.
+- Until that's done, members see "That download isn't ready yet" when they press a button.
+- T.R.E.E.'s chart and Driftown's look still need the internet; everything else works offline. A copy keeps its own saves on the device it's opened on.
+
+## Tools and games frame
+`assets/app-brand.css` gives every tool and game the same Prologic header (falcon, wordmark, Workshop tag, Download, back link) and footer, and re-skins each app's own colors onto the master look. `assets/new-tab.js` opens tools, games and other websites in a new tab (and says so to screen readers); moving around the site stays in the same tab. site-nav.js loads it on every page.

@@ -16,6 +16,13 @@
    "sitemap": true
   },
   {
+   "path": "/workshop/take-home/",
+   "name": "Take the tools home (members download ReadMe)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/network/team/marcus/",
    "name": "Marcus (Extended Team, Pathfinders preview)",
    "area": "grounds",
