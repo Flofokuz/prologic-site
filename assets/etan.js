@@ -39,6 +39,18 @@
     return u ? '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.siteLabel || 'Visit their site') + '</a>' : '';
   }
 
+  /* A program they lead (Marcus: Pathfinders), shown as a preview. */
+  function programBlock(a) {
+    var p = a.program; if (!p) return '';
+    var pts = (p.points || []).map(function (x) { return '<li>' + (x[0] ? '<b>' + esc(x[0]) + '</b> ' : '') + esc(x[1]) + '</li>'; }).join('');
+    var mail = /^[^@\s"<>]+@[^@\s"<>]+$/.test(p.email || '') ? p.email : '';
+    return '<section aria-labelledby="h-prog" id="' + esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '"><h2 id="h-prog">' + esc(p.name) + '</h2>' +
+      '<p class="lead">' + esc(p.lead) + '</p><div class="pf"><span class="tag soon">' + esc(p.status || 'Coming soon') + '</span>' +
+      (p.quote ? '<p class="quote">' + esc(p.quote) + '</p>' : '') + (pts ? '<ul>' + pts + '</ul>' : '') +
+      (mail ? '<div class="btns"><a class="btn solid" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(p.name) + '">Email ' + esc(mail) + '</a></div>' : '') +
+      (p.emailNote ? '<small>' + esc(p.emailNote) + '</small>' : '') + '</div></section>';
+  }
+
   /* ---------- one affiliate's own page ---------- */
   function renderAffiliate(a) {
     document.title = a.lore + ' · ' + a.name + ' · Extended Team · Prologic Strategies';
@@ -58,14 +70,15 @@
       '<article class="quest" id="offer" data-ref="' + esc(a.name + ': what they offer') + '"><p class="real">What ' + esc(a.name) + ' offers</p><h2 class="lore" id="h-offer">' + esc(a.lore) + '</h2>' +
       '<ul class="etan-offers">' + offers + '</ul>' +
       '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>With</dt><dd>' + esc(fullName(a)) + '</dd></dl>' +
-      '<div class="btns">' + bookBtn(a) + payBtn(a) + siteBtn(a) + '</div></article>' +
+      '<div class="btns">' + (a.booking === false ? '' : bookBtn(a)) + payBtn(a) + siteBtn(a) + '</div></article>' +
       '</div></section>' +
+      programBlock(a) +
       (a.about ? '<section aria-labelledby="h-about"><h2 id="h-about">About ' + esc(a.name) + '</h2><p class="lead">' + esc(a.about) + '</p></section>' : '') +
-      '<section aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="steps">' +
+      (a.booking === false ? '' : '<section aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="steps">' +
       '<li data-ref="' + esc(a.name + ': pick a time') + '" id="step-book">Pick a time that works on ' + esc(a.name) + '&rsquo;s calendar.</li>' +
       '<li data-ref="' + esc(a.name + ': meet up') + '" id="step-meet">Meet by phone, video or in person, whatever you set up together.</li>' +
       '<li data-ref="' + esc(a.name + ': paying') + '" id="step-pay">' + (hasPay ? 'Pay ' + esc(a.name) + ' directly. The money goes straight to them.' : 'Settle up with ' + esc(a.name) + ' directly. The money goes straight to them.') + '</li>' +
-      '</ol></section>' +
+      '</ol></section>') +
       '<p class="etan-keep">This is your Inner Circle, You can Count on Us. Trust and Believe.</p>' +
       foot + '</div></main>';
   }
