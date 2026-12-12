@@ -35,7 +35,7 @@
                                        message is the event's title)
        Broken file: /path              a picture, script or style of ours
                                        didn't load
-   • Any element can name its own event: <button data-count="Name">.
+   • Any element can name its own event: <button data-stat="Name">.
 
    What it never sends: cookies, names, emails, anything typed into a form,
    or sign-in codes (a page whose address still holds a sign-in code waits
@@ -118,7 +118,7 @@
 
   /* A form's name: its id, its aria-label, or the heading just above it. */
   function formName(f) {
-    if (f.getAttribute("data-count")) return f.getAttribute("data-count");
+    if (f.getAttribute("data-stat")) return f.getAttribute("data-stat");
     if (f.getAttribute("aria-label")) return clip(f.getAttribute("aria-label"), 60);
     if (f.id) return "#" + f.id;
     var box = f, h = null;
@@ -131,7 +131,7 @@
   }
   function sendsToUs(f) {
     var a = f.getAttribute("action") || "";
-    return /formsubmit\.co/i.test(a) || f.hasAttribute("data-count") || /^(orderForm|joinForm)$/.test(f.id || "");
+    return /formsubmit\.co/i.test(a) || f.hasAttribute("data-stat") || /^(orderForm|joinForm)$/.test(f.id || "");
   }
 
   /* ---------- clicks ---------- */
@@ -139,8 +139,8 @@
     var t = e.target && e.target.closest ? e.target : null;
     if (!t) return;
 
-    var named = t.closest("[data-count]:not(form)");
-    if (named) { event(named.getAttribute("data-count")); return; }
+    var named = t.closest("[data-stat]:not(form)");
+    if (named) { event(named.getAttribute("data-stat")); return; }
 
     var b;
     if ((b = t.closest("[data-auth-in]"))) { event("Sign-in started: " + b.getAttribute("data-auth-in")); return; }
@@ -211,8 +211,8 @@
   document.addEventListener("play", function (e) {
     var m = e.target;
     if (!m || !/^(AUDIO|VIDEO)$/.test(m.tagName)) return;
-    if (!m.controls && !m.hasAttribute("data-count")) return; /* decorative clips (the heart flips) don't count */
-    var n = m.getAttribute("data-count") || m.getAttribute("title") || m.getAttribute("aria-label") || fileName(m.currentSrc || m.src || "");
+    if (!m.controls && !m.hasAttribute("data-stat")) return; /* decorative clips (the heart flips) don't count */
+    var n = m.getAttribute("data-stat") || m.getAttribute("title") || m.getAttribute("aria-label") || fileName(m.currentSrc || m.src || "");
     once("play|" + n, "Play: " + clip(n, 80));
   }, true);
 

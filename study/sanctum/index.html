@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sanctum · F.I.E.L.D.</title>
+<link rel="canonical" href="https://prologicstrategies.com/study/sanctum/">
+<meta property="og:url" content="https://prologicstrategies.com/study/sanctum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta name="description" content="The Sanctum: Fault-lines Inquiry, Edification, Lineage and Discussion. Every book, prophet and phrase lane, traced end to end.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Oswald:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: an inner sanctum, quiet and exact, in the Prologic voice.
+   IDEA: a candlelit reading room under the campus: catalogue, prophets' register, a web of phrase lanes, a desk, a journal.
+   PICTURE: the lane web itself, texts you can drag, phrases traced end to end.
+   COLOUR and TYPE: Prologic ink black, yellow light, green headings; a faint sacred-geometry watermark and candle glow. Oswald and Playfair.
+   LAYOUT: tabbed pages, list beside detail, a pin tray, luggage you carry out. */
+:root{color-scheme:dark;--bg:#050505;--card:#0e0e0e;--ink:#f3ecd8;--soft:#d2d2d2;--line:rgba(254,252,143,.38);--wax:#fefc8f;--olive:#51bf57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 'Playfair Display',Georgia,serif;overflow-x:clip;padding-bottom:72px;background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fefc8f' stroke-opacity='.05'%3E%3Ccircle cx='60' cy='52' r='30'/%3E%3Ccircle cx='90' cy='52' r='30'/%3E%3Ccircle cx='30' cy='52' r='30'/%3E%3Ccircle cx='45' cy='26' r='30'/%3E%3Ccircle cx='75' cy='26' r='30'/%3E%3Ccircle cx='45' cy='78' r='30'/%3E%3Ccircle cx='75' cy='78' r='30'/%3E%3C/g%3E%3C/svg%3E")}
+/* The candle glow stays put while the page scrolls. It lives on its own fixed layer: a fixed body background repaints the whole page on every scroll frame. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(254,214,120,.10),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(81,191,87,.07),transparent 60%)}
+h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:300;line-height:1.1;text-wrap:balance;margin:0;color:var(--olive)}
+h1{font-weight:200;color:#fff}
+a{color:var(--wax)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[data-node]:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/stats.js?v=1212a" defer></script>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--olive);padding:18px 0 0;background:rgba(0,0,0,.6)}
+header h1{font-size:clamp(28px,4vw,42px)}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px}
+.tab{flex:none;font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;display:flex;align-items:center}
+.tab[aria-current=page]{background:var(--card);border-color:var(--line);color:var(--wax)}.tab{color:var(--soft)}
+/* doors: 3 groups of rooms, so the header follows the 3-5 doors rule */
+.doors{display:flex;flex-wrap:wrap;gap:8px}
+.door{font:inherit;font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.04em;text-transform:uppercase;min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:12px;color:var(--soft);text-decoration:none;display:flex;align-items:center;gap:8px}
+.door[aria-current=true]{border-color:var(--wax);color:#000;background:var(--wax)}
+.door small{font-family:inherit;font-size:13px;text-transform:none;letter-spacing:0;opacity:.8}
+</style>
+<header><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline">
+<div><p class="small" style="margin:0;letter-spacing:.08em">PROLOGIC STRATEGIES · F.I.E.L.D.</p><h1>The Sanctum</h1></div>
+<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a door, then a room. Anything you pin lands in Side by side, ready to compare.</p>
+
+</div>
+<p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Pick a door:</p><nav class="doors" aria-labelledby="jump-l" id="doors"></nav>
+<p class="small" id="rooms-l" style="margin:10px 0 4px"></p><nav class="tabs" aria-labelledby="rooms-l" id="tabs"></nav>
+</div></header>
+
+<style>
+main{padding:22px 0}.page{display:none}.page.on{display:block}
+/* Fix 15: a one-line summary and a labelled jump list up top; long Melanin sections fold */
+.sumline{max-width:70ch;margin:6px 0 0;font-size:17px;line-height:1.45}
+.mfold{margin:18px 0;border-top:1px solid var(--line)}
+.mfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px}
+.mfold>summary::-webkit-details-marker{display:none}
+.mfold>summary::after{content:"+";font-size:24px;color:var(--wax);margin-left:auto}
+.mfold[open]>summary::after{content:"\2212"}
+.mfold>summary h2{margin:10px 0}
+.intro{max-width:72ch;margin:0 0 16px}
+.split{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.listbox{max-height:70vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.row{display:block;width:100%;font:inherit;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:48px}
+.row:hover,.row[aria-pressed=true]{background:rgba(254,252,143,.10)}.row small{display:block;color:var(--soft);font-size:13px}
+.detail{background:rgba(14,14,14,.92);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,28px);min-height:300px}
+.detail h2{font-size:32px}.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}.meta dt{color:var(--soft)}.meta dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wax);color:#000;border-color:var(--wax)}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--wax);background:transparent;color:var(--wax);cursor:pointer}
+.btn.solid{background:var(--wax);color:#000}
+input[type=search],select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.links{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}.links a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;min-height:44px}.links small{display:block;color:var(--soft);font-size:13px}
+.bd{font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft);margin-right:3px}
+.reads{margin:8px 0;padding-left:20px}.reads li{margin:3px 0}
+blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font-style:italic}
+.trad{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 14px;border-top:1px solid var(--line);padding:8px 0;font-size:16px}.trad b{font-weight:600;color:var(--olive)}
+@media(max-width:560px){.trad{grid-template-columns:1fr}}
+</style>
+<main><div class="wrap">
+
+<section class="page" id="p-books">
+<p class="intro">Every book in every major Bible, plus texts outside every canon. Pick a canon and a section, then open a book. Badges: <b>T</b> Tanakh, <b>P</b> Protestant, <b>C</b> Catholic, <b>O</b> Orthodox, <b>E</b> Ethiopian.</p>
+<div class="chips" id="canonChips" role="group" aria-label="Canon"></div>
+<div class="chips" id="secChips" role="group" aria-label="Section"></div>
+<div class="split"><div><label class="small" for="bq">Search</label><input type="search" id="bq" placeholder="Try Enoch, Paul, Daniel…"><div class="listbox" id="bookList" style="margin-top:8px"></div></div><div class="detail" id="bookDetail"></div></div>
+</section>
+
+<style>
+.treebox{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.treescale{position:absolute;left:0;top:0;width:1600px;height:1780px;transform-origin:0 0}
+.treelore{position:absolute;inset:0;opacity:0;transform:translateX(140px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.treelore.on{opacity:1;transform:none}
+.lorecard{position:absolute;width:300px;box-sizing:border-box;padding:12px 16px;background:#0e0e0e;border:1px solid #fefc8f;border-radius:12px;color:#f3ecd8;font:15px/1.45 'Playfair Display',Georgia,serif;box-shadow:0 0 18px rgba(254,252,143,.45)}
+.lorecard b{display:block;font:400 17px/1.2 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fefc8f;margin:2px 0 4px}
+.ltag{font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7be07f}
+#treeLore[aria-pressed=true]{background:var(--wax);color:#000;box-shadow:0 0 14px rgba(254,252,143,.5)}
+</style>
+<section class="page" id="p-tree">
+<p class="intro">How the beliefs of the ancient Near East became the Bibles people carry today: roots, trunk, grafts and branches. Switch Lore on to see where the Prologic story grafts onto the tree.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="treeLore" aria-pressed="false">Lore: off</button><a class="btn" href="#web" style="text-decoration:none;display:flex;align-items:center">Trace it in the phrase lanes</a></div>
+<div class="treebox" id="treebox"><div class="treescale" id="treescale">
+<div style="position: relative; width: 1600px; height: 1780px; box-sizing: border-box; background: radial-gradient(ellipse at center, #f3e6c4 0%, #ead6a4 70%, #d9bf86 100%); border: 14px solid #4a3420; color: #2a1d0c; font-family: 'IM Fell English', Georgia, serif; overflow: hidden">
+
+<svg aria-hidden="true" width="1572" height="1752" viewBox="14 14 1572 1752" style="position: absolute; left: 0; top: 0; width: 1572px; height: 1752px; fill: none; stroke-linecap: round; stroke-linejoin: round">
+<g stroke="#4a3420">
+<path d="M790 1280 C 760 1340 700 1380 600 1412" stroke-width="10"/>
+<path d="M800 1290 C 790 1350 770 1400 742 1444" stroke-width="8"/>
+<path d="M812 1290 C 830 1350 860 1400 900 1444" stroke-width="8"/>
+<path d="M815 1282 C 850 1340 920 1382 1010 1408" stroke-width="10"/>
+<path d="M796 1300 C 740 1330 660 1342 560 1362" stroke-width="5"/>
+<path d="M806 1300 C 870 1330 960 1342 1050 1362" stroke-width="5"/>
+<path d="M650 1396 C 620 1420 590 1430 560 1440" stroke-width="3"/>
+<path d="M960 1396 C 990 1420 1020 1430 1050 1440" stroke-width="3"/>
+<path d="M760 1290 C 770 1100 775 900 786 772 L 816 772 C 826 900 830 1100 840 1290 Z" fill="#5b3a1e" stroke-width="2"/>
+</g>
+<g stroke="#8a6a3a" stroke-width="3" stroke-dasharray="8 8">
+<path d="M440 800 C 560 800 700 792 790 786"/>
+<path d="M440 960 C 560 960 700 956 782 955"/>
+</g>
+<g stroke="#a07a2c">
+<path d="M795 780 C 700 700 560 620 362 540" stroke-width="20"/>
+<path d="M430 568 C 390 520 370 480 350 440" stroke-width="5"/>
+<path d="M362 540 C 320 540 270 525 220 505" stroke-width="5"/>
+</g>
+<g stroke="#7d6a55">
+<path d="M796 776 C 760 650 700 520 640 412" stroke-width="9"/>
+<path d="M700 520 C 670 500 650 480 630 450" stroke-width="3"/>
+</g>
+<g stroke="#5d6b2f">
+<path d="M806 776 C 860 680 920 600 960 522" stroke-width="26"/>
+<path d="M958 524 C 920 420 880 330 840 256" stroke-width="12"/>
+<path d="M962 522 C 990 400 1020 300 1060 222" stroke-width="12"/>
+<path d="M966 522 C 1060 450 1150 380 1232 322" stroke-width="14"/>
+<path d="M1230 324 C 1300 284 1380 244 1450 222" stroke-width="9"/>
+<path d="M900 360 C 870 350 850 335 830 315" stroke-width="3"/>
+<path d="M1110 410 C 1110 380 1120 350 1135 325" stroke-width="3"/>
+<path d="M1340 270 C 1350 245 1360 225 1375 205" stroke-width="3"/>
+</g>
+<g stroke="#8a3b26">
+<path d="M815 792 C 1000 762 1250 702 1442 642" stroke-width="16"/>
+<path d="M1300 686 C 1340 690 1380 700 1420 716" stroke-width="4"/>
+</g>
+</svg>
+
+<div style="position: absolute; left: 450px; top: 40px; width: 672px; box-sizing: border-box; padding: 14px 24px; border-top: 3px double #4a3420; border-bottom: 3px double #4a3420; text-align: center; background: #f3e6c4">
+<h2 style="margin: 0; font-weight: 400; font-family: 'IM Fell English SC', Georgia, serif; font-size: 40px; line-height: 46px; color: #2a1d0c">The Lineage of the Bible</h2>
+<p style="margin: 0; font-style: italic; font-size: 20px; line-height: 28px; color: #7a1c12">Phylum of Faith · F.I.E.L.D. Fault-lines Inquiry</p>
+</div>
+
+<div style="position: absolute; left: 1286px; top: 150px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Protestant · 66 books</span>Luther moves the Apocrypha out, 1534; King James Version, 1611</div>
+
+<div style="position: absolute; left: 990px; top: 130px; width: 240px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Eastern Orthodox · ~76</span>Follows the Greek Septuagint</div>
+
+<div style="position: absolute; left: 690px; top: 170px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Ethiopian Orthodox · 81</span>The largest canon; keeps 1 Enoch and Jubilees</div>
+
+<div style="position: absolute; left: 1250px; top: 336px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Catholic · 73 books</span>Fixed at the Council of Trent, 1546</div>
+
+<div style="position: absolute; left: 462px; top: 316px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Gnostics</span>Nag Hammadi texts, buried c. 367 CE, found 1945. A pruned branch.</div>
+
+<div style="position: absolute; left: 990px; top: 470px; width: 280px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #3f4a1c">Christianity</span>New Testament written c. 50–110 CE. Canon fights c. 140–400: Marcion, Irenaeus, Athanasius lists 27 books (367).<span style="display: block; color: #7a1c12; font-style: italic">Fault line: who decided what counts?</span></div>
+
+<div style="position: absolute; left: 100px; top: 452px; width: 260px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #6b4f12">Rabbinic Judaism</span>The Tanakh, 24 books, after the Temple falls in 70 CE</div>
+
+<div style="position: absolute; left: 1300px; top: 572px; width: 270px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: #6e2a18">Islam · from 610 CE</span>Same God, same prophets, its own book</div>
+
+<div style="position: absolute; left: 130px; top: 752px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Greek philosophy (graft)</span>The Logos, the Word</div>
+
+<div style="position: absolute; left: 860px; top: 808px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Second Temple · c. 515 BCE–70 CE</span>Septuagint (from c. 250 BCE), 1 Enoch, Jubilees, Dead Sea Scrolls. The trunk forks after 70 CE.</div>
+
+<div style="position: absolute; left: 130px; top: 912px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a3f33">Persian Zoroastrianism (graft)</span>Satan, angel ranks, resurrection, end times</div>
+
+<div style="position: absolute; left: 860px; top: 930px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Exile in Babylon · 586–539 BCE</span>Strict "only one God" monotheism; Torah edited; Genesis 1 written</div>
+
+<div style="position: absolute; left: 860px; top: 1048px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Yahweh-only push · c. 800–600 BCE</span>The prophets; Josiah's reform, 622 BCE; Deuteronomy written</div>
+
+<div style="position: absolute; left: 860px; top: 1160px; width: 330px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Early Israel · c. 1200–900 BCE</span>Yahweh merges with El; "Yahweh and his Asherah" (c. 800 BCE)<span style="display: block; color: #7a1c12; font-style: italic">Fault line: God once had a wife and a council.</span></div>
+
+<div style="position: absolute; left: 330px; top: 1430px; width: 300px; font-size: 16px; line-height: 21px; text-align: right"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Mesopotamia</span>Enuma Elish; Gilgamesh's flood</div>
+
+<div style="position: absolute; left: 970px; top: 1430px; width: 300px; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Canaan · Ugarit texts</span>El and his council, Asherah, Baal</div>
+
+<div style="position: absolute; left: 640px; top: 1470px; width: 320px; text-align: center; font-size: 16px; line-height: 21px"><span style="display: block; font-family: 'IM Fell English SC', Georgia, serif; font-size: 28px; line-height: 34px">The Roots</span>c. 3000–1200 BCE<span style="display: block; color: #7a1c12; font-style: italic">Fault line: "Let us make man" starts here.</span></div>
+
+<div style="position: absolute; left: 230px; top: 1586px; width: 1112px; box-sizing: border-box; padding: 18px 32px; border: 3px double #4a3420; background: #f3e6c4; text-align: center; font-size: 22px; line-height: 32px; font-style: italic">"Let <b>us</b> make man in <b>our</b> image" is a fossil from the roots, the council of gods, kept inside a book that later insisted God was one. So whose image are we in? That's Episode One.</div>
+
+
+
+<div class="treelore" id="treelore" aria-hidden="true">
+<svg width="1600" height="1780" viewBox="0 0 1600 1780" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"><defs><filter id="tglow" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1780"><feGaussianBlur stdDeviation="5" result="b"/><feFlood flood-color="#fefc8f" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#2f9a3a" stroke-width="5" stroke-linecap="round" filter="url(#tglow)">
+<path d="M800 1300 C 700 1290 560 1230 440 1215"/><path d="M782 955 C 680 1000 560 1060 440 1065"/><path d="M790 790 C 650 760 560 690 440 675"/><path d="M640 412 C 520 440 450 380 432 250"/><path d="M816 776 C 950 760 1100 760 1225 760"/></g></svg>
+<div class="lorecard" style="left:130px;top:175px"><span class="ltag">Lore</span><b>The Will and the Motion</b>Theletos the will, Sophia the motion: perfection in an imperfect vessel.</div>
+<div class="lorecard" style="left:130px;top:628px"><span class="ltag">Lore</span><b>Knowledge of the Ruse</b>The Watchers on the Feeding side: power that came down to take, not to serve.</div>
+<div class="lorecard" style="left:130px;top:1020px"><span class="ltag">Lore</span><b>The Usurper</b>Pride takes the seat of the soul, and condemnation becomes his weapon.</div>
+<div class="lorecard" style="left:130px;top:1165px"><span class="ltag">Lore</span><b>Sovereign Round Table</b>The council comes home: eight offices around an Empty Throne, held to account.</div>
+<div class="lorecard" style="left:1225px;top:712px"><span class="ltag">Lore</span><b>The Empty Throne</b>Where the branches meet: the seat inside each person, and you choose who fills it.</div>
+</div>
+</div>
+</div></div>
+<p class="small" style="margin-top:10px">Dates are mainstream scholarly estimates. Lore cards are Prologic story, not history.</p>
+</section>
+
+<section class="page" id="p-prophets">
+<p class="intro">The same prophets, arranged four ways. Each tradition groups and counts them differently; tap a name to see every place that person appears, from the Hebrew Bible to the Quran.</p>
+<div class="chips" id="cfgChips" role="group" aria-label="Arrangement"></div>
+<div class="split"><div class="listbox" id="cfgList"></div><div class="detail" id="prophetDetail"></div></div>
+</section>
+
+<style>
+.webtools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;align-items:end}
+.graph{position:relative;height:min(72vh,680px);min-height:360px;overflow:hidden;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:12px;background:rgba(14,14,14,.9)}.graph.panning{cursor:grabbing}.graph svg{width:100%;height:100%}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}.zoom button{font:inherit;font-size:20px;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0b0b;color:var(--wax);cursor:pointer}
+.graph svg{display:block}
+.graph text{font-family:'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+.node{cursor:pointer}.node rect{fill:#0b0b0b;stroke:var(--line);stroke-width:1.5}.node.on rect{stroke:var(--wax);stroke-width:3}.node.dim{opacity:.35}
+.lanepath{fill:none;stroke-linecap:round;transition:opacity .2s,stroke-width .2s}
+.lorenode rect{fill:rgba(81,191,87,.14);stroke:#fefc8f;stroke-dasharray:4 3}.lorenode text{fill:#fefc8f!important}
+.loreLayer.in{animation:loreIn .8s cubic-bezier(.2,.8,.2,1) both}.loreLayer.out{animation:loreOut .6s ease-in both}
+@keyframes loreIn{from{opacity:0;transform:translateY(-80px)}to{opacity:1;transform:none}}
+@keyframes loreOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-80px)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:0 0 10px}.key svg{vertical-align:middle;margin-right:6px}
+.kind{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-left:6px}.k-l{color:#fefc8f;border-color:#fefc8f}.k-i{border-style:dashed}
+#loreBtn[aria-pressed=true]{background:var(--wax);color:#000;box-shadow:0 0 14px rgba(254,252,143,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.legend .chip{display:flex;gap:8px;align-items:center}.sw{width:16px;height:6px;border-radius:3px;display:inline-block}
+.steps{list-style:none;padding:0;margin:10px 0}.steps li{border-top:1px solid var(--line);padding:10px 0}.steps .era{font-size:13px;color:var(--soft)}
+</style>
+<section class="page" id="p-web">
+<p class="intro">The tree as a web. Each box is a text, placed by era (left to right) and tradition (top to bottom). Each coloured lane follows one phrase or idea as it starts, branches, gets translated, edited and reread. Pick a lane to light it up end to end, or pick two texts to trace what runs between them. Drag the map to move around, and zoom with the buttons, your mouse wheel or a pinch. The era and tradition labels stay pinned to the edges.</p>
+<div class="webtools">
+<div><label class="small" for="from">Trace from</label><select id="from"></select></div>
+<div><label class="small" for="to">to</label><select id="to"></select></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="loreBtn" aria-pressed="false">Lore: off</button><button class="btn" id="clearTrace">Show every lane</button></div>
+</div>
+<div class="legend" id="legend" role="group" aria-label="Lanes"></div>
+<p class="key"><span><svg width="34" height="8" aria-hidden="true"><path d="M2 4H32" stroke="#f3ecd8" stroke-width="3"/></svg>Solid: documented history</span><span><svg width="34" height="8" aria-hidden="true"><path d="M2 4H32" stroke="#f3ecd8" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/></svg>Dotted: an interpretation, weaker or contested</span><span><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="#fefc8f" stroke-width="3" style="filter:drop-shadow(0 0 3px #fefc8f)"/></svg>Glowing: Prologic lore (switch Lore on)</span><span><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="#f3ecd8" stroke-width="7"/></svg>Thicker: more widely held</span></p>
+<div class="graph" id="graph"></div>
+<div class="detail" id="webDetail" style="margin-top:16px"></div>
+</section>
+
+<section class="page" id="p-faults">
+<p class="intro">Verses where manuscripts disagree, or where one Hebrew or Greek word honestly carries more than one meaning.</p>
+<div class="split"><div class="listbox" id="faultList"></div><div class="detail" id="faultDetail"></div></div>
+</section>
+
+<style>
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.desk .detail{min-height:0;font-size:16px}.desk .detail h2{font-size:26px}
+</style>
+<style>
+.lens .trad{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+.mh{font-size:30px;margin:28px 0 10px}
+.qs{max-width:80ch;padding-left:22px}.qs li{margin:8px 0}
+</style>
+<section class="page" id="p-melanin">
+<p class="intro">Skin is the most literal "image" question there is. This page lays out the chemistry first, then the spiritual lenses built on top of it, so you can see where each one stands on evidence and where it steps into belief.</p>
+<div class="chips" role="group" aria-label="Lanes for this page"><a class="chip" href="#web" data-lane="skin" style="text-decoration:none;display:flex;align-items:center">Lane: The colour of the image</a><a class="chip" href="#web" data-lane="light" style="text-decoration:none;display:flex;align-items:center">Lane: Light and darkness</a><a class="chip" href="#faults" style="text-decoration:none;display:flex;align-items:center">New fault lines: Song of Songs 1:5, Genesis 9:25, Numbers 12:1, Revelation 1:15</a></div>
+
+<h2 class="mh">1 · The chemistry, plain</h2>
+<div class="desk">
+<div class="detail"><h2>One road, one fork</h2><p>Every melanin starts from the amino acid <b>tyrosine</b>. A copper enzyme, tyrosinase, turns it into <b>dopaquinone</b>. That is the fork in the road: what dopaquinone meets next decides the colour.</p></div>
+<div class="detail"><h2>Eumelanin</h2><p><b>Brown to black.</b> Dopaquinone links up with itself into long chains of DHI and DHICA units. It is built from carbon, hydrogen, nitrogen and oxygen only: <b>no selenium, no sulfur</b>. It is the stronger shield against UV.</p></div>
+<div class="detail"><h2>Pheomelanin</h2><p><b>Red to yellow.</b> Dopaquinone grabs the amino acid <b>cysteine</b> first, so <b>sulfur is built in</b> (benzothiazine and benzothiazole units). Under UVA light it can generate reactive oxygen, part of why very fair, red-haired skin burns easily and carries more melanoma risk.</p></div>
+<div class="detail"><h2>The switch: MC1R</h2><p>A receptor on the pigment cell. Strong MC1R signalling pushes the cell toward eumelanin; weak signalling, or plenty of cysteine around, lets it fall back to pheomelanin. Many redheads carry MC1R variants.</p></div>
+<div class="detail"><h2>Neuromelanin</h2><p>The brain's own dark pigment, in the substantia nigra and locus coeruleus. It builds up with age and is made a different way from skin pigment. Studies find all humans carry similar amounts, whatever their skin colour. Losing these pigmented neurons is the hallmark of Parkinson's.</p></div>
+<div class="detail"><h2>The selenium check</h2><p>Selenium does sit inside a few of the body's proteins, but no melanin is built on it. The "eumelanin is selenium, pheomelanin is sulfur" pairing is half right: the sulfur part is real, the selenium part has no basis in pigment chemistry. Where the claim started is not yet traced.</p></div>
+</div>
+
+<details class="mfold"><summary><h2 class="mh">2 · Across skin tones</h2></summary>
+<div class="desk">
+<div class="detail"><h2>Same crew, different output</h2><p>People of every skin tone have about the same number of pigment cells. What differs is how much pigment they make and how it is packed: darker skin has larger melanosomes (pigment packets) spread evenly through the skin; lighter skin has smaller ones in clusters.</p></div>
+<div class="detail"><h2>The ratio surprise</h2><p>Careful chemical studies (Del Bino, Ito and colleagues, 2015 and 2022) found skin melanin runs roughly <b>three-quarters eumelanin, one-quarter pheomelanin, whatever the skin tone</b>. Light skin simply has less of both. Older studies found more variation, so treat this as the strongest current evidence, not the final word.</p></div>
+<div class="detail"><h2>A slope, not a line</h2><p>Dozens of genes (MC1R, SLC24A5, SLC45A2, OCA2, TYR and more) each nudge the result, so colour varies smoothly within every group as well as between them. Tanning is the body raising its own shield on demand.</p></div>
+</div>
+
+</details><details class="mfold"><summary><h2 class="mh">3 · The lenses</h2></summary>
+<p class="intro">Each lens below: what it teaches, the real thing it hooks onto, where it breaks from the evidence, and the fault-line question it opens.</p>
+<div class="desk">
+<div class="detail lens"><h2>Melanin theory</h2><p class="small" style="margin:4px 0 8px">Frances Cress Welsing (Cress Theory, 1970; The Isis Papers, 1991), Richard King, Llaila Afrika, Anthony Browder</p>
+<div class="trad"><b>Teaches</b><span>Melanin is a spiritual and mental key: an antenna for energy, tied to the pineal gland, the "third eye", and to inner vision. More melanin, more spirit.</span></div>
+<div class="trad"><b>Real hook</b><span>The pineal gland really makes melatonin in the dark, and the brain really carries its own melanin.</span></div>
+<div class="trad"><b>Breaks</b><span>Brain melanin does not follow skin colour, and no study shows pigment grants spiritual or mental powers. Anthropologist Bernard Ortiz de Montellano (1993) reviewed and refuted the claims point by point.</span></div>
+<div class="trad"><b>Fault line</b><span>Is melanin a sacred substance, or a sacred symbol? The answer changes everything built on it.</span></div></div>
+<div class="detail lens"><h2>Yakub and the grafting</h2><p class="small" style="margin:4px 0 8px">W. D. Fard, Elijah Muhammad, carried on by Five Percenters, Nuwaubians and BlackRoots Science</p>
+<div class="trad"><b>Teaches</b><span>6,600 years ago a Black scientist, Yakub, was exiled with 59,999 followers to the isle of Pelan (Patmos) and over 600 years bred brown, then red and yellow, then white people out of the Original Man.</span></div>
+<div class="trad"><b>Real hook</b><span>Light skin did evolve from darker ancestors in Africa. Elijah Muhammad also tied the story to Jacob breeding spotted flocks (Genesis 30).</span></div>
+<div class="trad"><b>Breaks</b><span>Light skin arose gradually over tens of thousands of years through natural selection, not in 600 years. Warith Deen Mohammed dropped the story, and Malcolm X later redefined "devil" by deeds, not race.</span></div>
+<div class="trad"><b>Fault line</b><span>The story makes melanin loss a fall from grace. Is it history, a parable about power, or a mirror held up to white supremacy?</span></div></div>
+<div class="detail lens"><h2>Gnostic light and darkness</h2><p class="small" style="margin:4px 0 8px">Apocryphon of John, Gospel of Thomas</p>
+<div class="trad"><b>Teaches</b><span>A spark of divine light is trapped in a body of dark matter made by the archons. Salvation is waking up to the light inside.</span></div>
+<div class="trad"><b>Real hook</b><span>Light-and-dark is the oldest religious picture there is, from Genesis 1 to Zoroaster.</span></div>
+<div class="trad"><b>Breaks</b><span>Nothing to break: it is a symbol system, not a claim about skin. The danger is when "dark = matter = fallen" gets read onto people.</span></div>
+<div class="trad"><b>Fault line</b><span>Gnostics put the light inside the darkness; melanin theory says the darkness is the light. Same bones, colours reversed.</span></div></div>
+<div class="detail lens"><h2>Kemet, the black land</h2><p class="small" style="margin:4px 0 8px">Egypt's own name for itself</p>
+<div class="trad"><b>Teaches</b><span>Kmt means "the black", read by many Afrocentric teachers as the land of Black people.</span></div>
+<div class="trad"><b>Real hook</b><span>The word really does mean black.</span></div>
+<div class="trad"><b>Breaks</b><span>Most Egyptologists read it as the dark, fertile Nile soil, set against Deshret, "the red land" of desert. The reading is contested, so label it as such.</span></div>
+<div class="trad"><b>Fault line</b><span>Is "black" a colour of soil, of skin, or of fertility and life itself?</span></div></div>
+<div class="detail lens"><h2>Race science: the mirror</h2><p class="small" style="margin:4px 0 8px">Linnaeus (1758), Blumenbach (1795), the misread "curse of Ham"</p>
+<div class="trad"><b>Teaches</b><span>Humans sort into colour-coded races ranked by worth; darkness is a curse from Noah.</span></div>
+<div class="trad"><b>Real hook</b><span>Skin colour is real and inherited.</span></div>
+<div class="trad"><b>Breaks</b><span>Genetics shows more variation within groups than between them, and Genesis 9:25 curses Canaan, not Ham, and never mentions skin.</span></div>
+<div class="trad"><b>Fault line</b><span>Melanin theory flips this ranking upside down. Does flipping a hierarchy free you from it, or keep you inside its logic?</span></div></div>
+<div class="detail lens"><h2>Whose image?</h2><p class="small" style="margin:4px 0 8px">Genesis 1:26, Feuerbach, Maltz's Psycho-Cybernetics</p>
+<div class="trad"><b>Teaches</b><span>We are made in the image of God(s), and our idea of God mirrors our self-image.</span></div>
+<div class="trad"><b>Real hook</b><span>Every culture has painted God in its own likeness, from Ethiopian icons to European Renaissance art.</span></div>
+<div class="trad"><b>Breaks</b><span>Holds up as a pattern in history; whether it says anything about God is the open question.</span></div>
+<div class="trad"><b>Fault line</b><span>Episode One. If the image flows up from us, whoever holds the brush paints God.</span></div></div>
+</div>
+
+</details><details class="mfold"><summary><h2 class="mh">4 · Questions for the episode</h2></summary>
+<ol class="qs">
+<li>If darkness is the body's shield, why did so many scriptures and stories make light the holy one?</li>
+<li>Gnostics put the spark of light inside dark matter; melanin theory makes the darkness itself divine. Could both be describing the same thing from opposite sides?</li>
+<li>Yakub, race science and the curse of Ham each tell where a colour came from and what it means. Who gains from each version?</li>
+<li>Song of Songs 1:5: is "black" an apology or a boast? One Hebrew letter decides.</li>
+<li>Miriam objects to Moses's Cushite wife and is struck "white as snow." What is that story saying about colour?</li>
+<li>What colour has God been painted, by whom, and when?</li>
+</ol></details>
+<p class="small" style="max-width:80ch">Science summaries from published pigment research (Del Bino et al., 2015 and 2022; Ortiz de Montellano, 1993) and standard references; belief summaries describe what each tradition teaches, not endorsements. Check before publishing.</p>
+</section>
+
+<section class="page" id="p-desk">
+<p class="intro">Your reading desk. Anything you pin (a book, prophet, lane, text or verse) lands here side by side. Write a note under any of them and it goes into your journal.</p>
+<div class="desk" id="deskGrid"></div>
+</section>
+
+<section class="page" id="p-journal">
+<p class="intro">Your notes, newest first. They stay on this device only; pack them in <a href="#bags">your bags</a> to carry them elsewhere, or send them through <a href="#send">Pull up</a>.</p>
+<div style="display:grid;gap:8px;max-width:760px">
+<label class="small" for="jfree">New note</label><textarea id="jfree" rows="3" placeholder="What did you notice?"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="jadd">Save note</button><button class="btn" id="jcopy">Copy all notes</button><span class="small" id="jmsg" role="status"></span></div>
+</div>
+<div id="jlist" style="max-width:760px;margin-top:16px"></div>
+</section>
+
+<style>
+.form{display:grid;gap:10px;max-width:760px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}.radios label{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+#sheet{background:#fbf7ec;color:#1a1208;border-radius:6px;padding:32px clamp(18px,4vw,44px);margin-top:18px;max-width:820px;font-size:16px}
+#sheet h2{color:#1a1208;font-size:28px}#sheet h3{color:#2b4d16;font-size:19px;margin:18px 0 6px;font-weight:400}#sheet a{color:#5a2a10}#sheet ol,#sheet ul{padding-left:22px}#sheet li{margin:3px 0}
+@media print{body{background:#fff!important;padding:0}body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;left:0;top:0;margin:0;max-width:none;width:100%;border-radius:0}.noprint{display:none}}
+</style>
+<section class="page" id="p-send">
+<h2 style="font-size:32px">Pull up, Tap in, Speak out</h2>
+<p class="intro">Turn what you found here into a sheet for FloFokuz. Print it, save it as a PDF, or copy it into the Pull Up form. Everything you pinned or noted from the Sanctum is listed under References automatically, so he can see exactly where your thoughts came from.</p>
+<div class="form">
+<label class="small" for="sname">Your name or how you want to be credited (optional)</label><input id="sname" type="search" autocomplete="name" style="max-width:420px">
+<fieldset style="border:0;padding:0;margin:0"><legend class="small" style="margin-bottom:6px">What would you like to do with it?</legend><div class="radios" id="sintent">
+<label><input type="radio" name="intent" value="Talk with FloFokuz about it" checked> Talk about it</label>
+<label><input type="radio" name="intent" value="Suggest it as a show topic"> Use it as a show topic</label>
+<label><input type="radio" name="intent" value="Just sharing my thoughts"> Just sharing my thoughts</label></div></fieldset>
+<label class="small" for="sthoughts">Your thoughts, in your own words</label><textarea id="sthoughts" rows="6" placeholder="What stood out, what you disagree with, what you want to dig into…"></textarea>
+<div class="radios"><label><input type="checkbox" id="spins" checked> Include my pinned items</label><label><input type="checkbox" id="snotes" checked> Include my journal notes</label></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="sprint">Print or save as PDF</button><button class="btn" id="scopy">Copy for the contact form <small>(Pull Up)</small></button><a class="btn" id="spull" href="/home/#pullup" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Open the Pull Up form</a></div>
+<p class="small" id="smsg" role="status" style="margin:0"></p>
+</div>
+<article id="sheet" aria-label="Your sheet, as it will print"></article>
+</section>
+
+<section class="page" id="p-bags">
+<h2 style="font-size:32px">Your bags</h2>
+<p class="intro">We hold your bags, you hold the keys. Nothing you do in the Sanctum is sent to this site or stored on it. Your pins, notes and web layout stay on this device, and you can pack them into a luggage file or code to carry to another device and unpack them there.</p>
+<div class="desk">
+<div class="detail" style="min-height:0"><h3 style="font-size:24px">Pack your bags</h3><p class="small" id="bagCount"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="bagDl">Download luggage file</button><button class="btn" id="bagCode">Show luggage code</button></div><textarea id="bagOut" rows="4" readonly style="margin-top:10px;display:none" aria-label="Your luggage code"></textarea><button class="btn" id="bagCopy" style="margin-top:8px;display:none">Copy code</button></div>
+<div class="detail" style="min-height:0"><h3 style="font-size:24px">Unpack</h3><p class="small">Unpacking replaces the pins, notes and layout on this device. Pack first if you want to keep what's here.</p><label class="small" for="bagFile">Open a luggage file</label><input id="bagFile" type="file" accept=".json,application/json,text/plain" style="min-height:44px"><label class="small" for="bagIn" style="display:block;margin-top:10px">Or paste a luggage code</label><textarea id="bagIn" rows="3"></textarea><button class="btn solid" id="bagUnpack" style="margin-top:8px">Unpack code</button></div>
+<div class="detail" style="min-height:0"><h3 style="font-size:24px">Leave nothing behind</h3><p class="small">Using a shared or public device? Clear everything the Sanctum kept here.</p><button class="btn" id="bagClear">Clear this device</button></div>
+</div>
+<p class="small" id="bagMsg" role="status"></p>
+</section>
+
+<section class="page" id="p-sources">
+<h2 style="font-size:30px;margin-bottom:8px">The manuscripts behind your Bible</h2>
+<p class="intro">No original copy of any book survives. Every Bible is translated from copies of copies, and different families of copies say slightly different things.</p>
+<div id="wit"></div>
+<h2 style="font-size:30px;margin:28px 0 10px">How translations differ</h2>
+<div class="desk" id="styl"></div>
+</section>
+
+<p class="small" style="margin-top:32px;max-width:90ch">The Sanctum, prologicstrategies.com. Research and organization by Claude for FloFokuz, as a starting point for F.I.E.L.D. Bible quotes are from the King James Version (public domain); other wording is paraphrase. Dates are scholarly estimates and canon lists vary by church and edition; check before publishing. Links open outside sites not affiliated with this page.</p>
+</div></main>
+
+<style>
+.tray{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px double var(--line);padding:8px max(3vw,14px);display:flex;gap:10px;align-items:center;z-index:5}
+.tray .pins{display:flex;gap:6px;overflow-x:auto;flex:1}.pin{flex:none;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;display:flex;gap:6px;align-items:center}
+.pin button{font:inherit;border:0;background:transparent;color:var(--soft);cursor:pointer;min-width:28px;min-height:28px}
+</style>
+<div class="tray" role="region" aria-label="Pinned items"><a class="small" href="#desk" style="flex:none" title="Open Side by side">Pinned</a><div class="pins" id="pins"></div></div>
+
+<script>
+{
+const C={T:'Tanakh',P:'Protestant',C:'Catholic',O:'Orthodox',E:'Ethiopian'};
+const B=[
+['Law (Torah)','Genesis','TPCOE','c. 950–450 BCE, woven together around the exile','Hebrew','Tradition credits Moses; scholars see several older sources edited into one. Home of "Let us make man" and the sons of God.'],
+['Law (Torah)','Exodus','TPCOE','c. 950–450 BCE','Hebrew','The covenant at Sinai and the name YHWH revealed.'],
+['Law (Torah)','Leviticus','TPCOE','c. 600–450 BCE','Hebrew','Priestly law and purity code.'],
+['Law (Torah)','Numbers','TPCOE','c. 600–450 BCE','Hebrew','Moses\'s Cushite wife; Miriam struck "white as snow" (ch. 12).'],
+['Law (Torah)','Deuteronomy','TPCOE','core c. 620 BCE, finished in exile','Hebrew','Likely the "book of the law" found in Josiah\'s reform. Contains the 32:8 "sons of God" edit.'],
+['History','Joshua','TPCOE','c. 620–550 BCE','Hebrew','Part of the Deuteronomistic History (Joshua to Kings), written with one theology.'],
+['History','Judges','TPCOE','c. 620–550 BCE','Hebrew','Deborah, prophetess and judge (ch. 4–5).'],
+['History','Ruth','TPCOE','c. 500–400 BCE','Hebrew','A Moabite woman becomes King David\'s great-grandmother.'],
+['History','1 Samuel','TPCOE','c. 620–550 BCE','Hebrew','The Greek and Dead Sea Scroll versions differ from the Hebrew in places.'],
+['History','2 Samuel','TPCOE','c. 620–550 BCE','Hebrew','In 24:1 God moves David to take a census; Chronicles retells it with Satan.'],
+['History','1 Kings','TPCOE','c. 600–550 BCE','Hebrew','Elijah\'s story begins (ch. 17).'],
+['History','2 Kings','TPCOE','c. 600–550 BCE','Hebrew','Elijah taken up; Josiah\'s reform; the prophetess Huldah confirms the found scroll (ch. 22).'],
+['History','1 Chronicles','TPCOE','c. 400–300 BCE','Hebrew','Retells Samuel and Kings from a later, priestly angle. 21:1 puts Satan where 2 Samuel put God.'],
+['History','2 Chronicles','TPCOE','c. 400–300 BCE','Hebrew','Last book of the Tanakh.'],
+['History','Ezra','TPCOE','c. 400–300 BCE','Hebrew and Aramaic','The return from exile.'],
+['History','Nehemiah','TPCOE','c. 400–300 BCE','Hebrew',''],
+['History','Esther','TPCOE','c. 400–200 BCE','Hebrew','The Hebrew version never mentions God; the Greek adds prayers.'],
+['Wisdom and poetry','Job','TPCOE','c. 600–400 BCE','Hebrew','"The satan" is an accuser in God\'s council, not yet the Devil.'],
+['Wisdom and poetry','Psalms','TPCOE','c. 1000–200 BCE, collected over centuries','Hebrew','Psalm 82 keeps the divine council. Numbering differs between Hebrew and Greek Bibles.'],
+['Wisdom and poetry','Proverbs','TPCOE','c. 900–400 BCE','Hebrew','Lady Wisdom (ch. 8) is a forerunner of the Word and of Sophia.'],
+['Wisdom and poetry','Ecclesiastes','TPCOE','c. 300–200 BCE','Hebrew',''],
+['Wisdom and poetry','Song of Songs','TPCOE','c. 900–300 BCE','Hebrew','A love poem read as God and Israel, or Christ and the Church. The bride says she is black and comely (1:5).'],
+['Prophets','Isaiah','TPCOE','8th century BCE core, with exile-era layers (ch. 40–66)','Hebrew','Scholars see at least two or three authors. Home of 7:14, 14:12 and 45:7.'],
+['Prophets','Jeremiah','TPCOE','c. 627–550 BCE','Hebrew','The Greek version is about one-eighth shorter and in a different order.'],
+['Prophets','Lamentations','TPCOE','after 586 BCE','Hebrew',''],
+['Prophets','Ezekiel','TPCOE','c. 593–550 BCE','Hebrew','The wheel-within-a-wheel vision.'],
+['Prophets','Daniel','TPCOE','c. 167–164 BCE (set in the 500s)','Hebrew and Aramaic','The Hebrew Bible files it with the Writings, not the Prophets.'],
+['Prophets','Hosea','TPCOE','c. 750–720 BCE','Hebrew',''],['Prophets','Joel','TPCOE','uncertain, c. 500–350 BCE','Hebrew',''],['Prophets','Amos','TPCOE','c. 760 BCE','Hebrew','Among the earliest prophetic books.'],['Prophets','Obadiah','TPCOE','after 586 BCE','Hebrew',''],['Prophets','Jonah','TPCOE','c. 500–300 BCE','Hebrew',''],['Prophets','Micah','TPCOE','late 700s BCE','Hebrew',''],['Prophets','Nahum','TPCOE','c. 612 BCE','Hebrew',''],['Prophets','Habakkuk','TPCOE','c. 600 BCE','Hebrew',''],['Prophets','Zephaniah','TPCOE','c. 630 BCE','Hebrew',''],['Prophets','Haggai','TPCOE','520 BCE','Hebrew',''],['Prophets','Zechariah','TPCOE','520 BCE, with later chapters','Hebrew','3:1 shows the satan as accuser.'],['Prophets','Malachi','TPCOE','c. 450 BCE','Hebrew','Promises Elijah will return (4:5).'],
+['Deuterocanon','Tobit','COE','c. 200 BCE','Aramaic or Hebrew','The angel Raphael and the demon Asmodeus.'],
+['Deuterocanon','Judith','COE','c. 150–100 BCE','Hebrew (survives in Greek)',''],
+['Deuterocanon','Additions to Esther','COE','c. 100 BCE','Greek','Adds prayers that put God into Esther.'],
+['Deuterocanon','Wisdom of Solomon','COE','c. 50 BCE–40 CE','Greek','Wisdom as a divine figure; close to Greek philosophy.'],
+['Deuterocanon','Sirach','COE','c. 180 BCE','Hebrew (best known in Greek)','Also called Ecclesiasticus.'],
+['Deuterocanon','Baruch','COE','c. 200–60 BCE','Hebrew (survives in Greek)',''],
+['Deuterocanon','Letter of Jeremiah','COE','c. 300–100 BCE','Greek','Printed as Baruch chapter 6 in Catholic Bibles.'],
+['Deuterocanon','Prayer of Azariah','COE','c. 160 BCE','Greek','Added to Daniel 3.'],
+['Deuterocanon','Susanna','COE','c. 100 BCE','Greek','Added to Daniel.'],
+['Deuterocanon','Bel and the Dragon','COE','c. 100 BCE','Greek','Added to Daniel.'],
+['Deuterocanon','1 Maccabees','CO','c. 100 BCE','Hebrew (survives in Greek)','The revolt behind Hanukkah.'],
+['Deuterocanon','2 Maccabees','CO','c. 124 BCE','Greek','Prayers for the dead; key in Reformation debates.'],
+['Deuterocanon','1 Esdras','OE','c. 150 BCE','Greek',''],
+['Deuterocanon','3 Maccabees','O','c. 100 BCE','Greek',''],
+['Deuterocanon','Prayer of Manasseh','OE','c. 200 BCE–50 CE','Greek',''],
+['Deuterocanon','Psalm 151','OE','date uncertain; found in the Dead Sea Scrolls','Hebrew','A psalm of David as a young shepherd.'],
+['Deuterocanon','2 Esdras','E','c. 100 CE','Greek (survives in Latin, Ethiopic)','Also called 4 Ezra. In an appendix of some Latin and Slavonic Bibles.'],
+['Deuterocanon','4 Maccabees','O','c. 50–100 CE','Greek','In an appendix of Greek Orthodox Bibles.'],
+['Ethiopian canon','1 Enoch','E','c. 300–100 BCE','Aramaic, then Greek and Ge\'ez','The Watchers, fallen sons of God, father the Nephilim. Quoted in Jude 14–15. Fully preserved only in Ge\'ez.','https://sacred-texts.com/bib/boe/index.htm','R. H. Charles translation, 1917 (public domain)'],
+['Ethiopian canon','Jubilees','E','c. 160–150 BCE','Hebrew, preserved in Ge\'ez','Retells Genesis and Exodus as told by an angel to Moses.','https://sacred-texts.com/bib/jub/index.htm','R. H. Charles translation (public domain)'],
+['Ethiopian canon','1–3 Meqabyan','E','date unknown','Ge\'ez','Not the same as the Greek Maccabees. Free English editions are hard to find; ask an Ethiopian Orthodox parish or library.'],
+['Ethiopian canon','4 Baruch','E','c. 100–150 CE','Greek or Hebrew','Also called the Paralipomena of Jeremiah.'],
+['Gospels and Acts','Matthew','PCOE','c. 80–90 CE','Greek','Reads Isaiah 7:14 as a virgin birth (1:23).'],['Gospels and Acts','Mark','PCOE','c. 70 CE','Greek','The earliest Gospel. Its ending (16:9–20) is missing from the oldest copies.'],['Gospels and Acts','Luke','PCOE','c. 80–90 CE','Greek','"The kingdom of God is within you" (17:21).'],['Gospels and Acts','John','PCOE','c. 90–110 CE','Greek','"In the beginning was the Word (Logos)." Quotes Psalm 82: "Ye are gods" (10:34).'],['Gospels and Acts','Acts','PCOE','c. 80–90 CE','Greek','Calls David a prophet (2:30).'],
+['Letters','Romans','PCOE','c. 57 CE','Greek','Paul. Names Junia "of note among the apostles" (16:7).'],['Letters','1 Corinthians','PCOE','c. 54 CE','Greek','Paul.'],['Letters','2 Corinthians','PCOE','c. 55 CE','Greek','Paul.'],['Letters','Galatians','PCOE','c. 50–55 CE','Greek','Paul.'],['Letters','Ephesians','PCOE','c. 60–90 CE','Greek','Paul\'s authorship is debated.'],['Letters','Philippians','PCOE','c. 55–62 CE','Greek','Paul.'],['Letters','Colossians','PCOE','c. 60–80 CE','Greek','Authorship debated.'],['Letters','1 Thessalonians','PCOE','c. 50 CE','Greek','Likely the oldest book in the New Testament.'],['Letters','2 Thessalonians','PCOE','c. 50–100 CE','Greek','Authorship debated.'],['Letters','1 Timothy','PCOE','c. 90–120 CE','Greek','Most scholars doubt Paul wrote it. Source of 2:12 on women.'],['Letters','2 Timothy','PCOE','c. 90–120 CE','Greek',''],['Letters','Titus','PCOE','c. 90–120 CE','Greek',''],['Letters','Philemon','PCOE','c. 55–62 CE','Greek','Paul.'],['Letters','Hebrews','PCOE','c. 60–90 CE','Greek','Author unknown. "Enoch was translated that he should not see death" (11:5).'],['Letters','James','PCOE','c. 50–100 CE','Greek','Luther called it "an epistle of straw."'],['Letters','1 Peter','PCOE','c. 70–90 CE','Greek',''],['Letters','2 Peter','PCOE','c. 100–125 CE','Greek','Probably the latest New Testament book. Echoes the fallen angels of Enoch (2:4).'],['Letters','1 John','PCOE','c. 100 CE','Greek','Home of the added Trinity verse (5:7).'],['Letters','2 John','PCOE','c. 100 CE','Greek',''],['Letters','3 John','PCOE','c. 100 CE','Greek',''],['Letters','Jude','PCOE','c. 70–100 CE','Greek','Quotes 1 Enoch directly, and a lost story of Moses\'s body (v. 9).'],
+['Apocalypse','Revelation','PCOE','c. 95 CE','Greek','Names "that old serpent, called the Devil, and Satan" (12:9).'],
+['Outside every canon','Gospel of Thomas','','c. 60–140 CE','Greek, preserved in Coptic','114 sayings of Jesus. The kingdom is inside you and outside you (saying 3).','https://www.gnosis.org/naghamm/gthlamb.html','Nag Hammadi Library, Lambdin translation'],
+['Outside every canon','Apocryphon of John','','c. 150–180 CE','Greek, preserved in Coptic','The archons build Adam from a reflection of the true God, and it corrects Moses: "not as Moses said."','https://www.gnosis.org/naghamm/apocjn.html','Nag Hammadi Library'],
+['Outside every canon','Gospel of Philip','','c. 200–300 CE','Greek, preserved in Coptic','Calls Mary Magdalene Jesus\'s companion.','https://www.gnosis.org/naghamm/gop.html','Nag Hammadi Library'],
+['Outside every canon','Gospel of Mary','','c. 100–200 CE','Greek, preserved in Coptic','Mary Magdalene teaches the disciples; Peter objects. From the Berlin Codex, not Nag Hammadi.','https://www.gnosis.org/library/marygosp.htm','Gnostic Society Library'],
+['Outside every canon','Shepherd of Hermas','','c. 100–150 CE','Greek','Bound inside Codex Sinaiticus, so some early churches read it as scripture.','https://www.earlychristianwritings.com/shepherd.html','Early Christian Writings'],
+['Outside every canon','Dead Sea Scrolls (community texts)','','c. 250 BCE–68 CE','Hebrew and Aramaic','The Community Rule, War Scroll and others, alongside the oldest copies of the Hebrew Bible.','https://www.deadseascrolls.org.il/','Leon Levy Dead Sea Scrolls Digital Library']
+].map(r=>({id:r[1],s:r[0],n:r[1],c:r[2],d:r[3],l:r[4],note:r[5],ext:r[6],extn:r[7]}));
+
+const F=[
+['Genesis 1:26','"Let us make man in our image"','Hebrew Elohim is plural in form, and the verse says "us."',['A divine council of heavenly beings (most historians)','God speaking with angels (Rashi, Jewish tradition)','A plural of majesty, a royal "we" (some grammarians)','The Trinity (Christian tradition)'],'Sets up Episode One: whose image are we in?'],
+['Genesis 1:2','Spirit or wind?','Hebrew ruach means breath, wind or spirit.',['"The Spirit of God moved upon the face of the waters" (KJV, NIV, ESV)','"A wind from God swept over the face of the waters" (NRSV, JPS)'],'"The deep" (tehom) is likely related to Tiamat in Enuma Elish.'],
+['Genesis 6:2','Who were the sons of God?','"Sons of Elohim" take human wives; the Nephilim follow.',['Fallen angels, the Watchers (1 Enoch, early Jewish and Christian writers)','The godly line of Seth (Augustine and later Christian tradition)','Kings or nobles (later rabbinic readings)'],'The Ethiopian canon keeps 1 Enoch, which tells the full story.'],
+['Deuteronomy 32:8','Sons of God or sons of Israel?','A documented scribal edit.',['"Sons of God" (Dead Sea Scroll 4QDeut-j; the Septuagint says "angels of God"; ESV and NRSV follow this)','"Sons of Israel" (the later Masoretic text; KJV follows this)'],'Most scholars think the council was edited out of the later Hebrew text.'],
+['Psalm 82:1','"Ye are gods"','God judges "among the elohim."',['Heavenly beings in God\'s council (most historians)','Human judges or rulers (many Jewish and Christian readers)'],'Jesus quotes verse 6 in John 10:34.'],
+['Isaiah 7:14','Young woman or virgin?','Hebrew almah means a young woman of marrying age.',['"Young woman" (Hebrew text; NRSV, JPS)','"Virgin" (Septuagint parthenos, quoted in Matthew 1:23; KJV, NIV, ESV)'],'One Greek word choice became a core Christian doctrine.'],
+['Isaiah 14:12','Where "Lucifer" comes from','Hebrew helel ben shachar, "shining one, son of the dawn."',['"Lucifer" (KJV, borrowing the Latin Vulgate\'s word for the morning star)','"Morning star, son of the dawn" (most modern translations)'],'In context it taunts the king of Babylon. Reading it as Satan came later.'],
+['Isaiah 45:7','Does God create evil?','Hebrew ra covers evil, harm and disaster.',['"I make peace, and create evil" (KJV)','"I make well-being and create calamity" (ESV); "disaster" (NIV)'],'A strict one-God text owning both light and dark.'],
+['1 Chronicles 21:1','God or Satan?','The same census story, told twice.',['2 Samuel 24:1: the LORD\'s anger "moved David" to count Israel','1 Chronicles 21:1 (written later): "Satan stood up against Israel, and provoked David"'],'A later writer moved the blame from God to Satan.'],
+['Exodus 20:13','Kill or murder?','Hebrew ratsach.',['"Thou shalt not kill" (KJV)','"You shall not murder" (most modern translations, JPS)'],'The same law code commands executions and war, so the word matters.'],
+['Mark 16:9','The missing ending','Verses 9–20 are absent from the two oldest complete Bibles.',['Original ending at 16:8, with the women afraid (most scholars)','Verses 9–20 original or early (KJV prints them; modern Bibles bracket them)'],'Snake handling (16:18) rests on this disputed passage.'],
+['John 8:7','The woman caught in adultery','John 7:53–8:11 is missing from the earliest manuscripts.',['A later addition, perhaps a true story (most scholars; modern Bibles bracket it)','Original to John (KJV prints it without note)'],'"Cast the first stone" may not be in John\'s original.'],
+['1 John 5:7','The added Trinity verse','"The Father, the Word, and the Holy Ghost: and these three are one."',['In the KJV, from late Greek and Latin copies; Erasmus added it in 1522','Absent from all early Greek manuscripts (all modern translations omit it)'],'The clearest Trinity verse in the KJV is almost certainly a later insertion.'],
+['John 1:1','"The Word was God"','Greek theos without "the."',['"The Word was God" (nearly all translations)','"The Word was a god" (New World Translation)','"What God was, the Word was" (some scholars, paraphrasing the grammar)'],'One missing article fuels a split over who Jesus is.'],
+['Luke 17:21','Within you or among you?','Greek entos hymon.',['"The kingdom of God is within you" (KJV)','"The kingdom of God is among you" (NRSV, ESV)'],'Inside-out or outside-in: the Gnostic fault line in one word.'],
+['Romans 16:7','Junia, a woman apostle?','Greek Iounian.',['Junia, a woman, "of note among the apostles" (early church writers; NRSV, NIV 2011)','"Junias," a man (some 20th-century translations; no evidence this male name existed)'],'Ties to the study of Mary Magdalene and women in scripture.'],
+['Luke 2:14','Peace to whom?','One Greek letter differs between manuscripts.',['"Good will toward men" (later copies; KJV)','"Peace among those with whom he is pleased" (earlier copies; ESV, NRSV)'],'A single letter changes a blessing for everyone into one for the favored.'],
+['Matthew 27:9','The wrong prophet?','Matthew credits Jeremiah with a quote that matches Zechariah 11:12–13.',['A slip by Matthew or an early copyist (many scholars)','A blend of Jeremiah and Zechariah, credited to the greater prophet (traditional answer)'],'Even the Gospels cite their sources imperfectly.'],
+['Jude 14','The Bible quoting Enoch','Jude quotes 1 Enoch 1:9 as prophecy.',['Enoch is inspired scripture (Ethiopian Orthodox; some early church fathers)','Jude quotes a known book without making it scripture (most other churches)'],'A canonized letter quoting a book most Bibles cut.'],
+['Song of Songs 1:5','Black but comely, or black and comely?','Hebrew shechorah ani ve-navah. The little word ve can mean "and" or "but."',['"I am black, but comely" (KJV); "Dark am I, yet lovely" (NIV)','"I am black and beautiful" (NRSV)'],'One letter decides whether her darkness is an apology or a boast. Verse 6 adds that the sun darkened her.'],
+['Genesis 9:25','The "curse of Ham"','Noah curses Canaan, Ham\'s son, to serve his brothers. Skin is never mentioned.',['A story explaining Israel\'s later rule over Canaan (most scholars)','A curse of darkness on Ham\'s descendants (later legends; used to defend slavery in Europe and America)'],'A misreading that became a weapon. See the Race science lens on Melanin & the Image.'],
+['Numbers 12:1','Moses\'s Cushite wife','Cush is the land south of Egypt (Nubia, ancient Ethiopia).',['A second, African wife (many scholars)','Zipporah, with "Cushite" meaning beautiful (Rashi and some rabbis)'],'Miriam objects and is struck white as snow (12:10). The punishment answers colour with colour.'],
+['Revelation 1:15','What did the Son of Man look like?','Feet like fine brass burned in a furnace; hair white like wool (1:14). The Greek word for the metal appears nowhere else.',['A literal picture of bronze-dark skin and woolly hair (many Black Christian, Hebrew Israelite and Afrocentric readers)','Symbols of purity, strength and judgment refined in fire (most commentators)'],'Daniel 7:9 gives the Ancient of Days the same woolly white hair.']
+].map(r=>({id:r[0],ref:r[0],t:r[1],why:r[2],reads:r[3],note:r[4]}));
+
+/* Prophets: name, other names, Hebrew Bible, New Testament, beyond the canon, Quran, note */
+const P=[
+['Adam','Adam (Quran)','Genesis 1–5','Romans 5:14; 1 Corinthians 15:45 ("the last Adam")','Life of Adam and Eve; Apocalypse of Adam (Nag Hammadi)','2:30–38; 7:11–25','Islam counts Adam as the first prophet; the Bible never calls him one.'],
+['Enoch','Idris (Quran, by tradition)','Genesis 5:18–24','Hebrews 11:5; Jude 14–15','1 Enoch (Ethiopian canon), 2 Enoch, 3 Enoch; Jubilees 4','19:56–57; 21:85','Taken by God without dying. The link between Enoch and Idris is traditional, not stated in the Quran.'],
+['Noah','Nuh','Genesis 6–9','Matthew 24:37–38; Hebrews 11:7; 1 Peter 3:20','1 Enoch 106–107 (his strange birth); Genesis Apocryphon (Dead Sea Scrolls)','71:1–28; 11:25–49','The flood story parallels Atrahasis and Gilgamesh.'],
+['Abraham','Ibrahim','Genesis 11–25','Romans 4; Galatians 3; Hebrews 11:8–19','Apocalypse of Abraham; Testament of Abraham; Jubilees 11–23','14:35–41; 2:124–141; 6:74–83','The Quran says he was neither Jew nor Christian (3:67).'],
+['Moses','Musa','Exodus–Deuteronomy','Mark 9:4; Hebrews 11:23–29; Jude 9','Jubilees (told to Moses); Assumption of Moses; Apocryphon of John corrects him: "not as Moses said"','20:9–98; 28:3–46','The most-named prophet in the Quran. Jude 9 cites a story found outside the Bible.'],
+['Aaron','Harun','Exodus 4–Numbers 20','Hebrews 5:4','—','20:29–36; 19:53','The Quran calls Mary "sister of Aaron" (19:28), which readers explain different ways.'],
+['Miriam','—','Exodus 15:20 (called a prophetess); Numbers 12; Micah 6:4','—','The Talmud counts her among seven prophetesses (Megillah 14a)','Not named; the Quran\'s Maryam shares her name','A woman prophet in the Torah itself.'],
+['Deborah','—','Judges 4–5 (prophetess and judge)','—','One of the Talmud\'s seven prophetesses','—','Led Israel as both judge and prophet.'],
+['Huldah','—','2 Kings 22:14–20; 2 Chronicles 34:22–28','—','One of the Talmud\'s seven prophetesses','—','She confirmed the scroll found in Josiah\'s reform, the turning point of the Yahweh-only push.'],
+['David','Dawud','1 Samuel 16–1 Kings 2; Psalms','Acts 2:29–30 (called a prophet)','Psalm 151','38:17–26; 4:163 (given the Zabur, the Psalms)','King in the Bible, prophet in Acts and the Quran.'],
+['Solomon','Sulayman','1 Kings 1–11','Matthew 6:29; 12:42','Wisdom of Solomon; Psalms of Solomon; Testament of Solomon (commands demons)','27:15–44; 38:30–40','In the Quran he speaks with ants and a hoopoe bird.'],
+['Elijah','Ilyas','1 Kings 17–2 Kings 2; Malachi 4:5','Matthew 11:14; 17:3','Apocalypse of Elijah','37:123–132; 6:85','Taken up alive in a whirlwind and expected to return, which is why a cup is set for him at Passover.'],
+['Elisha','Al-Yasa','1 Kings 19–2 Kings 13','Luke 4:27','—','6:86; 38:48','Inherited a double portion of Elijah\'s spirit.'],
+['Isaiah','—','Isaiah; 2 Kings 19–20','Quoted more than any prophet: Matthew 1:23; Luke 4:17–19','Ascension of Isaiah (sawn in two; compare Hebrews 11:37)','Not named','His book spans centuries, so many scholars count two or three Isaiahs.'],
+['Jeremiah','—','Jeremiah; Lamentations','Matthew 2:17; 27:9 (a quote that matches Zechariah)','Letter of Jeremiah; 4 Baruch','Not named','His Hebrew and Greek books differ in length and order.'],
+['Ezekiel','Dhul-Kifl (some identify)','Ezekiel','Revelation borrows his visions','—','21:85; 38:48 (Dhul-Kifl; who he was is debated)','The wheel vision and the valley of dry bones.'],
+['Daniel','—','Daniel (filed with the Writings in the Tanakh)','Matthew 24:15 (called a prophet)','Susanna; Bel and the Dragon; Prayer of Azariah','Not named','A prophet to Christians, a wise man of the Writings to Jews.'],
+['Jonah','Yunus; Dhul-Nun','Jonah; 2 Kings 14:25','Matthew 12:39–41','—','10:98; 37:139–148; 21:87','A whole surah carries his name.'],
+['John the Baptist','Yahya','—','Matthew 3; Luke 1; John 1','Honored as the great teacher of the Mandaeans (Ginza Rabba)','19:12–15; 3:39','Jesus calls him the Elijah who was to come (Matthew 11:14).'],
+['Jesus','Isa','Read by Christians into Isaiah 7:14 and 53','Gospels','Gospels of Thomas, Mary and Philip','19:16–36; 3:45–59; 4:157','The Quran honors him as prophet and Messiah but says his crucifixion only "appeared so" (4:157).'],
+['Muhammad','—','Muslims read Deuteronomy 18:18 as foretelling him (contested)','Muslims read John 14:16 (the Comforter) as foretelling him (contested)','—','33:40 ("seal of the prophets"); 48:29','The last prophet in Islam.']
+].map(r=>({id:r[0],n:r[0],alt:r[1],hb:r[2],nt:r[3],be:r[4],q:r[5],note:r[6]}));
+
+const CFG={
+'Jewish (Nevi\'im)':[['Former Prophets','Joshua, Judges, Samuel, Kings (one book each for Samuel and Kings)',['Deborah','Elijah','Elisha','Huldah']],['Latter Prophets','Isaiah, Jeremiah, Ezekiel, and the Twelve as one book (Hosea to Malachi)',['Isaiah','Jeremiah','Ezekiel','Jonah']],['Not in the Prophets','Daniel sits in the Writings. The Talmud counts 48 prophets and 7 prophetesses: Sarah, Miriam, Deborah, Hannah, Abigail, Huldah, Esther.',['Daniel','Miriam','Moses']]],
+'Christian (Major and Minor)':[['Major Prophets','Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel (plus Baruch in Catholic and Orthodox Bibles)',['Isaiah','Jeremiah','Ezekiel','Daniel']],['Minor Prophets','Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi',['Jonah']],['Prophets in the New Testament','John the Baptist, Jesus, and David (Acts 2:30); Ethiopian Christians also read Enoch\'s book as prophecy',['John the Baptist','Jesus','David','Enoch']]],
+'Quran (25 named)':[['Shared with the Bible','Adam, Idris, Nuh, Ibrahim, Lut, Ismail, Ishaq, Yaqub, Yusuf, Ayyub, Musa, Harun, Dawud, Sulayman, Ilyas, Al-Yasa, Yunus, Zakariya, Yahya, Isa',['Adam','Enoch','Noah','Abraham','Moses','Aaron','David','Solomon','Elijah','Elisha','Jonah','John the Baptist','Jesus']],['Arabian prophets','Hud, Salih and Shu\'ayb, sent to Arabian peoples, have no Bible match',[]],['Debated','Dhul-Kifl (sometimes identified with Ezekiel)',['Ezekiel']],['The seal','Muhammad, the last prophet (33:40)',['Muhammad']]],
+'Gnostic view':[['A different lineage','Sethian Gnostics traced true knowledge through Seth, Adam\'s third son, not through the prophets of the lesser god.',['Adam']],['Moses corrected','The Apocryphon of John repeats "not as Moses said" while retelling Genesis.',['Moses']],['Jesus as revealer','Jesus brings hidden knowledge (gnosis), often taught through Mary Magdalene.',['Jesus']]]
+};
+
+const R_ALL=['Ancient Near East','Hebrew Bible','Second Temple and translations','New Testament','Gnostic and early Christian','Quran','Modern movements','Prologic lore'];
+const E=['before 1000 BCE','1000–700 BCE','700–550 BCE','550–400 BCE','400–200 BCE','200 BCE–1 CE','1–100 CE','100–300 CE','300–700 CE','700–1900','1900–1970','1970–today'];
+/* id, label, row, era column, note */
+const N_ALL=[
+['atra','Atrahasis',0,0,'Babylonian, c. 1700 BCE. Humans made from clay and a slain god\'s blood; a flood.'],
+['gilg','Gilgamesh XI',0,0,'Standard version c. 1200 BCE. Utnapishtim\'s flood boat.'],
+['ugarit','Ugarit texts',0,0,'Canaan, c. 1400–1200 BCE. El, his council of "sons of El," Asherah, Baal.'],
+['enuma','Enuma Elish',0,0,'Babylonian creation epic. Marduk splits Tiamat; humans made from a rebel god\'s blood.'],
+['zoro','Zoroastrianism',0,3,'Persian religion of the exile era: cosmic good against evil, angels, resurrection.'],
+['isa','Isaiah',1,1,'8th-century core with later layers.'],
+['ps','Psalms',1,1,'Psalm 82 keeps the divine council.'],
+['deut','Deuteronomy',1,2,'Core c. 620 BCE.'],
+['sam','2 Samuel',1,2,'Deuteronomistic History.'],
+['kings','Kings',1,2,'Elijah and Elisha cycles.'],
+['gen','Genesis',1,3,'Final form around the exile.'],
+['job','Job',1,3,'The satan as accuser.'],
+['zech','Zechariah',1,3,'520 BCE.'],
+['mal','Malachi',1,3,'c. 450 BCE.'],
+['chr','Chronicles',1,4,'Retells Samuel and Kings.'],
+['prov','Proverbs',1,4,'Lady Wisdom.'],
+['jon','Jonah',1,4,'The reluctant prophet.'],
+['dan','Daniel',1,5,'c. 167–164 BCE.'],
+['masor','Masoretic Text',1,9,'Standard Hebrew text, c. 900–1008 CE.'],
+['lxx','Septuagint',2,4,'Greek translation from c. 250 BCE.'],
+['enoch','1 Enoch',2,4,'c. 300–100 BCE; kept in the Ethiopian canon.'],
+['jub','Jubilees',2,5,'c. 160–150 BCE.'],
+['dss','Dead Sea Scrolls',2,5,'c. 250 BCE–68 CE.'],
+['wis','Wisdom of Solomon',2,5,'c. 50 BCE–40 CE.'],
+['philo','Philo of Alexandria',2,6,'Jewish philosopher, c. 20 BCE–50 CE, who wrote of the Logos.'],
+['vulg','Latin Vulgate',2,8,'Jerome, c. 382–405 CE.'],
+['kjv','King James Version',2,9,'1611.'],
+['matt','Matthew',3,6,''],['luke','Luke',3,6,''],['john','John',3,6,''],['heb','Hebrews',3,6,''],['jude','Jude',3,6,''],['rev','Revelation',3,6,''],
+['pet2','2 Peter',3,7,'c. 100–125 CE.'],
+['thomas','Gospel of Thomas',4,7,''],['apjohn','Apocryphon of John',4,7,''],['mary','Gospel of Mary',4,7,''],
+['aug','Augustine',4,8,'Bishop of Hippo, 354–430 CE.'],
+['quran','Quran',5,8,'610–632 CE.'],
+['feuer','Feuerbach',6,9,'The Essence of Christianity, 1841.'],
+['noi','Nation of Islam',6,10,'From 1930, Detroit.'],
+['five','Five Percenters',6,10,'From 1964, Harlem.'],
+['hebisr','Hebrew Israelites',6,10,'Roots in the late 1800s; camps from the 1960s–70s.'],
+['nuwa','Nuwaubians',6,11,'From the 1970s, Brooklyn.'],
+['broots','BlackRoots Science',6,11,'Online teaching, likely 2000s; date unverified.'],
+['num','Numbers',1,3,'Final form around the exile.'],
+['jer','Jeremiah',1,2,'c. 627–550 BCE.'],
+['song','Song of Songs',1,4,'Date debated, c. 900–300 BCE.'],
+['racesci','Race science',6,9,'Linnaeus (1758) and Blumenbach (1795) sort humans by colour; the misread curse of Ham props up slavery.'],
+['melth','Melanin theory',6,11,'Welsing\'s Cress Theory (1970) and The Isis Papers (1991); King, Afrika, Browder.'],
+['table','Sovereign Round Table',7,10,'Lore. Eight offices around an Empty Throne: the council of gods, made human and accountable.',1],
+['usurper','The Usurper',7,10,'Lore. Pride sitting in the seat of the soul, with condemnation as the weapon that makes you doubt your square.',1],
+['throne','The Empty Throne',7,11,'Lore. Love and the Sword of the Spirit belong at the Empty Throne, the seat inside each person.',1],
+['willmotion','Will and Motion',7,11,'Lore. Theletos the will, Sophia the motion: perfection in an imperfect vessel.',1],
+['ruse','Knowledge of the Ruse',7,11,'Lore. The Feeding side of Knowledge of the Role, where power takes instead of serves.',1]
+].map(r=>({id:r[0],label:r[1],row:r[2],col:r[3],note:r[4],lore:!!r[5]}));
+
+/* Lanes: id, title, colour, summary, steps [node, ref, quote or paraphrase, is KJV quote] */
+const L_ALL=[
+['council','The council of gods','#ff8a6b','"Let us make man in our image": from El\'s council to "the Black man is God."',[
+['ugarit','Baal Cycle','El sits as father over his council, the "sons of El."',0],
+['ps','Psalm 82:1, 6','God standeth in the congregation of the mighty; he judgeth among the gods… I have said, Ye are gods.',1],
+['deut','Deuteronomy 32:8','The earliest wording: the nations divided by the number of the sons of God.',0],
+['gen','Genesis 1:26','And God said, Let us make man in our image, after our likeness.',1],
+['dss','4QDeut-j','The Dead Sea copy keeps "sons of God" in Deuteronomy 32:8.',0],
+['john','John 10:34','Is it not written in your law, I said, Ye are gods?',1],
+['apjohn','Apocryphon of John','The archons say "let us create a man" after the image they glimpsed of the true God.',0],
+['masor','Masoretic Text','Deuteronomy 32:8 now reads "sons of Israel": the council is edited out.',0],
+['feuer','Feuerbach','Flips it: humans made God in their own image.',0],
+['noi','Nation of Islam','God is a man; the Yakub story recasts who made whom.',0],
+['five','Five Percenters','The Black man is God; no mystery god above.',0],
+['broots','BlackRoots Science','Every original person is one of the 1b8m Gods.',0],
+['table','Sovereign Round Table','The council comes home: eight offices around an Empty Throne, held to account.',0,'l',3]]],
+['watchers','The sons of God and the Watchers','#6fb6ff','Divine beings who came down: angels, Seth\'s line, or Anunnaki?',[
+['gen','Genesis 6:2','The sons of God saw the daughters of men that they were fair; and they took them wives.',1],
+['job','Job 1:6','There was a day when the sons of God came to present themselves before the LORD.',1],
+['enoch','1 Enoch 6–7','Two hundred Watchers descend on Mount Hermon, take wives and father giants.',0],
+['jub','Jubilees 5','Retells the Watchers and the flood.',0],
+['jude','Jude 14','And Enoch also, the seventh from Adam, prophesied of these.',1],
+['pet2','2 Peter 2:4','God spared not the angels that sinned, but cast them down to hell.',1],
+['aug','City of God 15','Recasts the sons of God as the godly line of Seth.',0],
+['nuwa','Nuwaubian teaching','The Elohim were literal beings, the Anunnaki.',0],
+['ruse','Knowledge of the Ruse','Beings who came down to rule: the Feeding side, where power takes instead of serves.',0,'l',3]]],
+['virgin','Young woman to virgin','#c79bff','One Hebrew word, one Greek translation, one doctrine.',[
+['isa','Isaiah 7:14','Hebrew almah: a young woman of marrying age shall conceive.',0],
+['lxx','Septuagint','Translates almah as parthenos, "virgin."',0],
+['matt','Matthew 1:23','Behold, a virgin shall be with child, and shall bring forth a son.',1],
+['quran','Quran 19:20','Maryam asks how she can have a son when no man has touched her.',0],
+['kjv','KJV Isaiah 7:14','Behold, a virgin shall conceive, and bear a son.',1]]],
+['lucifer','The morning star','#ffc24a','From a taunt at Babylon\'s king to the name of the Devil.',[
+['isa','Isaiah 14:12','Hebrew helel ben shachar: "shining one, son of the dawn," mocking the king of Babylon.',0],
+['lxx','Septuagint','Heosphoros, "dawn-bringer."',0],
+['luke','Luke 10:18','I beheld Satan as lightning fall from heaven.',1],
+['rev','Revelation 22:16','Jesus says: I am the root and the offspring of David, and the bright and morning star.',1],
+['vulg','Vulgate','Latin lucifer, "light-bearer," for the morning star.',0],
+['kjv','KJV Isaiah 14:12','How art thou fallen from heaven, O Lucifer, son of the morning!',1]]],
+['satan','The accuser becomes Satan','#bdbdbd','From a court prosecutor in God\'s council to God\'s enemy.',[
+['sam','2 Samuel 24:1','The anger of the LORD was kindled against Israel, and he moved David against them.',1],
+['job','Job 1:6','"The satan," the accuser, comes among the sons of God.',0],
+['zech','Zechariah 3:1','Satan standing at his right hand to resist him.',1],
+['zoro','Persian influence','A cosmic evil spirit opposes the good god.',0],
+['chr','1 Chronicles 21:1','And Satan stood up against Israel, and provoked David to number Israel.',1],
+['matt','Matthew 4:10','Get thee hence, Satan.',1],
+['rev','Revelation 12:9','That old serpent, called the Devil, and Satan, which deceiveth the whole world.',1],
+['usurper','The Usurper','Pride takes the seat of the soul, and condemnation becomes his weapon.',0,'l',3]]],
+['wisdom','Wisdom, the Word and Sophia','#7be07f','A feminine Wisdom beside God becomes the Logos, and in Gnostic texts Sophia.',[
+['prov','Proverbs 8:22–23','The LORD possessed me in the beginning of his way… I was set up from everlasting.',1],
+['wis','Wisdom 7','Wisdom is the breath of God\'s power and a pure emanation of his glory.',0],
+['philo','Philo','The Logos is God\'s agent in creating the world.',0],
+['john','John 1:1','In the beginning was the Word, and the Word was with God, and the Word was God.',1],
+['apjohn','Apocryphon of John','Sophia acts without her partner and gives birth to the false god Yaldabaoth.',0],
+['willmotion','The Will and the Motion','Theletos the will, Sophia the motion: perfection in an imperfect vessel.',0,'l',3]]],
+['within','The kingdom within','#4fd1c5','Is the kingdom inside you, or among you?',[
+['luke','Luke 17:21','Behold, the kingdom of God is within you.',1],
+['thomas','Gospel of Thomas 3','The kingdom is inside you and outside you; know yourselves.',0],
+['mary','Gospel of Mary','The Son of Man is within you; follow him there.',0],
+['five','Five Percenters','Knowledge of self as the key to everything.',0],
+['throne','The Empty Throne','The kingdom within is a seat, and you choose who fills it.',0,'l',3]]],
+['elijah','Elijah returns','#ff7ab8','A prophet taken alive, expected back.',[
+['kings','2 Kings 2:11','Elijah went up by a whirlwind into heaven.',1],
+['mal','Malachi 4:5','Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the LORD.',1],
+['matt','Matthew 11:14','This is Elias, which was for to come.',1],
+['quran','Quran 37:123','Ilyas is named among the messengers.',0]]],
+['enochwalk','Enoch who walked with God','#e8c77a','One short verse grows into whole books.',[
+['gen','Genesis 5:24','And Enoch walked with God: and he was not; for God took him.',1],
+['enoch','1 Enoch','A full book of his visions and journeys through heaven.',0],
+['jub','Jubilees 4','Enoch as the first to learn writing and record the heavens.',0],
+['heb','Hebrews 11:5','By faith Enoch was translated that he should not see death.',1],
+['jude','Jude 14','Quotes Enoch\'s prophecy.',0],
+['quran','Quran 19:56–57','Idris, a truthful prophet, raised to a high station.',0]]],
+['skin','The colour of the image','#c8875a','From dust of the ground to the Original Man: how skin became scripture.',[
+['gen','Genesis 2:7','And the LORD God formed man of the dust of the ground. (Adam, from adamah: the ground, the red earth.)',0],
+['num','Numbers 12:1, 10','Miriam speaks against Moses for marrying a Cushite (Ethiopian) woman, and is struck "leprous, white as snow."',0],
+['jer','Jeremiah 13:23','Can the Ethiopian change his skin, or the leopard his spots?',1],
+['song','Song of Songs 1:5','I am black, but comely, O ye daughters of Jerusalem.',1],
+['dan','Daniel 7:9','The Ancient of days did sit, whose garment was white as snow, and the hair of his head like the pure wool.',1],
+['rev','Revelation 1:15','And his feet like unto fine brass, as if they burned in a furnace.',1],
+['racesci','Linnaeus 1758; Blumenbach 1795','Naturalists sort humans into colour-ranked races; the curse on Canaan is retold as a curse of darkness on Ham.',0],
+['noi','Nation of Islam','Yakub grafts a pale race from the Original Man over 600 years on Patmos.',0],
+['five','Five Percenters','Genesis 1:26 is read as describing the Original (Black) Man.',0],
+['melth','Melanin theory','Melanin becomes the spiritual key and the measure of humanity.',0],
+['nuwa','Nuwaubian teaching','Malachi Z. York\'s writings retell Yakub in their own cosmology.',0],
+['broots','BlackRoots Science','Yakub, Shabazz and the Sirius ancestors carried forward.',0]]],
+['light','Light and darkness','#d9d2ff','Which one is holy? The polarity flips depending on who tells it.',[
+['gen','Genesis 1:3–4','And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness.',1],
+['isa','Isaiah 45:7','I form the light, and create darkness: I make peace, and create evil: I the LORD do all these things.',1],
+['song','Song of Songs 1:6','Look not upon me, because I am black, because the sun hath looked upon me.',1],
+['john','John 1:5','And the light shineth in darkness; and the darkness comprehended it not.',1],
+['apjohn','Apocryphon of John','The rulers wrap the stolen light in a body of matter, a prison the spark has to wake up inside.',0],
+['thomas','Gospel of Thomas 24','Light lives inside a person of light and lights the whole world; if it does not shine, there is darkness.',0],
+['melth','Melanin theory','Flips the polarity: darkness itself is the divine original.',0]]]
+].map(r=>({id:r[0],t:r[1],col:r[2],sum:r[3],steps:r[4].map(s=>({n:s[0],ref:s[1],txt:s[2],kjv:s[3],k:s[4]||'h',w:s[5]||3}))}));
+/* strength of each link: h = documented history, i = interpretation; number = how widely held (1-5) */
+const KW={council:'h3 h4 h3 h5 h3 h4 i2 h3 i2 i2 i2 i1',watchers:'h5 h4 h4 h3 h4 h3 i4 i1',virgin:'h3 h4 h5 h4 h5',lucifer:'h3 h2 i3 i2 h4 h5',satan:'h3 h3 h3 i3 h4 h5 h5',wisdom:'h3 h3 h3 h5 i2',within:'h5 h3 h2 i2',elijah:'h4 h4 h4 h3',enochwalk:'h4 h4 h3 h3 h3 i3',skin:'h4 h3 h3 h4 h3 i3 i3 i2 i2 i2 i1 i1',light:'h5 h4 h3 h5 i2 h2 i2'};
+L_ALL.forEach(l=>(KW[l.id]||'').split(' ').forEach((c,i)=>{const st=l.steps[i];if(c&&st&&st.k!=='l'){st.k=c[0];st.w=+c[1]}}));
+let N,L,R,loreOn=false,loreAnim=null;
+const applyLore=()=>{N=N_ALL.filter(n=>loreOn||!n.lore);L=L_ALL.map(l=>({...l,steps:l.steps.filter(st=>loreOn||st.k!=='l')}));R=loreOn?R_ALL:R_ALL.slice(0,7)};applyLore();
+const KIND={h:'History',i:'Interpretation',l:'Lore'};
+
+const W=[
+['Masoretic Text','c. 900–1008 CE (Leningrad Codex, 1008)','The standard Hebrew text, copied by Jewish scribes who added vowel marks. Behind Jewish Bibles, the KJV Old Testament and most modern ones.'],
+['Dead Sea Scrolls','c. 250 BCE–68 CE; found 1947','About a thousand years older than the Masoretic Text. Mostly agree with it, but sometimes side with the Greek, as in Deuteronomy 32:8.'],
+['Septuagint (Greek)','from c. 250 BCE','The Jewish translation into Greek, used by the New Testament writers and still the Orthodox Old Testament.'],
+['Samaritan Pentateuch','text roots c. 200–100 BCE','The Samaritans\' own Torah: about 6,000 differences from the Masoretic, mostly small.'],
+['Codex Sinaiticus and Vaticanus','c. 325–360 CE','The two oldest complete Christian Bibles. Neither has Mark 16:9–20 or the woman caught in adultery.'],
+['Peshitta (Syriac)','c. 100–400 CE','The Bible of Aramaic-speaking churches.'],
+['Latin Vulgate','c. 382–405 CE','Jerome\'s translation, the Bible of the West for a thousand years. Gave us "Lucifer."'],
+['Ge\'ez (Ethiopic) Bible','c. 400–600 CE','The only complete copies of 1 Enoch and Jubilees survive in Ge\'ez.'],
+['Textus Receptus','1516–1633','The printed Greek New Testament built from a handful of late copies. Behind the KJV, including 1 John 5:7.'],
+['Modern critical texts','1881 onward (Nestle-Aland 28)','Compare thousands of manuscripts to rebuild the earliest wording. Behind the NRSV, ESV, NIV and most modern Bibles.']
+];
+const S=[
+['Word for word','KJV, NASB, ESV, NKJV','Keeps the original wording as closely as English allows. Best for study; can read stiffly.'],
+['Thought for thought','NIV, NLT, CEB, GNT','Carries each sentence\'s meaning into natural English. The translator makes more choices for you.'],
+['Paraphrase','The Message, The Living Bible','Retells the text in everyday speech. Good for a first read, not for settling an argument.'],
+['Jewish translations','JPS Tanakh, Sefaria, The Koren Bible','Follow the Masoretic Text and Jewish interpretation.'],
+['Catholic and Orthodox','NABRE, RSV-CE, Douay-Rheims, Orthodox Study Bible','Include the deuterocanon; the Orthodox Study Bible translates the Septuagint.'],
+['Sacred-name and others','New World Translation, sacred-name Bibles','Made by one tradition for its own reading. Worth comparing, labelled for what they are.']
+];
+
+/* helpers */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n==='Song of Songs'?'songs':n==='Psalm'?'psalms':n.toLowerCase().replace(/ /g,'_');
+const BOOKS=new Set(B.filter(b=>b.c.includes('P')).map(b=>b.n));
+const bref=r=>{const m=r.match(/^((?:\d )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?) (\d+)(?::(\d+))?/);if(!m)return esc(r);let bk=m[1]==='Psalm'?'Psalms':m[1];if(!BOOKS.has(bk))return esc(r);return `<a href="https://biblehub.com/${slug(bk)}/${m[2]}${m[3]?'-'+m[3]:''}.htm" target="_blank" rel="noopener">${esc(r)}</a>`};
+const refs=s=>String(s).split('; ').map(bref).join('; ');
+const qref=s=>String(s).split('; ').map(p=>{const m=p.match(/^(\d+):(\d+)/);return m?`<a href="https://quran.com/${m[1]}/${m[2]}" target="_blank" rel="noopener">${esc(p)}</a>`:esc(p)}).join('; ');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let pins=store.get('field.pins',[]),journal=store.get('field.journal',[]),pos=store.get('field.pos',{});
+const NODE=Object.fromEntries(N_ALL.map(n=>[n.id,n]));
+const find=(type,id)=>({book:B,prophet:P,lane:L,node:N,fault:F}[type]||[]).find(x=>x.id===id);
+const titleOf=(type,o)=>type==='lane'?o.t:type==='node'?o.label:type==='fault'?o.ref:o.n;
+const pinBtn=(type,id)=>{const on=pins.some(p=>p.type===type&&p.id===id);return `<button class="btn" data-pin="${type}|${esc(id)}" aria-pressed="${on}">${on?'Pinned':'Pin to the desk'}</button>`};
+
+/* renderers shared by pages and the desk */
+const links=b=>{const L2=[];if(b.ext)L2.push([b.ext,'Read it',b.extn]);
+ if(b.c.includes('P')){L2.push([`https://biblehub.com/${slug(b.n)}/1-1.htm`,'Compare translations','Bible Hub: dozens of English versions side by side']);L2.push([`https://biblehub.com/interlinear/${slug(b.n)}/1.htm`,'Word for word in the original','Bible Hub interlinear '+(b.l.startsWith('Greek')?'Greek':'Hebrew')]);}
+ if(b.c.includes('T'))L2.push([`https://www.sefaria.org/${b.n.replace(/^1 /,'I ').replace(/^2 /,'II ').replace(/ /g,'_')}.1`,'Hebrew with Jewish commentary','Sefaria']);
+ if(b.c&&!b.ext)L2.push([`https://www.biblegateway.com/passage/?search=${encodeURIComponent(b.n==='Psalm 151'?b.n:b.n+' 1')}&version=NRSVUE`,'Read chapter 1','Bible Gateway, NRSV Updated Edition; switch versions on the page']);
+ return L2};
+const R_={
+book:b=>`<h2>${esc(b.n)}</h2><dl class="meta"><dt>Section</dt><dd>${esc(b.s)}</dd><dt>In</dt><dd>${b.c?b.c.split('').map(c=>C[c]).join(', '):'No major canon today'}</dd><dt>Written</dt><dd>${esc(b.d)}</dd><dt>Language</dt><dd>${esc(b.l)}</dd></dl>${b.note?`<p>${esc(b.note)}</p>`:''}${links(b).length?`<ul class="links">${links(b).map(([u,t,s])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<small>${esc(s)}</small></a></li>`).join('')}</ul>`:'<p class="small">No reliable free online edition found yet.</p>'}${laneHits(b.n)}`,
+prophet:p=>`<h2>${esc(p.n)}</h2>${p.alt&&p.alt!=='—'?`<p class="small" style="margin:4px 0 0">Also: ${esc(p.alt)}</p>`:''}<p>${esc(p.note)}</p>
+<div class="trad"><b>Hebrew Bible</b><span>${refs(p.hb)}</span></div><div class="trad"><b>New Testament</b><span>${refs(p.nt)}</span></div><div class="trad"><b>Beyond the canons</b><span>${esc(p.be)}</span></div><div class="trad"><b>Quran</b><span>${qref(p.q)}</span></div>`,
+lane:l=>`<h2 style="color:${l.col}">${esc(l.t)}</h2><p>${esc(l.sum)}</p><ol class="steps">${l.steps.map((s,i)=>`<li><b>${i+1}. ${esc(NODE[s.n].label)}</b><span class="kind k-${s.k}">${KIND[s.k]}</span> <span class="era">· ${esc(E[NODE[s.n].col])} · ${refs(s.ref)}</span>${s.kjv?`<blockquote>"${esc(s.txt)}" <span class="small">(KJV)</span></blockquote>`:`<p style="margin:4px 0">${esc(s.txt)}</p>`}</li>`).join('')}</ol>`,
+node:n=>{const ls=L.filter(l=>l.steps.some(s=>s.n===n.id));return `<h2>${esc(n.label)}${n.lore?'<span class="kind k-l">Lore</span>':''}</h2><dl class="meta"><dt>Tradition</dt><dd>${esc(R_ALL[n.row])}</dd><dt>Era</dt><dd>${esc(E[n.col])}</dd></dl>${n.note?`<p>${esc(n.note)}</p>`:''}<p><b>Lanes through this text:</b></p><ul class="reads">${ls.map(l=>{const s=l.steps.find(x=>x.n===n.id);return `<li><a href="#web" data-lane="${l.id}">${esc(l.t)}</a>: ${refs(s.ref)}. ${esc(s.txt)}</li>`}).join('')}</ul>`},
+fault:f=>{const m=f.ref.match(/^((?:\d )?[A-Z][a-z]+) (\d+):(\d+)/);const bk=m&&(m[1]==='Psalm'?'psalms':slug(m[1]));return `<h2>${esc(f.t)}</h2><p class="small" style="color:var(--wax)">${esc(f.ref)}</p><p>${esc(f.why)}</p><ul class="reads">${f.reads.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p><i>${esc(f.note)}</i></p>${m?`<ul class="links"><li><a href="https://biblehub.com/${bk}/${m[2]}-${m[3]}.htm" target="_blank" rel="noopener">See it in every translation<small>Bible Hub parallel</small></a></li><li><a href="https://biblehub.com/interlinear/${bk}/${m[2]}-${m[3]}.htm" target="_blank" rel="noopener">Word for word in the original<small>Bible Hub interlinear</small></a></li></ul>`:''}`}
+};
+const laneHits=name=>{const n=N.find(x=>x.label===name||x.label.endsWith(name));if(!n)return '';const ls=L.filter(l=>l.steps.some(s=>s.n===n.id));return ls.length?`<p><b>Phrase lanes through this book:</b> ${ls.map(l=>`<a href="#web" data-lane="${l.id}">${esc(l.t)}</a>`).join(', ')}</p>`:''};
+const show=(el,type,o)=>{el.innerHTML=o?R_[type](o)+`<div style="margin-top:14px">${pinBtn(type,o.id)}</div>`:'<p class="small">Choose something from the list.</p>'};
+
+/* pages and routing */
+/* Door names are placeholders (data-voice="claude"): Flofokuz renames them. Room addresses (#books etc.) are unchanged. */
+const DOORS=[['bookshelf','The Bookshelf',[['books','The books'],['tree','The tree'],['sources','Manuscripts']]],
+ ['lens','The Lens',[['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image']]],
+ ['yourdesk','Your Desk',[['desk','Side by side'],['journal','Journal'],['bags','Your bags'],['send','Pull up']]]];
+const PAGES=DOORS.flatMap(d=>d[2]);
+const doorOf=k=>DOORS.find(d=>d[2].some(r=>r[0]===k));
+$('doors').innerHTML=DOORS.map(([id,t,rs])=>`<a class="door" href="#${rs[0][0]}" data-door="${id}" data-voice="claude">${t} <small>· ${rs.length} rooms</small></a>`).join('');
+const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';const d=doorOf(k);
+ document.querySelectorAll('.door').forEach(a=>a.dataset.door===d[0]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ $('rooms-l').textContent=`Rooms in ${d[1]}:`;
+ $('tabs').innerHTML=d[2].map(([r,t])=>`<a class="tab" href="#${r}" data-p="${r}"${r===k?' aria-current="page"':''}>${t}</a>`).join('');
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
+ if(k==='desk')drawDesk();if(k==='journal')drawJournal();if(k==='tree')fitTree();if(k==='web')drawGraph();if(k==='send')drawSheet();if(k==='bags')drawBags();};
+window.addEventListener('hashchange',route);
+
+/* books page */
+let canon='all',sec='Law (Torah)',bq='',bsel=null;
+const SECS=[...new Set(B.map(b=>b.s))];
+const canonOK=b=>canon==='all'||(canon==='X'?!b.c:b.c.includes(canon));
+const drawBooks=()=>{
+ $('canonChips').innerHTML=[['all','Everything'],['T','Tanakh'],['P','Protestant'],['C','Catholic'],['O','Orthodox'],['E','Ethiopian'],['X','Outside every canon']].map(([k,t])=>`<button class="chip" data-canon="${k}" aria-pressed="${canon===k}">${t} · ${B.filter(b=>k==='all'||(k==='X'?!b.c:b.c.includes(k))).length}</button>`).join('');
+ const avail=SECS.filter(s=>B.some(b=>b.s===s&&canonOK(b)));if(!avail.includes(sec))sec=avail[0];
+ $('secChips').innerHTML=bq?'':avail.map(s=>`<button class="chip" data-sec="${esc(s)}" aria-pressed="${sec===s}">${esc(s)}</button>`).join('');
+ const list=B.filter(b=>canonOK(b)&&(bq?(b.n+' '+b.note).toLowerCase().includes(bq):b.s===sec));
+ $('bookList').innerHTML=list.length?list.map(b=>`<button class="row" data-book="${esc(b.id)}" aria-pressed="${bsel===b.id}">${esc(b.n)} ${(b.c||'').split('').map(c=>`<span class="bd">${c}</span>`).join('')}<small>${esc(b.d)}</small></button>`).join(''):'<p class="small" style="padding:14px">No books match.</p>';
+ show($('bookDetail'),'book',find('book',bsel));};
+$('bq').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();drawBooks()});
+
+/* prophets page */
+let cfg=Object.keys(CFG)[0],psel=null;
+const drawProphets=()=>{
+ $('cfgChips').innerHTML=[...Object.keys(CFG),'Everyone'].map(k=>`<button class="chip" data-cfg="${esc(k)}" aria-pressed="${cfg===k}">${esc(k)}</button>`).join('');
+ $('cfgList').innerHTML=cfg==='Everyone'?P.map(p=>`<button class="row" data-prophet="${esc(p.id)}" aria-pressed="${psel===p.id}">${esc(p.n)}<small>${esc(p.alt==='—'?'':p.alt)}</small></button>`).join(''):
+ CFG[cfg].map(([g,d,ns])=>`<div style="padding:12px 14px;border-bottom:1px solid var(--line)"><b>${esc(g)}</b><p class="small" style="margin:4px 0 8px">${esc(d)}</p><div class="chips" style="margin:0">${ns.map(n=>`<button class="chip" data-prophet="${esc(n)}" aria-pressed="${psel===n}">${esc(n)}</button>`).join('')}</div></div>`).join('');
+ show($('prophetDetail'),'prophet',find('prophet',psel));};
+
+/* faults page */
+let fsel=F[0].id;
+const drawFaults=()=>{$('faultList').innerHTML=F.map(f=>`<button class="row" data-fault="${esc(f.id)}" aria-pressed="${fsel===f.id}">${esc(f.t)}<small>${esc(f.ref)}</small></button>`).join('');show($('faultDetail'),'fault',find('fault',fsel));};
+
+/* lane web */
+let lsel=null,nsel=null,trace=null;
+const fillSel=()=>{const a=$('from').value,b=$('to').value;$('from').innerHTML=$('to').innerHTML='<option value="">Choose a text</option>'+N.map(n=>`<option value="${n.id}">${esc(n.label)}${n.lore?' (lore)':''}</option>`).join('');$('from').value=NODE[a]&&N.includes(NODE[a])?a:'';$('to').value=NODE[b]&&N.includes(NODE[b])?b:''};fillSel();
+const layout=()=>{const cell={};N.forEach(n=>{const k=n.row+'-'+n.col;n.sub=cell[k]=(cell[k]??-1)+1});
+ const rh=R.map((_,r)=>Math.max(1,...N.filter(n=>n.row===r).map(n=>n.sub+1))*36+34);let y=46;const ry=rh.map(h=>{const v=y;y+=h;return v});
+ N.forEach(n=>{n.x=170+n.col*118;n.y=ry[n.row]+22+n.sub*36});const H=Math.max(y+10,...N.map(n=>n.y+30)),Wd=Math.max(170+E.length*118,...N.map(n=>n.x+130));return {ry,rh,H,Wd}};
+const nodeSvg=n=>`<g class="node${n.lore?' lorenode':''}${nsel===n.id?' on':''}${(lsel||trace)&&!onNodesG.has(n.id)?' dim':''}" data-node="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label)}${n.lore?', lore':''}"><rect x="${n.x-4}" y="${n.y-14}" width="108" height="28" rx="7"/><text x="${n.x+50}" y="${n.y+4}" font-size="12" text-anchor="middle">${esc(n.label.length>17?n.label.slice(0,16)+'…':n.label)}</text></g>`;
+let onNodesG=new Set();
+const drawGraph=()=>{
+ const {ry,rh,H,Wd}=layout();
+ let active=lsel?[lsel]:L.map(l=>l.id),seg=null;
+ if(trace){const ls=L.filter(l=>{const a=l.steps.findIndex(s=>s.n===trace[0]),b=l.steps.findIndex(s=>s.n===trace[1]);return a>-1&&b>-1});active=ls.map(l=>l.id);seg=Object.fromEntries(ls.map(l=>{const a=l.steps.findIndex(s=>s.n===trace[0]),b=l.steps.findIndex(s=>s.n===trace[1]);return [l.id,[Math.min(a,b),Math.max(a,b)]]}))}
+ const onNodes=onNodesG=new Set();L.filter(l=>active.includes(l.id)).forEach(l=>l.steps.forEach((s,i)=>{if(!seg||(i>=seg[l.id][0]&&i<=seg[l.id][1]))onNodes.add(s.n)}));
+ const path=(l,i0,i1)=>l.steps.slice(i0,i1+1).map((s,i,a)=>{const n=NODE[s.n];if(!i)return `M${n.x+50} ${n.y}`;const p=NODE[a[i-1].n],mx=(p.x+n.x)/2+50;return `C${mx} ${p.y} ${mx} ${n.y} ${n.x+50} ${n.y}`}).join(' ');
+ const lit=lsel||trace;let hist='',lore='';
+ const segs=(l,i0,i1,hi,op)=>{let h='',g='';for(let i=i0+1;i<=i1;i++){const st=l.steps[i],p=NODE[l.steps[i-1].n],n=NODE[st.n],mx=(p.x+n.x)/2+50;
+  const w=hi?(2.5+st.w*1.3):(1+st.w*.8),dash=st.k==='i'?` stroke-dasharray="${(w*.6).toFixed(1)} ${(w*2.4).toFixed(1)}"`:'';
+  const el=`<path class="lanepath" d="M${p.x+50} ${p.y} C${mx} ${p.y} ${mx} ${n.y} ${n.x+50} ${n.y}" stroke="${l.col}" stroke-width="${w.toFixed(1)}" opacity="${op}"${dash}${st.k==='l'?' filter="url(#glow)"':''}/>`;
+  if(st.k==='l')g+=el;else h+=el}return [h,g]};
+ L.forEach((l,k)=>{const on=active.includes(l.id),off=(k-5)*1.6,last=l.steps.length-1;
+  const [h1,g1]=segs(l,0,last,false,on?(lit?.3:.85):.1);let h2='',g2='';
+  if(on&&lit){[h2,g2]=seg?segs(l,seg[l.id][0],seg[l.id][1],true,1):segs(l,0,last,true,1)}
+  hist+=`<g transform="translate(0 ${off})">${h1}${h2}</g>`;if(g1||g2)lore+=`<g transform="translate(0 ${off})">${g1}${g2}</g>`});
+ $('graph').innerHTML=`<svg role="img" aria-label="Web of phrase lanes across texts, by era and tradition"><defs><filter id="glow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="6000" height="6000"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="world">
+ ${R.map((r,i)=>i===7?'':`<rect x="0" y="${ry[i]}" width="${Wd}" height="${rh[i]}" fill="${i%2?'#000':'transparent'}" opacity=".55"/>`).join('')}
+ ${hist}
+ ${N.filter(n=>!n.lore).map(nodeSvg).join('')}
+ ${loreOn?`<g class="loreLayer ${loreAnim||''}"><rect x="0" y="${ry[7]}" width="${Wd}" height="${rh[7]}" fill="rgba(81,191,87,.08)" stroke="rgba(254,252,143,.25)" stroke-dasharray="6 6"/>${lore}${N.filter(n=>n.lore).map(nodeSvg).join('')}</g>`:''}
+ </g><g id="axY"></g><g id="axX"></g></svg><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Fit the whole web" style="font-size:15px">Fit</button></div>`;
+ geo={ry,rh,Wd,H};if(!view)fit();else applyView();
+ $('legend').innerHTML=L.map(l=>`<button class="chip" data-lane="${l.id}" aria-pressed="${lsel===l.id}"><span class="sw" style="background:${l.col}"></span>${esc(l.t)}</button>`).join('');
+ const d=$('webDetail');
+ if(trace){const ls=L.filter(l=>active.includes(l.id));d.innerHTML=ls.length?`<h2>From ${esc(NODE[trace[0]].label)} to ${esc(NODE[trace[1]].label)}</h2><p>${ls.length} lane${ls.length>1?'s':''} run between these texts:</p>`+ls.map(l=>{const [a,b]=seg[l.id];return `<h3 style="font-size:24px;color:${l.col};margin-top:12px">${esc(l.t)}</h3><ol class="steps">${l.steps.slice(a,b+1).map(s=>`<li><b>${esc(NODE[s.n].label)}</b> <span class="era">· ${refs(s.ref)}</span>${s.kjv?`<blockquote>"${esc(s.txt)}"</blockquote>`:`<p style="margin:4px 0">${esc(s.txt)}</p>`}</li>`).join('')}</ol>${pinBtn('lane',l.id)}`}).join(''):`<p>No lane runs between ${esc(NODE[trace[0]].label)} and ${esc(NODE[trace[1]].label)} yet. Try two texts that share a colour.</p>`}
+ else if(nsel)show(d,'node',NODE[nsel]);else if(lsel)show(d,'lane',L.find(l=>l.id===lsel));else d.innerHTML='<p class="small">Choose a lane above, tap a text in the web, or set a From and To.</p>';};
+const setTrace=()=>{const a=$('from').value,b=$('to').value;trace=a&&b&&a!==b?[a,b]:null;if(trace){lsel=null;nsel=null}drawGraph()};
+const setLoreBtn=v=>{$('loreBtn').setAttribute('aria-pressed',v);$('loreBtn').textContent=v?'Lore: on':'Lore: off'};
+$('loreBtn').addEventListener('click',()=>{if(loreAnim)return;
+ if(!loreOn){loreOn=true;applyLore();loreAnim='in';setLoreBtn(true);fillSel();drawGraph();setTimeout(()=>loreAnim=null,850)}
+ else{loreAnim='out';setLoreBtn(false);drawGraph();setTimeout(()=>{loreOn=false;loreAnim=null;applyLore();if(nsel&&NODE[nsel].lore)nsel=null;if(trace&&(NODE[trace[0]].lore||NODE[trace[1]].lore))trace=null;fillSel();drawGraph()},600)}});
+$('from').addEventListener('change',setTrace);$('to').addEventListener('change',setTrace);
+$('clearTrace').addEventListener('click',()=>{trace=null;lsel=null;nsel=null;$('from').value=$('to').value='';drawGraph()});
+$('graph').addEventListener('keydown',e=>{const g=e.target.closest('[data-node]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* desk and journal */
+const savePins=()=>{store.set('field.pins',pins);drawPins()};
+const drawPins=()=>{$('pins').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);return o?`<span class="pin">${esc(titleOf(p.type,o))}<button data-unpin="${i}" aria-label="Unpin ${esc(titleOf(p.type,o))}">✕</button></span>`:''}).join(''):'<span class="small">Nothing pinned yet. Use "Pin to the desk" on anything.</span>'};
+const drawDesk=()=>{$('deskGrid').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);if(!o)return '';return `<article class="detail">${R_[p.type](o)}<label class="small" for="dn${i}" style="display:block;margin-top:12px">Note to journal</label><textarea id="dn${i}" rows="3"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn solid" data-note="${i}">Save note</button><button class="btn" data-unpin="${i}">Unpin</button></div></article>`}).join(''):'<p class="small">Nothing pinned yet. Open a book, prophet, lane, text or verse and tap "Pin to the desk."</p>'};
+const saveJ=()=>store.set('field.journal',journal);
+const stamp=()=>new Date().toLocaleString();
+const drawJournal=()=>{$('jlist').innerHTML=journal.length?journal.map((j,i)=>`<article style="border-top:1px solid var(--line);padding:12px 0"><p class="small" style="margin:0">${esc(j.at)}${j.ref?' · on <b>'+esc(j.ref)+'</b>':''}</p><p style="margin:6px 0;white-space:pre-wrap">${esc(j.text)}</p><button class="btn" data-jdel="${i}">Delete</button></article>`).join(''):'<p class="small">No notes yet.</p>'};
+$('jadd').addEventListener('click',()=>{const t=$('jfree').value.trim();if(!t)return;journal.unshift({at:stamp(),text:t});saveJ();$('jfree').value='';drawJournal()});
+$('jcopy').addEventListener('click',async()=>{const txt=journal.map(j=>`${j.at}${j.ref?' · '+j.ref:''}\n${j.text}`).join('\n\n');try{await navigator.clipboard.writeText(txt);$('jmsg').textContent='Copied.'}catch(e){$('jmsg').textContent='Copy was blocked here; select the notes and copy them by hand.'}});
+
+/* the tree */
+const fitTree=()=>{const b=$('treebox'),w=b.clientWidth||1000,sc=w/1600;$('treescale').style.transform=`scale(${sc})`;b.style.height=Math.round(1780*sc)+'px'};
+const reTree=()=>{if($('p-tree').classList.contains('on'))fitTree()};if(window.ResizeObserver)new ResizeObserver(reTree).observe($('treebox'));else window.addEventListener('resize',reTree);
+$('treeLore').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Lore: on':'Lore: off';$('treelore').classList.toggle('on',on);$('treelore').setAttribute('aria-hidden',!on)});
+
+/* pan and zoom the web inside its window */
+let view=null,geo=null,ptrs=new Map(),gest=null,justDragged=false;
+const G=$('graph');
+const applyView=()=>{const w=$('world');if(!w||!view)return;w.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.s})`);
+ const W=G.clientWidth;
+ $('axX').innerHTML=`<rect x="0" y="0" width="${W}" height="30" fill="#050505" opacity=".92"/>`+E.map((e,i)=>`<text x="${view.x+(170+i*118+50)*view.s}" y="20" font-size="12" text-anchor="middle" style="fill:var(--wax)">${esc(e)}</text>`).join('');
+ $('axY').innerHTML=geo.ry.map((y,i)=>{const ty=view.y+(y+18)*view.s;return `<rect x="0" y="${ty-13}" width="${R[i].length*6.6+14}" height="20" rx="4" fill="#050505" opacity=".9"/><text x="7" y="${ty+2}" font-size="12" style="fill:var(--olive)">${esc(R[i])}</text>`}).join('')};
+const fit=()=>{const W=G.clientWidth||900,H=G.clientHeight||600;const s=Math.min(W/(geo.Wd+20),(H-34)/(geo.H+10),1.4);view={s,x:(W-geo.Wd*s)/2,y:34};applyView()};
+const zoomAt=(f,cx,cy)=>{const s=Math.min(3,Math.max(.25,view.s*f));f=s/view.s;view.x=cx-(cx-view.x)*f;view.y=cy-(cy-view.y)*f;view.s=s;applyView()};
+const local=e=>{const r=G.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+G.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;ptrs.set(e.pointerId,local(e));G.setPointerCapture(e.pointerId);
+ if(ptrs.size===1){const [x,y]=local(e);gest={x,y,vx:view.x,vy:view.y,moved:false,node:e.target.closest('[data-node]')?.dataset.node}}
+ else if(ptrs.size===2){const [p,q]=[...ptrs.values()];gest={pinch:Math.hypot(p[0]-q[0],p[1]-q[1]),s:view.s,moved:true}}});
+G.addEventListener('pointermove',e=>{if(!gest||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,local(e));
+ if(gest.pinch&&ptrs.size===2){const [p,q]=[...ptrs.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);zoomAt(gest.s*d/gest.pinch/view.s,(p[0]+q[0])/2,(p[1]+q[1])/2);return}
+ const [x,y]=local(e);if(!gest.moved&&Math.hypot(x-gest.x,y-gest.y)<5)return;gest.moved=true;G.classList.add('panning');view.x=gest.vx+x-gest.x;view.y=gest.vy+y-gest.y;applyView()});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(!gest)return;if(!ptrs.size){G.classList.remove('panning');if(!gest.moved&&gest.node){nsel=gest.node;drawGraph()}else if(gest.moved){justDragged=true;setTimeout(()=>justDragged=false,0)}gest=null}};
+G.addEventListener('pointerup',endPtr);G.addEventListener('pointercancel',endPtr);
+G.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=local(e);zoomAt(Math.exp(-e.deltaY*.0015),x,y)},{passive:false});
+G.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;e.stopPropagation();if(z.dataset.z==='fit')fit();else zoomAt(z.dataset.z==='in'?1.25:.8,G.clientWidth/2,G.clientHeight/2)});
+window.addEventListener('resize',()=>{if(view&&location.hash==='#web')applyView()});
+
+/* luggage */
+const pack=()=>({app:'sanctum',v:1,packed:new Date().toISOString(),pins,journal,pos});
+const toCode=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const bagMsg=t=>$('bagMsg').textContent=t;
+const drawBags=()=>{$('bagCount').textContent=`${pins.length} pinned and ${journal.length} notes packed and ready.`};
+const unpack=txt=>{let o;try{o=JSON.parse(txt)}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(txt.trim()))))}catch(e2){o=null}}
+ if(!o||o.app!=='sanctum'){bagMsg('That doesn\'t look like Sanctum luggage. Check the file or code and try again.');return}
+ pins=Array.isArray(o.pins)?o.pins.filter(p=>p&&typeof p.type==='string'&&typeof p.id==='string'):[];
+ journal=Array.isArray(o.journal)?o.journal.filter(j=>j&&typeof j.text==='string').map(j=>({at:String(j.at||''),ref:j.ref?String(j.ref):'',text:j.text})):[];
+ pos={};if(o.pos&&typeof o.pos==='object')for(const k in o.pos){const v=o.pos[k];if(NODE[k]&&Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))pos[k]=v}
+ store.set('field.pins',pins);store.set('field.journal',journal);store.set('field.pos',pos);drawPins();drawBags();bagMsg(`Unpacked: ${pins.length} pinned, ${journal.length} notes.`)};
+$('bagDl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,1)],{type:'application/json'}));a.download='sanctum-luggage.json';document.body.appendChild(a);a.click();a.remove();bagMsg('Luggage file downloaded. If nothing saved, use the luggage code instead.')}catch(e){bagMsg('Downloads are blocked here. Use the luggage code instead.')}});
+$('bagCode').addEventListener('click',()=>{$('bagOut').value=toCode(pack());$('bagOut').style.display=$('bagCopy').style.display='block'});
+$('bagCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bagOut').value);bagMsg('Code copied. Paste it somewhere safe.')}catch(e){$('bagOut').select();bagMsg('Copy was blocked; the code is selected, so copy it by hand.')}});
+$('bagUnpack').addEventListener('click',()=>{const t=$('bagIn').value.trim();if(t)unpack(t)});
+$('bagFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(unpack)});
+let clearArm=false;$('bagClear').addEventListener('click',e=>{if(!clearArm){clearArm=true;e.target.textContent='Tap again to clear everything';setTimeout(()=>{clearArm=false;e.target.textContent='Clear this device'},4000);return}
+ try{['field.pins','field.journal','field.pos'].forEach(k=>localStorage.removeItem(k))}catch(err){}pins=[];journal=[];pos={};drawPins();drawBags();clearArm=false;e.target.textContent='Clear this device';bagMsg('Cleared. Nothing from the Sanctum is left on this device.')});
+
+/* the sheet for the Pull Up form */
+const PAGE_OF={book:'The books',prophet:'Prophets',lane:'Phrase lanes',node:'Phrase lanes',fault:'Fault lines'};
+const srcOf=(type,o)=>type==='book'?links(o).map(l=>l[0]):type==='prophet'?[o.hb,o.nt,o.q&&('Quran '+o.q)].filter(x=>x&&x!=='—'):type==='lane'?o.steps.map(s=>s.ref):type==='fault'?[o.ref]:[o.note];
+const sheetData=()=>{const name=$('sname').value.trim(),intent=(document.querySelector('[name=intent]:checked')||{}).value||'',thoughts=$('sthoughts').value.trim();
+ const P2=$('spins').checked?pins.map(p=>({p,o:find(p.type,p.id)})).filter(x=>x.o):[];const J=$('snotes').checked?journal:[];
+ const refs=new Map();P2.forEach(({p,o})=>refs.set(p.type+'|'+p.id,{label:`Sanctum › ${PAGE_OF[p.type]} › ${titleOf(p.type,o)}`,src:srcOf(p.type,o)}));
+ J.forEach(j=>{if(j.ref&&![...refs.values()].some(r=>r.label.endsWith('› '+j.ref)))refs.set('j|'+j.ref,{label:'Sanctum › Journal note on '+j.ref,src:[]})});
+ return {name,intent,thoughts,P2,J,refs:[...refs.values()]}};
+const drawSheet=()=>{const d=sheetData();
+ $('sheet').innerHTML=`<h2>Sanctum notes for FloFokuz</h2><p style="margin:4px 0 0">${d.name?'From '+esc(d.name)+' · ':''}${esc(new Date().toLocaleDateString())} · ${esc(d.intent)}</p>
+ <h3>My thoughts</h3>${d.thoughts?`<p style="white-space:pre-wrap">${esc(d.thoughts)}</p>`:'<p style="color:#6b5a40">Write your thoughts above and they appear here.</p>'}
+ ${d.P2.length?`<h3>What I pinned</h3><ul>${d.P2.map(({p,o})=>`<li><b>${esc(titleOf(p.type,o))}</b> (${esc(PAGE_OF[p.type])})</li>`).join('')}</ul>`:''}
+ ${d.J.length?`<h3>My journal notes</h3>${d.J.map(j=>`<p style="margin:6px 0"><span style="color:#6b5a40;font-size:14px">${esc(j.at)}${j.ref?' · on '+esc(j.ref):''}</span><br>${esc(j.text)}</p>`).join('')}`:''}
+ <h3>References</h3>${d.refs.length?`<ol>${d.refs.map(r=>`<li>${esc(r.label)}${r.src.length?`<br><span style="font-size:14px;color:#4a3c28">${r.src.map(u=>/^https?:/.test(u)?`<a href="${esc(u)}">${esc(u)}</a>`:esc(u)).join(' · ')}</span>`:''}</li>`).join('')}</ol>`:'<p style="color:#6b5a40">Nothing from the Sanctum is included yet.</p>'}
+ <p style="font-size:13px;color:#4a3c28;margin-top:18px">From the Sanctum, prologicstrategies.com/sanctum. Bible quotes in the Sanctum are KJV (public domain); summaries organized with Claude.</p>`};
+const sheetText=()=>{const d=sheetData();return [`Sanctum notes for FloFokuz${d.name?' — from '+d.name:''}`,`What I'd like: ${d.intent}`,'',`My thoughts:`,d.thoughts||'(none yet)',
+ ...(d.P2.length?['','What I pinned:',...d.P2.map(({p,o})=>`- ${titleOf(p.type,o)} (${PAGE_OF[p.type]})`)]:[]),
+ ...(d.J.length?['','My journal notes:',...d.J.map(j=>`- ${j.ref?'['+j.ref+'] ':''}${j.text}`)]:[]),
+ '','References:',...(d.refs.length?d.refs.map((r,i)=>`${i+1}. ${r.label}${r.src.length?' — '+r.src.join('; '):''}`):['(none)']),'','From the Sanctum, prologicstrategies.com/sanctum'].join('\n')};
+['sname','sthoughts'].forEach(id=>$(id).addEventListener('input',drawSheet));['spins','snotes'].forEach(id=>$(id).addEventListener('change',drawSheet));$('sintent').addEventListener('change',drawSheet);
+$('sprint').addEventListener('click',()=>{drawSheet();try{window.print();$('smsg').textContent='If no print window opened, use your browser menu and choose Print. On prologicstrategies.com it opens directly.'}catch(e){$('smsg').textContent='Printing is blocked in this preview. Use your browser menu and choose Print.'}});
+$('scopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sheetText());$('smsg').textContent='Copied. Paste it into the Pull Up form\'s message box.'}catch(e){$('smsg').textContent='Copy was blocked here; print or save the sheet as a PDF instead.'}});
+
+/* one click handler for everything */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-node]');if(!t)return;const d=t.dataset;
+ if(d.canon){canon=d.canon;drawBooks()}else if(d.sec){sec=d.sec;drawBooks()}else if(d.book){bsel=d.book;drawBooks()}
+ else if(d.cfg){cfg=d.cfg;drawProphets()}else if(d.prophet){psel=d.prophet;drawProphets()}
+ else if(d.fault){fsel=d.fault;drawFaults()}
+ else if(d.lane){lsel=lsel===d.lane&&!t.matches('a')?null:d.lane;nsel=null;trace=null;$('from').value=$('to').value='';if(location.hash!=='#web'){location.hash='web'}else drawGraph()}
+ else if(d.node){if(justDragged)return;nsel=d.node;drawGraph()}
+ else if(d.pin){const [type,id]=d.pin.split('|');const i=pins.findIndex(p=>p.type===type&&p.id===id);if(i>-1)pins.splice(i,1);else pins.push({type,id});savePins();t.setAttribute('aria-pressed',i<0);t.textContent=i<0?'Pinned':'Pin to the desk'}
+ else if(d.unpin!==undefined){pins.splice(+d.unpin,1);savePins();if(location.hash==='#desk')drawDesk()}
+ else if(d.note!==undefined){const p=pins[+d.note],o=find(p.type,p.id),ta=$('dn'+d.note),txt=ta.value.trim();if(!txt)return;journal.unshift({at:stamp(),ref:titleOf(p.type,o),text:txt});saveJ();ta.value='';t.textContent='Saved to journal';setTimeout(()=>t.textContent='Save note',1500)}
+ else if(d.jdel!==undefined){journal.splice(+d.jdel,1);saveJ();drawJournal()}
+});
+
+$('wit').innerHTML=`<table><thead><tr><th>Witness</th><th>Date</th><th>Why it matters</th></tr></thead><tbody>${W.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table>`;
+$('styl').innerHTML=S.map(s=>`<div class="detail" style="min-height:0"><h3 style="font-size:24px">${esc(s[0])}</h3><p class="small" style="margin:4px 0 8px">${esc(s[1])}</p><p style="margin:0;font-size:16px">${esc(s[2])}</p></div>`).join('');
+drawBooks();drawProphets();drawFaults();drawPins();route();
+}
+</script>
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding-block:8px}td{border:0;padding:2px 0}}
+</style>
+<script src="/assets/site-nav.js?v=1211a" defer></script>
+</body>
+</html>

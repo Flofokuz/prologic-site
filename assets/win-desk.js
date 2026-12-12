@@ -1,5 +1,5 @@
 /* =====================================================================
-   W.I.N. DESK (/win/desk/): Flofokuz's side of the board.
+   W.I.N. DESK (/gameplan/win/desk/): Flofokuz's side of the board.
    ---------------------------------------------------------------------
    • Sign in with the site's sign-in (or an emailed link). The desk asks
      Supabase win_is_admin(); only an account on win_admins sees anything.
@@ -94,7 +94,7 @@
     var c = A && A.client();
     if (!c) { say("Sign-in is still loading. Try again in a moment.", false); return; }
     say("Sending a sign-in link…");
-    c.auth.signInWithOtp({ email: em.value.trim(), options: { emailRedirectTo: location.origin + "/win/desk/" } }).then(function (r) {
+    c.auth.signInWithOtp({ email: em.value.trim(), options: { emailRedirectTo: location.origin + "/gameplan/win/desk/" } }).then(function (r) {
       if (r && r.error) { say("That link didn't send. Email sign-in may be switched off in Supabase; try a button above.", false); return; }
       say("Check that inbox for a sign-in link. It opens this page.");
     }, function () { say("That link didn't send. Try again, or use a button above.", false); });

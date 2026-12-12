@@ -5,7 +5,7 @@
    review list (win_intake, source "groundlevel"), with the resume in the
    private bucket. Then the form sends to FormSubmit exactly as before,
    whether or not the W.I.N. copy went through, so no application is lost.
-   Nothing is listed until Flofokuz reviews it at /win/desk/.
+   Nothing is listed until Flofokuz reviews it at /gameplan/win/desk/.
    Needs /assets/auth-config.js and /assets/win-core.js (WIN).
    ===================================================================== */
 (function () {
