@@ -1,6 +1,6 @@
 <!-- Offline copy of https://prologicstrategies.com/workshop/os/quest-ledger/ , built by _tools/build_downloads.py. Edit the page, not this file. -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dl-live">
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -97,6 +97,9 @@ body.ps-tree .sheet-row:nth-child(odd),body.ps-tree .gauge-wrap{background:#1414
 body.ps-tree .num-input:focus{background:#000}
 body.ps-tree .eyebrow,body.ps-tree .module .modnum,body.ps-tree .metric.gold .m-val{color:#fefc8f}
 body.ps-tree h1{color:#51bf57}
+
+/* Member downloads switch (assets/downloads-status.js): .dl-soon shows until it is on, .dl-live-only after. */
+html.dl-live .dl-soon{display:none!important}html:not(.dl-live) .dl-live-only{display:none!important}
 
 </style>
 </head>

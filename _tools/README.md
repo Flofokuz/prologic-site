@@ -102,7 +102,7 @@ Members (anyone signed in) can download the tools and games from the Workshop pa
   2. Supabase > Project Settings > API Keys > copy a **secret** key (or the legacy service_role key).
   3. GitHub > the repo > Settings > Secrets and variables > Actions > New repository secret: name `SUPABASE_SECRET_KEY`, value the key. Never put this key in any file.
   4. GitHub > Actions > "Member downloads" > Run workflow. After that it runs by itself whenever `_downloads/` changes on main.
-- Until that's done, members see "That download isn't ready yet" when they press a button.
+  5. Turn it on: in `assets/downloads-status.js` change `false` to `true`, and push. Until then the Workshop, the ReadMe page and every tool's Download button say "Coming soon" and the buttons stay off.
 - T.R.E.E.'s chart and Driftown's look still need the internet; everything else works offline. A copy keeps its own saves on the device it's opened on.
 
 ## Tools and games frame

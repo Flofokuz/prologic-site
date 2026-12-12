@@ -1,6 +1,6 @@
 <!-- Offline copy of https://prologicstrategies.com/workshop/take-home/ , built by _tools/build_downloads.py. Edit the page, not this file. -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dl-live">
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -272,6 +272,9 @@ a[class*="lane-"]:not(.btn):not(.door){color:var(--lane)}
 .flip-side p{margin:0}
 /* .draft + data-voice="claude" mark text Claude drafted for Flofokuz to rewrite (search for them; no visual change). */
 
+/* Member downloads switch (assets/downloads-status.js): .dl-soon shows until it is on, .dl-live-only after. */
+html.dl-live .dl-soon{display:none!important}html:not(.dl-live) .dl-live-only{display:none!important}
+
 </style>
 <style>.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.guide h3{font:400 1.45rem/1.15 var(--font-display);margin:22px 0 8px;color:var(--p-white)}
 .guide ol,.guide ul{font-family:var(--font-serif);line-height:1.6;padding-left:1.3em;margin:0 0 12px}
@@ -391,6 +394,7 @@ html[data-flip-side=dark] body::before{background:var(--p-black)}
   <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
 </div>
 <div class="wrap">
+<p class="dl-soon note"><span class="tag soon">Coming soon</span> Member downloads open soon. This ReadMe is ready for when they do, and every tool works on the site in the meantime.</p>
 <div class="guide" data-voice="claude">
 <nav aria-label="On this page"><ul class="toc"><li><a href="#who">Who can download</a></li><li><a href="#what">What you get</a></li><li><a href="#computer">Open it on a computer</a></li><li><a href="#phone">Phones and tablets</a></li><li><a href="#saves">Your saves</a></li><li><a href="#update">New versions</a></li><li><a href="#help">If something goes wrong</a></li></ul></nav>
 

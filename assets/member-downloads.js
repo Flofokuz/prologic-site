@@ -30,7 +30,9 @@
       },function(){ b.disabled=false; say("Couldn't reach the downloads just now. Check your connection and try again."); });
     });
   });
-  setOn(false); say("Checking whether you're signed in…");
+  setOn(false);
+  if(!window.PrologicDownloadsLive){ say("Coming soon: member downloads open soon. Every tool still works on this site for anyone."); return; }
+  say("Checking whether you're signed in…");
   var tries=0;
   (function wait(){
     if(window.PrologicAuth){ window.PrologicAuth.onChange(paint); paint(window.PrologicAuth.user()); return; }
