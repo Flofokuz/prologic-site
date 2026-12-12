@@ -16,6 +16,13 @@
    "sitemap": true
   },
   {
+   "path": "/workshop/take-home/",
+   "name": "Take the tools home (members download ReadMe)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/network/team/marcus/",
    "name": "Marcus (Extended Team, Pathfinders preview)",
    "area": "grounds",
@@ -706,55 +713,6 @@
    "name": "old address -> /study/sanctum/",
    "area": "redirect",
    "status": "redirect",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/flow-state.html",
-   "name": "Offline copy: Flow State Calculator (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/quest-ledger.html",
-   "name": "Offline copy: Quest Ledger (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/floup.html",
-   "name": "Offline copy: FloUp Lead Ledger (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/tree.html",
-   "name": "Offline copy: T.R.E.E. (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/blockage.html",
-   "name": "Offline copy: Blockage (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/strategems.html",
-   "name": "Offline copy: StrateGems (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
-   "sitemap": false
-  },
-  {
-   "path": "/downloads/driftown.html",
-   "name": "Offline copy: Driftown (built by _tools/build_downloads.py)",
-   "area": "system",
-   "status": "live",
    "sitemap": false
   }
  ]

@@ -477,7 +477,7 @@ renderProf();renderTeam();render();
 (function(){
   "use strict";
   if(window.PrologicNewTab) return; window.PrologicNewTab=true;
-  var TOOLS=["/workshop/os/","/workshop/playtest/","/study/casebook/workbench/","/study/hall/role-translator/"];
+  var TOOLS=["https://prologicstrategies.com/workshop/os/","https://prologicstrategies.com/workshop/playtest/","https://prologicstrategies.com/study/casebook/workbench/","https://prologicstrategies.com/study/hall/role-translator/"];
   var HOSTS=/^(www\.)?prologicstrategies\.com$/i;
   function folder(p){ return p.split("/").slice(0,4).join("/"); }
   function wantsNew(a){
@@ -489,7 +489,7 @@ renderProf();renderTeam();render();
     if(!ours) return true;
     var p=u.pathname;
     if(!TOOLS.some(function(t){ return p.indexOf(t)===0; })) return false;
-    if(p==="/workshop/playtest/"&&location.pathname.indexOf("/workshop/playtest/")===0) return false; /* "All games" from a game */
+    if(p==="https://prologicstrategies.com/workshop/playtest/"&&location.pathname.indexOf("https://prologicstrategies.com/workshop/playtest/")===0) return false; /* "All games" from a game */
     return folder(p)!==folder(location.pathname); /* the tool's own pages stay in its tab */
   }
   function mark(a){

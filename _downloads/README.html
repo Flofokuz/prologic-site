@@ -1,0 +1,460 @@
+<!-- Offline copy of https://prologicstrategies.com/workshop/take-home/ , built by _tools/build_downloads.py. Edit the page, not this file. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take the tools home: how member downloads work · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/workshop/take-home/">
+<meta property="og:url" content="https://prologicstrategies.com/workshop/take-home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta name="description" content="How Prologic Strategies members download the free tools and games, open them on a computer, keep their saves, back them up and get new versions.">
+<link rel="icon" href="https://prologicstrategies.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="https://prologicstrategies.com/favicon-32.png">
+<link rel="apple-touch-icon" href="https://prologicstrategies.com/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>/* /assets/site.css */
+:root{
+  /* Layout: one centered column; hero line, then what's live, what's coming, the five questions, and contact. Prologic suite palette: ink, gold, ember. */
+  --ink:var(--p-panel);
+  --panel:var(--p-charcoal);
+  --line:var(--p-charcoal);
+  --text:var(--p-white);
+  --muted:var(--p-grey);
+  --gold:var(--p-gold);
+  --ember:var(--p-flame);
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font:17px/1.6 var(--font-body)}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.06em;font-size:1.05rem}
+.brand span{color:var(--gold)}
+.top small{color:var(--muted)}
+.hero{padding:64px 0 44px}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:60ch;color:var(--muted);margin:0 0 26px;font-size:1.1rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--gold)}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.ghost{color:var(--gold)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--font-display);font-size:1.7rem;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.next{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px 18px;display:grid;gap:4px}
+.next b{font-variant-numeric:tabular-nums}
+.next .when{color:var(--ember);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{margin:0;font-size:1.1rem}
+.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;justify-self:start}
+.tag.live{background:rgba(217,164,65,.15);color:var(--gold)}
+.tag.soon{background:rgba(212,87,42,.14);color:var(--ember)}
+.realms{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.realms li{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.realms b{font-family:var(--font-display);color:var(--gold);font-size:1.15rem}
+.realms span{color:var(--text)}
+.contact{display:grid;gap:12px;max-width:520px}
+.contact .row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.contact .row small{display:block;color:var(--muted);font-size:.85rem}
+.contact .row a,.contact .row strong{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pf{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:20px;display:grid;gap:14px}
+.pf .quote{font-family:var(--font-display);font-size:1.25rem;line-height:1.35;margin:0;color:var(--text)}
+.pf ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pf ul li::marker{color:var(--gold)}
+.pf small{color:var(--muted)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500}
+.social a:hover{border-color:var(--gold);color:var(--gold)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:520px){ .realms li{grid-template-columns:1fr;gap:2px} }
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* ---- old-site skin: black, green, yellow; thin Oswald, Playfair, heavy wordmark ---- */
+:root{--ink:var(--p-black);--panel:var(--p-panel);--line:var(--p-charcoal);--text:var(--p-white);--muted:var(--p-white);--gold:var(--p-yellow);--ember:var(--p-green);--green:var(--p-green);--yellow:var(--p-yellow);
+  --font-display:"Oswald","Arial Narrow",Impact,sans-serif;--font-serif:"Playfair Display",Georgia,serif;--font-body:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-mark:"Archivo Black","Arial Black",Impact,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage{background:var(--p-black)}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:76%;background:url(https://prologicstrategies.com/assets/hero.jpg) center top/cover no-repeat}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.05) 20%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.86) 67%,var(--p-black) 76.5%)}
+.stage>.wrap{position:relative;z-index:1}
+header.top{border-bottom:0;padding:18px 0}
+.brand{font-family:var(--font-display);font-weight:300;font-size:1.15rem;letter-spacing:.14em}
+.brand span{color:var(--yellow)}
+.top small{color:var(--p-white);font-family:var(--font-serif)}
+.hero{padding:clamp(240px,46vh,430px) 0 120px}
+.hero .mark{margin:0 0 22px;display:grid;justify-items:start;line-height:1;color:var(--p-white);max-width:none;text-shadow:none}
+.mark .ps{font:200 clamp(2.5rem,9.5vw,5.6rem)/1.02 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.mark .by{font:200 clamp(1.6rem,5vw,3rem)/1.25 var(--font-display);padding-left:.12em}
+.mark .ff{font:400 clamp(2.6rem,13.2vw,7.9rem)/.95 var(--font-mark);letter-spacing:.01em;text-shadow:none;background:linear-gradient(180deg,var(--p-mint) 0%,var(--p-green) 42%,var(--p-leaf) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+.hero h1{font:300 clamp(1.5rem,4.2vw,2.3rem)/1.2 var(--font-display);letter-spacing:.01em;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hero h1 em{color:var(--yellow)}
+.hero p{font-family:var(--font-serif);color:var(--p-white);font-size:1.08rem;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.btn{font-family:var(--font-serif);font-weight:600;border:3px double var(--yellow);border-radius:10px;padding:11px 20px;transition:transform .15s ease,box-shadow .15s ease}
+.btn.solid{background:var(--yellow);color:var(--p-black);border-color:var(--p-black);box-shadow:0 0 0 2px var(--yellow)}
+.btn.ghost{background:rgba(0,0,0,.72);color:var(--yellow)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(81,191,87,.55)}
+.btn.solid:hover{box-shadow:0 0 0 2px var(--yellow),0 8px 0 rgba(81,191,87,.55)}
+.wave{position:absolute;z-index:1;left:0;bottom:-1px;width:200%;height:clamp(60px,10vw,110px);display:block}
+.wave .w1{fill:var(--green)}.wave .w2{fill:var(--p-black)}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wave{animation:drift 8s cubic-bezier(.25,.6,.3,1) 1 both} /* moves once as the page opens, then rests */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mark .ps{animation:rise .7s ease both}.mark .by{animation:rise .7s .12s ease both}.mark .ff{animation:rise .8s .24s ease both}
+section{border-top:0;padding:46px 0}
+h2{font:200 clamp(2.3rem,7.5vw,3.7rem)/1.05 var(--font-display);color:var(--green);text-shadow:0 4px 0 rgba(255,255,255,.07);margin:0 0 10px}
+.lead{font-family:var(--font-serif);color:var(--p-white)}
+.card{background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.card h3{font:400 1.45rem/1.15 var(--font-display);letter-spacing:.01em}
+.card a{font-family:var(--font-serif);font-weight:600}
+.tag.live{background:rgba(81,191,87,.18);color:var(--p-mint)}.tag.soon{background:rgba(254,252,143,.14);color:var(--yellow)}
+.next{border-radius:15px;border-color:rgba(254,252,143,.38);border-left:6px solid var(--green)}
+.next .when{color:var(--p-mint)}
+.pf{border-radius:15px;border-color:rgba(254,252,143,.38);border-left:6px solid var(--yellow)}
+.pf .quote{font-family:var(--font-serif)}
+.meet{display:grid;grid-template-columns:1fr minmax(160px,260px);gap:26px;align-items:center;background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;padding:26px;margin-top:8px}
+.meet h2{color:var(--p-white);font-size:clamp(2rem,6vw,3.1rem)}
+.meet .role{font:300 1.15rem var(--font-display);margin:0 0 14px;color:var(--yellow)}
+.meet .say{font:600 1.25rem/1.4 var(--font-serif);margin:0 0 10px}
+.meet p{font-family:var(--font-serif);margin:0 0 10px}
+.meet img{width:100%;height:100%;max-height:440px;object-fit:cover;object-position:center 30%;border-radius:12px;border:3px double var(--yellow);display:block}
+@media (max-width:640px){.meet{grid-template-columns:1fr}.meet img{max-height:340px;order:-1}}
+section[aria-labelledby="h-realms"]{background:var(--green);color:var(--p-black);box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);margin:26px 0}
+section[aria-labelledby="h-realms"] h2{color:var(--p-black);text-shadow:none;font-weight:300}
+section[aria-labelledby="h-realms"] .lead{color:var(--p-black)}
+.realms li{background:var(--p-black);border-color:var(--p-black);border-radius:12px;grid-template-columns:120px 1fr}
+.realms b{font:400 1.2rem var(--font-mark);text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(180deg,var(--p-mint),var(--p-green) 55%,var(--p-leaf));-webkit-background-clip:text;background-clip:text;color:transparent}
+.social a{border-color:rgba(254,252,143,.38);font-family:var(--font-serif)}
+.social a:hover{background:var(--yellow);color:var(--p-black);border-color:var(--yellow)}
+footer{border-top:0;font-family:var(--font-serif)}
+@media (prefers-reduced-motion: reduce){.wave,.mark span{animation:none!important}}
+
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 18px;font:300 1.05rem var(--font-display);letter-spacing:.06em}
+.sitenav a{color:var(--p-white);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.sitenav a:hover,.sitenav a[aria-current]{border-bottom-color:var(--yellow);color:var(--yellow)}
+.last{margin-top:14px;font-family:var(--font-serif)}
+.page-head{position:relative;background:var(--p-black);overflow:hidden;padding-bottom:clamp(70px,11vw,120px)}
+.page-head .title{padding:34px 0 10px;display:grid;gap:10px}
+.page-head h1{font:200 clamp(2.6rem,9vw,5rem)/1.02 var(--font-display);margin:0;color:var(--p-white)}
+.page-head h1 b{font:400 1em var(--font-mark);background:linear-gradient(180deg,var(--p-mint),var(--p-green) 45%,var(--p-leaf));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1}
+.page-head p{font:1.15rem/1.5 var(--font-serif);margin:0;max-width:56ch}
+.split{display:grid;grid-template-columns:1fr minmax(150px,240px);gap:24px;align-items:center}
+.split img{width:100%;height:auto;display:block}
+@media (max-width:640px){.split{grid-template-columns:1fr}.split img{max-width:220px}}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;padding:14px 18px;font-family:var(--font-serif)}
+.steps li::before{content:"0" counter(s);font:200 2.6rem/1 var(--font-display);color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.big{font:200 clamp(1.8rem,6vw,2.8rem)/1.1 var(--font-display);color:var(--yellow);margin:0}
+.quote2{font:600 clamp(1.3rem,4vw,1.8rem)/1.35 var(--font-serif);margin:0;border-left:6px solid var(--green);padding-left:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.photos img{width:100%;height:320px;object-fit:cover;border-radius:12px;border:3px double var(--yellow);display:block}
+
+/* ---- sticky top bar (follows the visitor as they scroll) ---- */
+html{scroll-padding-top:86px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.94);border-bottom:2px solid var(--green)}
+.topbar header.top{padding:10px 0;border-bottom:0;flex-wrap:nowrap}
+.topbar .brand{white-space:nowrap}
+.topbar .brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.topbar .brand img{width:30px;height:30px;border-radius:50%;display:block}
+.topbar .brand .bt{color:var(--p-white)}
+.topbar .brand .bt span{color:var(--yellow)}
+.sitenav a.hire{color:var(--green)}
+.sitenav a.qlink{color:var(--p-gold)}
+@media (max-width:1100px){
+  .topbar header.top{flex-wrap:wrap;gap:2px 14px}
+  .topbar .sitenav{gap:4px 14px;font-size:.98rem}
+}
+@media (max-width:760px){
+  .topbar header.top{padding:8px 0 6px}
+  .topbar .sitenav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:clamp(.74rem,3.3vw,.98rem);letter-spacing:.02em}
+  .topbar .sitenav a{white-space:nowrap;padding:3px 0}
+  html{scroll-padding-top:110px}
+}
+
+
+.page-head.parch{background:var(--p-black)}
+.page-head.qbanner{--bh:clamp(330px,56vw,1080px)}
+.page-head.qbanner::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bh);background:url(https://prologicstrategies.com/assets/quest-banner.webp) center top/cover no-repeat}
+.page-head.qbanner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) calc(var(--bh)*.18),rgba(0,0,0,0) calc(var(--bh)*.5),rgba(0,0,0,.82) calc(var(--bh)*.8),var(--p-black) calc(var(--bh)*.98))}
+.page-head.qbanner>.wrap{position:relative;z-index:1}
+.page-head.qbanner .wave{z-index:2}
+.page-head.qbanner .title{padding-top:calc(var(--bh)*.58)}
+.page-head.qbanner .qlead{text-shadow:0 1px 8px var(--p-black)}
+.page-head.parch .title{padding-bottom:4px}
+.qlead{font:1.12rem/1.6 var(--font-serif);max-width:62ch;margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:8px}
+.quest{position:relative;padding:26px 22px 20px;color:var(--p-umber);border-radius:4px;background:linear-gradient(180deg,var(--p-parch) 0%,var(--p-parch) 55%,var(--p-gold) 100%);box-shadow:inset 0 0 0 1px var(--p-gold),inset 0 0 40px rgba(120,80,30,.38),0 10px 22px rgba(0,0,0,.55);font-family:var(--font-serif);display:grid;gap:10px;align-content:start}
+.quest:nth-child(odd){transform:rotate(-.6deg)}.quest:nth-child(even){transform:rotate(.5deg)}
+.quest::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--p-coral),var(--p-rust) 70%);box-shadow:0 2px 0 var(--p-red-deep)}
+.quest .lore{font:400 clamp(1.3rem,3.2vw,1.55rem)/1.1 var(--font-mark);color:var(--p-umber);margin:0;letter-spacing:.01em}
+.quest .real{font:600 .82rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.14em;color:var(--p-rust);margin:0}
+.quest p{margin:0;font-size:1.02rem;line-height:1.5}
+.quest dl{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.96rem;border-top:1px dashed var(--p-bronze);padding-top:10px}
+.quest dt{font-weight:600;color:var(--p-brown)}.quest dd{margin:0}
+.quest .btns{margin-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+.quest .btn{font-size:.98rem;padding:9px 16px}
+.quest .btn.solid{background:var(--p-rust);color:var(--p-parch);border:2px solid var(--p-red-deep);box-shadow:none}
+.quest .btn.ghost{background:transparent;color:var(--p-umber);border:2px solid var(--p-brown)}
+.quest .btn:hover{box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.crier-h{font:400 clamp(1.6rem,4.6vw,2.4rem)/1.1 var(--font-mark);color:var(--p-gold);margin:0 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.6)}
+.notices{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.notices li{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-radius:4px;color:var(--p-umber);background:linear-gradient(180deg,var(--p-parch),var(--p-parch));box-shadow:inset 0 0 0 1px var(--p-gold),inset 0 0 26px rgba(120,80,30,.32),0 6px 16px rgba(0,0,0,.45);font-family:var(--font-serif)}
+.notices b{font:600 .9rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.1em;color:var(--p-rust)}
+.notices a{color:var(--p-rust);font-weight:600;white-space:nowrap}
+@media (max-width:600px){.notices li{grid-template-columns:1fr}}
+.now{margin-top:26px;display:grid;gap:10px;background:var(--panel);border:1px solid rgba(254,252,143,.38);border-left:6px solid var(--green);border-radius:15px;padding:22px;font-family:var(--font-serif)}
+.now p{margin:0}
+.amark{margin:0 0 6px;display:grid;justify-items:start;line-height:1;color:var(--p-white)}
+.amark .ps{font:200 clamp(2rem,6vw,3.6rem)/1.02 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.amark .ff{font:400 clamp(2.4rem,9vw,6rem)/.98 var(--font-mark);background:linear-gradient(180deg,var(--p-parch) 0%,var(--p-gold) 50%,var(--p-bronze) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45))}
+
+.socials{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 10px;margin:34px 0 18px;padding:18px 0;border-top:1px solid var(--p-charcoal);border-bottom:1px solid var(--p-charcoal)}
+.socials .sc{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--p-white);font:300 .9rem var(--font-display);letter-spacing:.04em;flex:1 1 80px}
+.socials .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:transform .15s ease}
+.socials svg{width:24px;height:24px;fill:var(--p-white)}
+.socials .sc:hover .ic{transform:translateY(-3px) scale(1.06)}
+.socials .sc:hover .nm{color:var(--yellow)}
+/* Lore banners: 3:1 comic-strip art, whole image visible at every width */
+.page-head.lb{--bh:min(calc(100vw / 3.1),620px)}
+.page-head.lb::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bh);background:var(--banner) center top/cover no-repeat}
+.page-head.lb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--bh)*.66),rgba(0,0,0,.8) calc(var(--bh)*.9),var(--p-black) var(--bh))}
+.page-head.lb>.wrap{position:relative;z-index:1}
+.page-head.lb .wave{z-index:2}
+.page-head.lb .title{padding-top:calc(var(--bh)*.84)}
+.lore-sign{margin:0;font:600 .8rem/1.4 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:var(--p-gold);text-shadow:0 1px 6px var(--p-black)}
+.lore-sign i{font:italic 400 1.2rem/1 var(--font-serif);text-transform:none;letter-spacing:0;color:var(--p-white);margin-right:.55em}
+@media (max-width:600px){.page-head.lb .title{padding-top:calc(var(--bh)*.98)}}
+
+/* ---- Wing lanes: one class per wing, so any link or button picks up its color AND its symbol.
+   Color never works alone: each lane has a symbol, and every lane link carries a spoken label
+   (aria-label="Workshop: Flow State"). Light blue stays reserved for the AI-art commission pins.
+   Symbols are placeholders until Flofokuz picks the wing marks. ---- */
+:root{--lane-gameplan:#51bf57;--lane-network:#fefc8f;--lane-show:#ff3b2f;--lane-workshop:#ff8c00;--lane-study:#b58cff;--lane-pocket:#ffffff}
+.lane-gameplan{--lane:var(--lane-gameplan);--lane-sym:"\265F\FE0E"}
+.lane-network{--lane:var(--lane-network);--lane-sym:"\2726"}
+.lane-show{--lane:var(--lane-show);--lane-sym:"\25CF"}
+.lane-workshop{--lane:var(--lane-workshop);--lane-sym:"\2699\FE0E"}
+.lane-study{--lane:var(--lane-study);--lane-sym:"\263D"}
+.lane-pocket{--lane:var(--lane-pocket);--lane-sym:"\25CB"}
+[class*="lane-"].btn{border-color:var(--lane);color:var(--lane);background:rgba(0,0,0,.72)}
+[class*="lane-"].btn.solid{background:var(--lane);color:var(--p-black);border-color:var(--p-black);box-shadow:0 0 0 2px var(--lane)}
+.lane-mark::before,[class*="lane-"].btn::before{content:var(--lane-sym);content:var(--lane-sym) / "";display:inline-block;margin-right:.45em;font-style:normal}
+a[class*="lane-"]:not(.btn):not(.door){color:var(--lane)}
+
+/* Wing landing pages and hubs: a short row of doors (3 to 5). */
+.wing-sign{margin:0;font:600 .8rem/1.4 var(--font-display);text-transform:uppercase;letter-spacing:.16em;color:var(--lane,var(--p-gold))}
+.wing-sign::before{content:var(--lane-sym);content:var(--lane-sym) / "";margin-right:.5em}
+.page-head .wing-h b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--lane)}
+.doors{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px}
+.door{display:grid;gap:8px;align-content:start;min-height:100%;padding:20px;border:2px solid var(--lane);border-radius:16px;background:var(--panel);color:var(--p-white);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.door:hover,.door:focus-visible{transform:translateY(-3px);box-shadow:0 6px 0 var(--lane)}
+.door .d-n{font:400 .82rem/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--lane)}
+.door .d-n::before{content:var(--lane-sym);content:var(--lane-sym) / "";margin-right:.45em}
+.door b{font:400 1.6rem/1.1 var(--font-display);color:var(--p-white)}
+.door small{font:400 .95rem/1.2 var(--font-serif);color:var(--lane)}
+.door p{margin:0;font-family:var(--font-serif)}
+.door .d-then{font:600 .9rem/1.3 var(--font-serif);color:var(--lane)}
+.flip-side{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 20px;border:1px dashed var(--lane);border-radius:14px;font-family:var(--font-serif)}
+.flip-side p{margin:0}
+/* .draft + data-voice="claude" mark text Claude drafted for Flofokuz to rewrite (search for them; no visual change). */
+
+</style>
+<style>.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.guide h3{font:400 1.45rem/1.15 var(--font-display);margin:22px 0 8px;color:var(--p-white)}
+.guide ol,.guide ul{font-family:var(--font-serif);line-height:1.6;padding-left:1.3em;margin:0 0 12px}
+.guide li{margin:4px 0}.guide p{font-family:var(--font-serif);max-width:66ch}
+.guide kbd{font:600 .9em/1 var(--font-body);background:#1a1a1a;border:1px solid #444;border-radius:5px;padding:2px 6px}
+.toc{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.toc a{display:inline-block;padding:8px 14px;border:1px solid rgba(254,252,143,.4);border-radius:999px;text-decoration:none;font-family:var(--font-serif)}
+.note{background:var(--panel);border-left:6px solid var(--lane-workshop,#ff8c00);border-radius:12px;padding:14px 18px;font-family:var(--font-serif)}</style>
+<style>/* /assets/motion.css */
+/* Site motion, shared by every page. Turns off when the visitor's device asks for less motion. */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  /* Page turn between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page). The top bar stays put while the page under it turns. */
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:topbar}
+  ::view-transition-group(topbar){animation-duration:.5s}
+  ::view-transition-old(root){animation:pt-out .5s cubic-bezier(.45,0,.2,1) both;transform-origin:0 50%}
+  ::view-transition-new(root){animation:pt-in .5s cubic-bezier(.45,0,.2,1) both;transform-origin:100% 50%}
+  @keyframes pt-out{to{opacity:0;transform:perspective(1800px) rotateY(14deg) translateX(-10%)}}
+  @keyframes pt-in{from{opacity:0;transform:perspective(1800px) rotateY(-14deg) translateX(10%)}}
+}
+html{background:#000}
+
+</style>
+<style>/* /assets/backdrop.css */
+/* Palette, Fix 14.4: every color on the site comes from this list.
+   Six core colors, then the color bands that belong to particular pages.
+   Change a color here and every page that uses it follows. */
+:root{
+  /* core six: the whole site */
+  --p-black:#000000;
+  --p-panel:#0e0e0e;
+  --p-white:#ffffff;
+  --p-grey:#bdbdbd;
+  --p-green:#51bf57;
+  --p-yellow:#fefc8f;
+  /* flyer band: page background and Xtra Hype */
+  --p-indigo:#140a46;
+  --p-plum:#3c1228;
+  --p-orange:#ff8c00;
+  --p-navy:#16222f;
+  /* lines */
+  --p-charcoal:#2b2b2b;
+  --p-slate:#777777;
+  /* red band: Archive, Casebook, case files, The Big Steps */
+  --p-flame:#ff3b2f;
+  --p-red:#c0291d;
+  --p-rust:#7a1c12;
+  --p-red-deep:#4a110c;
+  --p-red-dark:#1a0303;
+  --p-coral:#ff8a78;
+  --p-blush:#ffd9d2;
+  /* gold band: parchment cards */
+  --p-gold:#e8c77a;
+  --p-parch:#f3e3bd;
+  --p-bronze:#a07c45;
+  --p-brown:#5a3c14;
+  --p-umber:#2a1d0c;
+  /* green band: deeper and lighter greens */
+  --p-mint:#8fe893;
+  --p-leaf:#1c7427;
+  --p-forest:#1c4a20;
+  /* teal band: The Big Steps calm side */
+  --p-teal:#7fb8a8;
+  --p-teal-pale:#bfe0d6;
+  --p-teal-dark:#16211f;
+  /* sky band: blue-pencil sketch pins (Commissions, Role Translator) */
+  --p-sky:#a4dded;
+}
+
+/* Fix 12, site background: the Xtra Hype flyer gradient behind every page that used to sit on flat black.
+   Deep indigo #140A46 (--p-indigo) at the top blending down to plum #3C1228 (--p-plum), with a soft orange #FF8C00 (--p-orange) glow toward the upper right.
+   It is pinned to the viewport (a fixed layer behind the page), so it does not stretch on long pages.
+   Load this file last in <head>, after the page's own styles. */
+html{background:var(--p-indigo)!important}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 44vmax at 96% 0%,rgba(255,140,0,.28) 0%,rgba(255,140,0,.16) 38%,rgba(255,140,0,.06) 62%,rgba(255,140,0,0) 80%),
+    linear-gradient(180deg,var(--p-indigo) 0%,var(--p-plum) 100%)}
+
+/* Modes that are meant to look different keep their own color: the archive's "feeding" side and the Round Table's dark side. */
+body.feeding::before{background:var(--p-black)}
+html[data-flip-side=dark] body::before{background:var(--p-black)}
+
+/* Page heads used to paint solid black, and their banner images faded out into black.
+   Now the head is see-through and the banner fades out into the gradient instead. */
+.stage,.page-head,.page-head.parch{background:transparent!important}
+.stage::before,.page-head::before{-webkit-mask-image:linear-gradient(180deg,var(--p-black) 62%,transparent 100%);mask-image:linear-gradient(180deg,var(--p-black) 62%,transparent 100%)}
+.stage::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) calc(var(--bh,76%)*.2),rgba(0,0,0,.1) calc(var(--bh,76%)*.5),rgba(0,0,0,.72) calc(var(--bh,76%)*.84),rgba(0,0,0,0) calc(var(--bh,76%)*1.12))!important}
+.page-head::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.18),rgba(0,0,0,0) calc(var(--bh,100%)*.5),rgba(0,0,0,.72) calc(var(--bh,100%)*.82),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
+.page-head.lb::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--bh,100%)*.66),rgba(0,0,0,.7) calc(var(--bh,100%)*.88),rgba(0,0,0,0) calc(var(--bh,100%)*1.1))!important}
+
+/* The green wave under each head was a green shape with a black one laid over it.
+   The black layer is gone; the green band is cut out with a mask so the gradient shows below it. */
+.wave .w2{display:none}
+.wave{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202400%20110'%20preserveAspectRatio='none'%3E%3Cpath%20fill-rule='evenodd'%20d='M0%200H2400V110H0Z%20M0%2076%20Q150%2034%20300%2076%20T600%2076%20T900%2076%20T1200%2076%20T1500%2076%20T1800%2076%20T2100%2076%20T2400%2076%20V110%20H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202400%20110'%20preserveAspectRatio='none'%3E%3Cpath%20fill-rule='evenodd'%20d='M0%200H2400V110H0Z%20M0%2076%20Q150%2034%20300%2076%20T600%2076%20T900%2076%20T1200%2076%20T1500%2076%20T1800%2076%20T2100%2076%20T2400%2076%20V110%20H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+    <header class="top">
+      <div class="brand"><a href="https://prologicstrategies.com/home/"><img src="data:image/png;base64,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" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+      <nav class="sitenav" aria-label="Site"><a href="https://prologicstrategies.com/home/">Home</a><a href="https://prologicstrategies.com/gameplan/">The Gameplan</a><a href="https://prologicstrategies.com/network/">The Network</a><a href="https://prologicstrategies.com/workshop/">The Workshop</a><a href="https://prologicstrategies.com/study/">The Study</a><a href="https://prologicstrategies.com/home/#pullup">Pull up</a></nav>
+    </header>
+</div></div>
+<main id="main">
+<div class="page-head lane-workshop" data-art-slot="the Take the tools home page">
+  <!-- BANNER SLOT: commissioned art for the Take the tools home page goes here (no AI art). Add class "lb" and style="--banner:url(...)" when it arrives. -->
+  <div class="wrap">
+    <div class="title">
+      <p class="wing-sign">The Workshop &middot; Take the tools home</p>
+      <h1 class="wing-h">Take the tools <b>HOME</b></h1>
+      <p class="draft" data-voice="claude">Members can download our tools and games and use them without the site. This page is the ReadMe: what you get, how to open it, and how to keep your work safe.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
+</div>
+<div class="wrap">
+<div class="guide" data-voice="claude">
+<nav aria-label="On this page"><ul class="toc"><li><a href="#who">Who can download</a></li><li><a href="#what">What you get</a></li><li><a href="#computer">Open it on a computer</a></li><li><a href="#phone">Phones and tablets</a></li><li><a href="#saves">Your saves</a></li><li><a href="#update">New versions</a></li><li><a href="#help">If something goes wrong</a></li></ul></nav>
+
+<section aria-labelledby="who"><h2 id="who">Who can download</h2>
+<p>Downloads are for members. Becoming a member is free: sign in on <a href="https://prologicstrategies.com/workshop/#downloads">the Workshop page</a> with Google, Facebook, Discord, Twitch or X. Once you're signed in, the download buttons turn on.</p>
+<p>Not a member yet? Every tool and game still works right here on the site for anyone, no sign-in needed.</p></section>
+
+<section aria-labelledby="what"><h2 id="what">What you get</h2>
+<ul>
+<li><b>The Prologic Toolkit</b> (one .zip file): everything below, plus Prologic OS to tie the tools together, plus a copy of this ReadMe. Inside the toolkit, the tools link to each other.</li>
+<li><b>Tools:</b> Flow State Calculator, Quest Ledger, FloUp Lead Ledger, T.R.E.E.</li>
+<li><b>Games:</b> Blockage, StrateGems, Driftown</li>
+</ul>
+<p>Each one is a single file that opens in your web browser. Nothing gets installed, and nothing you type is sent to us or anyone else.</p>
+<p class="note">Two need the internet for part of the job: T.R.E.E. draws its charts with an online library (the numbers work offline), and Driftown loads its look online.</p></section>
+
+<section aria-labelledby="computer"><h2 id="computer">Open it on a computer</h2>
+<h3>Windows</h3>
+<ol><li>Download the toolkit. It lands in your <b>Downloads</b> folder.</li>
+<li>Right-click <b>prologic-toolkit.zip</b> and choose <b>Extract All</b>, then <b>Extract</b>. Pick a place you'll remember, like Documents.</li>
+<li>Open the new folder and double-click <b>prologic-os.html</b> (or any tool). It opens in your browser.</li>
+<li>Bookmark it in your browser (<kbd>Ctrl</kbd> + <kbd>D</kbd>) so it's one click next time.</li></ol>
+<h3>Mac</h3>
+<ol><li>Download the toolkit. Your Mac unzips it in <b>Downloads</b> on its own (if not, double-click the .zip).</li>
+<li>Move the <b>prologic-toolkit</b> folder somewhere you'll keep it, like Documents.</li>
+<li>Double-click <b>prologic-os.html</b>. If it opens in a text editor, right-click it and choose <b>Open With</b>, then Safari or Chrome.</li>
+<li>Bookmark it (<kbd>Cmd</kbd> + <kbd>D</kbd>).</li></ol>
+<h3>Chromebook</h3>
+<ol><li>Download the toolkit, open the <b>Files</b> app and double-click the .zip to open it.</li>
+<li>Copy the folder out of the zip into <b>My files</b>.</li>
+<li>Double-click <b>prologic-os.html</b> to open it in Chrome, then bookmark it.</li></ol>
+<p>Downloaded just one tool instead of the toolkit? Skip the unzipping: double-click the .html file.</p>
+<p>Chrome and Edge work best: they let the tools in one folder share saves, so Prologic OS can see all of them.</p></section>
+
+<section aria-labelledby="phone"><h2 id="phone">Phones and tablets</h2>
+<p>Phones don't let tools run from a saved file, so on a phone or tablet use the tools on the site and add them to your home screen. They open like an app:</p>
+<ul><li><b>iPhone or iPad (Safari):</b> open the tool, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+<li><b>Android (Chrome):</b> open the tool, tap the <b>three dots</b> menu, then <b>Add to Home screen</b>.</li></ul>
+<p>Your saves stay on your phone either way.</p></section>
+
+<section aria-labelledby="saves"><h2 id="saves">Your saves</h2>
+<ul><li>Everything you enter is saved in the browser you opened the file with, on that device. It isn't sent anywhere.</li>
+<li>A different browser, a different computer, or clearing your browsing data means a fresh start, so back up.</li>
+<li><b>Back up everything at once:</b> open Prologic OS, find <b>One backup for everything</b> and save the file. To bring it back, use the same box to open that file. This covers Quest Ledger, Flow State, FloUp and T.R.E.E.</li>
+<li><b>Tool by tool:</b> FloUp has a <b>Backups</b> tab (you can lock a backup with a passphrase), T.R.E.E. has <b>Export</b> and <b>Import</b>, Quest Ledger can save its sheet as a file, and Driftown has <b>Save / Load</b> slots.</li>
+<li>To move your work between the site and a downloaded copy, back up in one and restore in the other.</li></ul></section>
+
+<section aria-labelledby="update"><h2 id="update">New versions</h2>
+<ol><li>Back up first (see above).</li>
+<li>Download the new toolkit and put its files in the same folder as the old ones, replacing them. Keep the same names.</li>
+<li>Open them in the same browser as before. Your saves usually carry over. If they don't, restore your backup.</li></ol>
+<p>Each downloaded copy has an <b>Open the latest online</b> button at the top if you want to check what's new.</p></section>
+
+<section aria-labelledby="help"><h2 id="help">If something goes wrong</h2>
+<ul><li><b>The page is blank or shows code:</b> it opened in a text editor or a preview. Open it with a browser (Chrome, Edge, Firefox or Safari).</li>
+<li><b>Nothing happens when I click:</b> unzip the toolkit first; tools can't run from inside a .zip.</li>
+<li><b>T.R.E.E. shows no chart:</b> connect to the internet; your numbers are still there.</li>
+<li><b>My saves are gone:</b> check that you opened the same file in the same browser, then restore your latest backup.</li>
+<li><b>The download buttons are grey:</b> sign in first on <a href="https://prologicstrategies.com/workshop/#downloads">the Workshop page</a>.</li></ul>
+<p>Still stuck? <a href="https://prologicstrategies.com/home/#pullup">Pull up</a> and tell us what you see, or call or text (347) 541-8581.</p></section>
+</div>
+  <footer>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York &middot; <a href="https://prologicstrategies.com/network/team/flofokuz/">About</a> &middot; <a class="em-link" href="https://prologicstrategies.com/home/#pullup" data-u="prologicstrategies" data-d="gmail.com" data-q="">email us</a></footer>
+</div>
+</main>
+<script>/*emFix*/document.querySelectorAll('a.em-link').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e+(a.dataset.q||'');if(!a.dataset.keep)a.textContent=e;});</script>
+</body>
+</html>
