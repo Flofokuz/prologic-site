@@ -107,3 +107,12 @@ Members (anyone signed in) can download the tools and games from the Workshop pa
 
 ## Tools and games frame
 `assets/app-brand.css` gives every tool and game the same Prologic header (falcon, wordmark, Workshop tag, Download, back link) and footer, and re-skins each app's own colors onto the master look. `assets/new-tab.js` opens tools, games and other websites in a new tab (and says so to screen readers); moving around the site stays in the same tab. site-nav.js loads it on every page.
+
+## Visit counts and what people press (GoatCounter)
+Dashboard: https://flofokuz.goatcounter.com. Every page loads `assets/stats.js`, except the redirect stubs (old addresses), the W.I.N. desk and the offline copies in `_downloads/`. It loads GoatCounter's counter and sends:
+- **Visits:** each page opened, where the visitor came from, browser, screen size and country. Share links with `?utm_source=instagram` (or the W.I.N. `?ref=CODE` links) show up as the source.
+- **Events:** forms sent and forms the browser stopped (the box's name only), sign-in started, signed in and errors, the feedback card and panel, offer card presses, cal.com bookings, Square payment links, socials, other sites, email and phone links, downloads, audio and video plays, the sound cues switch, reading to the end of a page, the 404 page, and our own scripts or files breaking. The full list of names is at the top of `assets/stats.js`.
+- To name a new button's or form's event yourself: `<button data-stat="Watch the trailer">`. (Not `data-count`: the heart canvases already use that for their frame count.)
+- No cookies, nothing typed into a form, no names or emails. A page whose address still holds a sign-in code waits until the code is gone.
+- To stop counting your own visits, open `https://prologicstrategies.com/#toggle-goatcounter` once on each device and browser.
+- A new page needs the `stats.js` line in its `<head>` (copy it from any page). The plain words about this are on the About page (`/network/team/flofokuz/#privacy`) and the privacy page.
