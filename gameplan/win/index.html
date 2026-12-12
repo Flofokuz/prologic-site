@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/win.css?v=1211a">
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+<script src="/assets/stats.js?v=1212a" defer></script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -86,7 +87,7 @@
     <h2 id="h-order" data-voice="claude">Place an order</h2>
     <p class="lead" data-voice="claude">Tell W.I.N. who you need. There's no direct contact through this board: you won't get anyone's name or number here. W.I.N. checks who is available, asks them, and sets up the meet with you.</p>
     <ol class="side" data-voice="claude"><li>Pick cards from the board, or just describe who you need.</li><li>W.I.N. checks who is free and asks them first.</li><li>We set up the meet. Nobody's contact details change hands through the board.</li></ol>
-    <form class="clip" id="orderForm" novalidate>
+    <form class="clip" id="orderForm" data-stat="Work order" novalidate>
       <fieldset>
         <legend data-voice="claude">Cards you picked</legend>
         <ul class="picked" id="picked"></ul>
@@ -123,7 +124,7 @@
     <h2 id="h-join" data-voice="claude">Share your skills</h2>
     <p class="lead" data-voice="claude">Upload your resume and we'll fill in the form for you, right here in your browser. Check it, change anything, and send it. Nothing goes on the board until Flofokuz reviews it, and your name and contact details are never posted.</p>
     <ol class="side" data-voice="claude"><li>Upload your resume, or fill in the boxes yourself.</li><li>Flofokuz reviews your card before anything goes up.</li><li>Only your card shows: skills, past jobs, kind of work and when you can work.</li></ol>
-    <form class="clip" id="joinForm" novalidate>
+    <form class="clip" id="joinForm" data-stat="Join the board" novalidate>
       <div class="drop">
         <label class="f" for="resume"><span data-voice="claude">Your resume (PDF or Word)</span></label>
         <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="resume-hint">
@@ -166,13 +167,13 @@
 
   <footer class="win-foot">
     <p data-voice="claude">The nine kinds of work line up with the federal occupation groups (SOC). The crest stands in until the W.I.N. logo is final.</p>
-    <p><a href="/gameplan/win/desk/" data-voice="claude">The desk (Flofokuz only)</a> &middot; <a href="/gameplan/ground-level/join-the-team/">Ground Level</a> &middot; <a href="/network/commissions/">Commissions</a></p>
+    <p><a href="/gameplan/win/desk/" data-voice="claude">The desk (Flofokuz only)</a> &middot; <a href="/gameplan/ground-level/join-the-team/">Ground Level</a> &middot; <a href="/network/commissions/">Commissions</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></p>
     <p>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York &middot; <a class="em-link" href="/home/#pullup" data-u="prologicstrategies" data-d="gmail.com" data-q="">email us</a></p>
   </footer>
 </div>
 </main>
 <script>/*emFix*/document.querySelectorAll('a.em-link').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e+(a.dataset.q||'');if(!a.dataset.keep)a.textContent=e;});</script>
-<script src="/assets/auth-config.js?v=1208a"></script>
+<script src="/assets/auth-config.js?v=1212a"></script>
 <script src="/assets/win-core.js?v=1208a"></script>
 <script src="/assets/win-scrub.js?v=1208a" defer></script>
 <script src="/assets/win.js?v=1208a" defer></script>

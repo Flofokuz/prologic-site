@@ -40,7 +40,7 @@ Short chimes for people who navigate by ear, made in the browser with no sound f
 A control can ask for a set cue with `data-cue="forward|reverse|bypass|intro|none"`; a switch whose "on" means the Ruse side takes `data-cue-ruse`. While cues are on, the flip's own sound steps aside so the two don't stack.
 To take the feature off the site: delete the "Sound cues" lines in `assets/site-nav.js` and the `audio-cues.js` script line on the pages that load it directly (front door, 404, tools and games).
 
-## Sign-in (Google, Facebook, Discord, Twitch, X)
+## Sign-in (Google, Discord, an email link; Facebook and Twitch coming soon)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
 
 What syncs: the public side of the profile, consent, Town progress and StrateGems forged. The private (local) side of the profile never leaves the browser.
@@ -51,14 +51,16 @@ What syncs: the public side of the profile, consent, Town progress and StrateGem
 3. Authentication > URL Configuration: **Site URL** `https://prologicstrategies.com`; **Redirect URLs** add `https://prologicstrategies.com/**`.
 4. Every provider below asks for one **callback URL**: `https://<ref>.supabase.co/auth/v1/callback` (Supabase shows it on each provider's page under Authentication > Sign In / Providers).
 
-Google, Facebook and X each ask for a privacy policy page (X also a terms page). The site doesn't have one yet; it needs to exist before those three can go live.
+**Coming soon / going live:** `assets/auth-config.js` lists every button in `providers`, but only the ones in `ready` can be pressed; the rest show "(coming soon)" and people use the **Email me a link** box instead (`email: true`). To make a button live, switch it on in Supabase, then add its name to `ready`. Email links reach the public only after custom SMTP (Resend) is set up in Supabase.
+
+Google and Facebook each ask for a privacy policy page.
 
 ### 2. Providers (each one: make an app there, paste its ID and secret into Supabase, switch it on)
 - **Google** (YouTube viewers): console.cloud.google.com > new project > Google Auth Platform: Branding (name "Prologic Strategies", logo, site, privacy page), Audience (External), Data Access (add `openid`). Clients > Create client > Web application. Authorized JavaScript origins `https://prologicstrategies.com`; Authorized redirect URIs = the callback URL. Copy Client ID and Client Secret into Supabase > Google.
 - **Facebook** (Facebook and Instagram followers): developers.facebook.com > Create app > use case "Authenticate and request data from users with Facebook Login". Facebook Login > Settings > Valid OAuth Redirect URIs = the callback URL. App settings > Basic: add the privacy policy URL, copy App ID and App Secret into Supabase > Facebook. Switch the app to Live.
 - **Discord**: discord.com/developers/applications > New Application > OAuth2 > Redirects: add the callback URL. Copy Client ID and (reset) Client Secret into Supabase > Discord.
 - **Twitch**: dev.twitch.tv/console/apps > Register Your Application: OAuth Redirect URL = the callback URL, Category "Website Integration", Client Type "Confidential". Copy Client ID and New Secret into Supabase > Twitch.
-- **X**: developer.x.com > Create Project and app > App settings > User authentication settings > Set up: turn on "Request email from users", Type of App "Web App", Callback URL = the callback URL, plus website, terms and privacy URLs. Keys and tokens: copy the OAuth 2.0 Client ID and Client Secret into Supabase > **X / Twitter (OAuth 2.0)** (not the older "Twitter").
+- X sign-in was taken off on purpose (Dec 9, 2026).
 - TikTok and Instagram have no built-in Supabase sign-in. Instagram people can use Facebook; TikTok would need a custom provider later.
 
 ### 3. Turn it on
@@ -107,3 +109,12 @@ Members (anyone signed in) can download the tools and games from the Workshop pa
 
 ## Tools and games frame
 `assets/app-brand.css` gives every tool and game the same Prologic header (falcon, wordmark, Workshop tag, Download, back link) and footer, and re-skins each app's own colors onto the master look. `assets/new-tab.js` opens tools, games and other websites in a new tab (and says so to screen readers); moving around the site stays in the same tab. site-nav.js loads it on every page.
+
+## Visit counts and what people press (GoatCounter)
+Dashboard: https://flofokuz.goatcounter.com. Every page loads `assets/stats.js`, except the redirect stubs (old addresses), the W.I.N. desk and the offline copies in `_downloads/`. It loads GoatCounter's counter and sends:
+- **Visits:** each page opened, where the visitor came from, browser, screen size and country. Share links with `?utm_source=instagram` (or the W.I.N. `?ref=CODE` links) show up as the source.
+- **Events:** forms sent and forms the browser stopped (the box's name only), sign-in started, signed in and errors, the feedback card and panel, offer card presses, cal.com bookings, Square payment links, socials, other sites, email and phone links, downloads, audio and video plays, the sound cues switch, reading to the end of a page, the 404 page, and our own scripts or files breaking. The full list of names is at the top of `assets/stats.js`.
+- To name a new button's or form's event yourself: `<button data-stat="Watch the trailer">`. (Not `data-count`: the heart canvases already use that for their frame count.)
+- No cookies, nothing typed into a form, no names or emails. A page whose address still holds a sign-in code waits until the code is gone.
+- To stop counting your own visits, open `https://prologicstrategies.com/#toggle-goatcounter` once on each device and browser.
+- A new page needs the `stats.js` line in its `<head>` (copy it from any page). The plain words about this are on the About page (`/network/team/flofokuz/#privacy`) and the privacy page.

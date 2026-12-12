@@ -26,7 +26,7 @@ APPS = {  # download name: page folder
 }
 EXTRA_IN_ZIP = {"prologic-os": "workshop/os", "README": "workshop/take-home"}
 OUT = os.path.join(ROOT, "_downloads")
-DROP = ("questlog.js", "stream-cards.js", "showcase.js", "audio-cues.js", "site-nav.js", "section-nav.js", "downloads-status.js")
+DROP = ("questlog.js", "stream-cards.js", "showcase.js", "audio-cues.js", "site-nav.js", "section-nav.js", "downloads-status.js", "stats.js")
 
 def asset(path):
     return open(os.path.join(ROOT, path.split("?")[0].lstrip("/")), encoding="utf-8").read()
