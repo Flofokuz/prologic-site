@@ -54,8 +54,12 @@
     #modalBody .grid > *, #modalBody .flex > * { min-width: 0; }
     @media (max-width: 640px) { #modalBackdrop { padding: .5rem; } #modalBox { max-height: 92vh; } }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app-brand.css?v=1211c">
+<script src="/assets/downloads-status.js?v=1211a"></script>
 </head>
 <body class="h-screen w-screen flex flex-col bg-[#171310] text-amber-50">
+<header class="ps-appbar flex-none" data-ps-frame><a class="ps-brand" href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">Driftown</span></span><span class="ps-acts"><a class="ps-dl" href="/workshop/#downloads"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-soon dl-soon"> &middot; coming soon</span><span class="ps-vh"> Driftown (for members)</span></a><a href="/workshop/playtest/">All games</a></span></header>
 
   <!-- TOP HUD -->
   <header id="appHeader" class="flex-none bg-[#231d18] border-b border-amber-200/15 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
@@ -3753,5 +3757,6 @@
   </script>
 <!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
 <script src="/assets/audio-cues.js?v=1207i" defer></script>
+<script src="/assets/new-tab.js?v=1211a" defer></script>
 </body>
 </html>

@@ -32,15 +32,15 @@
     { id: 'big-steps',      file: '/assets/banners/big-steps.webp',       name: 'The Big Steps',              where: '/gameplan/ground-level/pocket/',     place: 'Big Steps banner' },
     { id: 'porter',         file: '/assets/banners/porter.webp',          name: 'The Porter at The Portal',   where: '/gameplan/ground-level/pocket/',     place: 'The Portal, on The Big Steps' },
     { id: 'hall-of-allies', file: '/assets/banners/hall-of-allies.webp',  name: 'The Hall of Allies',         where: '/network/team/',        place: 'Network banner' },
-    { id: 'crossroads',     file: '/assets/banners/crossroads.webp',      name: 'The Crossroads Inn',         where: '',              place: 'Crossroads, coming soon' },
-    { id: 'criers-tower',   file: '/assets/banners/criers-tower.webp',    name: "The Crier's Tower",          where: '',              place: 'Broadcast wing, coming soon' },
-    { id: 'criers-stage',   file: '/assets/banners/criers-tower-stage.webp', name: "The Crier's Tower Stage", where: '',              place: 'Broadcast wing, coming soon' },
+    { id: 'crossroads',     file: '/assets/banners/crossroads.webp',      name: 'The Crossroads Inn',         where: '',              place: 'The Crossroads (home page)' },
+    { id: 'criers-tower',   file: '/assets/banners/criers-tower.webp',    name: "The Crier's Tower",          where: '',              place: 'The Show, in The Network' },
+    { id: 'criers-stage',   file: '/assets/banners/criers-tower-stage.webp', name: "The Crier's Tower Stage", where: '',              place: 'The Show, in The Network' },
     { id: 'empty-throne',   file: '/assets/banners/empty-throne.webp',    name: 'The Hall of the Empty Throne', where: '/study/hall/',   place: 'Hall of the Empty Throne banner' },
     { id: 'feeding-hall',   file: '/assets/banners/feeding-hall.webp',    name: 'The Feeding Hall',           where: '/study/hall/',   place: 'Hall of the Empty Throne banner, Feeding side' },
-    { id: 'feeding-hall-full', file: '/assets/banners/feeding-hall-full.webp', name: 'The Feeding Hall, full hall', where: '',         place: 'Lore wing, coming soon' },
+    { id: 'feeding-hall-full', file: '/assets/banners/feeding-hall-full.webp', name: 'The Feeding Hall, full hall', where: '',         place: 'The Study' },
     { id: 'switch-heart',   file: '/assets/hearts/heart-cultivated.webp', name: 'The Switch Heart (Cultivated / Corrupted)', where: '/study/hall/', place: 'Hall of the Empty Throne, plays when the switch flips' },
-    { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'Lore wing, coming soon' },
-    { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'Tools wing, coming soon' },
+    { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'The Study' },
+    { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'The Workshop' },
     { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' }
   ];
   PIECES.forEach(function (p) { p.status = p.status || 'open'; });

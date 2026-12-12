@@ -128,7 +128,7 @@
   function fold(label, inner){ return '<details class="afold"><summary>'+label+'</summary>'+inner+'</details>'; }
   root.innerHTML =
     '<nav class="arch-jump" aria-labelledby="arch-jump-h" data-noref><p class="aj-sum" data-voice="claude"><b id="arch-jump-h">On this page:</b> how any system splits into eight offices, how a case gets handed along, the five questions that test it, and the two ways it can go.</p>' +
-      '<ul><li><a href="#h-start">Start here</a></li><li><a href="#h-throne">The Empty Throne</a></li><li><a href="#h-offices">The eight offices</a></li><li><a href="#h-chain">Chain of handling</a></li><li><a href="#h-gates">The Five Gates</a></li><li><a href="#h-loops">The two loops</a></li><li><a href="#h-cases">The Casebook</a></li><li><a href="#h-glossary">Glossary</a></li></ul></nav>' +
+      '<ul><li><a href="#h-start">Start here</a></li><li><a href="#h-throne">The Empty Throne</a></li><li><a href="#round-table">The Round Table</a></li><li><a href="#h-chain">Chain of handling</a></li><li><a href="#h-gates">The Five Gates</a></li><li><a href="#h-loops">The two loops</a></li><li><a href="#h-cases">The Casebook</a></li><li><a href="#h-glossary">Glossary</a></li></ul></nav>' +
     '<section aria-labelledby="h-start" data-nav-label="Start here"><h2 id="h-start">'+P("startH","Start here")+'</h2>' +
       '<p class="lead">'+P("startLead","")+'</p>' +
       '<ol class="arch-steps">'+start+'</ol>' +
@@ -145,9 +145,12 @@
         '<figcaption>'+pair(W.heart.heal, W.heart.feed)+'</figcaption>' +
       '</figure></section>' +
 
-    '<section aria-labelledby="h-offices" data-nav-label="The offices"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
+    /* The Round Table now lives here: this section is the doorway to the eight office rooms
+       (the old /study/hall/offices/ address points to #round-table). */
+    '<section aria-labelledby="h-offices" data-nav-label="The Round Table" id="round-table"><h2 id="h-offices">'+P("officesH","The eight offices")+'</h2>' +
       '<p class="lead">'+P("officesLead","")+'</p>' +
-      fold('Show the eight offices', '<div class="offices">'+offices+'</div>') +
+      '<p class="lead">The Round Table: eight offices and the Empty Throne. The Throne of Context is a seat at the table, but not one of the eight offices. Every one has a light side and a dark side. Flip the whole room with the switch at the bottom of your screen, or open an office and flip it there.</p>' +
+      fold('Open the Round Table: the eight offices', '<div class="offices">'+offices+'</div>') +
       '<p class="hint" style="margin-top:14px">Every job out there is some mix of these eight. <a href="/study/hall/role-translator/">Try the Role Translator</a>: type a job and see its offices.</p></section>' +
 
     '<section aria-labelledby="h-chain" data-nav-label="Chain of handling"><h2 id="h-chain">The chain of handling</h2>' +
@@ -179,7 +182,7 @@
     if(!hash || hash.length < 2) return;
     var t = document.getElementById(decodeURIComponent(hash.slice(1))); if(!t) return;
     var d = t.closest ? t.closest("details.afold") : null;
-    if(!d && /^#h-(offices|chain|glossary)$/.test(hash)){ var sec = t.closest("section"); d = sec && sec.querySelector("details.afold"); }
+    if(!d && /^#(h-offices|round-table|h-chain|h-glossary)$/.test(hash)){ var sec = t.closest("section"); d = sec && sec.querySelector("details.afold"); }
     if(d){ d.open = true; return t; }
   }
   var t0 = openFor(location.hash); if(t0) setTimeout(function(){ t0.scrollIntoView(); }, 80);
