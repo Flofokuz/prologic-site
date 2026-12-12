@@ -1,7 +1,7 @@
 /* =====================================================================
    THE ROLE TRANSLATOR: everyday jobs, broken down into the eight offices.
    ---------------------------------------------------------------------
-   Used by /table/roles/. Each job lists the offices it mixes:
+   Used by /study/hall/role-translator/. Each job lists the offices it mixes:
      3 = the main office it sits in, 2 = a big part of the job, 1 = a smaller part.
    Office keys: ombud (Safe Ear), settler (Officer), peacekeeper (Cooler),
    steward (Clerk), monitor (Referee), checker (Agent),

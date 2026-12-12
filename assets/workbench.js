@@ -260,7 +260,7 @@
     };
     var qs = Object.keys(q).filter(function (k) { return q[k]; }).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
     status("Opening the Casebook with your answers filled in. Add your name and email there to send it.");
-    var url = SITE + "/cases/?" + qs + "#open-case";
+    var url = SITE + "/study/casebook/?" + qs + "#open-case";
     location.href = url;
     return url;
   };
@@ -332,7 +332,7 @@
       var names = fits.map(oname), label = names.length === 1 ? "the " + names[0] : "a blend of the " + names.slice(0, -1).join(", the ") + " and the " + names[names.length - 1];
       plain = who + " fits better as " + label + " than at the head of the table. Scrutinize for " + fits.map(function (k) { return RUSE[k]; }).join(" and ") + ".";
       html = "<p><b>" + esc(who) + "</b> fits better as " + esc(label) + " than at the head of the table. Every job is some blend of the offices, so look for the ruse that goes with each seat:</p><ul>" +
-        fits.map(function (k) { var o = office(k); return "<li><a href=\"" + SITE + "/table/" + k + "/#breakdown\">" + esc(o.proper) + " / " + esc(o.everyday) + "</a>: watch for " + esc(RUSE[k]) + ". " + esc(o.feed) + "</li>"; }).join("") + "</ul>";
+        fits.map(function (k) { var o = office(k); return "<li><a href=\"" + SITE + "/study/hall/offices/" + k + "/#breakdown\">" + esc(o.proper) + " / " + esc(o.everyday) + "</a>: watch for " + esc(RUSE[k]) + ". " + esc(o.feed) + "</li>"; }).join("") + "</ul>";
     }
     html += "<p>The head of the table stays empty. Nobody sits in the Throne, so everybody answers to the same standard: context is king.</p>";
     return { plain: plain, html: html };
@@ -406,7 +406,7 @@
     if (S.selected === "throne") {
       $("office-side-label").textContent = "HEAD OF THE TABLE · A SEAT, NOT AN OFFICE";
       $("office-title").textContent = "The Throne of Context";
-      $("office-link").href = SITE + "/archive/#h-throne";
+      $("office-link").href = SITE + "/study/hall/#h-throne";
       $("office-link").textContent = "The Throne in the Archive";
       $("office-view").hidden = true; $("throne-check").hidden = false;
       renderThrone(); return;
@@ -415,14 +415,14 @@
     $("office-view").hidden = false; $("throne-check").hidden = true;
     $("office-side-label").textContent = (o.seat + " · number " + (i + 1) + " in the chain").toUpperCase();
     $("office-title").textContent = o.proper + " · the " + o.everyday;
-    $("office-link").href = SITE + "/table/" + o.key + "/#breakdown";
+    $("office-link").href = SITE + "/study/hall/offices/" + o.key + "/#breakdown";
     $("office-link").textContent = "Full breakdown: the role vs the ruse";
     $("office-healing-text").textContent = o.duty + " " + o.heal;
     $("office-feeding-text").textContent = "As " + RUSE[o.key] + ": " + o.dutyFeed + " " + o.feed;
     var prev = i > 0 ? oname(CHAIN[i - 1]) : null, next = i < CHAIN.length - 1 ? oname(CHAIN[i + 1]) : null;
     $("office-alignment-text").innerHTML = "Seat: " + esc(o.seat) + ". Home: " + esc(o.home) + ". " +
       (prev ? "It takes the case from the " + esc(prev) : "It starts the chain, out in the field") + (next ? " and hands it to the " + esc(next) + "." : " and receives the reports from every other office.") +
-      ' <a class="office-link" href="' + SITE + "/table/roles/?office=" + o.key + '">Jobs with the ' + esc(o.proper) + " in them</a>";
+      ' <a class="office-link" href="' + SITE + "/study/hall/role-translator/?office=" + o.key + '">Jobs with the ' + esc(o.proper) + " in them</a>";
     $("card-office-healing").className = "duality-card" + (heal ? " is-active-healing" : "");
     $("card-office-feeding").className = "duality-card" + (heal ? "" : " is-active-feeding");
   }

@@ -1,0 +1,33 @@
+# Uploads the members-only downloads (_downloads/, built by _tools/build_downloads.py) to the private
+# Supabase bucket "member-downloads" whenever they change on main.
+# Needs the repository secret SUPABASE_SECRET_KEY (Supabase > Project Settings > API Keys > a secret key).
+# Without it, this job only prints a reminder and passes, so nothing else breaks.
+name: Member downloads
+on:
+  push:
+    branches: [main]
+    paths: ["_downloads/**", ".github/workflows/member-downloads.yml"]
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload to Supabase storage
+        env:
+          KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::notice::SUPABASE_SECRET_KEY isn't set, so the member downloads weren't uploaded. See _tools/README.md."
+            exit 0
+          fi
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' assets/auth-config.js | head -1)
+          for f in _downloads/*; do
+            name=$(basename "$f")
+            case "$name" in *.zip) type=application/zip ;; *) type=text/html ;; esac
+            if [[ "$KEY" == sb_secret_* ]]; then auth=(-H "apikey: $KEY"); else auth=(-H "apikey: $KEY" -H "Authorization: Bearer $KEY"); fi
+            code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST "$URL/storage/v1/object/member-downloads/$name" \
+              "${auth[@]}" -H "x-upsert: true" -H "content-type: $type" -H "cache-control: max-age=300" --data-binary @"$f")
+            echo "$name -> HTTP $code"
+            if [ "$code" -ge 300 ]; then cat /tmp/out; echo; exit 1; fi
+          done
