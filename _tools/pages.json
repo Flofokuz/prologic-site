@@ -651,6 +651,20 @@
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
+  },
+  {
+   "path": "/privacy/",
+   "name": "Privacy policy",
+   "area": "system",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/terms/",
+   "name": "Terms of use",
+   "area": "system",
+   "status": "live",
+   "sitemap": true
   }
  ]
 }
