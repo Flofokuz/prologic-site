@@ -81,6 +81,9 @@
   ".sitenav.sn2 a.sn-home{display:inline-flex;align-items:center;gap:6px}",
   ".sitenav.sn2 a.sn-home svg{width:15px;height:15px;flex:none}",
   /* plain words first; the lore name sits under them, smaller and quieter */
+  ".sn-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;padding:18px 16px 96px;border-top:1px solid #2b2b2b;margin-top:28px;font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#bdbdbd;position:relative;z-index:1}",
+  ".sn-foot a{color:#e8e8e8;text-decoration:underline;text-underline-offset:3px}.sn-foot a:hover,.sn-foot a:focus-visible{color:#fefc8f}",
+  ".sn-foot .sn-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   ".sitenav.sn2 .sn-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   ".sitenav.sn2 > a:not(.act) ,.sitenav.sn2 .sn-st,.sitenav.sn2 .sn-hl{line-height:1.05}",
   ".sitenav.sn2 > a > .sn-pl,.sitenav.sn2 .sn-st .sn-pl,.sitenav.sn2 .sn-hl .sn-pl{display:block}",
@@ -197,7 +200,7 @@
     var st=document.createElement("style"); st.textContent=BAR_CSS; document.head.appendChild(st);
     var bar=document.createElement("div"); bar.className="sn-bar";
     if(document.querySelector("header,[role=banner]")){ bar.setAttribute("role","region"); bar.setAttribute("aria-label","Site bar"); } else bar.setAttribute("role","banner");
-    bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/" title="The Crossroads (home page)"><img src="/assets/falcon-64.png" alt="" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
+    bar.innerHTML='<div class="sn-in"><div class="sn-brand"><a href="/home/" title="The Crossroads (home page)" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="28" height="28"><span>PROLOGIC <span>STRATEGIES</span></span></a></div>'+
       '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a></nav></div>';
     document.body.insertBefore(bar, document.body.firstChild);
     return bar.querySelector("nav.sitenav");
@@ -274,6 +277,15 @@
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
     var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212c"; tw.defer=true; document.head.appendChild(tw);
+  }
+
+  /* Footer strip: privacy, terms and our partner network on every page. */
+  if(!document.querySelector(".sn-foot")){
+    var ft=document.createElement("nav"); ft.className="sn-foot"; ft.setAttribute("aria-label","Site footer");
+    ft.innerHTML='<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>'+
+      '<span class="sn-foot-p">Partner network: <a href="https://theapexcollective.us/" target="_blank" rel="noopener">The Apex Collective<span class="sn-vh"> (opens in a new tab)</span></a></span>'+
+      '<a href="/allies/#partners">All our allies</a>';
+    document.body.appendChild(ft);
   }
 
   /* Path lines: colored walks through the campus (list lives in path-lines.js). */

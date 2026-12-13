@@ -60,10 +60,10 @@
 <script src="/assets/stats.js?v=1212a" defer></script>
 </head>
 <body class="h-screen w-screen flex flex-col bg-[#171310] text-amber-50">
-<header class="ps-appbar flex-none" data-ps-frame><a class="ps-brand" href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">Driftown</span></span><span class="ps-acts"><a class="ps-dl" href="/workshop/#downloads"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-soon dl-soon"> &middot; coming soon</span><span class="ps-vh"> Driftown (for members)</span></a><a href="/workshop/playtest/">All games</a></span></header>
+<header class="ps-appbar flex-none" data-ps-frame><a class="ps-brand" href="/home/" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="30" height="30"><span>PROLOGIC <b>STRATEGIES</b></span><span class="ps-vh"> home</span></a><span class="ps-app"><span class="ps-wing lane-workshop"><span class="lane-mark" aria-hidden="true"></span>Workshop</span><span class="ps-name">Driftown</span></span><span class="ps-acts"><a class="ps-dl" href="/workshop/#downloads"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="ps-soon dl-soon"> &middot; coming soon</span><span class="ps-vh"> Driftown (for members)</span></a><a href="/workshop/playtest/">All games</a></span></header>
 
   <!-- TOP HUD -->
-  <header id="appHeader" class="flex-none bg-[#231d18] border-b border-amber-200/15 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
+  <div role="region" aria-label="Game bar" class="flex-none"><header id="appHeader" role="none" class="flex-none bg-[#231d18] border-b border-amber-200/15 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
     <div class="flex items-center gap-2.5">
       <a href="/workshop/playtest/" title="Back to all the Playtest games" class="text-xs text-amber-200/70 hover:text-amber-100 no-underline whitespace-nowrap">&larr; Playtest</a>
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-md font-extrabold text-sm text-stone-950">
@@ -155,7 +155,7 @@
       <button id="btnMenu" class="px-2 py-1 rounded-md text-xs bg-stone-800 hover:bg-stone-700 border border-amber-200/15" title="Main menu">☰</button>
       <button id="btnReset" class="px-2 py-1 rounded-md text-xs bg-rose-900/60 hover:bg-rose-800 border border-rose-400/25 text-rose-200" title="New Settlement">↺</button>
     </div>
-  </header>
+  </header></div>
 
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden relative">
@@ -232,7 +232,7 @@
   </main>
 
   <!-- TITLE / MAIN MENU -->
-  <div id="titleScreen" class="fixed inset-0 z-40 flex items-center justify-center p-4 overflow-y-auto" style="background:radial-gradient(ellipse at 50% 120%, #3b2a1a 0%, #1b1511 45%, #0d0b0a 100%)">
+  <div id="titleScreen" role="region" aria-label="Title screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 overflow-y-auto" style="background:radial-gradient(ellipse at 50% 120%, #3b2a1a 0%, #1b1511 45%, #0d0b0a 100%)">
     <div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(180deg, rgba(245,215,170,0.035) 0 2px, transparent 2px 7px)"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/2 pointer-events-none" style="background:linear-gradient(180deg, transparent, rgba(226,214,196,0.10) 40%, rgba(226,214,196,0.20))"></div>
     <div class="relative w-full max-w-xl text-center space-y-5">
@@ -270,10 +270,10 @@
 
   <!-- MODAL -->
   <div id="modalBackdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-    <div id="modalBox" class="bg-[#241e18] border border-amber-300/25 rounded-xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+    <div id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="bg-[#241e18] border border-amber-300/25 rounded-xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-4 py-3 border-b border-amber-200/15 bg-[#2b231c]">
         <h2 id="modalTitle" class="font-bold text-amber-100 text-sm sm:text-base">Modal</h2>
-        <button id="modalClose" class="text-amber-200/60 hover:text-white text-lg leading-none px-1">&times;</button>
+        <button id="modalClose" aria-label="Close" class="text-amber-200/60 hover:text-white text-lg leading-none px-1">&times;</button>
       </div>
       <div id="modalBody" class="p-4 overflow-y-auto custom-scroll text-xs sm:text-sm space-y-3"></div>
     </div>

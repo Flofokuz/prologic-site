@@ -15,7 +15,7 @@
 
   var topbar =
     '<div class="topbar"><div class="wrap"><header class="top">' +
-    '<div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>' +
+    '<div class="brand"><a href="/home/" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>' +
     '<nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/network/xtra-hype/">The show</a><a href="/network/team/flofokuz/">About</a><a href="/home/#tools">Free tools</a><a href="/gameplan/quest-board/" class="qlink" aria-current="page">Quest Board</a><a href="/gameplan/ground-level/join-the-team/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>' +
     '</header></div></div>';
 
@@ -66,7 +66,7 @@
       '</div></div>' + wave + '</div>' +
       '<div class="wrap">' +
       (a.draft ? '<p class="etan-draft">This page is in progress. Details are being finalized with ' + esc(a.name) + '.</p>' : '') +
-      '<section aria-labelledby="h-offer"><div class="board etan-one">' +
+      '<section aria-label="What ' + esc(a.name) + ' offers"><div class="board etan-one">' +
       '<article class="quest" id="offer" data-ref="' + esc(a.name + ': what they offer') + '"><p class="real">What ' + esc(a.name) + ' offers</p><h2 class="lore" id="h-offer">' + esc(a.lore) + '</h2>' +
       '<ul class="etan-offers">' + offers + '</ul>' +
       '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>With</dt><dd>' + esc(fullName(a)) + '</dd></dl>' +
