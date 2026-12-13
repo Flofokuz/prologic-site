@@ -29,6 +29,9 @@
      siteLink   their own website, e.g. "https://theapexcollective.us"
                 ("" hides the button)
      siteLabel  button text for the website link, e.g. "Visit their site"
+     email      their OWN contact email for their own work ("" hides it).
+                Never put Prologic's address here: each person, their own lane.
+     emailLabel button text for that email, e.g. "Email The Apex Collective"
      booking    false = no booking button or "How it works" steps
      draft      true = shows a small "page in progress" note until they
                 sign off on their details
@@ -56,6 +59,8 @@ window.ETAN = [
     payLabel: "Pay Leon",
     siteLink: "https://theapexcollective.us/",
     siteLabel: "Visit The Apex Collective",
+    email: "weareapexcollective@gmail.com",
+    emailLabel: "Email The Apex Collective",
     draft: true
   },
   {
@@ -101,7 +106,7 @@ window.ETAN = [
     name: "Marcus",
     alias: "",
     lore: "Pathfinders",
-    tagline: "Creator and co-host of the Xtra Hype Connection. Leads Pathfinders and Rooted Together.",
+    tagline: "Your favorite host: creator and co-host of the Xtra Hype Connection. Leads Pathfinders and Rooted Together.",
     offers: [
       "Pathfinders, a program for people ready to lead the way (coming soon)",
       "The Xtra Hype Connection, live Mondays and Fridays at 6 PM Eastern, with Flofokuz"
@@ -126,7 +131,7 @@ window.ETAN = [
         ["", "The curriculum, lesson plans and structure are being built now, and it pairs with Prologic's own leadership curriculum."]
       ],
       email: "pathfinders@proton.me",
-      emailNote: "Want in, want to steward, or know someone who should be in the first cohort? Email Marcus's team directly."
+      emailNote: "This inbox is for Pathfinders enrollment only: joining, stewarding, or putting someone up for the first cohort. For the show or anything else on this site, email prologicstrategies@gmail.com."
     }
   }
 ];
