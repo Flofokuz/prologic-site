@@ -39,6 +39,11 @@
     return u ? '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.siteLabel || 'Visit their site') + '</a>' : '';
   }
 
+  function mailBtn(a) {
+    var e = /^[^@\s"<>]+@[^@\s"<>]+$/.test(a.email || '') ? a.email : '';
+    return e ? '<a class="btn ghost" href="mailto:' + esc(e) + '">' + esc(a.emailLabel || ('Email ' + a.name)) + '</a>' : '';
+  }
+
   /* A program they lead (Marcus: Pathfinders), shown as a preview. */
   function programBlock(a) {
     var p = a.program; if (!p) return '';
@@ -47,7 +52,7 @@
     return '<section aria-labelledby="h-prog" id="' + esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '"><h2 id="h-prog">' + esc(p.name) + '</h2>' +
       '<p class="lead">' + esc(p.lead) + '</p><div class="pf"><span class="tag soon">' + esc(p.status || 'Coming soon') + '</span>' +
       (p.quote ? '<p class="quote">' + esc(p.quote) + '</p>' : '') + (pts ? '<ul>' + pts + '</ul>' : '') +
-      (mail ? '<div class="btns"><a class="btn solid" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(p.name) + '">Email ' + esc(mail) + '</a></div>' : '') +
+      (mail ? '<div class="btns"><a class="btn solid" href="mailto:' + esc(mail) + '?subject=' + encodeURIComponent(p.name) + '">Pathfinders enrollment: ' + esc(mail) + '</a></div>' : '') +
       (p.emailNote ? '<small>' + esc(p.emailNote) + '</small>' : '') + '</div></section>';
   }
 
@@ -70,7 +75,7 @@
       '<article class="quest" id="offer" data-ref="' + esc(a.name + ': what they offer') + '"><p class="real">What ' + esc(a.name) + ' offers</p><h2 class="lore" id="h-offer">' + esc(a.lore) + '</h2>' +
       '<ul class="etan-offers">' + offers + '</ul>' +
       '<dl><dt>Where</dt><dd>' + esc(a.area || 'To be confirmed') + '</dd><dt>With</dt><dd>' + esc(fullName(a)) + '</dd></dl>' +
-      '<div class="btns">' + (a.booking === false ? '' : bookBtn(a)) + payBtn(a) + siteBtn(a) + '</div></article>' +
+      '<div class="btns">' + (a.booking === false ? '' : bookBtn(a)) + payBtn(a) + siteBtn(a) + mailBtn(a) + '</div></article>' +
       '</div></section>' +
       programBlock(a) +
       (a.about ? '<section aria-labelledby="h-about"><h2 id="h-about">About ' + esc(a.name) + '</h2><p class="lead">' + esc(a.about) + '</p></section>' : '') +
