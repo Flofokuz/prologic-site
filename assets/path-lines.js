@@ -12,8 +12,8 @@
    • Start a walk with any element that has data-walk="gameplan", or open a
      page with ?walk=gameplan. The walk lives in this tab only
      (sessionStorage "prologic.walk"), so closing the tab ends it.
-   • Only the Gameplan line is built so far (preview). Network, Workshop and
-     Study come after Flofokuz signs off on this one.
+   • Four lines, one per wing and one per front-door tour choice (DOOR_LINE).
+     Picking a door drops the visitor straight on stop 1: fast travel.
    • Panel text is drafted by Claude (data-voice="claude") for Flofokuz to
      rework in his own words.
    • Loaded on every page by site-nav.js.
@@ -37,8 +37,51 @@
         { name: "The Crossroads", href: "/home/", target: "section[aria-labelledby=h-next]",
           line: "This is the town square: what's on this week and where everything is. You can come back here from any page with the house button." }
       ]
+    },
+    network: {
+      name: "Network line", lane: "network", door: "I want to help", sym: "\u2726\uFE0E",
+      stops: [
+        { name: "The Extended Team", href: "/network/team/",
+          line: "The people in our circle you can book or team up with. This is who you'd be working beside." },
+        { name: "Commissions", href: "/network/commissions/", target: "section[aria-labelledby=h-pins]",
+          line: "Paid art jobs for the campus. Every pin is work we want made, and artists get paid for it." },
+        { name: "Join the team", href: "/gameplan/ground-level/join-the-team/",
+          line: "Want in for real? Start here to join the Ground Level crew." },
+        { name: "The Crossroads", href: "/home/", target: "section[aria-labelledby=h-next]",
+          line: "This is the town square: what's on this week and where everything is. You can come back here from any page with the house button." }
+      ]
+    },
+    workshop: {
+      name: "Workshop line", lane: "workshop", door: "Let me try things", sym: "\u2699\uFE0E",
+      stops: [
+        { name: "Prologic OS", href: "/workshop/os/",
+          line: "The free tools we use ourselves. Open one and try it on something real." },
+        { name: "Playtest", href: "/workshop/playtest/",
+          line: "Free tries at the games we're building. Tell us what breaks." },
+        { name: "The Workbench", href: "/study/casebook/workbench/",
+          line: "Work a problem through the Five Gates and see where it stops." },
+        { name: "The Crossroads", href: "/home/", target: "section[aria-labelledby=h-next]",
+          line: "This is the town square: what's on this week and where everything is. You can come back here from any page with the house button." }
+      ]
+    },
+    study: {
+      name: "Study line", lane: "study", door: "Just looking around", sym: "\u25C8\uFE0E",
+      stops: [
+        { name: "The Hall", href: "/study/hall/",
+          line: "The lore of the Empty Throne and the eight offices of the Round Table." },
+        { name: "The Casebook", href: "/study/casebook/",
+          line: "Real cases, run through the offices. Read how a problem gets taken apart." },
+        { name: "The Sanctum", href: "/study/sanctum/",
+          line: "Kept apart from the rest of town. Take a look around." },
+        { name: "The Crossroads", href: "/home/", target: "section[aria-labelledby=h-next]",
+          line: "This is the town square: what's on this week and where everything is. You can come back here from any page with the house button." }
+      ]
     }
   };
+  /* fallback colors for pages that don't load site.css (keep in step with --lane-* there) */
+  var LANE = { gameplan: "#39ff14", network: "#3d7bdc", workshop: "#ff8c00", study: "#b58cff" };
+  /* which tour door starts which line (town.js) */
+  var DOOR_LINE = { need: "gameplan", give: "network", "try": "workshop", look: "study" };
 
   /* ---------- state ---------- */
   function read() { try { var s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && LINES[s.line]) return s; } catch (e) {} return null; }
@@ -75,7 +118,7 @@
 
   /* ---------- the spot ---------- */
   function find(t) {
-    if (!t) return null;
+    if (!t) return document.querySelector("main h1") || document.querySelector("h1");
     var m = /^(h[1-6]):(.+)$/.exec(t);
     if (!m) return document.querySelector(t);
     var hs = document.querySelectorAll(m[1]);
@@ -94,6 +137,8 @@
     el.insertBefore(tag, el.firstChild);
     try { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
   }
+
+  function hasProfile() { try { return !!(window.PrologicProfile && window.PrologicProfile.has()); } catch (e) { return false; } }
 
   /* ---------- the panel ---------- */
   var panel = null;
@@ -118,7 +163,7 @@
     style(); close();
     panel = document.createElement("section");
     panel.className = "pl-panel lane-" + L.lane;
-    panel.style.setProperty("--pl", "var(--lane-" + L.lane + ",#39ff14)");
+    panel.style.setProperty("--pl", "var(--lane-" + L.lane + "," + (LANE[L.lane] || "#39ff14") + ")");
     panel.setAttribute("aria-label", label);
     document.body.appendChild(panel); document.body.classList.add("pl-on");
     return panel;
@@ -135,7 +180,7 @@
       '<p data-voice="claude">' + esc(st.line) + "</p>" +
       '<div class="pl-row">' +
         (last ? '<button type="button" class="pl-go" data-pl="done">Finish the walk</button>'
-              : '<a class="pl-go" data-pl="next" href="' + esc(next.href) + '">Next stop: ' + esc(next.name) + "</a>") +
+              : '<a class="pl-go" data-pl="next" data-same-tab data-cue="none" href="' + esc(next.href) + '">Next stop: ' + esc(next.name) + "</a>") +
         '<button type="button" class="pl-leave" data-pl="leave">Leave the walk</button>' +
       "</div>";
     ring(find(st.target), L.name + " · stop " + (s.stop + 1));
@@ -149,7 +194,7 @@
     p.innerHTML =
       '<p class="pl-step"><span aria-hidden="true">' + L.sym + "</span>" + esc(L.name) + " &middot; paused</p>" +
       "<p>You stepped off the line. Stop " + (s.stop + 1) + " is " + esc(st.name) + ".</p>" +
-      '<div class="pl-row"><a class="pl-go" href="' + esc(st.href) + '">Back to the line</a>' +
+      '<div class="pl-row"><a class="pl-go" data-same-tab href="' + esc(st.href) + '">Back to the line</a>' +
       '<button type="button" class="pl-leave" data-pl="leave">Leave the walk</button></div>';
   }
 
@@ -159,8 +204,12 @@
     p.innerHTML =
       '<p class="pl-step"><span aria-hidden="true">' + L.sym + "</span>" + esc(L.name) + " &middot; finished</p>" +
       '<h2 tabindex="-1">You walked the whole line.</h2>' +
-      '<p data-voice="claude">Every stop stays where it is. Open Campus in the top bar any time to find them again.</p>' +
-      '<div class="pl-row"><button type="button" class="pl-go" data-pl="close">Close</button></div>';
+      '<p data-voice="claude">Every stop stays where it is. Open Campus in the top bar any time to find them again.' +
+        (hasProfile() ? "" : " Save your profile to sign the guestbook and become our Guest.") + "</p>" +
+      '<div class="pl-row">' +
+        (hasProfile() ? '<a class="pl-go" href="/gameplan/ground-level/tour/">See the Town Map</a>'
+                      : '<a class="pl-go" href="/gameplan/ground-level/pocket/">Sign the guestbook</a>') +
+        '<button type="button" class="pl-leave" data-pl="close">Close</button></div>';
     clearSpot();
     setTimeout(function () { var h = p.querySelector("h2"); if (h) h.focus({ preventScroll: true }); }, 30);
   }
@@ -205,6 +254,6 @@
     if (read()) setTimeout(function () { render(true); }, 250);
   }
 
-  window.PrologicWalk = { lines: LINES, start: start, active: function () { return !!read(); } };
+  window.PrologicWalk = { lines: LINES, doorLine: DOOR_LINE, start: start, active: function () { return !!read(); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

@@ -273,12 +273,12 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212b"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212c"; tw.defer=true; document.head.appendChild(tw);
   }
 
   /* Path lines: colored walks through the campus (list lives in path-lines.js). */
   if(!window.PrologicWalk&&!document.querySelector('script[src*="path-lines.js"]')){
-    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1212b"; pl.defer=true; document.head.appendChild(pl);
+    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1212c"; pl.defer=true; document.head.appendChild(pl);
   }
 
   /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */

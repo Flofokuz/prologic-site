@@ -197,6 +197,7 @@
     ".tw-btn{display:block;width:100%;text-align:left;font:600 1.02rem/1.3 system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #51bf57;background:transparent;color:#fff;cursor:pointer;text-decoration:none}",
     ".tw-btn:hover,.tw-btn:focus-visible{background:#51bf57;color:#000;outline:none}",
     ".tw-btn.main{background:#51bf57;color:#000;text-align:center}",
+    ".tw-door[class*=lane-]{border-left:10px solid var(--lane)}.tw-line{display:block;margin-top:4px;font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8}",
     ".tw-btn.main:hover,.tw-btn.main:focus-visible{background:#fefc8f;border-color:#fefc8f}",
     ".tw-skip{display:inline-block;margin-top:12px;background:none;border:0;color:#a9a59c;font:15px system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}",
     ".tw-place{border:1px solid #2f4a2f;border-radius:12px;padding:14px;margin:0 0 14px;background:#0b0e0a}",
@@ -272,7 +273,12 @@
     }
     function ask() {
       var h = dots(1) + '<p class="tw-step">One question</p><h2 id="tw-h">What do you want to do?</h2><div class="tw-doors">';
-      DOORS.forEach(function (d) { h += '<button type="button" class="tw-btn" data-door="' + d.key + '">' + esc(d.label) + "</button>"; });
+      var W = window.PrologicWalk;
+      DOORS.forEach(function (d) {
+        var ln = W && W.doorLine && W.lines[W.doorLine[d.key]];
+        h += '<button type="button" class="tw-btn tw-door' + (ln ? " lane-" + ln.lane : "") + '" data-door="' + d.key + '">' + esc(d.label) +
+          (ln ? '<span class="tw-line">' + esc(ln.name) + " &middot; " + ln.stops.length + " stops</span>" : "") + "</button>";
+      });
       show(h + "</div>" + skip(), ".tw-btn");
     }
     function stop() {
@@ -302,7 +308,13 @@
     card.addEventListener("click", function (e) {
       var b = e.target.closest("[data-tw],[data-door]"); if (!b) return;
       var w = b.getAttribute("data-tw"), d = b.getAttribute("data-door");
-      if (d) { for (var k = 0; k < DOORS.length; k++) if (DOORS[k].key === d) door = DOORS[k]; setDoor(d); i = 0; stop(); return; }
+      if (d) {
+        for (var k = 0; k < DOORS.length; k++) if (DOORS[k].key === d) door = DOORS[k]; setDoor(d);
+        /* fast travel: the door drops them on the first stop of its path line (path-lines.js) */
+        var W = window.PrologicWalk, ln = W && W.doorLine && W.doorLine[d];
+        if (ln) { close(); W.start(ln); return; }
+        i = 0; stop(); return;
+      }
       if (w === "close") close();
       else if (w === "ask") ask();
       else if (w === "next") { i++; if (i < door.stops.length) stop(); else guestbook(); }
