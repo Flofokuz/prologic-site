@@ -75,18 +75,19 @@
 
   /* The four front doors. lead = which rung's jump shows first on the Town Map. */
   var DOORS = [
-    { key: "need", label: "I need help", lead: 2, stops: [
+    { key: "need", label: "I need help, or I know someone who does", lead: 2, stops: [
       { name: "The show", href: "/network/xtra-hype/", rung: 1, line: "Call in live to the Xtra Hype Connection, Mondays and Fridays, and talk it through on air." },
       { name: "The Quest Board", href: "/gameplan/quest-board/", rung: 2, line: "Free bill checks, strategy sessions and tech help. Read it now; take a quest once you're a Guest." },
-      { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Bring us what you're up against. Cases get run through the eight offices, and you can open your own." } ] },
+      { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Bring us what you're up against, or send someone who is. Cases get run through the eight offices." },
+      { name: "FloUp referrals", href: "/workshop/os/floup/", rung: 3, line: "Pointing someone our way? Keep track of who you sent. A referral who becomes a Guest can make you a Patron." } ] },
     { key: "give", label: "I want to help", lead: 5, stops: [
       { name: "The Quest Board", href: "/gameplan/quest-board/", rung: 2, line: "Quests are how help gets done here. Take one, get it signed off, and you're an Adventurer." },
       { name: "The Round Table offices", href: "/study/hall/#round-table", rung: 4, line: "Eight offices, eight ways to help. Find the one that fits how you work." },
       { name: "Patron", href: "/gameplan/ground-level/tour/#rungs", rung: 5, line: "Patrons open the full board: Gigs, Offers and Commissions, plus the Knowledge of the Role/Ruse (KOTR) perk." } ] },
-    { key: "know", label: "I know someone who needs help or can help", lead: 3, stops: [
-      { name: "StrateGem cards", href: "/workshop/playtest/strategems/", rung: 3, line: "Make a card that sums up their problem and send it. Sharing makes you a Herald." },
-      { name: "The Casebook", href: "/study/casebook/", rung: 4, line: "Send them here to open a case of their own." },
-      { name: "FloUp referrals", href: "/workshop/os/floup/", rung: 3, line: "Keep track of who you've pointed our way. A referral who becomes a Guest can make you a Patron." } ] },
+    { key: "try", label: "Let me try things", lead: 3, stops: [
+      { name: "Prologic OS", href: "/workshop/os/", rung: 1, line: "The free tools we use ourselves. Open one and try it on something real." },
+      { name: "The arcade", href: "/workshop/playtest/", rung: 1, line: "Free tries at the games we're building. Tell us what breaks." },
+      { name: "The Five Gates Workbench", href: "/study/casebook/workbench/", rung: 6, line: "Work a problem through the Five Gates and see where it stops." } ] },
     { key: "look", label: "Just looking around", lead: 2, stops: [
       { name: "The Crossroads", href: "/home/", rung: 1, line: "The town square: what's on this week and where everything is." },
       { name: "The show", href: "/network/xtra-hype/", rung: 1, line: "Catch the Xtra Hype Connection live, or watch the replays." },
@@ -169,7 +170,7 @@
     });
   }
   function setDoor(key) { var s = read(); s.door = key; write(s); }
-  function doorOf(s) { s = s || read(); for (var i = 0; i < DOORS.length; i++) if (DOORS[i].key === s.door) return DOORS[i]; return null; }
+  function doorOf(s) { s = s || read(); if (s.door === "know") s.door = "need"; /* old door, folded into "need" Dec 12 */ for (var i = 0; i < DOORS.length; i++) if (DOORS[i].key === s.door) return DOORS[i]; return null; }
 
   /* ---------- rung changes: the first point and a toast ---------- */
   var listeners = [];

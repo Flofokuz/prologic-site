@@ -273,7 +273,7 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212a"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212b"; tw.defer=true; document.head.appendChild(tw);
   }
 
   /* Path lines: colored walks through the campus (list lives in path-lines.js). */
