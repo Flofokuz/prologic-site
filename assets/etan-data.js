@@ -106,7 +106,7 @@ window.ETAN = [
     name: "Marcus",
     alias: "",
     lore: "Pathfinders",
-    tagline: "Your favorite host: creator and co-host of the Xtra Hype Connection. Leads Pathfinders and Rooted Together.",
+    tagline: "Your favorite host and creator of the Xtra Hype Connection. Leads Pathfinders and Rooted Together.",
     offers: [
       "Pathfinders, a program for people ready to lead the way (coming soon)",
       "The Xtra Hype Connection, live Mondays and Fridays at 6 PM Eastern, with Flofokuz"
