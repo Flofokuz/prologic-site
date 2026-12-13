@@ -11,7 +11,9 @@
 window.PrologicAuthConfig = {
   url: "https://bddktxzyrwjuvdpipktn.supabase.co",
   anonKey: "sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu",
-  providers: ["google", "facebook", "discord", "twitch"],
-  ready: ["google", "discord"],
+  providers: ["google", "facebook", "apple", "discord", "twitch"],
+  /* facebook waits for the Meta app to go Live (in development only testers can sign in);
+     apple waits for an Apple Developer account (Services ID + key in Supabase). */
+  ready: ["google", "discord", "twitch"],
   email: true
 };
