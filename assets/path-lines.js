@@ -53,15 +53,12 @@
     },
     workshop: {
       name: "Workshop line", lane: "workshop", door: "Let me try things", sym: "\u2699\uFE0E",
+      /* ends AT the tools and games: the drop-off, so the walk never leads them away */
       stops: [
         { name: "Prologic OS", href: "/workshop/os/",
           line: "The free tools we use ourselves. Open one and try it on something real." },
-        { name: "Playtest", href: "/workshop/playtest/",
-          line: "Free tries at the games we're building. Tell us what breaks." },
-        { name: "The Workbench", href: "/study/casebook/workbench/",
-          line: "Work a problem through the Five Gates and see where it stops." },
-        { name: "The Crossroads", href: "/home/", target: "section[aria-labelledby=h-next]",
-          line: "This is the town square: what's on this week and where everything is. You can come back here from any page with the house button." }
+        { name: "The arcade", href: "/workshop/playtest/",
+          line: "Free tries at the games we're building. This is your stop: pick one and play. Tell us what breaks." }
       ]
     },
     study: {
@@ -179,7 +176,7 @@
       '<h2 tabindex="-1">' + esc(st.name) + "</h2>" +
       '<p data-voice="claude">' + esc(st.line) + "</p>" +
       '<div class="pl-row">' +
-        (last ? '<button type="button" class="pl-go" data-pl="done">Finish the walk</button>'
+        (last ? '<button type="button" class="pl-go" data-pl="done">' + (path(st.href) === "/home/" ? "Finish the walk" : "Drop me off here") + '</button>'
               : '<a class="pl-go" data-pl="next" data-same-tab data-cue="none" href="' + esc(next.href) + '">Next stop: ' + esc(next.name) + "</a>") +
         '<button type="button" class="pl-leave" data-pl="leave">Leave the walk</button>' +
       "</div>";

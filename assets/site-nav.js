@@ -278,7 +278,7 @@
 
   /* Path lines: colored walks through the campus (list lives in path-lines.js). */
   if(!window.PrologicWalk&&!document.querySelector('script[src*="path-lines.js"]')){
-    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1212c"; pl.defer=true; document.head.appendChild(pl);
+    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1212d"; pl.defer=true; document.head.appendChild(pl);
   }
 
   /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */
