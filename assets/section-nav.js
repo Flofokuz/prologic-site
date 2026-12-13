@@ -158,7 +158,7 @@
        The Quest Log script may load before or after this one, so wait for its button. */
     function dock(){
       var tray=document.querySelector(".ql-tray"); if(!tray||tray.parentNode.classList.contains("corner-dock")) return !!tray;
-      var d=document.createElement("div"); d.className="corner-dock"; d.setAttribute("role","group"); d.setAttribute("aria-label","Page tools"); d.setAttribute("data-noref","");
+      var d=document.createElement("div"); d.className="corner-dock"; d.setAttribute("role","region"); d.setAttribute("aria-label","Page tools"); d.setAttribute("data-noref","");
       document.body.appendChild(d); d.appendChild(pill); d.appendChild(tray); sheet.classList.add("docked");
       return true;
     }
