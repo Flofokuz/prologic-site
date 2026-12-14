@@ -1,4 +1,4 @@
-/* Case file pages (/cases/<case>/). Rides on archive.css for the banner, the switch and the Feeding theme. */
+/* Case file pages (/study/casebook/<case>/). Rides on archive.css for the banner, the switch and the Feeding theme. */
 .cf-skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;margin:0;padding:10px 14px;z-index:90;background:var(--yellow);color:var(--p-black);font:600 1rem var(--font-serif);border-radius:8px}
 .cf-body{padding-bottom:120px}
 .mode-switch[hidden]{display:none}

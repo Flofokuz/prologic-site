@@ -1,4 +1,4 @@
-/* The Hall of the Empty Throne (/archive/) */
+/* The Hall of the Empty Throne (/study/hall/) */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body{--heal:var(--p-green);--parch1:var(--p-parch);--parch2:var(--p-gold);--edge:var(--p-gold);--accent:var(--p-rust);--cardink:var(--p-umber);transition:background-color .6s}
 body.dimming main{opacity:.25;transition:opacity .25s}

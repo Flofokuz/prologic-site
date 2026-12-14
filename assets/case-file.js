@@ -1,4 +1,4 @@
-/* Case file pages (/cases/<case>/): the Healing / Feeding switch, the same one the Hall runs.
+/* Case file pages (/study/casebook/<case>/): the Healing / Feeding switch, the same one the Hall runs.
    Healing shows each seat's role; Feeding shows the ruse it ran. The heart clip (heart-flip.js,
    shared by every switch) plays over the screen and the page swaps underneath halfway.
    Without this script both readings show, each with its own label. */

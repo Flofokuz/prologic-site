@@ -60,7 +60,7 @@
   var css =
     ".sc-box{position:fixed;left:16px;bottom:16px;z-index:58;width:min(340px,calc(100vw - 32px));font-family:Oswald,'Arial Narrow',system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}" +
     ".sc-box.sc-off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}.sc-box.sc-now{transition:none}" +
-    /* Same look and page markers as the stream overlay cards (/cards/): a colored band naming the page, three looks taking turns. */
+    /* Same look and page markers as the stream overlay cards (/network/xtra-hype/cards/): a colored band naming the page, three looks taking turns. */
     ".sc-card{--acc:#51bf57;display:block;position:relative;text-decoration:none;background:#0b0b0b;color:#f4f4f0;border:2px solid var(--acc);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55);overflow:hidden}" +
     ".sc-card::before{content:'';position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none}" +
     ".sc-card.sc-v1::before{opacity:.16}.sc-card.sc-v2{border-left-width:10px}.sc-card.sc-v2::before{opacity:.07}" +

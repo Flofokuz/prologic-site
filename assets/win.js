@@ -1,8 +1,8 @@
 /* =====================================================================
-   W.I.N. WORKFORCE BOARD (/win/): the cubby wall, the pinned cards, the
+   W.I.N. WORKFORCE BOARD (/gameplan/win/): the cubby wall, the pinned cards, the
    order form and the skills form with the resume scrubber.
    ---------------------------------------------------------------------
-   • Cards come from win_listings (approved by Flofokuz at /win/desk/).
+   • Cards come from win_listings (approved by Flofokuz at /gameplan/win/desk/).
      Visitors only ever see skills, past jobs, kind of work and when they
      can work: never a name or contact detail.
    • The cubby wall filters the cards; the result is read out from a live
@@ -155,6 +155,7 @@
   $("#orderForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, m = $("#orderMsg");
+    if (val(f, "_hp")) { f.hidden = true; return; } /* spam trap: bots fill the hidden box, people never see it */
     if (!val(f, "org") || !val(f, "contact_name")) return bad(f, [!val(f, "org") ? "org" : "contact_name"], m, "Add your business or organization and your name.");
     if (!val(f, "phone") && !val(f, "email")) return bad(f, ["phone", "email"], m, "Add a phone or an email so W.I.N. can reach you.");
     if (val(f, "email") && !f.elements.namedItem("email").checkValidity()) return bad(f, ["email"], m, "That email doesn't look complete. Check it and try again.");
@@ -221,6 +222,7 @@
   jf.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = jf, m = $("#joinMsg");
+    if (val(f, "_hp")) { f.hidden = true; return; } /* spam trap */
     if (!val(f, "full_name")) return bad(f, ["full_name"], m, "Add your name. Only Flofokuz sees it.");
     if (!val(f, "phone") && !val(f, "email")) return bad(f, ["phone", "email"], m, "Add a phone or an email so W.I.N. can reach you. Only Flofokuz sees them.");
     if (val(f, "email") && !f.elements.namedItem("email").checkValidity()) return bad(f, ["email"], m, "That email doesn't look complete. Check it and try again.");

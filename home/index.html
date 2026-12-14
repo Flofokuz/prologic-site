@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="facebook-domain-verification" content="jj9f02aggkdh3ctpiy9uqnn2motppy" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prologic Strategies by FloFokuz</title>
 <link rel="canonical" href="https://prologicstrategies.com/home/">
@@ -184,6 +185,20 @@ html{scroll-padding-top:86px}
 .offer .go{display:inline-block;background:var(--yellow);color:var(--p-panel);font-weight:700;text-decoration:none;border-radius:10px;padding:14px 20px;white-space:nowrap}
 .offer .go:hover{filter:brightness(1.08)}
 @media (max-width:640px){.offer{grid-template-columns:1fr}.offer .go{text-align:center}}
+/* Ally feature: The Apex Collective (Alpha Wolf features Prologic the same way on his home page) */
+.ally{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:center;background:var(--panel);border:2px solid var(--green);border-radius:15px;padding:22px 24px;margin:8px 0 6px;box-shadow:0 0 0 4px rgba(81,191,87,.12)}
+.ally .tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-mint);background:none;padding:0;margin:0 0 6px}
+.ally h2{margin:0 0 6px;font-size:1.6rem}
+.ally h2 .by{display:block;font:300 1.05rem var(--font-display);letter-spacing:.06em;color:var(--yellow);margin-top:2px}
+.ally p{margin:0}
+.ally ul{margin:10px 0 0;padding-left:1.2em}
+.ally li{margin:2px 0}
+.ally .note{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.ally .go{display:inline-block;background:var(--green);color:var(--p-black);font-weight:700;text-decoration:none;border-radius:10px;padding:14px 20px;white-space:nowrap}
+.ally .go:hover{filter:brightness(1.08)}
+.ally .go:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.ally .nt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+@media (max-width:640px){.ally{grid-template-columns:1fr}.ally .go{text-align:center;white-space:normal}}
 @media (max-width:1100px){
   .topbar header.top{flex-wrap:wrap;gap:2px 14px}
   .topbar .sitenav{gap:4px 14px;font-size:.98rem}
@@ -225,15 +240,28 @@ html{scroll-padding-top:86px}
 button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 .toolsline{margin:0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .toolsline b{color:var(--yellow)}
+/* Old-site one-liners, carried over from the Wix site (Dec 9) */
+.motto ul{list-style:none;margin:20px 0 0;padding:14px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;border-top:2px solid var(--green);border-bottom:2px solid var(--green)}
+.motto li{font:300 clamp(1.05rem,2.6vw,1.4rem)/1.3 var(--font-display);letter-spacing:.04em;text-align:center;padding:0 18px;color:var(--p-white)}
+.motto li:nth-child(2){color:var(--yellow);text-transform:uppercase;font-weight:400}
+@media (min-width:900px){.motto li+li{border-left:1px solid var(--p-charcoal)}}
+/* Our Services, from the old site */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.svc-col{background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;padding:20px 22px}
+.svc-col h3{margin:0 0 10px;font:400 1.3rem/1.2 var(--font-display);letter-spacing:.02em;color:var(--yellow)}
+.svc-col ul{margin:0;padding-left:1.1em;font-family:var(--font-serif);display:grid;gap:8px}
+.svc-go{margin:14px 0 0;font-family:var(--font-serif)}
+.xhc-logo{display:block;width:100%;max-width:300px;height:auto;border-radius:12px;margin:0 0 14px;border:1px solid rgba(254,252,143,.38)}
 </style>
 <link rel="stylesheet" href="/assets/motion.css?v=1129b">
 <link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+<script src="/assets/stats.js?v=1212a" defer></script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
     <header class="top">
-      <div class="brand"><a href="/home/"><img src="/assets/falcon-64.png" alt="" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
-      <nav class="sitenav" aria-label="Site"><a href="/home/" aria-current="page">Home</a><a href="/internet/" class="net">Home internet</a><a href="/xtrahype/">The show</a><a href="/about/">About</a><a href="/home/#tools">Free tools</a><a href="/quests/" class="qlink">Quest Board</a><a href="/GroundLevel/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>
+      <div class="brand"><a href="/home/" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+      <nav class="sitenav" aria-label="Site"><a href="/home/" aria-current="page">Home</a><a href="/gameplan/services/internet/" class="net">Home internet</a><a href="/network/xtra-hype/">The show</a><a href="/network/team/flofokuz/">About</a><a href="/home/#tools">Free tools</a><a href="/gameplan/quest-board/" class="qlink">Quest Board</a><a href="/gameplan/ground-level/join-the-team/" class="hire">Join the team</a><a href="/home/#pullup">Pull up</a></nav>
     </header>
 </div></div>
 <main id="main">
@@ -253,6 +281,29 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
   <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
 </div>
 <div class="wrap">
+  <section class="motto" aria-label="The Prologic Difference">
+    <ul>
+      <li data-voice="prince">Your catalyst for leadership, creativity, and entrepreneurial success.</li>
+      <li data-voice="prince">Experience The Prologic Difference</li>
+      <li data-voice="prince">Building Tomorrow&rsquo;s Leaders, Working Today&rsquo;s World, Using Time-Tested Skills</li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-ally" data-nav-label="The Apex Collective">
+    <div class="ally">
+      <div>
+        <p class="tag" data-voice="claude">From our Extended Team &middot; Staten Island</p>
+        <h2 id="h-ally">The Apex Collective <span class="by">by Alpha Wolf</span></h2>
+        <p data-voice="claude">A community network for Staten Island and across NYC, with community help, security, fitness, entertainment, health, and law, finance and education all in one place.</p>
+        <ul data-voice="claude">
+          <li>Jump To Greatness youth and family programs</li>
+          <li>Alpha Pack, an entrepreneurs&rsquo; circle</li>
+          <li>Know Your Lawmakers</li>
+        </ul>
+        <p class="note" data-voice="claude">An independent business run by Leon. <a href="/network/team/leon/">See Leon&rsquo;s page here</a></p>
+      </div>
+      <a class="go" href="https://theapexcollective.us/" target="_blank" rel="noopener" data-voice="claude">Visit theapexcollective.us &rarr;<span class="nt"> (opens in a new tab)</span></a>
+    </div>
+  </section>
   <section aria-labelledby="h-meet" data-nav-label="Meet FloFokuz">
     <div class="meet">
       <div>
@@ -272,13 +323,14 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
         <p>Pull up for a free 30-minute bill check. If switching makes sense, new plans come with 2 months on us, plus a Samsung TV and soundbar or up to $250 in gift cards on select plans. If it doesn&rsquo;t make sense, I&rsquo;ll tell you that too.</p>
         <p class="sig">&mdash; FloFokuz</p>
       </div>
-      <a class="go" href="/internet/">Get a free bill check &rarr;</a>
+      <a class="go" href="/gameplan/services/internet/">Get a free bill check &rarr;</a>
     </div>
   </section>
 
   <section aria-labelledby="h-next" data-nav-label="Next up">
     <h2 id="h-next">Next up</h2>
     <p class="lead">Come through, or catch it here afterward.</p>
+    <img class="xhc-logo" src="/assets/xhc-logo.webp" alt="The Xtra Hype Connection podcast logo: a winged emblem over a cracked green egg" width="600" height="337" loading="lazy">
     <!-- Next up and Last show fill themselves in from /assets/show-data.js (the one list of shows and episodes).
          Add an episode there and this box, the show page and the Quest Board all follow.
          Without JavaScript, visitors see the plain schedule below. -->
@@ -287,7 +339,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <b id="ns-name">Xtra Hype Connection</b>
       <span id="ns-blurb">Bite-Sized on Mondays, where the callers are the panel. Cooler Talk on Fridays: one topic, the whole room.</span>
       <span>Boogie Down/Brick City Virtual Studio. Call <a href="tel:+15205258633">(520) 525-8633</a> and press star 6 to talk.</span>
-      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">RSVP to the show</a> &middot; <a href="/xtrahype/#guest">Be a guest</a></span>
+      <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">RSVP to the show</a> &middot; <a href="/network/xtra-hype/#guest">Be a guest</a></span>
     </div>
     <p class="last" id="ns-last"><b>Last show, Friday, December 4:</b> Cooler Talk, &ldquo;Creating and Working from a Foundation to Support Our Seniors.&rdquo; <a href="https://www.youtube.com/@FloFokuz/streams" target="_blank" rel="noopener">Watch the replays</a></p>
   </section>
@@ -323,10 +375,10 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 <script src="/assets/media.js?v=1209a" defer></script>
 
   <section aria-label="Quest board" style="padding-top:6px">
-  <a class="qstrip" href="/quests/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small><span id="q-count">7</span> open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
+  <a class="qstrip" href="/gameplan/quest-board/"><span class="seal">&#9876;</span><span><b>The Quest Board</b><small><span id="q-count">8</span> open quests: bill checks, a seat on the show, strategy sessions, jobs and more</small></span><span class="go">Read the board &rarr;</span></a>
   <script>/* The quest count follows the Quest Board itself, so it never drifts. */
   (function(){var c=document.getElementById("q-count"); if(!c||!window.fetch) return;
-    fetch("/quests/",{cache:"no-cache"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var n=(t.match(/<article class="quest"/g)||[]).length; if(n) c.textContent=n;}).catch(function(){});})();
+    fetch("/gameplan/quest-board/",{cache:"no-cache"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var n=(t.match(/<article class="quest"/g)||[]).length; if(n) c.textContent=n;}).catch(function(){});})();
   </script>
   </section>
   <section aria-labelledby="h-hire" data-nav-label="Ground Level">
@@ -334,13 +386,37 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <span class="tag live">Now hiring</span>
       <h2 id="h-hire" style="margin:0">Start at Ground Level</h2>
       <p>Entry-level, commission-based sales on our street, door-to-door and events team. No Prior Experience Necessary. You start in the field, side by side, in a spot you choose.</p>
-      <div class="btns"><a class="btn solid" href="/GroundLevel/">Apply at Ground Level</a></div>
+      <div class="btns"><a class="btn solid" href="/gameplan/ground-level/join-the-team/">Apply at Ground Level</a></div>
     </div>
   </section>
 
 
+  <section id="services" aria-labelledby="h-services" data-nav-label="Our services">
+    <h2 id="h-services" data-voice="prince">Our Services</h2>
+    <div class="svc">
+      <div class="svc-col">
+        <h3 data-voice="prince">Leadership &amp; Entrepreneurial Empowerment</h3>
+        <ul>
+          <li data-voice="prince"><b>Vision Workshops:</b> Develop leadership skills and craft a clear path for your goals.</li>
+          <li data-voice="prince"><b>Personalized Coaching:</b> One-on-one sessions to refine your entrepreneurial strategy.</li>
+          <li data-voice="prince"><b>Team A.L.I.V.E. Mentorship:</b> Join our exclusive program to ignite your leadership spark.</li>
+        </ul>
+      </div>
+      <div class="svc-col">
+        <h3 data-voice="claude">Brand and marketing</h3>
+        <ul>
+          <li data-voice="prince"><b>Custom Website Design:</b> Our team creates visually appealing, user-friendly websites optimized for all devices.</li>
+          <li data-voice="prince"><b>Brand Identity Package:</b> Our branding service helps businesses develop a strong visual identity, including logo design, color schemes, and branding guidelines.</li>
+          <li data-voice="prince"><b>Digital Marketing Campaigns:</b> This service manages targeted online advertising campaigns across social media and search engines to attract and engage potential customers.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="svc-go" data-voice="claude">Ask about any of these when you <a href="/home/#pullup">pull up</a>, or see the quick paid sessions on our <a href="/gameplan/services/#sessions">Services</a> page.</p>
+  </section>
+
+
   <section id="tools" aria-labelledby="h-tools" data-nav-label="Free tools">
-    <p class="toolsline"><b id="h-tools" data-voice="claude">Free tools:</b> <span data-voice="claude">five free tools for event sales, leads, goals and how you feel today. Your numbers stay on your device.</span> <a href="/about/#tools" data-voice="claude">See the free tools &rarr;</a></p>
+    <p class="toolsline"><b id="h-tools" data-voice="claude">Free tools:</b> <span data-voice="claude">five free tools for event sales, leads, goals and how you feel today. Your numbers stay on your device.</span> <a href="/network/team/flofokuz/#tools" data-voice="claude">See the free tools &rarr;</a></p>
   </section>
 
 
@@ -392,7 +468,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
 </div>
 <h2 id="h-pullup">Pull up. Sound off.</h2>
 <p class="lead">Share your story, your project, or what you need. It takes about a minute.</p>
-<form id="pu-form" class="pu-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">
+<form id="pu-form" data-stat="Pull Up contact" class="pu-form" action="https://formsubmit.co/3b9d9b3f7d2fcb9dd865025c5daf24c0" method="POST">
 <input type="hidden" name="_subject" value="New sound-off from prologicstrategies.com">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://prologicstrategies.com/home/#thanks">
@@ -468,7 +544,7 @@ sync();
 <script src="/assets/questlog.js?v=1207q" defer></script>
 <script src="/assets/stream-cards.js?v=1207h" defer></script>
 <script src="/assets/showcase.js?v=1207q" defer></script>
-<script src="/assets/section-nav.js?v=1207q" defer></script>
-<script src="/assets/site-nav.js?v=1207q" defer></script>
+<script src="/assets/section-nav.js?v=1212a" defer></script>
+<script src="/assets/site-nav.js?v=1212e" defer></script>
 </body>
 </html>

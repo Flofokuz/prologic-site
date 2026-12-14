@@ -17,11 +17,11 @@ Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push 
 Folders that start with `_` are not published, so this folder stays private to the repo.
 
 ## The ladder and the Town Map
-`assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/town/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until they sign in (see Sign-in below).
+`assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/gameplan/ground-level/tour/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until they sign in (see Sign-in below).
 
 ## Screen readers
 Marcus leads Pathfinders, so the site has to work by ear and by keyboard.
-`_tools/a11y_check.js` loads every page with its scripts and runs axe-core over it; GitHub runs it after the site check. To run it yourself: `npm install --no-save jsdom@24 axe-core@4 && node _tools/a11y_check.js` (or name pages: `node _tools/a11y_check.js /town/ /archive/`).
+`_tools/a11y_check.js` loads every page with its scripts and runs axe-core over it; GitHub runs it after the site check. To run it yourself: `npm install --no-save jsdom@24 axe-core@4 && node _tools/a11y_check.js` (or name pages: `node _tools/a11y_check.js /gameplan/ground-level/tour/ /study/hall/`).
 House rules it can't fully check:
 - Never say something by color alone. Write the state in words too (the Town gates say their cost; the Archive side-by-side labels each line Role or Ruse).
 - Every switch says what it does and announces the side it lands on.
@@ -40,7 +40,7 @@ Short chimes for people who navigate by ear, made in the browser with no sound f
 A control can ask for a set cue with `data-cue="forward|reverse|bypass|intro|none"`; a switch whose "on" means the Ruse side takes `data-cue-ruse`. While cues are on, the flip's own sound steps aside so the two don't stack.
 To take the feature off the site: delete the "Sound cues" lines in `assets/site-nav.js` and the `audio-cues.js` script line on the pages that load it directly (front door, 404, tools and games).
 
-## Sign-in (Google, Facebook, Discord, Twitch, X)
+## Sign-in (Google, Discord, an email link; Facebook and Twitch coming soon)
 Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soon", until `assets/auth-config.js` has a project URL and anon key. Nothing secret ever goes in this repo: each provider's **client secret** is pasted only into the Supabase dashboard. The anon key is public by design; row-level security keeps each player to their own row.
 
 What syncs: the public side of the profile, consent, Town progress and StrateGems forged. The private (local) side of the profile never leaves the browser.
@@ -51,20 +51,22 @@ What syncs: the public side of the profile, consent, Town progress and StrateGem
 3. Authentication > URL Configuration: **Site URL** `https://prologicstrategies.com`; **Redirect URLs** add `https://prologicstrategies.com/**`.
 4. Every provider below asks for one **callback URL**: `https://<ref>.supabase.co/auth/v1/callback` (Supabase shows it on each provider's page under Authentication > Sign In / Providers).
 
-Google, Facebook and X each ask for a privacy policy page (X also a terms page). The site doesn't have one yet; it needs to exist before those three can go live.
+**Coming soon / going live:** `assets/auth-config.js` lists every button in `providers`, but only the ones in `ready` can be pressed; the rest show "(coming soon)" and people use the **Email me a link** box instead (`email: true`). To make a button live, switch it on in Supabase, then add its name to `ready`. Email links reach the public only after custom SMTP (Resend) is set up in Supabase.
+
+Google and Facebook each ask for a privacy policy page.
 
 ### 2. Providers (each one: make an app there, paste its ID and secret into Supabase, switch it on)
 - **Google** (YouTube viewers): console.cloud.google.com > new project > Google Auth Platform: Branding (name "Prologic Strategies", logo, site, privacy page), Audience (External), Data Access (add `openid`). Clients > Create client > Web application. Authorized JavaScript origins `https://prologicstrategies.com`; Authorized redirect URIs = the callback URL. Copy Client ID and Client Secret into Supabase > Google.
 - **Facebook** (Facebook and Instagram followers): developers.facebook.com > Create app > use case "Authenticate and request data from users with Facebook Login". Facebook Login > Settings > Valid OAuth Redirect URIs = the callback URL. App settings > Basic: add the privacy policy URL, copy App ID and App Secret into Supabase > Facebook. Switch the app to Live.
 - **Discord**: discord.com/developers/applications > New Application > OAuth2 > Redirects: add the callback URL. Copy Client ID and (reset) Client Secret into Supabase > Discord.
 - **Twitch**: dev.twitch.tv/console/apps > Register Your Application: OAuth Redirect URL = the callback URL, Category "Website Integration", Client Type "Confidential". Copy Client ID and New Secret into Supabase > Twitch.
-- **X**: developer.x.com > Create Project and app > App settings > User authentication settings > Set up: turn on "Request email from users", Type of App "Web App", Callback URL = the callback URL, plus website, terms and privacy URLs. Keys and tokens: copy the OAuth 2.0 Client ID and Client Secret into Supabase > **X / Twitter (OAuth 2.0)** (not the older "Twitter").
+- X sign-in was taken off on purpose (Dec 9, 2026).
 - TikTok and Instagram have no built-in Supabase sign-in. Instagram people can use Facebook; TikTok would need a custom provider later.
 
 ### 3. Turn it on
-The Project URL and publishable key are already in `assets/auth-config.js` (`url`, `anonKey`), so the sign-in buttons show on /profile/ and /town/ as soon as this is live. Remove from `providers` any you didn't set up, because a button for a provider that isn't switched on comes back with an error. Push, then test on /profile/: each button should leave for the provider, come back signed in, and "Sync now" should save. A button that comes back with an error usually means that provider's callback URL or secret doesn't match.
+The Project URL and publishable key are already in `assets/auth-config.js` (`url`, `anonKey`), so the sign-in buttons show on /gameplan/ground-level/pocket/ and /gameplan/ground-level/tour/ as soon as this is live. Remove from `providers` any you didn't set up, because a button for a provider that isn't switched on comes back with an error. Push, then test on /gameplan/ground-level/pocket/: each button should leave for the provider, come back signed in, and "Sync now" should save. A button that comes back with an error usually means that provider's callback URL or secret doesn't match.
 
-## W.I.N. Workforce Board (/win/ and /win/desk/)
+## W.I.N. Workforce Board (/gameplan/win/ and /gameplan/win/desk/)
 The board lives in the same **W.I.N. Database** Supabase project as sign-in. Visitors can only add sign-ups and orders, and upload a resume into a private bucket; they can read only cards that have been approved. Only accounts on the `win_admins` list can read everything, approve, edit or take down cards, and work orders. The rules are in `_tools/win-setup.sql`.
 
 What's public: a card shows its code (like W-CARE-001), kind of work, headline, skills, past jobs, level and when the person can work. Never a name, phone, email, address or resume. Those stay in `win_intake` and the `win-resumes` bucket, which only admins can read.
@@ -72,11 +74,11 @@ What's public: a card shows its code (like W-CARE-001), kind of work, headline, 
 ### 1. Tables (once)
 1. In the W.I.N. Database project: SQL Editor > New query > paste all of `_tools/supabase-setup.sql` > Run (sign-in's `players` table, if you haven't already).
 2. New query > paste all of `_tools/win-setup.sql` > Run. This makes `win_admins`, `win_intake`, `win_listings`, `win_orders`, the `win_is_admin()` check, the private `win-resumes` bucket (5 MB, PDF and Word only) and all their row rules. Running it again is safe.
-3. Authentication > URL Configuration: make sure **Redirect URLs** has `https://prologicstrategies.com/**` (it covers /win/desk/).
+3. Authentication > URL Configuration: make sure **Redirect URLs** has `https://prologicstrategies.com/**` (it covers /gameplan/win/desk/).
 4. Sign-in for the desk: switch on at least one provider from the Sign-in section above, or Authentication > Sign In / Providers > **Email** (the desk has an "Email me a link" box that uses it).
 
 ### 2. Put yourself on the admin list (once)
-1. Open https://prologicstrategies.com/win/desk/ and sign in.
+1. Open https://prologicstrategies.com/gameplan/win/desk/ and sign in.
 2. The desk says the account isn't on the admin list yet and shows the exact line to run, with your account ID filled in. It looks like:
    `insert into public.win_admins (user_id, note) values ('<your account ID>', 'Flofokuz');`
 3. Run that line in the SQL Editor, then press **Refresh the desk**.
@@ -86,12 +88,36 @@ To remove an admin: `delete from public.win_admins where user_id = '<account ID>
 - **Review:** each sign-up shows the private details in a red box labeled "Only Flofokuz sees this", the resume (a link that works for an hour), and the public card to edit. **Approve and post** puts the card on the board; **Hold** and **Not now** keep it off.
 - **Orders:** set the status (New, Matching, Meet set, Filled, Closed), note which cards you matched, add private notes. Clients never get anyone's contact details from the board; W.I.N. sets up the meet.
 - **On the board:** edit a card, or **Take down** / **Put back up**.
-- **Who's sending people:** counts the "Who sent you?" answers. A link like `https://prologicstrategies.com/win/?ref=CODE` (or `/GroundLevel/?ref=CODE`) fills that box in for the visitor, so a FloUp referral code can ride along.
+- **Who's sending people:** counts the "Who sent you?" answers. A link like `https://prologicstrategies.com/gameplan/win/?ref=CODE` (or `/gameplan/ground-level/join-the-team/?ref=CODE`) fills that box in for the visitor, so a FloUp referral code can ride along.
 - Ground Level applicants who tick "Also list me on the W.I.N. board" show up in Review marked "From Ground Level", with their About me and resume. Their application still emails through FormSubmit as before.
 
 ### Resume reading
 The resume is read in the visitor's browser (pdf.js for PDF, mammoth for .docx, a plain text pass for old .doc), and the boxes are filled in for them to check. Nothing is read on a server. Scanned or photo resumes have no text to read, so those people fill in the boxes themselves; the file still goes with the form.
 
+
+## Members-only downloads
+Members (anyone signed in) can download the tools and games from the Workshop page (`/workshop/#downloads`). The ReadMe for members is the page `/workshop/take-home/`; a copy of it goes in every download.
+- **Build:** after changing a tool or the ReadMe page, run `python3 _tools/build_downloads.py`. It writes `_downloads/` (not published on the site): one file per tool and game, `README.html`, and `prologic-toolkit.zip` (everything plus Prologic OS, with the tools linking to each other). GitHub runs it with `--check` and fails if `_downloads/` is out of date.
+- **Where the files live:** the private Supabase bucket `member-downloads`. Only signed-in members can download from it, through a link that lasts two minutes (`assets/member-downloads.js`).
+- **One-time setup:**
+  1. Supabase (W.I.N. Database) > SQL Editor > New query > paste all of `_tools/member-downloads.sql` > Run.
+  2. Supabase > Project Settings > API Keys > copy a **secret** key (or the legacy service_role key).
+  3. GitHub > the repo > Settings > Secrets and variables > Actions > New repository secret: name `SUPABASE_SECRET_KEY`, value the key. Never put this key in any file.
+  4. GitHub > Actions > "Member downloads" > Run workflow. After that it runs by itself whenever `_downloads/` changes on main.
+  5. Turn it on: in `assets/downloads-status.js` change `false` to `true`, and push. Until then the Workshop, the ReadMe page and every tool's Download button say "Coming soon" and the buttons stay off.
+- T.R.E.E.'s chart and Driftown's look still need the internet; everything else works offline. A copy keeps its own saves on the device it's opened on.
+
+## Tools and games frame
+`assets/app-brand.css` gives every tool and game the same Prologic header (falcon, wordmark, Workshop tag, Download, back link) and footer, and re-skins each app's own colors onto the master look. `assets/new-tab.js` opens tools, games and other websites in a new tab (and says so to screen readers); moving around the site stays in the same tab. site-nav.js loads it on every page.
+
+## Visit counts and what people press (GoatCounter)
+Dashboard: https://flofokuz.goatcounter.com. Every page loads `assets/stats.js`, except the redirect stubs (old addresses), the W.I.N. desk and the offline copies in `_downloads/`. It loads GoatCounter's counter and sends:
+- **Visits:** each page opened, where the visitor came from, browser, screen size and country. Share links with `?utm_source=instagram` (or the W.I.N. `?ref=CODE` links) show up as the source.
+- **Events:** forms sent and forms the browser stopped (the box's name only), sign-in started, signed in and errors, the feedback card and panel, offer card presses, cal.com bookings, Square payment links, socials, other sites, email and phone links, downloads, audio and video plays, the sound cues switch, reading to the end of a page, the 404 page, and our own scripts or files breaking. The full list of names is at the top of `assets/stats.js`.
+- To name a new button's or form's event yourself: `<button data-stat="Watch the trailer">`. (Not `data-count`: the heart canvases already use that for their frame count.)
+- No cookies, nothing typed into a form, no names or emails. A page whose address still holds a sign-in code waits until the code is gone.
+- To stop counting your own visits, open `https://prologicstrategies.com/#toggle-goatcounter` once on each device and browser.
+- A new page needs the `stats.js` line in its `<head>` (copy it from any page). The plain words about this are on the About page (`/network/team/flofokuz/#privacy`) and the privacy page.
 
 ## Music and motion (/master/)
 The site's music player and its short pose or move loops play only what you upload at **/master/** (the master desk). Nothing shows on the site until something is uploaded: the "Now playing" spot on the home page and the show page stays hidden until then. Code: `assets/media.js` (the player and the loop spots), `assets/media-desk.js` (the desk). Rules: `_tools/media-setup.sql`.

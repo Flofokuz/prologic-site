@@ -3,7 +3,7 @@
    then runs axe-core over it. Fails on any serious or critical problem.
 
    Run:  npm install --no-save jsdom axe-core && node _tools/a11y_check.js
-         node _tools/a11y_check.js /town/ /archive/   (just these pages)
+         node _tools/a11y_check.js /gameplan/ground-level/tour/ /study/hall/   (just these pages)
 
    jsdom can't measure color, so color contrast is left to a real browser
    check; everything else axe knows (names, labels, alt text, headings,
