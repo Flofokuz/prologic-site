@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live Music Player · Xtra Hype Connection</title>
+<link rel="canonical" href="https://prologicstrategies.com/livemusicplayer/">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<!-- Hidden tool page for the Xtra Hype show: one page, three uses, picked by the link.
+     ?mode=player  Flofokuz's player (open it in Meld as a browser layer).
+     ?mode=remote  Marcus's remote: play, pause, skip, volume, add YouTube or .mp3 links.
+     &view=bar     the player as a compact now-playing strip, made for the slot under the
+                   podcast graphics on the stream (the old platform-links strip), wide or tall.
+     ?mode=bar     the same strip with no sound: a copy for a second Meld layer, so music
+                   plays only once.
+     Both sides talk over a Supabase Realtime broadcast channel "xh-<room code>" on the site's
+     W.I.N. Database (the public settings in /assets/auth-config.js). The room code is the only
+     key, so keep it private. &test=1 skips Supabase and talks inside one browser only. -->
+<style>
+  :root { --bg:#0d0b14; --panel:#1a1626; --line:#2e2742; --text:#f1ecff; --muted:#a89cc8; --accent:#ff4fa3; --accent2:#7c5cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Oswald, system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:14px 18px; background:linear-gradient(90deg,var(--accent2),var(--accent)); font-weight:700; letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+  header small { font-weight:400; opacity:.85; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  input[type=text], input[type=password] { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:#100d19; color:var(--text); font-size:15px; }
+  button { padding:10px 14px; border-radius:8px; border:0; background:var(--accent2); color:#fff; font-size:15px; cursor:pointer; }
+  button.alt { background:#2e2742; }
+  button.hot { background:var(--accent); }
+  button:active { transform:scale(.97); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .row > input { flex:1; min-width:180px; }
+  .controls button { flex:1; font-size:20px; padding:14px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; align-items:center; gap:8px; padding:10px; border-bottom:1px solid var(--line); }
+  li:last-child { border-bottom:0; }
+  li .t { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+  li.now { background:#2a1f3d; border-left:4px solid var(--accent); }
+  li .tag { font-size:11px; padding:2px 6px; border-radius:6px; background:#2e2742; color:var(--muted); }
+  li button { padding:6px 10px; font-size:13px; }
+  #now { font-size:20px; font-weight:700; margin:4px 0 10px; }
+  #status { font-size:13px; color:var(--muted); }
+  #stage { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; }
+  #stage > div, #stage video { position:absolute; inset:0; width:100%; height:100%; }
+  #ytwrap iframe { width:100%; height:100%; }
+  .hidden { display:none !important; }
+  #startOverlay { position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; align-items:center; justify-content:center; z-index:9; }
+  label { font-size:13px; color:var(--muted); display:block; margin:8px 0 4px; }
+  .note { font-size:12px; color:var(--muted); margin-top:8px; }
+  body.clean header, body.clean main > .panel:not(#stagePanel) { display:none; }
+  body.clean main { max-width:none; padding:0; }
+  body.clean #stagePanel { border:0; padding:0; background:transparent; margin:0; }
+  body.clean #stagePanel h2, body.clean #now { display:none; }
+
+  /* ---- bar view: fits the overlay slot (?view=bar) ---- */
+  #bar { display:none; }
+  body.bar { background:transparent; overflow:hidden; }
+  body.bar header, body.bar main, body.bar #startOverlay { display:none !important; }
+  body.bar #bar { display:flex; position:fixed; inset:0; gap:2.5vh; padding:3vh; align-items:stretch;
+    background:linear-gradient(#120e1d,#120e1d) padding-box, linear-gradient(90deg,var(--accent2),var(--accent)) border-box;
+    border:max(2px,1.2vh) solid transparent; border-radius:2.5vh; }
+  #barMedia { position:relative; height:100%; aspect-ratio:16/9; background:#000; border-radius:1.5vh; overflow:hidden; flex:none; }
+  #barMedia #stage { position:absolute; inset:0; aspect-ratio:auto; height:100%; border-radius:0; }
+  #barMedia .idle { position:absolute; inset:0; z-index:2; background:#000 center/cover no-repeat; display:flex; align-items:center; justify-content:center; font-size:22vh; }
+  #barInfo { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:3vh; }
+  #barLabel { font-size:13vh; font-weight:600; letter-spacing:.15em; color:var(--accent); text-transform:uppercase; }
+  #barTitle { font-family:'Archivo Black', Oswald, sans-serif; font-size:22vh; font-weight:400; line-height:1.15; white-space:nowrap; overflow:hidden; }
+  #barTitle span { display:inline-block; padding-right:3em; }
+  #barTitle.scroll span { animation:xhscroll 14s linear infinite; }
+  @keyframes xhscroll { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+  #barProg { height:5vh; background:#2e2742; border-radius:3vh; overflow:hidden; }
+  #barProg i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent2),var(--accent)); }
+  #barTime { font-size:11vh; color:var(--muted); display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header><span id="title">Xtra Hype Player</span><small id="status">not connected</small></header>
+
+<div id="startOverlay" class="hidden"><button class="hot" id="startBtn">Start player</button></div>
+
+<div id="bar">
+  <div id="barMedia"><div class="idle" id="barIdle">♪</div></div>
+  <div id="barInfo">
+    <div id="barLabel">♪ Now playing · Xtra Hype</div>
+    <div id="barTitle"><span id="barTitleText">Music starts soon</span></div>
+    <div id="barProg"><i id="barFill"></i></div>
+    <div id="barTime"><span id="barCur">0:00</span><span id="barDur">0:00</span></div>
+  </div>
+</div>
+<main>
+  <!-- Mode picker -->
+  <section class="panel" id="pickPanel">
+    <h2>Open as</h2>
+    <div class="row">
+      <button id="goPlayer">Player (Flofokuz, in Meld)</button>
+      <button id="goRemote" class="alt">Remote (Marcus)</button>
+    </div>
+    <p class="note">Same file for both. The link you open decides the mode: add ?mode=player or ?mode=remote to the address.</p>
+  </section>
+
+  <!-- Connection settings -->
+  <section class="panel" id="setupPanel">
+    <h2>Connection</h2>
+    <label for="room">Room code (same on both sides, keep it private)</label>
+    <input type="text" id="room" placeholder="e.g. xtrahype-7731">
+    <div id="sbFields">
+    <label for="sbUrl">Supabase Project URL (leave blank to test in one browser)</label>
+    <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co">
+    <label for="sbKey">Supabase anon public key</label>
+    <input type="password" id="sbKey" placeholder="eyJ...">
+    </div>
+    <div class="row" style="margin-top:10px"><button id="saveConn">Save and connect</button></div>
+    <p class="note" id="sbNote">Blank Supabase fields = test mode: the player and remote only talk to each other inside the same browser (two tabs in Opera GX). Fill them in to control it from another device.</p>
+  </section>
+
+  <!-- Stage (player only) -->
+  <section class="panel hidden" id="stagePanel">
+    <h2>Now playing</h2>
+    <div id="now">Nothing yet</div>
+    <div id="stage">
+      <div id="ytwrap"><div id="yt"></div></div>
+      <video id="media" playsinline class="hidden"></video>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="panel hidden" id="ctrlPanel">
+    <h2 id="ctrlHead">Controls</h2>
+    <div id="nowRemote" class="hidden" style="font-weight:700;margin-bottom:10px">Nothing yet</div>
+    <div class="row controls">
+      <button class="alt" data-cmd="prev">⏮</button>
+      <button class="hot" data-cmd="toggle" id="toggleBtn">▶</button>
+      <button class="alt" data-cmd="next">⏭</button>
+    </div>
+    <label for="vol">Volume</label>
+    <input type="range" id="vol" min="0" max="100" value="80" style="width:100%">
+  </section>
+
+  <!-- Add -->
+  <section class="panel hidden" id="addPanel">
+    <h2>Add to the list</h2>
+    <div class="row">
+      <input type="text" id="link" aria-label="Song link" placeholder="Paste a YouTube link or a direct .mp3 / .mp4 link">
+      <button id="addLink">Add</button>
+      <button id="addPlayNow" class="hot">Play now</button>
+    </div>
+    <div class="row hidden" id="fileRow" style="margin-top:10px">
+      <button class="alt" id="pickFiles">Add files from this computer</button>
+      <input type="file" id="files" accept="audio/*,video/*" multiple class="hidden">
+    </div>
+    <p class="note" id="fileNote">Files added here stay saved in this browser on this computer.</p>
+  </section>
+
+  <!-- List -->
+  <section class="panel hidden" id="listPanel">
+    <h2>Playlist</h2>
+    <ul id="list"><li><span class="t" style="color:var(--muted)">Empty</span></li></ul>
+  </section>
+
+  <section class="panel hidden" id="linksPanel">
+    <h2>Links</h2>
+    <div class="note">Remote link for Marcus: <span id="remoteLink"></span></div>
+    <div class="note">Meld browser layer link: <span id="meldLink"></span></div>
+  </section>
+</main>
+
+<script src="/assets/auth-config.js?v=1212b"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode');           // 'player' | 'remote' | null
+  const clean = params.get('clean') === '1';  // hide everything but the video (for Meld)
+  const autostart = params.get('autostart') === '1';
+  const LS = 'xh-player-';
+
+  // ---------- connection settings ----------
+  // The site's own public Supabase settings (W.I.N. Database) are used when present,
+  // so only the room code needs typing. &test=1 forces same-browser test mode.
+  const site = window.PrologicAuthConfig || {};
+  const test = params.get('test') === '1';
+  const siteConn = !test && site.url && site.anonKey;
+  const conn = {
+    room: params.get('room') || localStorage.getItem(LS+'room') || '',
+    url:  test ? '' : siteConn ? site.url : localStorage.getItem(LS+'sbUrl') || '',
+    key:  test ? '' : siteConn ? site.anonKey : localStorage.getItem(LS+'sbKey') || ''
+  };
+  $('#room').value = conn.room; $('#sbUrl').value = conn.url; $('#sbKey').value = conn.key;
+  if (siteConn || test) {
+    $('#sbFields').classList.add('hidden');
+    $('#sbNote').textContent = test ? 'Test mode: the player and remote only talk inside this browser (two tabs).'
+      : 'Connects through the Prologic Strategies server. Use the same room code on the player and the remote.';
+  }
+
+  function go(m) {
+    const p = new URLSearchParams(location.search); p.set('mode', m);
+    if (conn.room) p.set('room', conn.room);
+    location.search = p.toString();
+  }
+  $('#goPlayer').onclick = () => go('player');
+  $('#goRemote').onclick = () => go('remote');
+  $('#saveConn').onclick = () => {
+    conn.room = $('#room').value.trim();
+    localStorage.setItem(LS+'room', conn.room);
+    if (!siteConn && !test) {
+      conn.url = $('#sbUrl').value.trim(); conn.key = $('#sbKey').value.trim();
+      localStorage.setItem(LS+'sbUrl', conn.url); localStorage.setItem(LS+'sbKey', conn.key);
+    }
+    if (!conn.room) { alert('Add a room code first.'); return; }
+    if (mode) { const p = new URLSearchParams(location.search); p.set('room', conn.room); location.search = p.toString(); } else go('player');
+  };
+
+  if (!mode) { return; } // just the picker + setup
+  $('#pickPanel').classList.add('hidden');
+  if (conn.room) $('#setupPanel').classList.add('hidden');
+  else { $('#status').textContent = 'add a room code'; return; }
+  if (clean) document.body.classList.add('clean');
+
+  // ---------- transport: Supabase realtime, or same-browser test mode ----------
+  let send = () => {}; const handlers = {};
+  function on(evt, fn) { handlers[evt] = fn; }
+  function deliver(evt, payload) { if (handlers[evt]) handlers[evt](payload); }
+  if (conn.url && conn.key && window.supabase) {
+    const sb = window.supabase.createClient(conn.url, conn.key);
+    const ch = sb.channel('xh-' + conn.room, { config: { broadcast: { self: false } } });
+    ['cmd','state','tick'].forEach(e => ch.on('broadcast', { event: e }, m => deliver(e, m.payload)));
+    ch.subscribe(st => {
+      $('#status').textContent = st === 'SUBSCRIBED' ? 'live · room ' + conn.room : st.toLowerCase();
+      if (st === 'SUBSCRIBED' && mode !== 'player') send('cmd', { cmd: 'hello' });
+      if (st === 'SUBSCRIBED' && mode === 'player') pushState();
+    });
+    send = (event, payload) => ch.send({ type: 'broadcast', event, payload });
+  } else {
+    const bc = new BroadcastChannel('xh-' + conn.room);
+    bc.onmessage = e => deliver(e.data.event, e.data.payload);
+    send = (event, payload) => bc.postMessage({ event, payload });
+    $('#status').textContent = 'test mode · this browser only';
+    setTimeout(() => mode !== 'player' && send('cmd', { cmd: 'hello' }), 300);
+  }
+
+  // ---------- helpers ----------
+  function ytId(u) {
+    const m = u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function renderList(items, index) {
+    const ul = $('#list');
+    if (!items.length) { ul.innerHTML = '<li><span class="t" style="color:var(--muted)">Empty</span></li>'; return; }
+    ul.innerHTML = items.map((it, i) =>
+      `<li class="${i === index ? 'now' : ''}"><span class="tag">${it.type === 'yt' ? 'YouTube' : it.type === 'file' ? 'File' : 'Link'}</span>` +
+      `<span class="t" data-play="${i}">${esc(it.title)}</span>` +
+      `<button class="alt" data-up="${i}">↑</button><button class="alt" data-rm="${i}">✕</button></li>`).join('');
+  }
+  const fmt = x => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+  function showBar(it) {
+    $('#barTitleText').textContent = it ? it.title : 'Music starts soon';
+    requestAnimationFrame(() => { const t = $('#barTitle'); t.classList.toggle('scroll', t.scrollWidth > t.clientWidth + 2); });
+  }
+  function showTime(cur, dur) {
+    $('#barFill').style.width = dur ? Math.min(100, cur / dur * 100) + '%' : '0';
+    $('#barCur').textContent = fmt(cur); $('#barDur').textContent = fmt(dur);
+  }
+
+  // =====================================================================
+  // BAR COPY (?mode=bar): shows what the player plays, makes no sound
+  // =====================================================================
+  if (mode === 'bar') {
+    document.body.classList.add('bar');
+    const idle = $('#barIdle');
+    on('state', s => {
+      const it = s.index >= 0 ? s.items[s.index] : null;
+      showBar(it);
+      const thumb = it && it.type === 'yt' && /^[\w-]{11}$/.test(it.src || '');
+      idle.textContent = thumb ? '' : '♪';
+      idle.style.backgroundImage = thumb ? `url("https://i.ytimg.com/vi/${it.src}/hqdefault.jpg")` : 'none';
+      if (!it) showTime(0, 0);
+    });
+    on('tick', t => showTime(+t.cur || 0, +t.dur || 0));
+    return;
+  }
+
+  ['#ctrlPanel', '#addPanel', '#listPanel'].forEach(s => $(s).classList.remove('hidden'));
+
+  // =====================================================================
+  // REMOTE
+  // =====================================================================
+  if (mode === 'remote') {
+    $('#title').textContent = 'Xtra Hype Remote';
+    $('#nowRemote').classList.remove('hidden');
+    $('#fileNote').textContent = 'Paste a link and tap Add. Flofokuz adds his own files on the player side.';
+    let st = { items: [], index: -1, playing: false, volume: 80 };
+    on('state', s => {
+      st = s; renderList(s.items, s.index);
+      $('#nowRemote').textContent = s.index >= 0 && s.items[s.index] ? (s.playing ? '▶ ' : '⏸ ') + s.items[s.index].title : 'Nothing playing';
+      $('#toggleBtn').textContent = s.playing ? '⏸' : '▶';
+      $('#vol').value = s.volume;
+    });
+    const cmd = (c, extra = {}) => send('cmd', Object.assign({ cmd: c }, extra));
+    document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => cmd(b.dataset.cmd));
+    $('#vol').oninput = e => cmd('volume', { v: +e.target.value });
+    $('#addLink').onclick = () => { const v = $('#link').value.trim(); if (v) { cmd('add', { url: v }); $('#link').value = ''; } };
+    $('#addPlayNow').onclick = () => { const v = $('#link').value.trim(); if (v) { cmd('add', { url: v, now: true }); $('#link').value = ''; } };
+    $('#list').onclick = e => {
+      const t = e.target;
+      if (t.dataset.play) cmd('playIndex', { i: +t.dataset.play });
+      if (t.dataset.rm) cmd('remove', { i: +t.dataset.rm });
+      if (t.dataset.up) cmd('up', { i: +t.dataset.up });
+    };
+    return;
+  }
+
+  // =====================================================================
+  // PLAYER
+  // =====================================================================
+  $('#title').textContent = 'Xtra Hype Player';
+  $('#stagePanel').classList.remove('hidden');
+  const barView = params.get('view') === 'bar';
+  if (barView) { document.body.classList.add('bar'); $('#barMedia').appendChild($('#stage')); }
+  $('#fileRow').classList.remove('hidden');
+  $('#linksPanel').classList.remove('hidden');
+  const base = location.href.split('?')[0];
+  $('#remoteLink').textContent = base + '?mode=remote&room=' + encodeURIComponent(conn.room);
+  const tq = test ? '&test=1' : '';
+  $('#remoteLink').textContent += tq;
+  $('#meldLink').innerHTML = esc(base + '?mode=player&room=' + encodeURIComponent(conn.room) + '&view=bar&autostart=1' + tq) +
+    '<br>(fits the strip slot under the podcast graphic, wide or tall; size the Meld layer to the slot)' +
+    '<br>Second strip with no sound, if the other layout needs its own layer: ' + esc(base + '?mode=bar&room=' + encodeURIComponent(conn.room) + tq);
+
+  const state = {
+    items: JSON.parse(localStorage.getItem(LS+'items-'+conn.room) || '[]'),
+    index: -1, playing: false, volume: +(localStorage.getItem(LS+'vol') || 80)
+  };
+  const save = () => localStorage.setItem(LS+'items-'+conn.room, JSON.stringify(state.items));
+  function pushState() {
+    renderList(state.items, state.index);
+    const it = state.items[state.index];
+    $('#now').textContent = it ? it.title : 'Nothing yet';
+    showBar(it);
+    $('#barIdle').style.display = it && !(it.type !== 'yt' && audioOnly) ? 'none' : 'flex';
+    $('#toggleBtn').textContent = state.playing ? '⏸' : '▶';
+    $('#vol').value = state.volume;
+    send('state', { items: state.items.map(({ id, type, title, src }) => type === 'yt' ? { id, type, title, src } : { id, type, title }), index: state.index, playing: state.playing, volume: state.volume });
+  }
+
+  // --- local file storage (IndexedDB) ---
+  const dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('xh-player-files', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  async function putFile(id, blob) { const db = await dbp; return new Promise(r => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(blob, id); tx.oncomplete = r; }); }
+  async function getFile(id) { const db = await dbp; return new Promise(r => { const q = db.transaction('files').objectStore('files').get(id); q.onsuccess = () => r(q.result); }); }
+  async function delFile(id) { const db = await dbp; db.transaction('files', 'readwrite').objectStore('files').delete(id); }
+
+  // --- media elements ---
+  const video = $('#media');
+  let yt = null, ytReady = false, objUrl = null, audioOnly = false;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt', {
+      playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: () => { ytReady = true; yt.setVolume(state.volume); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.ENDED) next();
+          if (e.data === YT.PlayerState.PLAYING) { state.playing = true; pushState(); }
+          if (e.data === YT.PlayerState.PAUSED) { state.playing = false; pushState(); }
+        },
+        onError: () => { $('#now').textContent = 'That YouTube video will not play here (embedding off). Skipping.'; setTimeout(next, 1500); }
+      }
+    });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  video.onended = () => next();
+  video.onloadedmetadata = () => { audioOnly = !video.videoWidth; pushState(); };
+  video.onplay = () => { state.playing = true; pushState(); };
+  video.onpause = () => { if (!video.ended) { state.playing = false; pushState(); } };
+
+  function stopAll() {
+    try { video.pause(); } catch (e) {}
+    if (ytReady) try { yt.stopVideo(); } catch (e) {}
+  }
+  async function playIndex(i) {
+    if (i < 0 || i >= state.items.length) return;
+    state.index = i; const it = state.items[i]; stopAll();
+    if (it.type === 'yt') {
+      video.classList.add('hidden'); $('#ytwrap').classList.remove('hidden');
+      const tryYt = () => ytReady ? (yt.setVolume(state.volume), yt.loadVideoById(it.src)) : setTimeout(tryYt, 300);
+      tryYt();
+    } else {
+      $('#ytwrap').classList.add('hidden'); video.classList.remove('hidden'); audioOnly = true;
+      if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+      if (it.type === 'file') { const b = await getFile(it.id); if (!b) { $('#now').textContent = 'File missing from this browser. Skipping.'; return setTimeout(next, 1500); } objUrl = URL.createObjectURL(b); video.src = objUrl; }
+      else video.src = it.src;
+      video.volume = state.volume / 100;
+      video.play().catch(() => {});
+    }
+    state.playing = true; pushState();
+  }
+  function next() { if (state.items.length) playIndex((state.index + 1) % state.items.length); }
+  function prev() { if (state.items.length) playIndex((state.index - 1 + state.items.length) % state.items.length); }
+  function toggle() {
+    const it = state.items[state.index];
+    if (!it) return playIndex(0);
+    if (it.type === 'yt' && ytReady) { state.playing ? yt.pauseVideo() : yt.playVideo(); }
+    else { video.paused ? video.play().catch(() => {}) : video.pause(); }
+  }
+  function setVol(v) {
+    state.volume = Math.max(0, Math.min(100, v)); localStorage.setItem(LS+'vol', state.volume);
+    if (ytReady) yt.setVolume(state.volume); video.volume = state.volume / 100; pushState();
+  }
+  async function addUrl(u, now) {
+    const id = 'i' + Date.now() + Math.random().toString(36).slice(2, 6);
+    const v = ytId(u); let item;
+    if (v) {
+      item = { id, type: 'yt', src: v, title: 'YouTube ' + v };
+      try { const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v)); if (r.ok) item.title = (await r.json()).title; } catch (e) {}
+    } else if (/^https?:\/\//i.test(u)) {
+      item = { id, type: 'url', src: u, title: decodeURIComponent(u.split('/').pop().split('?')[0]) || u };
+    } else return;
+    state.items.push(item); save();
+    if (now) playIndex(state.items.length - 1); else pushState();
+  }
+  function removeAt(i) {
+    const it = state.items[i]; if (!it) return;
+    if (it.type === 'file') delFile(it.id);
+    state.items.splice(i, 1);
+    if (i === state.index) { stopAll(); state.index = -1; state.playing = false; }
+    else if (i < state.index) state.index--;
+    save(); pushState();
+  }
+  function moveUp(i) {
+    if (i <= 0) return; const a = state.items;
+    [a[i - 1], a[i]] = [a[i], a[i - 1]];
+    if (state.index === i) state.index--; else if (state.index === i - 1) state.index++;
+    save(); pushState();
+  }
+
+  // --- commands (from the remote, or this page's own buttons) ---
+  function run(c) {
+    switch (c.cmd) {
+      case 'hello': pushState(); break;
+      case 'play': case 'toggle': toggle(); break;
+      case 'pause': if (state.playing) toggle(); break;
+      case 'next': next(); break;
+      case 'prev': prev(); break;
+      case 'playIndex': playIndex(c.i); break;
+      case 'volume': setVol(c.v); break;
+      case 'add': addUrl(String(c.url || ''), !!c.now); break;
+      case 'remove': removeAt(c.i); break;
+      case 'up': moveUp(c.i); break;
+    }
+  }
+  on('cmd', run);
+  document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => run({ cmd: b.dataset.cmd }));
+  $('#vol').oninput = e => setVol(+e.target.value);
+  $('#addLink').onclick = () => { const v = $('#link').value.trim(); if (v) { addUrl(v, false); $('#link').value = ''; } };
+  $('#addPlayNow').onclick = () => { const v = $('#link').value.trim(); if (v) { addUrl(v, true); $('#link').value = ''; } };
+  $('#list').onclick = e => {
+    const t = e.target;
+    if (t.dataset.play) playIndex(+t.dataset.play);
+    if (t.dataset.rm) removeAt(+t.dataset.rm);
+    if (t.dataset.up) moveUp(+t.dataset.up);
+  };
+  $('#pickFiles').onclick = () => $('#files').click();
+  $('#files').onchange = async e => {
+    for (const f of e.target.files) {
+      const id = 'f' + Date.now() + Math.random().toString(36).slice(2, 6);
+      await putFile(id, f);
+      state.items.push({ id, type: 'file', src: id, title: f.name.replace(/\.[^.]+$/, '') });
+    }
+    e.target.value = ''; save(); pushState();
+  };
+
+  // browsers need one click before sound; Meld usually doesn't
+  if (!autostart) { $('#startOverlay').classList.remove('hidden'); $('#startBtn').onclick = () => { $('#startOverlay').classList.add('hidden'); video.muted = false; }; }
+  let tick = 0;
+  setInterval(() => {
+    const it = state.items[state.index]; let cur = 0, dur = 0;
+    if (it && it.type === 'yt' && ytReady && yt.getCurrentTime) { cur = yt.getCurrentTime(); dur = yt.getDuration(); }
+    else if (it) { cur = video.currentTime; dur = isFinite(video.duration) ? video.duration : 0; }
+    showTime(cur, dur);
+    if (++tick % 2 === 0) send('tick', { cur: Math.floor(cur), dur: Math.floor(dur) });
+  }, 500);
+  pushState();
+})();
+</script>
+</body>
+</html>
