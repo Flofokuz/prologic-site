@@ -9,6 +9,7 @@
        visitors can click a card, flip through, pause or hide it.
    To add a card: copy one block below, change the words and the url.
    Words inside <em>...</em> show in yellow.
+     goal / count: add both to show a progress bar (see the Road to 500 card)
      where: "both" (default), "stream" (stream only) or "site" (site only)
    ===================================================================== */
 window.PROLOGIC_CARDS = [
@@ -79,6 +80,18 @@ window.PROLOGIC_CARDS = [
     body: "Keep it real, keep it going. The top voices tonight get named on air.",
     cta: "Catch the show",
     url: "https://prologicstrategies.com/network/xtra-hype/",
+    where: "stream"
+  },
+  {
+    /* ROAD TO 500: the subscriber goal card. To update it, change count: to the number in
+       YouTube Studio. {count}, {goal} and {left} fill themselves in, and the bar draws itself. */
+    tag: "Road to {goal}",
+    goal: 500,
+    count: 56,
+    head: "<em>{count}</em> / {goal} subscribers",
+    body: "{left} more unlocks the YouTube Hype button. Give it that Xtra Hype: subscribe.",
+    cta: "Scan to subscribe",
+    url: "https://www.youtube.com/@FloFokuz?sub_confirmation=1",
     where: "stream"
   }
 ];
