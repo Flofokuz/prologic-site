@@ -129,7 +129,7 @@
 <body>
 <div id="stage"></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="/assets/stream-cards.js"></script>
+<script src="/assets/stream-cards.js?v=1214b"></script>
 <script>
 /* The cards live in /assets/stream-cards.js, shared with the site's corner showcase.
    Add or change a card there. Each card's QR code is made from its url. */
@@ -217,9 +217,18 @@ if (!all) {
   requestAnimationFrame(fit);
   if (document.fonts) document.fonts.ready.then(fit);
   addEventListener("resize", fit);
-  let i = 0;
+  let i = 0, step = 0;
+  /* Color turns: every card takes the next color in PROLOGIC_CARD_COLORS, so no color repeats
+     until all of them have shown; the cards themselves still all play, in order, before looping. */
+  const TURNS = q.get("colors") === "page" ? null : window.PROLOGIC_CARD_COLORS;
   const show = n => {
     els.forEach(e => e.classList.remove("on"));
+    if (TURNS && TURNS.length) {
+      const col = TURNS[step % TURNS.length];
+      els[n].style.setProperty("--acc", col); els[n].style.setProperty("--pg", col);
+      els[n].classList.toggle("from-l", step % 2 === 1);
+    }
+    step++;
     const bar = els[n].querySelector(".bar");
     bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
     els[n].classList.add("on");

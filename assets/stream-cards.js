@@ -144,6 +144,12 @@ window.PROLOGIC_CARDS = [
    the same on the stream (/network/xtra-hype/cards/) and in the site's corner showcase.
    Worked out from the card's url. To override on one card, add
    page: "Label" and color: "#hex" to that card. */
+/* COLOR TURNS on the stream overlay (Flofokuz's rule, Dec 14): the accent color moves to the
+   next one in this list with every card, so no color comes back until all eight have shown.
+   The cards still play in list order, all of them, before the first one comes back.
+   The band still names the page; only its color takes turns. ?colors=page on the overlay
+   puts each card back on its page's color. */
+window.PROLOGIC_CARD_COLORS = ["#51bf57", "#b388ff", "#fefc8f", "#5fb7ff", "#ff9f43", "#2ec4b6", "#ff6fb5", "#e8c77a"];
 window.PROLOGIC_CARD_PAGE = function (c) {
   if (c && c.page) return { label: c.page, color: c.color || "#51bf57" };
   var u = String((c && c.url) || "");
