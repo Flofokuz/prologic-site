@@ -394,6 +394,13 @@
    "sitemap": false
   },
   {
+   "path": "/livemusicplayer/",
+   "name": "Live music player for the Xtra Hype stream (Meld layer and remote, hidden)",
+   "area": "overlay",
+   "status": "live",
+   "sitemap": false
+  },
+  {
    "path": "/show/",
    "name": "old address -> /network/xtra-hype/",
    "area": "redirect",
