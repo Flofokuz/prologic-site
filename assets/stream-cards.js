@@ -11,6 +11,9 @@
    Words inside <em>...</em> show in yellow.
      goal / count: add both to show a progress bar (see the Road to 500 card)
      where: "both" (default), "stream" (stream only) or "site" (site only)
+     voice: "claude" marks a card Claude drafted, for Flofokuz to rework.
+   Streaming images: _tools/make_stream_cards.py turns this list into
+   1080x1350 PNGs for the Stream Kit's ad rotator (saved to the shared project folder, stream-kit/cards/; not committed here).
    ===================================================================== */
 window.PROLOGIC_CARDS = [
   {
@@ -72,7 +75,48 @@ window.PROLOGIC_CARDS = [
     head: "Street & events sales. <em>Start where you stand.</em>",
     body: "Commission-based, entry level. Shadow day first, then we build.",
     cta: "prologicstrategies.com/groundlevel",
-    url: "https://prologicstrategies.com/groundlevel/"
+    url: "https://prologicstrategies.com/gameplan/ground-level/join-the-team/"
+  },
+  /* Added Dec 7, 2026 (drafted by Claude for Flofokuz to rework): what's new on the site. */
+  {
+    tag: "Listener Challenge",
+    head: "Take the <em>Listener Challenge</em>",
+    body: "Answer the show's question on the show page. With your OK, we read it on air, first name only.",
+    cta: "prologicstrategies.com/xtrahype",
+    url: "https://prologicstrategies.com/network/xtra-hype/#challenge",
+    voice: "claude"
+  },
+  {
+    tag: "The Town Map",
+    head: "Wanderer to <em>Party Leader</em>. Find your rung.",
+    body: "Eight rungs, free to climb. Your progress saves right in your browser.",
+    cta: "prologicstrategies.com/town",
+    url: "https://prologicstrategies.com/gameplan/ground-level/tour/",
+    voice: "claude"
+  },
+  {
+    tag: "New in the Casebook",
+    head: "<em>The most dangerous AI</em> in fiction, and an AI whistleblower",
+    body: "Two new case files. Flip each one from the role to the ruse.",
+    cta: "prologicstrategies.com/cases",
+    url: "https://prologicstrategies.com/study/casebook/",
+    voice: "claude"
+  },
+  {
+    tag: "Pathfinders",
+    head: "Got a big idea? <em>Lead the way.</em>",
+    body: "A 12-week program led by Marcus, the show's creator and co-host.",
+    cta: "pathfinders@proton.me",
+    url: "mailto:pathfinders@proton.me?subject=Pathfinders%20enrollment",
+    voice: "claude"
+  },
+  {
+    tag: "Navigate by ear",
+    head: "Turn on <em>Sound cues</em>",
+    body: "Short chimes for links and switches. The button is in the top bar of every page.",
+    cta: "prologicstrategies.com",
+    url: "https://prologicstrategies.com/home/",
+    voice: "claude"
   },
   {
     tag: "Top commenters",
@@ -100,13 +144,19 @@ window.PROLOGIC_CARDS = [
    the same on the stream (/network/xtra-hype/cards/) and in the site's corner showcase.
    Worked out from the card's url. To override on one card, add
    page: "Label" and color: "#hex" to that card. */
+/* COLOR TURNS on the stream overlay (Flofokuz's rule, Dec 14): the accent color moves to the
+   next one in this list with every card, so no color comes back until all eight have shown.
+   The cards still play in list order, all of them, before the first one comes back.
+   The band still names the page; only its color takes turns. ?colors=page on the overlay
+   puts each card back on its page's color. */
+window.PROLOGIC_CARD_COLORS = ["#51bf57", "#b388ff", "#fefc8f", "#5fb7ff", "#ff9f43", "#2ec4b6", "#ff6fb5", "#e8c77a"];
 window.PROLOGIC_CARD_PAGE = function (c) {
   if (c && c.page) return { label: c.page, color: c.color || "#51bf57" };
   var u = String((c && c.url) || "");
   var pages = [
+    [/\/ground-level\/tour\//i, "Town Map", "#b388ff"],
     [/\/ground-level\//i, "Ground Level", "#ff9f43"],
     [/\/internet\//i, "Internet", "#5fb7ff"],
-    [/\/ground-level\/tour\//i, "Town Map", "#b388ff"],
     [/\/casebook\//i, "Casebook", "#ff6fb5"],
     [/pathfinders/i, "Pathfinders", "#2ec4b6"],
     [/\/quest-board\/|\/tech-help|levelupservices\.org/i, "Quest Board", "#e8c77a"],
