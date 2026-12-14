@@ -76,6 +76,12 @@
   .body{font-size:14px;line-height:1.25;margin:0;color:#dcdcd6}
   .qr{flex:none;width:80px}
   .qr svg{display:block;width:80px;height:80px;background:#fff;border-radius:6px;padding:3px;box-sizing:border-box}
+  /* Goal meter (Road to 500): only on cards that have goal and count in stream-cards.js */
+  .meter{position:relative;height:14px;margin:4px 0 5px;border:2px solid var(--acc);border-radius:9px;background:#1a1a1a;overflow:hidden}
+  .meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--green) 70%,var(--yellow))}
+  .meter b{position:absolute;top:0;bottom:0;width:2px;background:rgba(244,244,240,.35)}
+  .fill .meter{height:calc(var(--u) * 30 * var(--k,1));margin:calc(var(--u) * 4) 0 calc(var(--u) * 10 * var(--k,1));border-width:calc(var(--u) * 3);border-radius:calc(var(--u) * 16)}
+  .fill .meter b{width:calc(var(--u) * 2)}
   .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}
   .rotate .card.on .bar{animation:fill var(--secs) linear forwards}
   @keyframes fill{to{width:100%}}
@@ -165,10 +171,15 @@ if (!all) {
 /* Each card's color and band label come from the page it promotes (PROLOGIC_CARD_PAGE in stream-cards.js). */
 const PAGE = window.PROLOGIC_CARD_PAGE || (() => ({ label: "Prologic Strategies", color: "#51bf57" }));
 const ICON = n => '<img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/' + n + '.svg" alt="' + n + '">';
-const els = CARDS.map((c, k) => {
+/* Goal cards: fill in {count}, {goal} and {left}, and draw the meter */
+const GOAL = (c, t) => !c.goal ? t : String(t).replace(/\{count\}/g, Number(c.count || 0).toLocaleString())
+  .replace(/\{goal\}/g, Number(c.goal).toLocaleString()).replace(/\{left\}/g, Math.max(0, c.goal - (c.count || 0)).toLocaleString());
+const METER = c => !c.goal ? "" : '<div class="meter"><i style="width:' + Math.max(2, Math.min(100, (c.count || 0) / c.goal * 100)) + '%"></i><b style="left:20%"></b><b style="left:50%"></b></div>';
+const els = CARDS.map((c0, k) => {
+  const c = Object.assign({}, c0, { tag: GOAL(c0, c0.tag), head: GOAL(c0, c0.head), body: GOAL(c0, c0.body), cta: GOAL(c0, c0.cta) });
   const a = document.createElement("a");
   const pg = PAGE(c);
-  const lk = (window.PROLOGIC_CARD_LOOK || (() => ({ accent: pg.color, look: k % 3 })))(c, k);
+  const lk = (window.PROLOGIC_CARD_LOOK || (() => ({ accent: pg.color, look: k % 3 })))(c0, k);
   a.className = "card v" + lk.look + (k % 2 ? " from-l" : "");
   a.style.setProperty("--acc", lk.accent);
   a.style.setProperty("--pg", pg.color);
@@ -180,6 +191,7 @@ const els = CARDS.map((c, k) => {
     (c.img ? '<img class="logo" src="' + c.img + '" alt="">' : '') +
     '<div class="text"><div class="tag">' + c.tag + '</div>' +
     '<div class="head">' + c.head + '</div>' +
+    METER(c) +
     '<div class="body">' + (c.icons ? '<span class="icons">' + c.icons.map(ICON).join("") + '</span>' : '') + c.body + '</div></div>' +
     (c.url && qrSvg(c.url) ? '<div class="qr">' + qrSvg(c.url) + '</div>' : '') +
     '</div><div class="bar"></div>';
