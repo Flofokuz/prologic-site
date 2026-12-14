@@ -71,7 +71,17 @@
       img: "/assets/ep-law-and-community.webp",
       alt: "Episode banner. Xtra-Hype Connection Open Mic Night: When Tragedy Happens, where does the law's job end and the community's begin? Remembering chef Jacky Jie Cai Liang. Friday, December 11, 2026, 6:00 to 7:30 PM EST. Call in at (520) 525-8633, or text CALL ME for an automatic callback. Hosts Marcus and FloFokuz, from the Boogie Down/Brick City Virtual Studio. Stay tuned at 8:00 PM EST for Thine Will Be Done with host Ed.",
       notes: "https://docs.google.com/document/d/19v44fCgqh6At85eVt5HpDPIeOY4JEuN0lMAE0mNjgeQ/edit",
-      after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" },
+    { date: "2026-12-14", show: "Bite-Sized",
+      title: "Part Two: Where the Line Is Drawn",
+      blurb: "Where does community responsibility end and the legal system begin, and what happens when those lines blur? After the Thanksgiving Eve subway attack that took the life of chef Jie Cai “Jacky” Liang, Marcus and FloFokuz ask the hard questions.",
+      short: "Part Two on the Brooklyn subway tragedy: the first lines of education, impression and discipline, and where the courts step in.",
+      points: [
+        ["The first line.", "Who is the first line of education, the first line of impression and the first line of discipline before a tragedy ever happens?"],
+        ["Where each system starts and stops.", "What home and community can do that no court can, and what only the courts can do."],
+        ["Networks vs. hierarchy.", "How neighborhood-level guidance and top-down law intersect, and what it costs when neighborhoods step back and leave it to the courts."]
+      ],
+      notes: "https://docs.google.com/document/d/1CcAHCaobyv_p5XrFFfBwSTJhebUQ2-Rm7yCwZXV5CI0/edit?usp=sharing" }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
