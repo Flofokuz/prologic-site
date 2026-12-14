@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /etan/_new/
+Disallow: /network/team/_new/
 
 Sitemap: https://prologicstrategies.com/sitemap.xml

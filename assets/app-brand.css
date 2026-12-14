@@ -1,0 +1,48 @@
+/* Prologic app frame: the same header and footer on every tool and game, plus a re-skin of each
+   app's own colors onto the master look (black, green #51bf57, yellow #fefc8f; Oswald headings).
+   Each app keeps its layout; only its color variables are swapped here. Light blue stays reserved
+   for the AI-art commission pins, so the old blue accents become green or purple. */
+.lane-gameplan{--lane:#51bf57;--lane-sym:"\265F\FE0E"}.lane-network{--lane:#fefc8f;--lane-sym:"\2726"}.lane-show{--lane:#ff3b2f;--lane-sym:"\25CF"}.lane-workshop{--lane:#ff8c00;--lane-sym:"\2699\FE0E"}.lane-study{--lane:#b58cff;--lane-sym:"\263D"}
+.lane-mark::before{content:var(--lane-sym);content:var(--lane-sym) / "";display:inline-block}
+.ps-appbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:9px max(3vw,14px);background:#000;border-bottom:2px solid #51bf57;font:300 15px/1.2 Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:.05em;color:#fff}
+.ps-appbar a{color:#fff;text-decoration:none}
+.ps-appbar a:focus-visible{outline:3px solid #fefc8f;outline-offset:3px}
+.ps-brand{display:inline-flex;align-items:center;gap:9px;font-weight:400;letter-spacing:.12em;white-space:nowrap}
+.ps-brand img{width:30px;height:30px;border-radius:50%;display:block}
+.ps-brand b{font-weight:400;color:#fefc8f}
+.ps-app{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ps-wing{display:inline-flex;align-items:center;gap:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.14em;color:var(--lane);border:1px solid var(--lane);border-radius:999px;padding:3px 10px}
+.ps-name{font-weight:400;font-size:1.08em}
+.ps-acts{margin-left:auto;display:inline-flex;gap:10px;flex-wrap:wrap}
+.ps-acts a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(254,252,143,.6);color:#fefc8f;font-weight:400}
+.ps-acts a.ps-dl{background:#fefc8f;color:#000;border-color:#fefc8f}
+.ps-acts a:hover{filter:brightness(1.12)}
+.ps-acts svg{width:15px;height:15px}
+.ps-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ps-offline{margin:0;padding:6px max(3vw,14px);background:#141414;color:#bdbdbd;font:14px/1.4 Helvetica,Arial,sans-serif;border-bottom:1px solid #2b2b2b}
+.ps-offline a{color:#fefc8f}
+.ps-appfoot{margin:40px 0 0;padding:18px max(3vw,14px) 26px;border-top:1px solid #2b2b2b;background:#000;color:#bdbdbd;font:14px/1.5 "Playfair Display",Georgia,serif;text-align:center}
+.ps-appfoot a{color:#fefc8f}
+@media (max-width:560px){.ps-acts{margin-left:0;width:100%}.ps-brand span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ---- re-skins ---- */
+html:has(body.ps-skin){background:#000;color-scheme:dark}
+body.ps-skin h1,body.ps-skin h2,body.ps-skin h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+/* Prologic OS family (hub, Flow State, Quest Ledger) */
+body.ps-os{--bg:#000;--panel:#0e0e0e;--raise:#181818;--ink:#ffffff;--muted:#bdbdbd;--line:#2b2b2b;--gold:#fefc8f;--green:#51bf57;--red:#ff8a78;--blue:#b58cff;background:#000}
+body.ps-os h1{color:#51bf57}
+/* FloUp (it had a light and a dark theme; now always the master look) */
+body.ps-floup{--bg:#000;--surface:#0e0e0e;--ink:#ffffff;--muted:#bdbdbd;--line:#2b2b2b;--accent:#51bf57;--accent-ink:#000;--good:#51bf57;--due:#fefc8f;--late:#ff8a78;--font-display:Oswald,"Arial Narrow",sans-serif;background:#000;color:#fff}
+/* T.R.E.E. (was cream paper) */
+body.ps-tree{--paper:#000;--panel:#0e0e0e;--cell:#161616;--ink:#ffffff;--ink-soft:#bdbdbd;--line:#2b2b2b;--green:#51bf57;--green-soft:rgba(81,191,87,.16);--gold:#fefc8f;--gold-soft:rgba(254,252,143,.12);--amber:#fefc8f;--rust:#ff8a78;--rust-soft:rgba(255,59,47,.16);background:#000;color:#fff}
+/* StrateGems (was navy and brass) */
+body.ps-gems{--bg:#000;--panel:#0e0e0e;--raise:#161616;--line:#2b2b2b;--ink:#ffffff;--muted:#bdbdbd;--brass:#fefc8f;background:#000}
+/* Blockage keeps its red; it now always uses its own dark theme */
+html:has(body.ps-blockage){color-scheme:dark}
+body.ps-tree .sheet-row:nth-child(odd),body.ps-tree .gauge-wrap{background:#141414}
+body.ps-tree .num-input:focus{background:#000}
+body.ps-tree .eyebrow,body.ps-tree .module .modnum,body.ps-tree .metric.gold .m-val{color:#fefc8f}
+body.ps-tree h1{color:#51bf57}
+
+/* Member downloads switch (assets/downloads-status.js): .dl-soon shows until it is on, .dl-live-only after. */
+html.dl-live .dl-soon{display:none!important}html:not(.dl-live) .dl-live-only{display:none!important}

@@ -3,14 +3,15 @@
    ---------------------------------------------------------------------
    Every page that mentions the show reads from here:
      /home/      "Next up" and "Last show"
-     /xtrahype/  "Next show" (featured episode) and "Last show"
-     /quests/    The Bellman's Post
+     /network/xtra-hype/  "Next show" (featured episode) and "Last show"
+     /gameplan/quest-board/    The Bellman's Post
    To add an episode: copy one block in EPISODES, change the date and words, save.
    It shows as the featured "Next show" until midnight Eastern on its date,
    then becomes the "Last show" everywhere once that night's show is over.
-   Fields: date (YYYY-MM-DD, Eastern), show ("Cooler Talk" or "Bite-Size"), title, blurb,
+   Fields: date (YYYY-MM-DD, Eastern), show ("Cooler Talk" or "Bite-Sized"), title, blurb,
    optional: points [[bold, rest],...], img, alt, notes (show notes link), replay (video link),
-             after (what runs after the show), time (if not 6:00 to 7:30 PM).
+             after (what runs after the show), time (if not 6:00 to 7:30 PM),
+             guest ({ name, handle, url }: a special guest, linked on the show page).
    ===================================================================== */
 (function () {
   "use strict";
@@ -25,7 +26,7 @@
     endMin: 19 * 60 + 30,    /* over by 7:30 PM Eastern */
     /* Weekday number (0 Sunday .. 6 Saturday) -> the show that night. No show on the last Monday of the month. */
     slots: {
-      1: { show: "Bite-Size", name: "Xtra Hype Connection: Bite-Size", blurb: "The Monday show where the callers are the panel. Bring something you've got cooking and take five to ten minutes to unpack it." },
+      1: { show: "Bite-Sized", name: "Xtra Hype Connection: Bite-Sized", blurb: "The Monday show where the callers are the panel. Bring something you've got cooking and take five to ten minutes to unpack it." },
       5: { show: "Cooler Talk", name: "Xtra Hype Connection: Cooler Talk", blurb: "The Friday show. One topic, the whole room: Marcus sets it up, the line opens, and we work it through together." }
     },
     skipLastMonday: true
@@ -53,6 +54,23 @@
       img: "/assets/ep-supporting-seniors.webp",
       alt: "Episode banner. Cooler Talk on the Xtra-Hype Connection: Creating and Working from a Foundation to Support Our Seniors. Rent, food or medicine shouldn't be a choice. Friday, December 4, 2026, 6:00 to 7:30 PM EST. Hosts Marcus and FloFokuz, from the Boogie Down/Brick City Virtual Studio.",
       notes: "https://docs.google.com/document/d/1NWBmvtYwGGf79bh1yRqVYKgyYurxGe455YbBia_HRTM/edit?usp=drivesdk",
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" },
+    { date: "2026-12-07", show: "Bite-Sized",
+      title: "Special guest William Washington",
+      blurb: "Poet, activist, IG host and author.",
+      guest: { name: "William Washington", handle: "@one.on.poetry", url: "https://www.instagram.com/one.on.poetry/" } },
+    { date: "2026-12-11", show: "Cooler Talk",
+      title: "When Tragedy Happens: Where Does the Law's Job End and the Family or Community's Job Begin?",
+      blurb: "Open Mic Night. The fatal Brooklyn subway and platform attack on chef Jacky Jie Cai Liang raises hard questions about public safety, youth violence and justice. Marcus and FloFokuz open the line on where the courts' job ends and the job of home, family and community begins.",
+      short: "Open Mic Night on the Brooklyn subway tragedy: where the courts' job ends and home and community take over.",
+      points: [
+        ["Accountability vs. responsibility.", "Where legal accountability in the courts ends, and personal, parental and moral responsibility at home begins."],
+        ["Roles in the aftermath.", "What parents, law enforcement, transit officials and neighborhood leaders should each do to prevent tragedies like this."],
+        ["Administering correction.", "When young people do severe harm, who is best equipped to correct it: the state, the family, or community-led interventions?"]
+      ],
+      img: "/assets/ep-law-and-community.webp",
+      alt: "Episode banner. Xtra-Hype Connection Open Mic Night: When Tragedy Happens, where does the law's job end and the community's begin? Remembering chef Jacky Jie Cai Liang. Friday, December 11, 2026, 6:00 to 7:30 PM EST. Call in at (520) 525-8633, or text CALL ME for an automatic callback. Hosts Marcus and FloFokuz, from the Boogie Down/Brick City Virtual Studio. Stay tuned at 8:00 PM EST for Thine Will Be Done with host Ed.",
+      notes: "https://docs.google.com/document/d/19v44fCgqh6At85eVt5HpDPIeOY4JEuN0lMAE0mNjgeQ/edit",
       after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
   ];
 

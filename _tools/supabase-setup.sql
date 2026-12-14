@@ -1,5 +1,6 @@
 -- Prologic sign-in: the one table the site needs.
--- Run this once in the Supabase project: SQL Editor > New query > paste > Run.
+-- Run this once in the "W.I.N. Database" Supabase project (https://bddktxzyrwjuvdpipktn.supabase.co),
+-- the one project for sign-in and the W.I.N. Workforce Board: SQL Editor > New query > paste > Run.
 -- Each signed-in person can read and write only their own row. Flofokuz sees every row
 -- in the Supabase dashboard (Table Editor > players), which is how "Flofokuz only" fields stay his.
 

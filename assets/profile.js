@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    • Lives in this browser (key "prologic.profile"). Nothing is sent to a
      server unless the player signs in (assets/auth.js), and then only the
-     site side and consent. /profile/ is where people fill it in, sign in,
+     site side and consent. /gameplan/ground-level/pocket/ is where people fill it in, sign in,
      or save a profile file and load it back on another device.
    • Two sides, kept apart on purpose:
        site  = LEAVES THE DEVICE: goes into files players send Prince,

@@ -36,6 +36,14 @@ def load_cards():
         "return Object.assign({},c,{_page:P?P(c):null})})))", js])
     cards = json.loads(out)
     for c in cards:
+        if c.get("goal"):
+            # Goal cards (Road to 500): fill {count}, {goal} and {left} the way the overlay does.
+            n, g = int(c.get("count") or 0), int(c["goal"])
+            for k in ("tag", "head", "body", "cta"):
+                if c.get(k):
+                    c[k] = (c[k].replace("{count}", f"{n:,}").replace("{goal}", f"{g:,}")
+                            .replace("{left}", f"{max(0, g - n):,}"))
+    for c in cards:
         if not c.get("_page"):
             c["_page"] = page_for(c)
     return cards
