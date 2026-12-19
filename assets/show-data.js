@@ -81,7 +81,20 @@
         ["Where each system starts and stops.", "What home and community can do that no court can, and what only the courts can do."],
         ["Networks vs. hierarchy.", "How neighborhood-level guidance and top-down law intersect, and what it costs when neighborhoods step back and leave it to the courts."]
       ],
-      notes: "https://docs.google.com/document/d/1CcAHCaobyv_p5XrFFfBwSTJhebUQ2-Rm7yCwZXV5CI0/edit?usp=sharing" }
+      img: "/assets/ep-where-the-line.webp",
+      alt: "Episode banner. Tonight live on the Xtra Hype Connection, Bite-Sized Podcast, Part Two: Where the Line Is Drawn. Where does community responsibility end and the legal system begin? After the Thanksgiving Eve subway attack that took the life of chef Jie Cai “Jacky” Liang, we ask the hard questions. Who is the first line of education, impression and discipline, before a tragedy ever happens? When neighborhoods step back and the courts step in, what does it cost us? Monday, December 14, 6:00 to 7:30 PM ET, live from the Boogie Down/Brick City Virtual Studio. Hosts Marcus and FloFokuz, shown as cartoon characters in front of the Xtra Hype Connection sign. Call in live at 520-525-8633, or text CALL ME to the same number for a callback. Show notes at prologicstrategies.com. Live on YouTube, TikTok, Instagram, Facebook and Twitch. Grown Folk Talkin PPN.",
+      notes: "https://docs.google.com/document/d/1CcAHCaobyv_p5XrFFfBwSTJhebUQ2-Rm7yCwZXV5CI0/edit?usp=sharing" },
+    { date: "2026-12-18", show: "Cooler Talk",
+      title: "Centralized vs. Decentralized: You Can't Have It Both Ways",
+      blurb: "Centralized Autonomous Operations or Decentralized Autonomous Operations: adopt one, because you can't have it both ways. Marcus and FloFokuz open the line on four ways people put roles on each other without asking.",
+      short: "Centralized or decentralized: pick one. Four ways people put roles on each other without asking.",
+      points: [
+        ["Unrealistic expectations.", "Expecting you to meet a standard that was never said out loud."],
+        ["Unilateral entitlement.", "Deciding your role without asking, then blaming you when you don't play it."],
+        ["Unchecked projections.", "Assuming you want what they want without ever asking."],
+        ["Assumed intent.", "Treating a vague guess in their head as your stated motive without confirming."]
+      ],
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
