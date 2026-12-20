@@ -1,0 +1,31 @@
+# Reads a few rows from the Supabase project ("W.I.N. Database") once a day, so the free plan doesn't
+# pause it for inactivity. A pause would stop sign-in and the W.I.N. board.
+# Reads only, with the public key already in assets/auth-config.js: no secret needed, nothing is changed.
+# If the database doesn't answer, the job fails and GitHub emails the repo owner.
+# GitHub switches scheduled jobs off after 60 days with no commits in a public repo; turn it back on in the Actions tab.
+name: Database check-in
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read from the database
+        run: |
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' assets/auth-config.js | head -1)
+          KEY=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' assets/auth-config.js | head -1)
+          for path in "win_listings?select=code&limit=5" "win_listings?select=category&limit=5" "win_listings?select=headline&limit=5"; do
+            code=$(curl -sS -o /tmp/out -w '%{http_code}' --max-time 30 --retry 3 --retry-all-errors --retry-delay 10 \
+              "$URL/rest/v1/$path" -H "apikey: $KEY") || code=000
+            echo "${path%%\?*} -> HTTP $code"
+            if [ "$code" != 200 ]; then
+              echo "::error::The database didn't answer (HTTP $code). Check whether the Supabase project is paused."
+              exit 1
+            fi
+          done
