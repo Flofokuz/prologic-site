@@ -51,6 +51,7 @@
   /* What each rung opens. No href = not built yet ("being built"). */
   var PLACES = [
     { rung: 1, name: "The Crossroads", href: "/home/", line: "Everything that's on this week." },
+    { rung: 1, name: "The Front Desk", href: "/gameplan/business/", line: "Official business: partners, services, press, grants and artists." },
     { rung: 1, name: "About", href: "/network/team/flofokuz/", line: "Who Flofokuz is and why we do this." },
     { rung: 1, name: "The show", href: "/network/xtra-hype/", line: "The Xtra Hype Connection, live call-in." },
     { rung: 1, name: "The arcade", href: "/workshop/playtest/", line: "Free tries at the games we're testing." },
@@ -72,6 +73,9 @@
     { rung: 7, name: "The Sanctum", href: "/study/sanctum/", line: "Kept apart from the rest of town." },
     { rung: 8, name: "Post quests", line: "Put your own quests on the board." }
   ];
+
+  /* The way out of the tour for people here on official business. */
+  var DESK = '/gameplan/business/';
 
   /* The four front doors. lead = which rung's jump shows first on the Town Map. */
   var DOORS = [
@@ -196,6 +200,7 @@
     ".tw-doors{display:grid;gap:10px;margin:6px 0 4px}",
     ".tw-btn{display:block;width:100%;text-align:left;font:600 1.02rem/1.3 system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #51bf57;background:transparent;color:#fff;cursor:pointer;text-decoration:none}",
     ".tw-btn:hover,.tw-btn:focus-visible{background:#51bf57;color:#000;outline:none}",
+    ".tw-desk{margin-top:10px;text-align:center}",
     ".tw-btn.main{background:#51bf57;color:#000;text-align:center}",
     ".tw-door[class*=lane-]{border-left:10px solid var(--lane)}.tw-line{display:block;margin-top:4px;font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8}",
     ".tw-btn.main:hover,.tw-btn.main:focus-visible{background:#fefc8f;border-color:#fefc8f}",
@@ -273,7 +278,8 @@
     function welcome() {
       show(dots(0) + '<p class="tw-step">Welcome</p><h2 id="tw-h" data-voice="claude">Welcome to town.</h2>' +
         '<p data-voice="claude">We\'re Prologic Strategies, a Bronx network for community development and business strategy. Take a one-minute walk and we\'ll show you where everything is.</p>' +
-        '<button type="button" class="tw-btn main" data-tw="ask">Start the walk</button>' + skip(), ".tw-btn");
+        '<button type="button" class="tw-btn main" data-tw="ask">Start the walk</button>' +
+        '<a class="tw-btn tw-desk" href="' + DESK + '" data-tw="desk" data-voice="claude">I\'m here on business<span class="tw-line">The Front Desk</span></a>' + skip(), ".tw-btn");
     }
     function ask() {
       var h = dots(1) + '<p class="tw-step">One question</p><h2 id="tw-h">What do you want to do?</h2><div class="tw-doors">';
@@ -283,6 +289,7 @@
         h += '<button type="button" class="tw-btn tw-door' + (ln ? " lane-" + ln.lane : "") + '" data-door="' + d.key + '">' + esc(d.label) +
           (ln ? '<span class="tw-line">' + esc(ln.name) + " &middot; " + ln.stops.length + " stops</span>" : "") + "</button>";
       });
+      h += '<a class="tw-btn tw-door" href="' + DESK + '" data-tw="desk" data-voice="claude">I\'m here on business<span class="tw-line">The Front Desk</span></a>';
       show(h + "</div>" + skip(), ".tw-btn");
     }
     function stop() {
@@ -319,6 +326,7 @@
         if (ln) { close(); W.start(ln); return; }
         i = 0; stop(); return;
       }
+      if (w === "desk") { var x = read(); x.toured = true; write(x); return; } // the link does the rest; don't ask again later
       if (w === "close") close();
       else if (w === "ask") ask();
       else if (w === "next") { i++; if (i < door.stops.length) stop(); else guestbook(); }
