@@ -41,6 +41,9 @@
 .how{margin:0;padding-left:1.3em;display:grid;gap:8px}
 .how li::marker{color:var(--sketch);font-weight:600}
 .later{color:var(--muted);margin:12px 0 0}
+.legend h3{margin:0;font:600 1rem/1.3 var(--font-display);letter-spacing:.04em;color:var(--sketch)}
+.legend.guard{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.guard-in{margin:0 0 14px;max-width:62ch}
 .gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 /* Fix 15: fewer pictures per screen; the first six show, the rest open on request */
 .piece.later{display:none}.gallery.all .piece.later{display:block}
@@ -102,12 +105,26 @@
     </div>
   </section>
 
+  <!-- Scam guard: the rules for artists, and for anyone checking if a message is really from us.
+       The matching questions on the Pull Up form live in /assets/questlog.js ("artist check"). -->
+  <section class="cm-sec" id="real-deal" aria-labelledby="h-guard">
+    <h2 id="h-guard" data-voice="claude">How to know it's really us</h2>
+    <p class="guard-in" data-voice="claude">Commission scams hit artists and the people who hire them. These rules protect both sides, and they don't bend for anybody.</p>
+    <div class="legend guard" data-voice="claude">
+      <div><h3>Every claim starts on this page</h3><p>Met us in a DM, on a stream or at an event? Good. Send your claim through here anyway. We don't hire or pay anyone from a DM alone.</p></div>
+      <div><h3>Show work that's yours</h3><p>Send a link to your portfolio, plus sketches, layers or progress shots from a piece you already made. We won't ask you for free test art, and we don't take AI art or someone else's work passed off as your own.</p></div>
+      <div><h3>Agreement first</h3><p>Pay, credit and ownership go in writing, and both sides agree, before any drawing starts or any money moves.</p></div>
+      <div><h3>We never charge artists</h3><p>No sign-up fee, no deposit from you, no "we overpaid, send some back." We will never ask for a password or a login code.</p></div>
+    </div>
+    <p class="later" data-voice="claude">Got a message from someone saying they're with us? Don't pay, don't click, don't send a code. Check with us first: <a class="em-link" href="/home/#pullup" data-u="prologicstrategies" data-d="gmail.com" data-q="?subject=Is%20this%20really%20you%3F">email us</a></p>
+  </section>
+
   <section class="cm-sec" aria-labelledby="h-how">
     <h2 id="h-how" data-voice="claude">How to claim a piece</h2>
     <ol class="how" data-voice="claude">
       <li>Pick a piece below. Keep the lore and the feel, but the take is yours. The sketch is a starting point, not a template.</li>
       <li>Tap its Quest Log pin to add it to your log.</li>
-      <li>Open your Quest Log (bottom right) and send it, with a link to your work.</li>
+      <li>Open your Quest Log (bottom right) and send it. The form will ask for your portfolio and proof the work is yours.</li>
     </ol>
     <p class="later" data-voice="claude">Contract options are posting here soon: pay, credit, ownership and future use, laid out plainly before anyone starts drawing.</p>
   </section>
@@ -149,7 +166,7 @@
 })();
 </script>
 <script>/*emFix*/document.querySelectorAll('a.em-link').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e+(a.dataset.q||'');if(!a.dataset.keep)a.textContent=e;});</script>
-<script src="/assets/questlog.js?v=1207q" defer></script>
+<script src="/assets/questlog.js?v=1220a" defer></script>
 <script src="/assets/section-nav.js?v=1212a" defer></script>
 <script src="/assets/site-nav.js?v=1212e" defer></script>
 </body>

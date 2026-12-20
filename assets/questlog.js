@@ -19,6 +19,9 @@
      to leave the page, asks "Stay and finish / Leave anyway" first.
    • On the home page's Pull Up form, the log fills a "From your Quest
      Log:" box with links, and a hidden field carries it in the message.
+   • Artist check: if the log holds a piece from /network/commissions/, the
+     form also asks for a portfolio and proof of work (both required), and
+     the email subject starts with "Commission claim". Other visitors never see it.
    ===================================================================== */
 (function () {
   if (window.QuestLog) return;
@@ -246,7 +249,29 @@
   function toast(msg) { if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
 
   /* ---------- the Pull Up form ---------- */
-  var box, hidden;
+  var box, hidden, artist, subject, subjectWas;
+  function isCommission(i) { return /\/commissions\/#/.test(i.u); }
+  function buildArtistCheck() {
+    artist = document.createElement('fieldset');
+    artist.className = 'ql-artist';
+    artist.hidden = true;
+    artist.disabled = true; // a disabled fieldset is never required and never sent
+    artist.setAttribute('data-voice', 'claude');
+    artist.innerHTML =
+      '<legend>Artist check</legend>' +
+      '<p class="pu-note">You’re claiming a commission, so we ask every artist the same things. <a href="/network/commissions/#real-deal">See why</a></p>' +
+      '<label>Link to your portfolio<input type="url" name="Portfolio" required maxlength="300" placeholder="https://"></label>' +
+      '<label>Link to proof it’s yours: sketches, layers or progress shots from a piece you already made<input type="url" name="Proof of work" required maxlength="300" placeholder="https://"></label>' +
+      '<label class="pu-check"><input type="checkbox" name="Own work, no AI" value="Yes" required>The work I’m showing is mine, not AI-made and not someone else’s</label>' +
+      '<label class="pu-check"><input type="checkbox" name="Knows the rules" value="Yes" required>I understand nothing starts until we both agree in writing, and Prologic never charges artists</label>';
+    // "mysite.com" is fine: add the https:// for them
+    artist.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.type !== 'url') return;
+      var v = clean(t.value);
+      if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) t.value = 'https://' + v;
+    });
+  }
   function hookForm() {
     var f = document.getElementById('pu-form');
     if (!f) return;
@@ -260,6 +285,10 @@
     var msg = f.querySelector('textarea[name="Message"]');
     var anchor = msg ? msg.closest('label') : f.querySelector('.pu-send');
     f.insertBefore(box, anchor);
+    buildArtistCheck();
+    f.insertBefore(artist, anchor);
+    subject = f.querySelector('input[name="_subject"]');
+    subjectWas = subject ? subject.value : '';
     box.addEventListener('click', function (e) {
       var x = e.target.closest('[data-ql-remove]');
       if (x) { e.preventDefault(); remove(x.getAttribute('data-ql-remove')); }
@@ -370,6 +399,9 @@
   function syncForm(items) {
     if (!box) return;
     box.hidden = items.length === 0;
+    var claims = items.filter(isCommission);
+    artist.hidden = artist.disabled = claims.length === 0;
+    if (subject) subject.value = claims.length ? clip('Commission claim: ' + claims.map(function (i) { return i.t.replace(/^Commission:\s*/, ''); }).join(', '), 120) : subjectWas;
     box.innerHTML = '<legend>From your Quest Log:</legend><ul class="ql-list">' + linkList(items) + '</ul>' +
       '<p class="pu-note">Your Quest Log comes through with your message. Tap &times; to drop one.</p>';
     hidden.value = items.map(function (i, n) {
@@ -422,6 +454,8 @@
       '.ql-toast{position:fixed;left:50%;top:120px;z-index:62;transform:translate(-50%,-10px);background:#51bf57;color:#000;padding:9px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}' +
       '.ql-toast.on{opacity:1;transform:translate(-50%,0)}' +
       '.ql-about{border:2px solid #51bf57!important;background:rgba(81,191,87,.06)}.ql-about legend{color:#7be07f}.ql-about[hidden]{display:none}' +
+      '.ql-artist{border:2px solid #a4dded!important;background:rgba(164,221,237,.06);gap:12px!important}.ql-artist legend{color:#a4dded}.ql-artist[hidden]{display:none}.ql-artist a{color:#a4dded}' +
+      '.ql-artist input[type=url]{font:inherit;color:inherit;background:#0e0e0e;border:1px solid #666;border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}' +
       '.ql-flash{animation:qlFlash 2.2s ease}@keyframes qlFlash{0%,40%{box-shadow:0 0 0 4px #fefc8f}100%{box-shadow:0 0 0 0 transparent}}' +
       '.ql-gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72)}.ql-gate[hidden]{display:none}' +
       '.ql-gate-box{width:min(420px,100%);background:#0e0e0e;color:#fff;border:1px solid rgba(254,252,143,.6);border-radius:15px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-family:"Playfair Display",Georgia,serif;text-align:left}' +
