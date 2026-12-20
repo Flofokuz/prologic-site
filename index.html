@@ -49,7 +49,9 @@ html.going body{visibility:hidden}
 .mark .ff{font:400 clamp(2.1rem,9vw,4.6rem)/.95 var(--font-mark);background:linear-gradient(180deg,var(--p-mint) 0%,var(--p-green) 42%,var(--p-leaf) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
 .enter{margin-top:clamp(6px,2vh,18px);display:inline-flex;align-items:center;gap:10px;font:600 1.05rem var(--font-serif);color:var(--p-black);background:var(--yellow);border:2px solid var(--p-black);box-shadow:0 0 0 2px var(--yellow);border-radius:999px;padding:11px 22px;text-decoration:none;opacity:0;transform:translateY(10px)}
 .enter svg{width:16px;height:16px}
-.enter:focus-visible,.skip:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.enter:focus-visible,.desk:focus-visible,.skip:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.desk{font:400 1.05rem var(--font-serif);color:var(--p-white);text-decoration:underline;text-underline-offset:4px;padding:10px 14px;opacity:0;transform:translateY(10px)}
+.desk:hover{color:var(--yellow)}
 .hint{font:300 .95rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--p-white);opacity:0}
 
 /* the flo eye, on top until it slides off */
@@ -70,7 +72,7 @@ html.going body{visibility:hidden}
   .eye{animation:stare 1.6s ease-out both,slide 1.15s cubic-bezier(.7,0,.25,1) 1.6s forwards}
   .crest{animation:crest 1.1s cubic-bezier(.2,.7,.2,1) 2.2s forwards}
   .mark{animation:up .8s ease 2.75s forwards}
-  .enter{animation:up .7s ease 3.2s forwards}
+  .enter,.desk{animation:up .7s ease 3.2s forwards}
   .hint{animation:fade .7s ease 3.5s forwards}
   .enter svg{animation:nudge 1.6s ease-in-out 4.2s infinite}
   .splash.go .eye{animation:none;transform:translateX(-104%)}
@@ -79,13 +81,15 @@ html.going body{visibility:hidden}
   /* no sliding: the eye holds, then fades to the falcon */
   .eye{animation:fadeout .6s ease 1.4s forwards}
   .eye .edge{display:none}
-  .crest,.mark,.enter,.hint{transform:none;animation:fade .6s ease 1.7s forwards}
+  .crest,.mark,.enter,.desk,.hint{transform:none;animation:fade .6s ease 1.7s forwards}
   .splash.go .eye{animation:none;opacity:0;visibility:hidden}
 }
 @keyframes fadeout{to{opacity:0;visibility:hidden}}
 /* the person tapped early: finish the reveal now */
-.splash.go .crest,.splash.go .mark,.splash.go .enter,.splash.go .hint{animation:none;opacity:1;transform:none}
+.splash.go .crest,.splash.go .mark,.splash.go .enter,.splash.go .desk,.splash.go .hint{animation:none;opacity:1;transform:none}
 @media (max-height:640px){.hint{display:none}.crest{width:min(56vw,32vh,320px)}}
+/* a phone turned sideways: everything still fits on one screen */
+@media (max-height:480px){.reveal{gap:6px;padding:8px}.crest{width:24vh}.mark .ps{font-size:1.5rem}.mark .by{font-size:1rem}.mark .ff{font-size:2.2rem}.enter{margin-top:4px;padding:8px 18px}.desk{padding:4px 12px}}
 @keyframes stare{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes slide{to{transform:translateX(-104%)}}
 @keyframes crest{to{opacity:1;transform:none}}
@@ -102,6 +106,7 @@ html.going body{visibility:hidden}
     <img class="crest" src="/assets/crest.webp" alt="The Prologic Strategies falcon: a crowned falcon over gold sacred geometry" width="488" height="574">
     <h1 class="mark"><span class="ps">Prologic Strategies</span><span class="by">by</span><span class="ff">FLOFOKUZ</span></h1>
     <a class="enter" href="/home/" id="enter">Step inside <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="desk" href="/gameplan/business/" data-voice="claude">Here on business? The Front Desk</a>
     <p class="hint">Tap or scroll to enter</p>
   </div>
   <div class="eye" aria-hidden="true"><img src="/assets/flo-eye.jpg" alt="" width="552" height="552"><span class="edge"></span></div>
