@@ -19,6 +19,9 @@ Folders that start with `_` are not published, so this folder stays private to t
 ## The ladder and the Town Map
 `assets/town.js` holds the eight rungs, their gates, what each rung opens (the fog map) and the four front doors of the tour. The Town Map (`/gameplan/ground-level/tour/`), the tour on the home page and the rung shown on the profile page all read it. Progress is kept in the visitor's browser (`prologic.town`) until they sign in (see Sign-in below).
 
+## The Front Desk (/gameplan/business/)
+The quiet page for official business; the short address is prologicstrategies.com/business. `data-quiet` on a page's `<html>` tag keeps the welcome walk and rung notes off it. The walk also waits when someone lands on `/home/#pullup`, and the feedback card stays hidden while a form that sends to us is on screen. Add `?for=partner`, `hire`, `press`, `grant`, `artist` or `vendor` to open it with that reason picked. Commission claims from the Quest Log go here.
+
 ## Screen readers
 Marcus leads Pathfinders, so the site has to work by ear and by keyboard.
 `_tools/a11y_check.js` loads every page with its scripts and runs axe-core over it; GitHub runs it after the site check. To run it yourself: `npm install --no-save jsdom@24 axe-core@4 && node _tools/a11y_check.js` (or name pages: `node _tools/a11y_check.js /gameplan/ground-level/tour/ /study/hall/`).

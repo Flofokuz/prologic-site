@@ -9,6 +9,20 @@
    "sitemap": true
   },
   {
+   "path": "/gameplan/business/",
+   "name": "The Front Desk (official business, no pop-ups)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/business/",
+   "name": "short address -> /gameplan/business/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
    "path": "/home/",
    "name": "The Crossroads (home)",
    "area": "grounds",

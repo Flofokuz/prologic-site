@@ -19,6 +19,7 @@
      to leave the page, asks "Stay and finish / Leave anyway" first.
    • On the home page's Pull Up form, the log fills a "From your Quest
      Log:" box with links, and a hidden field carries it in the message.
+   • Commission claims are sent from the Front Desk (/gameplan/business/).
    • Artist check: if the log holds a piece from /network/commissions/, the
      form also asks for a portfolio and proof of work (both required), and
      the email subject starts with "Commission claim". Other visitors never see it.
@@ -239,6 +240,8 @@
       freeEl.innerHTML = freeList();
       listEl.innerHTML = linkList(items);
       emptyEl.hidden = items.length > 0;
+      // commission claims go to the Front Desk, where no pop-ups get in the way
+      panel.querySelector('[data-ql-go]').href = items.some(isCommission) ? '/gameplan/business/#desk' : '/home/#pullup';
       panel.querySelector('[data-ql-clear]').hidden = items.length === 0;
     }
     Array.prototype.forEach.call(document.querySelectorAll('.ql-pin'), paint);
@@ -249,7 +252,7 @@
   function toast(msg) { if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
 
   /* ---------- the Pull Up form ---------- */
-  var box, hidden, artist, subject, subjectWas;
+  var form, box, hidden, artist, subject, subjectWas;
   function isCommission(i) { return /\/commissions\/#/.test(i.u); }
   function buildArtistCheck() {
     artist = document.createElement('fieldset');
@@ -273,8 +276,10 @@
     });
   }
   function hookForm() {
-    var f = document.getElementById('pu-form');
+    var f = document.getElementById('pu-form') || document.getElementById('fd-form'); // home, or the Front Desk
     if (!f) return;
+    form = f;
+    f.addEventListener('change', function (e) { if (e.target.name === 'Reason') syncForm(load()); });
     hidden = document.createElement('input');
     hidden.type = 'hidden';
     hidden.name = 'Quest Log';
@@ -400,8 +405,9 @@
     if (!box) return;
     box.hidden = items.length === 0;
     var claims = items.filter(isCommission);
-    artist.hidden = artist.disabled = claims.length === 0;
-    if (subject) subject.value = claims.length ? clip('Commission claim: ' + claims.map(function (i) { return i.t.replace(/^Commission:\s*/, ''); }).join(', '), 120) : subjectWas;
+    // the Front Desk's "Claim an art commission" answer asks for the check too, pinned piece or not
+    artist.hidden = artist.disabled = claims.length === 0 && !form.querySelector('[data-artist]:checked');
+    if (subject) subject.value = claims.length ? clip('Commission claim: ' + claims.map(function (i) { return i.t.replace(/^Commission:\s*/, ''); }).join(', '), 120) : form.getAttribute('data-subject') || subjectWas;
     box.innerHTML = '<legend>From your Quest Log:</legend><ul class="ql-list">' + linkList(items) + '</ul>' +
       '<p class="pu-note">Your Quest Log comes through with your message. Tap &times; to drop one.</p>';
     hidden.value = items.map(function (i, n) {

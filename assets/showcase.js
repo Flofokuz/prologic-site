@@ -39,7 +39,7 @@
   var asking = (function () { try { return !(JSON.parse(localStorage.getItem(FB_KEY) || "{}") || {}).choice; } catch (e) { return false; } })();
   if (!window.PrologicFeedback) {
     var fs = document.createElement("script");
-    fs.src = "/assets/site-feedback.js?v=1207q";
+    fs.src = "/assets/site-feedback.js?v=1220b";
     fs.defer = true;
     (document.head || document.documentElement).appendChild(fs);
   }

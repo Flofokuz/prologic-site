@@ -23,7 +23,7 @@
      and/or a lane class ("lane-study") when it belongs to another wing, like the Workbench shortcut. */
   var AREAS=[
     {key:"gameplan",name:"Gameplan",label:"Get started and get work|The Gameplan",links:[
-      ["/gameplan/","Overview|The Gameplan"],
+      ["/gameplan/","Overview|The Gameplan"],["/gameplan/business/","Official business|The Front Desk"],
       ["","Ground Level"],["/gameplan/ground-level/","Start here|Ground Level"],["/gameplan/ground-level/tour/","Member levels|Campus Tour"],["/gameplan/ground-level/bring-it-in/","Send us anything|Bring It In"],["/gameplan/ground-level/join-the-team/","Join the team|Ground Level crew"],
       ["","Work"],["/gameplan/win/","Workforce board|W.I.N."],["/gameplan/quest-board/","Jobs|Quest Board"],
       ["","Services"],["/gameplan/services/","All services"],["/gameplan/services/internet/","Home internet|Internet"],["/gameplan/services/tech-buddy/","Tech help|Tech Buddy"]
@@ -276,7 +276,7 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1212c"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1220b"; tw.defer=true; document.head.appendChild(tw);
   }
 
   /* Footer strip: privacy, terms and our partner network on every page. */
