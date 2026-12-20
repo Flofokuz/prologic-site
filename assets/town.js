@@ -226,7 +226,11 @@
     document.body.appendChild(live); return live;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", liveRegion); else liveRegion();
+  function quiet() { // the Front Desk, or someone who came straight to the contact form
+    return document.documentElement.hasAttribute("data-quiet") || /^#(pullup|thanks)$/.test(location.hash);
+  }
   function toast(text, href) {
+    if (quiet()) return;
     style();
     var r = liveRegion(); if (r) { r.textContent = ""; setTimeout(function () { r.textContent = text; }, 60); }
     var t = document.createElement("div"); t.className = "tw-toast";
@@ -342,7 +346,7 @@
       document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-town-tour]"); if (t) { e.preventDefault(); openTour(); } });
       var s = read(), q = location.search;
       var walking = false; try { walking = !!sessionStorage.getItem("prologic.walk") || /[?&]walk=/.test(q); } catch (e) {}
-      if (/[?&]tour\b/.test(q) || (!walking && !s.toured && /^\/home\/?(index\.html)?$/.test(location.pathname))) setTimeout(openTour, 600);
+      if (/[?&]tour\b/.test(q) || (!walking && !s.toured && !quiet() && /^\/home\/?(index\.html)?$/.test(location.pathname))) setTimeout(openTour, 600);
     });
   }
   window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === FORGED || e.key === "prologic.profile") after(); });

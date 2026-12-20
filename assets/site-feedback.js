@@ -394,6 +394,12 @@
   function busy() {
     var q = document.querySelector(".ql-panel");
     if (q && !q.hidden) return true;
+    /* Someone is at a form that sends to us: stay out of the way until they're done with it. */
+    var fs = document.querySelectorAll('form[action*="formsubmit.co"]');
+    for (var i = 0; i < fs.length; i++) {
+      var r = fs[i].getBoundingClientRect();
+      if (fs[i].contains(document.activeElement) || (r.height && r.top < window.innerHeight * 0.85 && r.bottom > 80)) return true;
+    }
     if (document.querySelector(".snav-sheet.open, .snav-rail.open, dialog[open]:not(.fb-dlg)")) return true;
     return false;
   }
