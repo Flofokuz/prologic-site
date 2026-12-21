@@ -94,7 +94,17 @@
         ["Unchecked projections.", "Assuming you want what they want without ever asking."],
         ["Assumed intent.", "Treating a vague guess in their head as your stated motive without confirming."]
       ],
-      after: "Thine Will Be Done with host Ed at 8:00 PM ET" }
+      after: "Thine Will Be Done with host Ed at 8:00 PM ET" },
+    { date: "2026-12-21", show: "Bite-Sized",
+      title: "A Better Quality of Life Than What You Have Now. What Does That Look Like?",
+      blurb: "An open discussion, no script, just real conversation. If you could build a better quality of life than what you're living right now, what does it actually look like day to day? Bring your honest take, your survival tips, and any local resources worth sharing with the room.",
+      short: "Open floor: prices, rent, food access and peace of mind. Bring your survival tips and local resources.",
+      points: [
+        ["Pricing & everyday costs.", "What's squeezing your wallet the most, and how you're adapting."],
+        ["Rentals & housing.", "Stability, dignity, and what sustainable living looks like right now."],
+        ["Food resources & access.", "Stretching your dollar without sacrificing quality and nutrition."],
+        ["Community & peace of mind.", "How we support one another instead of carrying it all alone."]
+      ] }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
