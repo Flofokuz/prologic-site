@@ -4,7 +4,7 @@
    The campus has four wings and the Pocket. Each wing has a lane color AND a symbol (see .lane-* in site.css),
    and its name is always written out, so nothing is said by color alone:
      The Gameplan (neon green, brighter than the "free" green)- the core: Ground Level, W.I.N., the Quest Board, Services.
-     The Network  (deep blue)- the team, the show, commissions.
+     The Network  (deep blue)- the team, the show, the Cinema, commissions.
      The Workshop (orange)   - the free tools and the games. Tandem with The Study.
      The Study    (lavender) - the Hall, the Casebook, the Sanctum. Tandem with The Workshop.
    Lane colors stay clear of the offer pay colors (green free, yellow one-time, red monthly),
@@ -31,7 +31,7 @@
     {key:"network",name:"Network",label:"People and the show|The Network",links:[
       ["/network/","Overview|The Network"],
       ["","The team"],["/network/team/","Our network|The Extended Team"],["/network/team/flofokuz/","About|Flofokuz"],["/network/team/marcus/","Marcus|Pathfinders"],["/network/team/leon/","Leon"],["/network/team/clement/","Clement"],["/network/team/ronnie/","Ronnie"],
-      ["","The show and art"],["/network/xtra-hype/","Live show|Xtra Hype","lane-show"],["/network/commissions/","Artist jobs|Commissions"]
+      ["","The show and art"],["/network/xtra-hype/","Live show|Xtra Hype","lane-show"],["/network/cinema/","Motion comics|The Cinema","lane-show"],["/network/commissions/","Artist jobs|Commissions"]
     ]},
     {key:"workshop",name:"Workshop",label:"Tools and games|The Workshop",links:[
       ["/workshop/","Overview|The Workshop"],
