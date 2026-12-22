@@ -14,6 +14,8 @@ The open-quest count on the home page counts the cards on the Quest Board by its
 **Adding an episode:** copy a block in `assets/show-data.js`, change the date and words.
 **A one-time event that changes by itself:** put `data-until` and `data-from` (UTC times) on the before and after versions and load `assets/timed.js`. The Dec 23 premiere box on the home page is the example to copy.
 
+**Prologic Cinema art:** the logo is `assets/cinema-mark.svg` (150px and up) and `cinema-mark-small.svg` (smaller). On a Cinema reel card, `data-art` puts a picture on the screen and `one-sheet` holds the poster. `cinema-share.jpg` is the picture people see when the page is shared; swap it for each new feature.
+
 Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push too (Actions tab, "Site check").
 Folders that start with `_` are not published, so this folder stays private to the repo.
 

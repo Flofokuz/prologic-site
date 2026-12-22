@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024"><title>Prologic Cinema</title><defs><clipPath id="ac"><circle cx="256" cy="256" r="232"/></clipPath><clipPath id="af"><path d="M150 236 C160 330 176 420 236 520 L520 520 L520 250 Z"/></clipPath><clipPath id="ae"><path d="M166 368 C224.5 279.4 350.6 269.6 426 354 C361 432 237.5 437.6 166 368 Z"/></clipPath></defs>
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#fefc8f" stroke-width="7"/>
+  <g clip-path="url(#ac)">
+    <rect width="512" height="512" fill="#fefc8f"/>
+    <path d="M150 236 C160 330 176 420 236 520 L520 520 L520 250 Z" fill="#050505"/>
+    <g transform="rotate(9 296 362)">
+      <path d="M166 368 C224.5 279.4 350.6 269.6 426 354 C361 432 237.5 437.6 166 368 Z" fill="#fffdf0"/>
+      <g clip-path="url(#ae)"><circle cx="298" cy="360" r="66" fill="#050505"/><path d="M298.0 418.0 C262.7 418.0 251.0 395.4 257.7 372.8 C259.5 355.8 276.3 350.2 281.6 327.6 C288.3 332.1 295.1 336.6 296.7 343.4 C303.5 329.8 303.7 316.3 300.5 305.0 C320.3 320.8 325.0 341.1 328.4 354.7 C348.4 379.6 336.6 418.0 298.0 418.0 Z" fill="#ff3b2f"/><path d="M298.0 415.0 C273.6 415.0 265.5 398.2 270.2 381.5 C271.4 368.9 283.0 364.7 286.7 348.0 C291.3 351.3 296.0 354.7 297.1 359.7 C301.8 349.6 301.9 339.6 299.7 331.2 C313.4 342.9 316.6 358.0 319.0 368.1 C332.8 386.5 324.7 415.0 298.0 415.0 Z" fill="#ff9a1f"/><path d="M298.0 411.0 C284.6 411.0 280.1 400.9 282.6 390.7 C283.3 383.1 289.7 380.6 291.8 370.5 C294.3 372.5 296.9 374.5 297.5 377.6 C300.1 371.5 300.2 365.4 299.0 360.3 C306.5 367.4 308.3 376.5 309.6 382.6 C317.2 393.8 312.7 411.0 298.0 411.0 Z" fill="#fefc8f"/></g>
+    </g>
+    <g ><path transform="rotate(9 296 362)" d="M136 272 L144 420 Q146 450 176 450 L486 450" fill="none" stroke="#050505" stroke-width="12" stroke-linejoin="round" opacity="1"/></g><g clip-path="url(#af)"><path transform="rotate(9 296 362)" d="M136 272 L144 420 Q146 450 176 450 L486 450" fill="none" stroke="#fffdf0" stroke-width="12" stroke-linejoin="round" opacity="1"/></g>
+    <g transform="translate(0 0)">
+      <path d="M218 -20 L536 -20 L536 236 C420 220 300 186 196 146 C200 90 206 40 218 -20 Z" fill="#050505"/>
+      <path d="M211 26 C310 62 420 88 536 100 L536 214 C420 198 300 164 197 124 C201 90 205 60 211 26 Z" fill="#d8231f"/>
+      <path d="M197 128 C120 108 52 128 26 172 C6 208 40 250 120 278 C250 322 400 338 540 336 L540 214 C420 200 300 168 197 128 Z" fill="#050505"/>
+      <path d="M58 196 C80 232 150 256 236 276 C340 298 440 306 530 304" fill="none" stroke="#fefc8f" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    </g>
+  </g></svg>

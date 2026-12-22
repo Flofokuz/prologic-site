@@ -9,6 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prologic Strategies">
 <meta name="description" content="The Cinema: motion comics from the Prologic Strategies lore, by Flofokuz. Now showing: The Torch Run, The Light Amongst the Mire.">
+<!-- Link preview: the picture people see when this page is shared (Prologic Cinema brand kit). -->
+<meta property="og:title" content="Prologic Cinema: The Light Amongst the Mire">
+<meta property="og:description" content="A gift from the gods? Somebody carried it. A motion comic by Flofokuz.">
+<meta property="og:image" content="https://prologicstrategies.com/assets/cinema-share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Flofokuz in a black fedora with flames in his glasses. The words read: A gift from the gods? Prologic Cinema.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,6 +29,10 @@
 /* The Cinema: The Show lane (red). One screen up top plays whichever feature is picked;
    the reel below lists every feature in saga order. To add a feature, copy a card in the reel. */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* The Prologic Cinema mark (the flo eye with a flame in it), beside the page title */
+.cin-head{display:flex;align-items:center;gap:clamp(16px,4vw,40px);padding-top:26px}
+.cin-head .title{min-width:0}
+.cin-mark{flex:none;width:clamp(96px,20vw,200px);height:auto;aspect-ratio:1}
 .cin-sec{margin:38px 0 0;scroll-margin-top:84px}
 .cin-sec h2{font:200 clamp(2rem,6vw,3rem)/1.05 var(--font-display);color:var(--lane-show);margin:0 0 12px}
 .cin-say{font:1.12rem/1.65 var(--font-serif);max-width:62ch;margin:0 0 18px;color:var(--p-white);border-left:4px solid var(--lane-show);padding:4px 0 4px 18px}
@@ -36,6 +48,11 @@
     linear-gradient(180deg,#020403 0,#07100b 60%,#0d1a12 100%)}
 /* POSTER IMAGE SLOT: to use a still from the film, add style="--poster:url(/assets/your-still.webp)" to .poster */
 .poster[style*="--poster"]{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.8)),var(--poster) center/cover no-repeat}
+/* A reel card with data-art puts that picture on the screen: art on the right, titles on the left */
+.poster.has-art{place-items:center start;text-align:left;background:linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.45) 45%,transparent 62%),#000 var(--art) right center/cover no-repeat}
+.poster.has-art .glow{display:none}
+.poster.has-art .card-title{justify-items:start;max-width:56%}
+@media (max-width:640px){.poster.has-art .by,.poster.has-art .cut{display:none}.poster.has-art .card-title .main{font-size:clamp(1.25rem,5.6vw,1.9rem)}.poster.has-art .card-title .main{max-width:5.4em}.poster.has-art .play{padding:8px 12px;gap:7px;font-size:.82rem;letter-spacing:.04em;white-space:nowrap}}
 .poster .glow{position:absolute;left:50%;top:38%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,120,40,.18) 45%,transparent 70%);pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.poster .glow{animation:flick 2.6s ease-in-out infinite alternate}@keyframes flick{0%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}45%{opacity:1}100%{opacity:.85;transform:translate(-50%,-52%) scale(1.04)}}}
 .card-title{position:relative;display:grid;gap:.35em;justify-items:center}
@@ -57,6 +74,9 @@
 /* The reel: every feature in saga order. Numbers read in order, so the lore is told in order. */
 .reel{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));counter-reset:none}
 .feature{display:grid;gap:8px;align-content:start;padding:18px 20px;border:2px solid var(--lane-show);border-radius:16px;background:var(--panel);font-family:var(--font-serif)}
+.feature.has-poster{grid-template-columns:clamp(104px,34%,190px) 1fr;column-gap:18px}
+.feature.has-poster .one-sheet{grid-column:1;grid-row:1 / span 6;width:100%;height:auto;aspect-ratio:2/3;border-radius:8px;border:1px solid rgba(254,252,143,.45)}
+.feature.has-poster>:not(.one-sheet){grid-column:2}
 .feature.soon{border-style:dashed;border-color:rgba(255,59,47,.6)}
 .feature .num{font:400 .82rem/1 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--lane-show)}
 .feature h3{margin:0;font:400 1.45rem/1.15 var(--font-serif);color:var(--p-white)}
@@ -85,7 +105,8 @@
 <main id="main">
 <div class="page-head lane-show" data-art-slot="The Cinema banner">
   <!-- BANNER SLOT: commissioned art for The Cinema banner goes here (no AI art). Add class "lb" and style="--banner:url(...)" when it arrives. -->
-  <div class="wrap">
+  <div class="wrap cin-head">
+    <img class="cin-mark" src="/assets/cinema-mark.svg" alt="Prologic Cinema logo: an eye under a hat brim, with a flame burning in it" width="200" height="200">
     <div class="title">
       <p class="wing-sign">The Show</p>
       <h1 class="wing-h">The <b>CINEMA</b></h1>
@@ -136,9 +157,10 @@
          data-premiere is the premiere time in UTC (00:00Z = 7:00 PM Eastern the night before, in winter).
          Until then the button says "Watch the Premiere"; after it, "Play". Take it out when it no longer matters.
          ===================================================================== -->
-    <li class="feature" data-now data-youtube="O-AgHT3M-6c" data-premiere="2026-12-24T00:00:00Z"
+    <li class="feature has-poster" data-now data-art="/assets/cinema-screen-host.webp" data-youtube="O-AgHT3M-6c" data-premiere="2026-12-24T00:00:00Z"
         data-num="Feature I" data-kick="The Torch Run" data-title="The Light Amongst the Mire"
         data-by="A story by Flofokuz" data-cut="Theatrical cut" data-line="Feature I &middot; voiced by Flofokuz, words on screen">
+      <img class="one-sheet" src="/assets/cinema-poster-light-amongst-the-mire.webp" alt="Film poster: Flofokuz with flames in his glasses above a volcano, and a lone carrier with a torch" width="800" height="1200" loading="lazy">
       <span class="num">Feature I</span>
       <h3><small>The Torch Run</small>The Light Amongst the Mire</h3>
       <span class="st">Theatrical cut</span>
@@ -162,6 +184,8 @@
 
     <!-- To add another feature (the next comic, a second cut): copy one <li class="feature"> ... </li> block,
          paste it where it belongs in the saga order, then change its number, titles and data-youtube.
+         data-art="/assets/..." puts a 1280x720 picture on the screen (keep its left half dark for the titles).
+         class="has-poster" plus an <img class="one-sheet"> adds a 2:3 poster to the card.
          Cards with a video ID get a "Watch on the screen" button. Only one card should have data-now. -->
 
   </ol>
@@ -196,6 +220,8 @@
     card.setAttribute("aria-current","true");
     var f=screen.querySelector("iframe"); if(f) f.remove();
     poster.hidden=false;
+    poster.classList.toggle("has-art",!!card.dataset.art);
+    if(card.dataset.art) poster.style.setProperty("--art","url("+card.dataset.art+")"); else poster.style.removeProperty("--art");
     set("tc-kick",card.dataset.kick); set("tc-main",card.dataset.title); set("tc-by",card.dataset.by); set("tc-cut",card.dataset.cut);
     nowLine.textContent=card.dataset.line||card.dataset.num||"";
     var id=idOf(card.dataset.youtube);
