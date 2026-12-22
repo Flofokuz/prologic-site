@@ -9,6 +9,8 @@
    /Sanctum or /XtraHype lands here and gets sent to the lowercase page. */
 (function(){
   var p=location.pathname, low=p.toLowerCase();
+  /* Dashes don't matter in a short address either: /xtra-hype and /quest_board go to /xtrahype and /questboard. */
+  if(/^\/[^\/]+\/?$/.test(low)) low=low.replace(/[-_]|%20/g,"");
   if(p!==low){ location.replace(low+location.search+location.hash); }
 })();
 </script>

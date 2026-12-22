@@ -763,6 +763,237 @@
    "area": "system",
    "status": "live",
    "sitemap": true
+  },
+  {
+   "path": "/cinema/",
+   "name": "short address -> /network/cinema/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/premiere/",
+   "name": "short address -> /network/cinema/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/podcast/",
+   "name": "short address -> /network/xtra-hype/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/team/",
+   "name": "short address -> /network/team/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/flofokuz/",
+   "name": "short address -> /network/team/flofokuz/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/marcus/",
+   "name": "short address -> /network/team/marcus/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/leon/",
+   "name": "short address -> /network/team/leon/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/clement/",
+   "name": "short address -> /network/team/clement/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/ronnie/",
+   "name": "short address -> /network/team/ronnie/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/lowkey/",
+   "name": "short address -> /network/team/ronnie/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/contact/",
+   "name": "short address -> /home/#pullup",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/start/",
+   "name": "short address -> /gameplan/ground-level/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/join/",
+   "name": "short address -> /gameplan/ground-level/join-the-team/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/bringitin/",
+   "name": "short address -> /gameplan/ground-level/bring-it-in/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/tour/",
+   "name": "short address -> /gameplan/ground-level/tour/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/pocket/",
+   "name": "short address -> /gameplan/ground-level/pocket/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/questboard/",
+   "name": "short address -> /gameplan/quest-board/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/jobs/",
+   "name": "short address -> /gameplan/quest-board/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/services/",
+   "name": "short address -> /gameplan/services/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/games/",
+   "name": "short address -> /workshop/playtest/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/driftown/",
+   "name": "short address -> /workshop/playtest/driftown/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/strategems/",
+   "name": "short address -> /workshop/playtest/strategems/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/falcontrials/",
+   "name": "short address -> /workshop/playtest/falcon-trials/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/blockage/",
+   "name": "short address -> /workshop/playtest/blockage/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/tools/",
+   "name": "short address -> /workshop/os/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/takehome/",
+   "name": "short address -> /workshop/take-home/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/hall/",
+   "name": "short address -> /study/hall/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/throne/",
+   "name": "short address -> /study/hall/empty-throne/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/translator/",
+   "name": "short address -> /study/hall/role-translator/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/casebook/",
+   "name": "short address -> /study/casebook/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/workbench/",
+   "name": "short address -> /study/casebook/workbench/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/whistleblower/",
+   "name": "short address -> /study/casebook/ai-whistleblower/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/dangerousai/",
+   "name": "short address -> /study/casebook/dangerous-ai-in-fiction/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
   }
  ]
 }

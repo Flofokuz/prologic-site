@@ -227,13 +227,13 @@
     var id=idOf(card.dataset.youtube);
     if(id){
       var soon=Date.parse(card.dataset.premiere||"")>Date.now();
-      play.disabled=false; playL.textContent=soon?"Watch the Premiere":"Play";
+      play.disabled=false; poster.style.cursor="pointer"; playL.textContent=soon?"Watch the Premiere":"Play";
       play.setAttribute("aria-label",(soon?"Watch the Premiere: ":"Play ")+(card.dataset.title||"the film"));
       if(soon) nowLine.textContent="Premieres Wednesday, December 23, 7:00 PM Eastern";
       set("yt-l",soon?"Join the live chat on YouTube":"Watch on YouTube");
       ytLink.href="https://www.youtube.com/watch?v="+id; ytLink.hidden=false;
     }else{
-      play.disabled=true; playL.textContent="Premiere coming soon"; play.removeAttribute("aria-label");
+      play.disabled=true; poster.style.cursor=""; playL.textContent="Premiere coming soon"; play.removeAttribute("aria-label");
       ytLink.hidden=true;
     }
     if(start&&id) load(id,card.dataset.title);
@@ -248,10 +248,13 @@
     poster.hidden=true; screen.appendChild(f); f.focus();
   }
   play.addEventListener("click",function(){ if(current){var id=idOf(current.dataset.youtube); if(id) load(id,current.dataset.title);} });
+  /* The whole screen and the poster are clickable too, not only the buttons. */
+  poster.addEventListener("click",function(e){ if(!play.disabled&&!e.target.closest("button")) play.click(); });
   cards.forEach(function(c){
     var b=c.querySelector(".watch");
     if(b&&idOf(c.dataset.youtube)){
       b.hidden=false;
+      var sheet=c.querySelector(".one-sheet"); if(sheet){ sheet.style.cursor="pointer"; sheet.addEventListener("click",function(){ b.click(); }); }
       b.setAttribute("aria-label","Watch "+(c.dataset.title||"this feature")+" on the screen");
       b.addEventListener("click",function(){ show(c,true); document.getElementById("now-showing").scrollIntoView({block:"start"}); });
     }
