@@ -116,8 +116,8 @@
     </div>
   </div>
   <div class="under">
-    <span id="now-line">Feature I &middot; text on screen, no voice-over</span>
-    <a id="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener" hidden>Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+    <span id="now-line">Feature I &middot; voiced by Flofokuz, words on screen</span>
+    <a id="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener" hidden><span id="yt-l">Watch on YouTube</span><span class="sr-only"> (opens in a new tab)</span></a>
   </div>
   <p class="yt-note">The film plays from YouTube. Nothing from YouTube loads until you press play.</p>
 </section>
@@ -133,15 +133,17 @@
          Example: for https://www.youtube.com/watch?v=AbC123xyz_0 paste AbC123xyz_0
          (pasting the whole YouTube link works too). Leave it empty and the screen says
          "Premiere coming soon".
+         data-premiere is the premiere time in UTC (00:00Z = 7:00 PM Eastern the night before, in winter).
+         Until then the button says "Watch the Premiere"; after it, "Play". Take it out when it no longer matters.
          ===================================================================== -->
-    <li class="feature" data-now data-youtube=""
+    <li class="feature" data-now data-youtube="O-AgHT3M-6c" data-premiere="2026-12-24T00:00:00Z"
         data-num="Feature I" data-kick="The Torch Run" data-title="The Light Amongst the Mire"
-        data-by="A story by Flofokuz" data-cut="Theatrical cut" data-line="Feature I &middot; text on screen, no voice-over">
+        data-by="A story by Flofokuz" data-cut="Theatrical cut" data-line="Feature I &middot; voiced by Flofokuz, words on screen">
       <span class="num">Feature I</span>
       <h3><small>The Torch Run</small>The Light Amongst the Mire</h3>
       <span class="st">Theatrical cut</span>
       <!-- PLACEHOLDER COPY -->
-      <p class="draft" data-voice="claude">The words play on screen with the music. The narrated edition comes later.</p>
+      <p class="draft" data-voice="claude">Flofokuz tells it himself and does every voice, with the words on screen.</p>
       <button class="watch" type="button" hidden>Watch on the screen</button>
     </li>
 
@@ -158,7 +160,7 @@
       <button class="watch" type="button" hidden>Watch on the screen</button>
     </li>
 
-    <!-- To add another feature (a narrated edition, the next comic): copy one <li class="feature"> ... </li> block,
+    <!-- To add another feature (the next comic, a second cut): copy one <li class="feature"> ... </li> block,
          paste it where it belongs in the saga order, then change its number, titles and data-youtube.
          Cards with a video ID get a "Watch on the screen" button. Only one card should have data-now. -->
 
@@ -198,8 +200,11 @@
     nowLine.textContent=card.dataset.line||card.dataset.num||"";
     var id=idOf(card.dataset.youtube);
     if(id){
-      play.disabled=false; playL.textContent="Play";
-      play.setAttribute("aria-label","Play "+(card.dataset.title||"the film"));
+      var soon=Date.parse(card.dataset.premiere||"")>Date.now();
+      play.disabled=false; playL.textContent=soon?"Watch the Premiere":"Play";
+      play.setAttribute("aria-label",(soon?"Watch the Premiere: ":"Play ")+(card.dataset.title||"the film"));
+      if(soon) nowLine.textContent="Premieres Wednesday, December 23, 7:00 PM Eastern";
+      set("yt-l",soon?"Join the live chat on YouTube":"Watch on YouTube");
       ytLink.href="https://www.youtube.com/watch?v="+id; ytLink.hidden=false;
     }else{
       play.disabled=true; playL.textContent="Premiere coming soon"; play.removeAttribute("aria-label");

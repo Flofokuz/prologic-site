@@ -12,6 +12,7 @@ The open-quest count on the home page counts the cards on the Quest Board by its
 
 **Adding a page:** add it to `_tools/pages.json` (and to `sitemap.xml` if it's public), then link it from the menu or a hub page.
 **Adding an episode:** copy a block in `assets/show-data.js`, change the date and words.
+**A one-time event that changes by itself:** put `data-until` and `data-from` (UTC times) on the before and after versions and load `assets/timed.js`. The Dec 23 premiere box on the home page is the example to copy.
 
 Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push too (Actions tab, "Site check").
 Folders that start with `_` are not published, so this folder stays private to the repo.

@@ -327,9 +327,42 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
     </div>
   </section>
 
+<style>
+/* The premiere box under "Next up": picture beside the words, stacked on phones. */
+.prem{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 22px;align-items:center;margin:0 0 22px;padding:16px;border:2px solid var(--lane-show,#ff3b2f);border-radius:16px;background:var(--panel)}
+.prem[hidden]{display:none}
+.prem img{display:block;width:100%;height:auto;border-radius:10px}
+.prem h3{margin:4px 0 6px;font:400 clamp(1.3rem,3.6vw,1.75rem)/1.15 var(--font-serif);color:var(--p-white)}
+.prem p{margin:0 0 10px;font-family:var(--font-serif);line-height:1.5}
+.prem .pw{font:400 .95rem/1.3 var(--font-display);letter-spacing:.06em;color:var(--yellow)}
+.prem .go2{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--lane-show,#ff3b2f);color:var(--p-white);font:400 1rem/1.2 var(--font-display);letter-spacing:.06em;text-decoration:none}
+.prem .go2:hover,.prem .go2:focus-visible{background:var(--lane-show,#ff3b2f);color:#000}
+@media (max-width:640px){.prem{grid-template-columns:1fr}}
+</style>
   <section aria-labelledby="h-next" data-nav-label="Next up">
     <h2 id="h-next">Next up</h2>
     <p class="lead">Come through, or catch it here afterward.</p>
+    <!-- PREMIERE: the first box shows until 7:00 PM Eastern on Dec 23, 2026, then the second takes over (/assets/timed.js).
+         PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
+    <div class="prem" id="premiere" data-until="2026-12-24T00:00:00Z">
+      <img src="/assets/cinema-gift-from-the-gods.webp" alt="Two stones strike and throw sparks. The words read: A gift from the gods?" width="1280" height="720" loading="lazy">
+      <div>
+        <p class="pw">Wed, Dec 23 &middot; 7:00 PM Eastern on YouTube</p>
+        <h3 data-voice="claude">They Thought Fire Was a Gift From the Gods</h3>
+        <p data-voice="claude">A Prologic Cinema premiere of The Light Amongst the Mire, a motion comic by Flofokuz.</p>
+        <p data-voice="claude">Fire didn&rsquo;t come from the gods. Somebody carried it. Join Flofokuz live in the chat for the first Prologic Cinema motion comic.</p>
+        <a class="go2" href="https://youtu.be/O-AgHT3M-6c" target="_blank" rel="noopener">Watch the Premiere</a>
+      </div>
+    </div>
+    <div class="prem" data-from="2026-12-24T00:00:00Z" hidden>
+      <img src="/assets/cinema-gift-from-the-gods.webp" alt="Two stones strike and throw sparks. The words read: A gift from the gods?" width="1280" height="720" loading="lazy">
+      <div>
+        <p class="pw">Now showing in The Cinema</p>
+        <h3>The Light Amongst the Mire</h3>
+        <p data-voice="claude">Fire didn&rsquo;t come from the gods. Somebody carried it. The first Prologic Cinema motion comic, by Flofokuz.</p>
+        <a class="go2" href="/network/cinema/">Watch the film</a>
+      </div>
+    </div>
     <img class="xhc-logo" src="/assets/xhc-logo.webp" alt="The Xtra Hype Connection podcast logo: a winged emblem over a cracked green egg" width="600" height="337" loading="lazy">
     <!-- Next up and Last show fill themselves in from /assets/show-data.js (the one list of shows and episodes).
          Add an episode there and this box, the show page and the Quest Board all follow.
@@ -344,6 +377,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
     <p class="last" id="ns-last"><b>Last show, Friday, December 4:</b> Cooler Talk, &ldquo;Creating and Working from a Foundation to Support Our Seniors.&rdquo; <a href="https://www.youtube.com/@FloFokuz/streams" target="_blank" rel="noopener">Watch the replays</a></p>
   </section>
 <script src="/assets/show-data.js?v=1221a"></script>
+<script src="/assets/timed.js?v=1222a"></script>
 <script>/* Next up and Last show, from the shared show list. Next up moves on at 6:00 PM Eastern. */
 (function(){
   var S=window.ShowData; if(!S) return;

@@ -211,6 +211,7 @@ html{scroll-padding-top:86px}
 .crier-h{font:400 clamp(1.6rem,4.6vw,2.4rem)/1.1 var(--font-mark);color:var(--p-gold);margin:0 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.6)}
 .notices{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .notices li{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-radius:4px;color:var(--p-umber);background:linear-gradient(180deg,var(--p-parch),var(--p-parch));box-shadow:inset 0 0 0 1px var(--p-gold),inset 0 0 26px rgba(120,80,30,.32),0 6px 16px rgba(0,0,0,.45);font-family:var(--font-serif)}
+.notices li[hidden]{display:none}
 .notices b{font:600 .9rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.1em;color:var(--p-rust)}
 .notices a{color:var(--p-rust);font-weight:600;white-space:nowrap}
 @media (max-width:600px){.notices li{grid-template-columns:1fr}}
@@ -273,11 +274,14 @@ html{scroll-padding-top:86px}
       <h2 class="crier-h">The Bellman's Post</h2>
       <p class="qlead">Hear me loud and clear, stay informed on what’s next for the network</p>
       <ul class="notices">
+        <li data-until="2026-12-24T00:00:00Z"><b>Wed, Dec 23 &middot; 7:00 PM</b><span data-voice="claude"><strong>They Thought Fire Was a Gift From the Gods.</strong> The YouTube premiere of The Light Amongst the Mire, a motion comic by Flofokuz. Join him live in the chat.</span><a href="https://youtu.be/O-AgHT3M-6c" target="_blank" rel="noopener">Watch the Premiere</a></li>
+        <li data-from="2026-12-24T00:00:00Z" hidden><b>Now showing</b><span data-voice="claude"><strong>The Light Amongst the Mire.</strong> The first Prologic Cinema motion comic, by Flofokuz.</span><a href="/network/cinema/">Watch the film</a></li>
         <li id="bp-next"><b>Next show &middot; 6:00 PM</b><span><strong>Xtra Hype Connection.</strong> Bite-Sized on Mondays, Cooler Talk on Fridays.</span><a href="/network/xtra-hype/">Details</a></li>
         <li><b>Every Mon &amp; Fri</b><span><strong>The show runs twice a week</strong>, except the last Monday of the month.</span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">Save a seat</a></li>
       </ul>
     </div>
     <script src="/assets/show-data.js?v=1221a"></script>
+    <script src="/assets/timed.js?v=1222a"></script>
     <script>/* The Bellman's Post: the next show comes from the shared show list (/assets/show-data.js). */
     (function(){
       var S=window.ShowData, li=document.getElementById("bp-next"); if(!S||!li) return; var e=S.esc;
