@@ -114,6 +114,13 @@
    "sitemap": true
   },
   {
+   "path": "/network/cinema/",
+   "name": "The Cinema (motion comics, The Show lane)",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/gameplan/services/internet/",
    "name": "Internet offer",
    "area": "grounds",

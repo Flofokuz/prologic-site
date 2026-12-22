@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cinema · Motion comics · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/network/cinema/">
+<meta property="og:url" content="https://prologicstrategies.com/network/cinema/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta name="description" content="The Cinema: motion comics from the Prologic Strategies lore, by Flofokuz. Now showing: The Torch Run, The Light Amongst the Mire.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1212c">
+<style>
+/* The Cinema: The Show lane (red). One screen up top plays whichever feature is picked;
+   the reel below lists every feature in saga order. To add a feature, copy a card in the reel. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cin-sec{margin:38px 0 0;scroll-margin-top:84px}
+.cin-sec h2{font:200 clamp(2rem,6vw,3rem)/1.05 var(--font-display);color:var(--lane-show);margin:0 0 12px}
+.cin-say{font:1.12rem/1.65 var(--font-serif);max-width:62ch;margin:0 0 18px;color:var(--p-white);border-left:4px solid var(--lane-show);padding:4px 0 4px 18px}
+
+/* The screen: a 16:9 frame. Before play it shows the poster and title card; after play, the YouTube player. */
+.screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#050806;border:2px solid var(--lane-show);box-shadow:0 0 0 6px #000,0 18px 50px rgba(255,59,47,.18)}
+.poster[hidden]{display:none}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:5% 6%;color:var(--p-white);
+  background:
+    radial-gradient(ellipse 34% 46% at 50% 38%,rgba(255,170,60,.55),rgba(255,59,47,.18) 55%,transparent 75%),
+    radial-gradient(ellipse 120% 60% at 50% 110%,#13241a 0,#0a140e 45%,transparent 75%),
+    linear-gradient(180deg,#020403 0,#07100b 60%,#0d1a12 100%)}
+/* POSTER IMAGE SLOT: to use a still from the film, add style="--poster:url(/assets/your-still.webp)" to .poster */
+.poster[style*="--poster"]{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.8)),var(--poster) center/cover no-repeat}
+.poster .glow{position:absolute;left:50%;top:38%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,120,40,.18) 45%,transparent 70%);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.poster .glow{animation:flick 2.6s ease-in-out infinite alternate}@keyframes flick{0%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}45%{opacity:1}100%{opacity:.85;transform:translate(-50%,-52%) scale(1.04)}}}
+.card-title{position:relative;display:grid;gap:.35em;justify-items:center}
+.card-title .kick{font:400 clamp(.7rem,1.8vw,.95rem)/1 var(--font-display);letter-spacing:.32em;text-transform:uppercase;color:var(--p-gold)}
+.card-title .main{font:400 clamp(1.6rem,5.6vw,3.6rem)/1.02 var(--font-serif);margin:0;text-wrap:balance;text-shadow:0 3px 18px #000}
+.card-title .by{font:300 clamp(.8rem,2vw,1.05rem)/1 var(--font-display);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.card-title .cut{margin-top:.4em;font:600 clamp(.62rem,1.5vw,.78rem)/1 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:#000;background:var(--lane-show);border-radius:999px;padding:5px 12px}
+.play{position:relative;margin-top:clamp(10px,2.4vw,22px);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--lane-show);background:rgba(0,0,0,.72);color:var(--p-white);font:400 1.05rem/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.play svg{width:18px;height:18px;fill:var(--lane-show)}
+.play:hover,.play:focus-visible{background:var(--lane-show);color:#000}.play:hover svg,.play:focus-visible svg{fill:#000}
+.play:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.play[disabled]{cursor:default;opacity:.85;background:rgba(0,0,0,.72);color:var(--p-white);border-style:dashed}
+.play[disabled] svg{fill:rgba(255,255,255,.6)}
+.under{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:14px 0 0;font-family:var(--font-serif);color:var(--p-white)}
+.under small{color:rgba(255,255,255,.7)}
+.under a{color:var(--lane-show)}
+.yt-note{margin:8px 0 0;font:.88rem/1.5 var(--font-serif);color:rgba(255,255,255,.65)}
+
+/* The reel: every feature in saga order. Numbers read in order, so the lore is told in order. */
+.reel{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));counter-reset:none}
+.feature{display:grid;gap:8px;align-content:start;padding:18px 20px;border:2px solid var(--lane-show);border-radius:16px;background:var(--panel);font-family:var(--font-serif)}
+.feature.soon{border-style:dashed;border-color:rgba(255,59,47,.6)}
+.feature .num{font:400 .82rem/1 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--lane-show)}
+.feature h3{margin:0;font:400 1.45rem/1.15 var(--font-serif);color:var(--p-white)}
+.feature h3 small{display:block;font:300 .8rem/1.3 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:4px}
+.feature p{margin:0}
+.feature .st{justify-self:start;font:600 .72rem/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 10px;background:var(--lane-show);color:#000}
+.feature.soon .st{background:none;color:var(--lane-show);border:1px solid var(--lane-show)}
+.feature .watch{justify-self:start;margin-top:4px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--lane-show);background:none;color:var(--p-white);font:400 1rem/1 var(--font-display);letter-spacing:.06em;cursor:pointer}
+.feature .watch:hover,.feature .watch:focus-visible{background:var(--lane-show);color:#000}
+.feature .watch:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.feature .watch[hidden]{display:none}
+.feature[aria-current="true"]{box-shadow:0 6px 0 var(--lane-show)}
+.back{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px 16px}
+</style>
+<link rel="stylesheet" href="/assets/motion.css?v=1129b">
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+<script src="/assets/stats.js?v=1212a" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+    <header class="top">
+      <div class="brand"><a href="/home/" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+      <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a><a href="/gameplan/">The Gameplan</a><a href="/network/">The Network</a><a href="/workshop/">The Workshop</a><a href="/study/">The Study</a><a href="/home/#pullup">Pull up</a></nav>
+    </header>
+</div></div>
+<main id="main">
+<div class="page-head lane-show" data-art-slot="The Cinema banner">
+  <!-- BANNER SLOT: commissioned art for The Cinema banner goes here (no AI art). Add class "lb" and style="--banner:url(...)" when it arrives. -->
+  <div class="wrap">
+    <div class="title">
+      <p class="wing-sign">The Show</p>
+      <h1 class="wing-h">The <b>CINEMA</b></h1>
+      <!-- PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
+      <p class="draft" data-voice="claude">Motion comics from our lore, told in order. Grab a seat.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 2400 110" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 46 Q150 0 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 T2100 46 T2400 46 V110 H0Z"/><path class="w2" d="M0 76 Q150 34 300 76 T600 76 T900 76 T1200 76 T1500 76 T1800 76 T2100 76 T2400 76 V110 H0Z"/></svg>
+</div>
+<div class="wrap">
+
+<section class="cin-sec" id="now-showing" aria-labelledby="h-now">
+  <h2 id="h-now">Now showing</h2>
+  <!-- PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
+  <p class="cin-say draft" data-voice="claude">A fire carrier, a cold road and a song nobody can shake. The first story from the Prologic lore, written by Flofokuz.</p>
+
+  <!-- The screen plays the reel card marked data-now. Its YouTube video ID lives on that card, further down. -->
+  <div class="screen" id="screen" aria-label="Video screen">
+    <div class="poster" id="poster">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="card-title">
+        <span class="kick" id="tc-kick">The Torch Run</span>
+        <p class="main" id="tc-main">The Light Amongst the Mire</p>
+        <span class="by" id="tc-by">A story by Flofokuz</span>
+        <span class="cut" id="tc-cut">Theatrical cut</span>
+        <button class="play" id="play" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span id="play-l">Premiere coming soon</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="under">
+    <span id="now-line">Feature I &middot; voiced by Flofokuz, words on screen</span>
+    <a id="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener" hidden><span id="yt-l">Watch on YouTube</span><span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <p class="yt-note">The film plays from YouTube. Nothing from YouTube loads until you press play.</p>
+</section>
+
+<section class="cin-sec" id="the-reel" aria-labelledby="h-reel">
+  <h2 id="h-reel">The reel, in saga order</h2>
+  <!-- PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
+  <p class="cin-say draft" data-voice="claude">Each feature picks up where the last one leaves off. Watch them in order.</p>
+  <ol class="reel" id="reel">
+
+    <!-- =====================================================================
+         FEATURE I. PASTE THE YOUTUBE VIDEO ID between the quotes in data-youtube="".
+         Example: for https://www.youtube.com/watch?v=AbC123xyz_0 paste AbC123xyz_0
+         (pasting the whole YouTube link works too). Leave it empty and the screen says
+         "Premiere coming soon".
+         data-premiere is the premiere time in UTC (00:00Z = 7:00 PM Eastern the night before, in winter).
+         Until then the button says "Watch the Premiere"; after it, "Play". Take it out when it no longer matters.
+         ===================================================================== -->
+    <li class="feature" data-now data-youtube="O-AgHT3M-6c" data-premiere="2026-12-24T00:00:00Z"
+        data-num="Feature I" data-kick="The Torch Run" data-title="The Light Amongst the Mire"
+        data-by="A story by Flofokuz" data-cut="Theatrical cut" data-line="Feature I &middot; voiced by Flofokuz, words on screen">
+      <span class="num">Feature I</span>
+      <h3><small>The Torch Run</small>The Light Amongst the Mire</h3>
+      <span class="st">Theatrical cut</span>
+      <!-- PLACEHOLDER COPY -->
+      <p class="draft" data-voice="claude">Flofokuz tells it himself and does every voice, with the words on screen.</p>
+      <button class="watch" type="button" hidden>Watch on the screen</button>
+    </li>
+
+    <!-- FEATURE II: the next saga. Title not set yet. When it's ready: put its title in data-title and the h3,
+         paste its video ID in data-youtube, and change class="feature soon" to class="feature". -->
+    <li class="feature soon" data-youtube=""
+        data-num="Feature II" data-kick="The next saga" data-title="Title coming"
+        data-by="A story by Flofokuz" data-cut="Coming soon" data-line="Feature II">
+      <span class="num">Feature II</span>
+      <h3><small>The next saga</small>Title coming</h3>
+      <span class="st">Coming soon</span>
+      <!-- PLACEHOLDER COPY -->
+      <p class="draft" data-voice="claude">The story keeps going from where the Torch Run ends.</p>
+      <button class="watch" type="button" hidden>Watch on the screen</button>
+    </li>
+
+    <!-- To add another feature (the next comic, a second cut): copy one <li class="feature"> ... </li> block,
+         paste it where it belongs in the saga order, then change its number, titles and data-youtube.
+         Cards with a video ID get a "Watch on the screen" button. Only one card should have data-now. -->
+
+  </ol>
+</section>
+
+<p class="back"><a class="btn lane-show" href="/network/xtra-hype/">The live show</a> <a class="btn lane-network" href="/network/">Back to The Network</a></p>
+
+  <footer>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York &middot; <a href="/network/team/flofokuz/">About</a> &middot; <a class="em-link" href="/home/#pullup" data-u="prologicstrategies" data-d="gmail.com" data-q="">email us</a></footer>
+</div>
+</main>
+<script>/*emFix*/document.querySelectorAll('a.em-link').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e+(a.dataset.q||'');if(!a.dataset.keep)a.textContent=e;});</script>
+<script>
+/* The Cinema screen. Reads each reel card's data-youtube (an ID or a full YouTube link).
+   The card with data-now starts on the screen. Pressing play swaps the poster for the YouTube player. */
+(function(){
+  "use strict";
+  function idOf(v){
+    v=(v||"").trim(); if(!v) return "";
+    var m=/(?:youtu\.be\/|[?&]v=|\/(?:embed|live|shorts)\/)([A-Za-z0-9_-]{11})/.exec(v);
+    if(m) return m[1];
+    return /^[A-Za-z0-9_-]{11}$/.test(v)?v:"";
+  }
+  var screen=document.getElementById("screen"), poster=document.getElementById("poster");
+  var play=document.getElementById("play"), playL=document.getElementById("play-l");
+  var ytLink=document.getElementById("yt-link"), nowLine=document.getElementById("now-line");
+  var cards=[].slice.call(document.querySelectorAll("#reel .feature"));
+  var current=null;
+  function set(id,t){var el=document.getElementById(id); if(el) el.textContent=t||"";}
+  function show(card,start){
+    current=card;
+    cards.forEach(function(c){c.removeAttribute("aria-current");});
+    card.setAttribute("aria-current","true");
+    var f=screen.querySelector("iframe"); if(f) f.remove();
+    poster.hidden=false;
+    set("tc-kick",card.dataset.kick); set("tc-main",card.dataset.title); set("tc-by",card.dataset.by); set("tc-cut",card.dataset.cut);
+    nowLine.textContent=card.dataset.line||card.dataset.num||"";
+    var id=idOf(card.dataset.youtube);
+    if(id){
+      var soon=Date.parse(card.dataset.premiere||"")>Date.now();
+      play.disabled=false; playL.textContent=soon?"Watch the Premiere":"Play";
+      play.setAttribute("aria-label",(soon?"Watch the Premiere: ":"Play ")+(card.dataset.title||"the film"));
+      if(soon) nowLine.textContent="Premieres Wednesday, December 23, 7:00 PM Eastern";
+      set("yt-l",soon?"Join the live chat on YouTube":"Watch on YouTube");
+      ytLink.href="https://www.youtube.com/watch?v="+id; ytLink.hidden=false;
+    }else{
+      play.disabled=true; playL.textContent="Premiere coming soon"; play.removeAttribute("aria-label");
+      ytLink.hidden=true;
+    }
+    if(start&&id) load(id,card.dataset.title);
+  }
+  function load(id,title){
+    var f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.title=(title||"Film")+", YouTube video player";
+    f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.referrerPolicy="strict-origin-when-cross-origin";
+    f.allowFullscreen=true;
+    poster.hidden=true; screen.appendChild(f); f.focus();
+  }
+  play.addEventListener("click",function(){ if(current){var id=idOf(current.dataset.youtube); if(id) load(id,current.dataset.title);} });
+  cards.forEach(function(c){
+    var b=c.querySelector(".watch");
+    if(b&&idOf(c.dataset.youtube)){
+      b.hidden=false;
+      b.setAttribute("aria-label","Watch "+(c.dataset.title||"this feature")+" on the screen");
+      b.addEventListener("click",function(){ show(c,true); document.getElementById("now-showing").scrollIntoView({block:"start"}); });
+    }
+  });
+  show(cards.filter(function(c){return c.hasAttribute("data-now");})[0]||cards[0],false);
+})();
+</script>
+<script src="/assets/questlog.js?v=1220b" defer></script>
+<script src="/assets/section-nav.js?v=1212a" defer></script>
+<script src="/assets/site-nav.js?v=1221a" defer></script>
+</body>
+</html>
