@@ -69,6 +69,7 @@ main{padding-top:16px}
 .wave canvas{width:100%;height:100%;display:block}
 .wave span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;padding:0 8px;text-align:center}
 .head{position:absolute;top:0;bottom:0;left:0;width:3px;background:#10191a;opacity:0;will-change:transform}
+.fix{display:flex;gap:6px;align-items:center;margin-top:10px}.fix button{flex:1 1 auto;padding:0 8px;white-space:nowrap}.fix b{flex:0 0 58px;text-align:right}
 .more{display:grid;gap:4px;margin-top:10px}
 .more label{display:grid;grid-template-columns:62px 1fr 64px;gap:8px;align-items:center;min-height:44px}
 .more output{text-align:right;font-weight:700}
@@ -88,7 +89,9 @@ input[type=range]{width:100%;accent-color:#10191a;min-height:36px}
 #beats{display:flex;gap:5px;align-items:center;flex:none}
 #beats i{width:12px;height:12px;border-radius:50%;background:var(--panel)}#beats i.b{background:var(--go)}
 </style>
+<style>#ask{background:var(--go);color:#1b1a10;border-radius:12px;padding:12px;margin-bottom:10px}#ask p{margin:0 0 10px;font-weight:700}#ask button{background:#1b1a10;color:var(--ink)}#ask #askno{background:none;color:#1b1a10;text-decoration:underline}</style>
 <div id="dock">
+ <div id="ask" role="group" aria-label="Timing check" hidden><p>One timing check first. Unplug headphones, turn the volume up and stay quiet for 4 seconds.</p><button id="askgo">Match timing</button><button id="askno">Skip</button></div>
  <div id="status"><span id="say" role="status">Headphones in, then tap a red button and hum.</span><span id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
  <div id="meter" aria-hidden="true"><i></i></div>
  <div class="row"><button id="play">Play</button><button id="save">Save tracks</button><button id="mic" hidden>Mic off</button></div>
@@ -102,7 +105,8 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const lane=(n,i)=>({id:uid(),name:n,color:COL[i%8],vol:.8,pan:0,nudge:0,mute:false,solo:false,take:null,prev:null});
 const fresh=()=>({id:uid(),name:'New idea',bpm:90,bars:4,click:true,lanes:NAMES.map(lane),at:Date.now()});
 let S=fresh(),ctx,master,mic,cap,job=null,playing=false,t0=0,nodes={},clickSrc=[],clickGain,open=null,taps=[],busy=false,calib=null,lvl=0;
-let lat=null;try{const v=localStorage.getItem('hum-lat');if(v!==null)lat=+v}catch{}
+let lat=null,matched=false,lastTake=null,skip=false;try{const v=localStorage.getItem('hum-lat2');if(v!==null){lat=+v;matched=true}}catch{}
+const setLat=ms=>{lat=Math.max(0,Math.min(600,Math.round(ms)));matched=true;try{localStorage.setItem('hum-lat2',lat)}catch{}$('calnote').textContent='Matched at '+lat+' ms. Redo it when you switch headphones.'};
 const say=t=>$('say').textContent=t, warn=t=>{$('warn').hidden=!t;$('warn').textContent=t||''};
 const beat=()=>60/S.bpm, N=(b=S.bars)=>Math.round(b*240/S.bpm*SR), dur=()=>N()/SR;
 const hasTakes=()=>S.lanes.some(l=>l.take||l.prev);
@@ -115,9 +119,9 @@ async function list(){const a=(await store('readonly',s=>s.getAll())||[]).sort((
 /* ---------- audio ---------- */
 async function wake(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:SR,latencyHint:'interactive'});
   master=ctx.createDynamicsCompressor();master.threshold.value=-6;master.ratio.value=12;master.connect(ctx.destination);
-  clickGain=ctx.createGain();clickGain.connect(ctx.destination)}
+  clickGain=ctx.createGain();clickGain.connect(master)}
  if(ctx.state!=='running')await ctx.resume();
- if(lat===null)lat=Math.round(((ctx.outputLatency||.04)+(ctx.baseLatency||.01)+.03)*1000)}
+ if(lat===null)lat=Math.round(((ctx.outputLatency||.04)+(ctx.baseLatency||.01)+.09)*1000)}
 const WK=`class C extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}
 process(i){const x=i[0][0];if(x){if(!this.n)this.f=currentFrame;this.b.set(x,this.n);this.n+=x.length;if(this.n>=1024){this.port.postMessage({f:this.f,d:this.b.slice(0)});this.n=0}}return true}}registerProcessor('cap',C)`;
 async function openMic(){if(mic)return true;
@@ -148,28 +152,36 @@ function mix(){for(const l of S.lanes){const n=nodes[l.id];if(n){n.g.gain.cancel
 function run(countIn){const b=beat();t0=ctx.currentTime+.12+(countIn?4*b:0);playing=true;
  const a=new Float32Array(N());for(let i=0;i<S.bars*4;i++)tick(a,Math.round(i*b*SR),i%4===0);
  const s=ctx.createBufferSource();s.buffer=buf(a);s.loop=true;s.connect(clickGain);s.start(t0);clickSrc=[s];
- if(countIn){const c=new Float32Array(Math.round(4*b*SR));for(let i=0;i<4;i++)tick(c,Math.round(i*b*SR),i===0);const q=ctx.createBufferSource();q.buffer=buf(c);q.connect(ctx.destination);q.start(t0-4*b);clickSrc.push(q)}
+ if(countIn){const c=new Float32Array(Math.round(4*b*SR));for(let i=0;i<4;i++)tick(c,Math.round(i*b*SR),i===0);const q=ctx.createBufferSource();q.buffer=buf(c);q.connect(master);q.start(t0-4*b);clickSrc.push(q)}
  S.lanes.forEach(start);mix();$('play').textContent='Stop';loopUI()}
 function halt(){job=null;playing=false;clickSrc.forEach(s=>{try{s.stop()}catch{}});clickSrc=[];Object.keys(nodes).forEach(drop);$('play').textContent='Play';draw();say('Stopped')}
-async function rec(id){if(busy||calib)return;
+const ask=v=>$('ask').hidden=!v;
+async function rec(id){if(busy||calib)return;if(!job&&!matched&&!skip){ask(true);$('askgo').focus();return}
  if(job){if(job.id===id){const solo=!S.lanes.some(l=>l.take);job=null;solo?halt():(mix(),draw());say('Take cancelled')}return}
  busy=true;try{await wake();if(!await openMic())return;
  if(!playing)run(true);const now=ctx.currentTime,at=now<t0?t0:t0+Math.ceil((now+.15-t0)/dur())*dur();
- job={id,at,from:Math.round((at+lat/1000)*SR),buf:new Float32Array(N())};mix();draw()}catch(e){say('Audio could not start: '+(e.message||e.name))}finally{busy=false}}
-function finish(){const j=job,l=S.lanes.find(x=>x.id===j.id);job=null;if(!l)return;const a=j.buf,F=240;let m=0;
+ const pad=Math.round((lat/1000+(matched?.02:.3))*SR);job={id,at,click:S.click,from:Math.round(at*SR),buf:new Float32Array(N()+pad)};mix();draw()}catch(e){say('Audio could not start: '+(e.message||e.name))}finally{busy=false}}
+function finish(){const j=job,l=S.lanes.find(x=>x.id===j.id);job=null;if(!l)return;let heard=false;if(j.click){const g=lag(j.buf,beatsAt(),i=>i%4?1200:1800);if(g!==null){heard=true;if(Math.abs(g-lat)>4)setLat(g)}}
+ const o=Math.min(Math.round(lat*SR/1000),j.buf.length-N()),a=j.buf.slice(o,o+N()),F=240;let m=0;
  for(let i=0;i<a.length;i++)m+=a[i];m/=a.length;let p=0;for(let i=0;i<a.length;i++){a[i]-=m;p=Math.max(p,Math.abs(a[i]))}
  for(let i=0;i<F;i++){a[i]*=i/F;a[a.length-1-i]*=i/F}
- l.prev=l.take;l.take={pcm:a,gain:Math.min(12,.6/Math.max(p,.001)),bars:S.bars};l.nudge=0;start(l);mix();draw();keep();
- say(p<.012?l.name+' came in very quiet. Get closer to the mic.':p>.985?l.name+' is in, but it clipped. Back off a little.':l.name+' is in. Tap another lane to stack.')}
+ l.prev=l.take;l.take={pcm:a,gain:Math.min(12,.6/Math.max(p,.001)),bars:S.bars};l.nudge=0;lastTake=l.id;start(l);mix();draw();keep();
+ say(p<.012?l.name+' came in very quiet. Get closer to the mic.':p>.985?l.name+' is in, but it clipped. Back off a little.':heard?l.name+' is in. The click got into the mic, so use headphones for a clean take.':l.name+' is in. Off the beat? Use Earlier or Later on its lane.')}
 /* ---------- timing match: play ticks, hear them, measure the gap ---------- */
-function gap(a,step,n){const r=[];for(let k=0;k<n;k++){const o=Math.round(k*step),w=a.subarray(o,o+Math.round(step*.9));let m=0,s=0;const h=new Float32Array(w.length);
-  for(let i=1;i<w.length;i++){h[i]=Math.abs(w[i]-w[i-1]);s+=h[i];if(h[i]>m)m=h[i]}if(m<8*s/w.length)continue;r.push(h.findIndex(v=>v>m*.4)/SR*1000)}
- r.sort((x,y)=>x-y);if(r.length<4)return null;const c=r[r.length>>1];return r.filter(x=>Math.abs(x-c)<12).length>=4?Math.round(c):null}
+const beatsAt=()=>Array.from({length:S.bars*4},(_,i)=>Math.round(i*beat()*SR));
+/* Stack every beat on top of the others: the ticks add up, humming cancels out. Then find where the tick sits. */
+function lag(a,at,hz){let best=null;const W=Math.min(Math.round(.5*SR),Math.round((at[1]-at[0])*.95)),T=700;
+ for(const f of new Set(at.map((_,i)=>hz(i)))){const f0=new Float32Array(W+T);let n=0;at.forEach((p,i)=>{if(hz(i)!==f||p+W+T>a.length)return;n++;let e=1e-6;for(let k=0;k<W+T;k+=4)e+=a[p+k]**2;const g=1/Math.sqrt(e);for(let k=0;k<W+T;k++)f0[k]+=a[p+k]*g});if(n<2)continue;
+  const w=2*Math.PI*f/SR,sn=new Float32Array(T),cs=new Float32Array(T);for(let i=0;i<T;i++){const e=Math.exp(-i/260);sn[i]=Math.sin(w*i)*e;cs[i]=Math.cos(w*i)*e}
+  const r=new Float32Array(W);let pk=0;for(let o=0;o<W;o+=2){let x=0,y=0;for(let i=0;i<T;i+=2){x+=f0[o+i]*sn[i];y+=f0[o+i]*cs[i]}r[o]=Math.hypot(x,y);if(r[o]>r[pk])pk=o}
+  let q=0,c=0;for(let o=0;o<W;o+=2)if(Math.abs(o-pk)>900){q+=r[o]*r[o];c++}const z=r[pk]/Math.sqrt(q/c+1e-12);if(!best||z>best.z)best={z,ms:pk/SR*1000}}
+ lag.z=best?best.z:0;return best&&best.z>LZ?best.ms:null}
+const LZ=9;
 $('cal').onclick=async()=>{if(job||busy||calib)return;if(playing)halt();await wake();if(!await openMic())return;
- const st=.6*SR,a=new Float32Array(6*st);for(let i=0;i<6;i++)tick(a,i*st,true);const s=ctx.createBufferSource(),at=ctx.currentTime+.4;s.buffer=buf(a);s.connect(ctx.destination);s.start(at);
- say('Listening for 6 ticks. Stay quiet.');calib={from:Math.round(at*SR),buf:new Float32Array(6*st),done(){const g=gap(this.buf,st,6);
-  if(g===null){$('calnote').textContent='Could not hear the ticks. Turn it up, or hold one earbud right against the mic.';say('Timing not matched')}
-  else{lat=g;try{localStorage.setItem('hum-lat',g)}catch{}$('calnote').textContent='Matched: takes shift '+g+' ms earlier to sit on the beat.';say('Timing matched')}}}};
+ const st=.6*SR,a=new Float32Array(6*st);for(let i=0;i<6;i++)tick(a,i*st,true);const s=ctx.createBufferSource(),at=ctx.currentTime+.4;s.buffer=buf(a);s.connect(master);s.start(at);
+ say('Listening for ticks. Stay quiet.');calib={from:Math.round(at*SR),buf:new Float32Array(6*st),done(){const g=lag(this.buf,[0,1,2,3,4].map(i=>i*st),()=>1800);
+  if(g===null){$('calnote').textContent='Could not hear the ticks. Turn the volume up and unplug headphones, or hold one earbud right against the mic.';say('Timing not matched yet')}
+  else{setLat(g);ask(false);say('Timing matched')}}}};
 /* ---------- drawing ---------- */
 function draw(){const has=hasTakes();$('bpm').disabled=$('tap').disabled=has||playing;$('lock').hidden=!has;
  const mb=Math.max(1,...S.lanes.map(l=>Math.max(l.take?.bars||0,l.prev?.bars||0)));for(const o of $('bars').options)o.disabled=+o.value<mb;$('bars').disabled=!!job;
@@ -177,7 +189,8 @@ function draw(){const has=hasTakes();$('bpm').disabled=$('tap').disabled=has||pl
  $('lanes').innerHTML=S.lanes.map(l=>{const j=job&&job.id===l.id;return `<section class="lane${j?' wait':''}${l.take&&!aud(l)?' off':''}" style="--c:${l.color}" data-id="${esc(l.id)}">
 <div class="top"><input class="nm" id="n-${esc(l.id)}" aria-label="Lane name" maxlength="30" value="${esc(l.name)}"><button class="sq${l.mute?' sel':''}" data-a="mute" aria-pressed="${l.mute}" aria-label="Mute ${esc(l.name)}">M</button><button class="sq${l.solo?' sel':''}" data-a="solo" aria-pressed="${l.solo}" aria-label="Solo ${esc(l.name)}">S</button><button class="${open===l.id?'sel':''}" data-a="more" aria-expanded="${open===l.id}">Edit</button></div>
 <div class="body"><button class="rec" data-a="rec" aria-label="Record ${esc(l.name)}"><i></i><b>${j?'Cancel':l.take?'Redo':'Rec'}</b></button><div class="wave"><canvas></canvas><div class="head"></div>${l.take||j?'':'<span>Empty. Tap Rec and hum it.</span>'}</div></div>
-${open===l.id?`<div class="more">${[['vol','Volume',0,1.5,.01],['pan','Pan',-1,1,.05],['nudge','Nudge',-200,200,5]].map(([k,t,a,b,s])=>`<label>${t}<input type="range" id="${k}-${esc(l.id)}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}"><output>${fmt(k,l[k])}</output></label>`).join('')}
+${lastTake===l.id&&l.take&&!j?`<div class="fix"><button data-a="early" aria-label="Move this take 10 milliseconds earlier">Earlier</button><button data-a="late" aria-label="Move this take 10 milliseconds later">Later</button><b>${fmt('nudge',l.nudge)}</b></div>`:''}
+${open===l.id?`<div class="more">${[['vol','Volume',0,1.5,.01],['pan','Pan',-1,1,.05],['nudge','Nudge',-500,500,5]].map(([k,t,a,b,s])=>`<label>${t}<input type="range" id="${k}-${esc(l.id)}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}"><output>${fmt(k,l[k])}</output></label>`).join('')}
 <div class="row"><button data-a="undo" ${l.prev?'':'disabled'}>Swap to last take</button><button data-a="clear" ${l.take?'':'disabled'}>Clear</button><button data-a="del" ${S.lanes.length<2?'disabled':''}>Remove lane</button></div></div>`:''}</section>`}).join('');
  $('add').hidden=S.lanes.length>=8;S.lanes.forEach(waveOf)}
 const fmt=(k,v)=>k==='vol'?Math.round(v*100)+'%':k==='pan'?(Math.abs(v)<.03?'Center':(v<0?'L ':'R ')+Math.round(Math.abs(v)*100)):v+' ms';
@@ -221,26 +234,28 @@ $('save').onclick=async()=>{if(!S.lanes.some(l=>l.take))return;say('Packing your
  catch(e){say(e.code==='declined'?'Save cancelled. Your takes are still here.':e.code==='rate_limited'?'One moment, then tap Save again.':'Could not save here. Open the page in Chrome and try again.')}};
 /* ---------- controls ---------- */
 $('play').onclick=async()=>{if(playing)return halt();if(calib||busy)return;await wake();run(false);say(S.lanes.some(l=>l.take)?'Looping. Tap Rec on any lane to add to it.':'Click is running. Tap Rec when you feel it.');draw()};
+$('askgo').onclick=()=>$('cal').click();$('askno').onclick=()=>{skip=true;ask(false);say('Skipped. Tap Rec, then line takes up by ear.')};
 $('mic').onclick=()=>{if(job)halt();calib=null;closeMic();say('Mic is off')};
 $('click').onclick=()=>{S.click=!S.click;top_();mix();keep()};
 $('bpm').onchange=()=>{S.bpm=Math.max(50,Math.min(200,Math.round(+$('bpm').value)||90));top_();draw()};
 $('bars').onchange=()=>{const p=playing;if(p)halt();S.bars=+$('bars').value;draw();keep();if(p)run(false)};
 $('tap').onclick=()=>{const n=performance.now();if(n-taps.at(-1)>2000)taps=[];taps.push(n);taps=taps.slice(-6);if(taps.length>2){S.bpm=Math.max(50,Math.min(200,Math.round(60000*(taps.length-1)/(n-taps[0]))));top_();draw()}say(taps.length>2?S.bpm+' BPM':'Keep tapping')};
 $('song').oninput=()=>{S.name=$('song').value||'Untitled';keep()};
-$('new').onclick=()=>{if(playing)halt();S={...fresh(),click:S.click};open=null;top_();draw();list();say('New song. Set the tempo, then hum.')};
-$('songs').onchange=async()=>{const id=$('songs').value;if(!id)return;const s=await store('readonly',o=>o.get(id));if(s){if(playing)halt();S=s;open=null;top_();draw();say('Opened '+s.name)}$('songs').value=''};
+$('new').onclick=()=>{if(playing)halt();S={...fresh(),click:S.click};open=lastTake=null;top_();draw();list();say('New song. Set the tempo, then hum.')};
+$('songs').onchange=async()=>{const id=$('songs').value;if(!id)return;const s=await store('readonly',o=>o.get(id));if(s){if(playing)halt();S=s;open=lastTake=null;top_();draw();say('Opened '+s.name)}$('songs').value=''};
 $('add').onclick=()=>{S.lanes.push(lane('Lane '+(S.lanes.length+1),S.lanes.length));draw();keep()};
 $('lanes').addEventListener('input',e=>{const l=S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id),k=e.target.dataset.k;if(k){l[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(k,l[k]);if(k==='nudge')waveOf(l);else mix()}else l.name=e.target.value||'Lane';keep()});
 $('lanes').addEventListener('change',e=>{if(e.target.dataset.k==='nudge'){start(S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id));mix()}});
 $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const l=S.lanes.find(x=>x.id===b.closest('.lane').dataset.id),a=b.dataset.a;if(a==='rec')return rec(l.id);
  if(job&&job.id===l.id&&a!=='mute'&&a!=='solo')return;
+ if(a==='early'||a==='late'){const was=l.nudge,to=was+(a==='late'?10:-10);l.nudge=Math.max(-500,Math.min(500,to));setLat(lat-(l.nudge-was));start(l);mix();draw();keep();el(l.id).querySelector(`[data-a=${a}]`).focus();say(l.name+' moved 10 ms '+(a==='early'?'earlier':'later')+'. New takes follow this too.');return}
  if(a==='mute'||a==='solo')l[a]=!l[a];if(a==='more')open=open===l.id?null:l.id;if(a==='undo'){[l.take,l.prev]=[l.prev,l.take];start(l)}
  if(a==='clear'){l.prev=l.take;l.take=null;drop(l.id);say(l.name+' cleared. Swap to last take brings it back.')}
  if(a==='del'){drop(l.id);S.lanes=S.lanes.filter(x=>x!==l)}mix();draw();if(a!=='more')keep()});
 function top_(){$('song').value=S.name;$('bpm').value=S.bpm;$('bars').value=S.bars;$('click').textContent=S.click?'Click on':'Click off';$('click').className=S.click?'on':'';$('click').setAttribute('aria-pressed',S.click)}
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;S.lanes.forEach(waveOf)}});
 addEventListener('pagehide',closeMic);
-if(lat!==null)$('calnote').textContent='Matched at '+lat+' ms. Redo it when you switch headphones.';
+if(matched)setLat(lat);
 top_();draw();list().then(a=>{if(a[0]&&!hasTakes()&&!playing&&!job){S=a[0];top_();draw();say('Picked up where you left off: '+S.name)}});
 }
 </script></body></html>
