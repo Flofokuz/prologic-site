@@ -763,6 +763,13 @@
    "area": "system",
    "status": "live",
    "sitemap": true
+  },
+  {
+   "path": "/humm/",
+   "name": "Humm-onizer (hum loop recorder; direct link only, not in the menu yet)",
+   "area": "tool",
+   "status": "draft",
+   "sitemap": false
   }
  ]
 }

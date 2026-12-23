@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Humm-onizer</title>
+<meta name="description" content="The Humming Harmonizer. Hum a part, loop it, stack the next one. Save a stereo mix and a separate mono file for every lane.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://prologicstrategies.com/humm/">
+<link rel="manifest" href="/humm/app.webmanifest">
+<link rel="apple-touch-icon" href="/humm/icon-192.png">
+<meta name="theme-color" content="#0f2b2c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 200%22%3E%3Cg fill=%22none%22 stroke=%22%23f7c843%22 stroke-width=%226%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M196 20a18 18 0 0 1 8 22%22/%3E%3Cpath d=%22M203 5a36 36 0 0 1 10 45%22/%3E%3C/g%3E%3Cpath fill=%22%232f8f86%22 d=%22M121 84C122 56 114 28 92 5c-6 12-8 24-6 35-7 2-9 9-4 17-3 7 2 14 12 21z%22/%3E%3Cpath fill=%22%230f7a4b%22 d=%22M84 134 42 193l16-6 3 9 14-15 6 9 19-52z%22/%3E%3Cpath fill=%22%231fb36b%22 d=%22M108 66c8-15 26-22 40-13 9 6 11 17 7 28-7 22-26 44-52 57-10 5-20 8-30 17 3-18 8-34 14-47 6-15 13-29 21-42z%22/%3E%3Cpath fill=%22%23d9f2d0%22 d=%22M147 96c-9 17-24 32-44 42-9 4-17 7-25 13 14-24 36-44 57-55z%22/%3E%3Cpath fill=%22%23ef3b4f%22 d=%22M156 73c1 12-4 25-13 35-9-3-16-11-15-22 8-3 19-7 28-13z%22/%3E%3Cpath fill=%22%23f6f0dd%22 d=%22M154 57c13-4 25-11 37-21-8 14-20 25-35 33z%22/%3E%3Cpath fill=%22%237fe0c0%22 d=%22M118 92C103 60 68 32 12 24c5 13 12 23 21 29-4 5-1 11 9 16-2 6 3 11 13 13 0 7 7 11 17 11 3 7 14 10 28 8z%22/%3E%3Cpath fill=%22none%22 stroke=%22%232f8f86%22 stroke-width=%224%22 stroke-linecap=%22round%22 d=%22M36 53c22 5 42 13 60 27M44 69c18 2 34 8 48 17M57 83c12 0 23 3 33 8%22/%3E%3Ccircle cx=%22142%22 cy=%2264%22 r=%225.5%22 fill=%22%230a1f20%22/%3E%3Ccircle cx=%22144%22 cy=%2262%22 r=%221.8%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A phone loop recorder for humming song ideas. Set a tempo and loop length, hum one part at a time and each take stacks on the last while the loop keeps playing. Mix the lanes, then save one zip with a stereo mix and a separate mono WAV per lane. Dark teal with a green hummingbird logo and bold coloured waveform lanes. Also: looper, multitrack hum recorder, vocal sequencer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f2b2c;--deep:#0a1f20;--panel:#1a3f40;--ink:#f6f0dd;--soft:#b9cdc4;--rec:#ff4a30;--go:#f7c843}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+main,header{max-width:860px;margin:auto;padding:0 16px}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:10px;background:var(--panel);padding:0 14px;cursor:pointer}
+button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:18px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}.brand svg{flex:none;width:86px;height:78px}.brand p{margin:3px 0 0;font-size:17px}.brand a{color:var(--soft);display:inline-block;padding:6px 0}
+h1{font-size:clamp(27px,8.4vw,42px);line-height:1.05;margin:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#song{flex:1 1 100px;min-height:44px;border:0;border-bottom:2px solid var(--soft);background:none;font-size:18px;padding:0 2px}
+#songs{flex:0 1 112px;padding:0 8px}
+.set{margin:14px 0 0;background:var(--deep);border-radius:14px;padding:12px;display:grid;gap:10px}
+.set label{display:flex;align-items:center;gap:8px}
+#bpm{width:68px;min-height:44px;text-align:center;border:0;border-radius:10px;background:var(--panel);font-size:18px;font-weight:700}
+.on{background:var(--go);color:#1b1a10;font-weight:700}
+.hint{color:var(--soft);font-size:14px;margin:0}
+#warn{background:var(--rec);color:#200500;border-radius:12px;padding:12px 14px;margin:14px 0 0;font-weight:700}
+</style>
+<header>
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><g fill="none" stroke="#f7c843" stroke-width="6" stroke-linecap="round"><path d="M196 20a18 18 0 0 1 8 22"/><path d="M203 5a36 36 0 0 1 10 45"/></g><path fill="#2f8f86" d="M121 84C122 56 114 28 92 5c-6 12-8 24-6 35-7 2-9 9-4 17-3 7 2 14 12 21z"/><path fill="#0f7a4b" d="M84 134 42 193l16-6 3 9 14-15 6 9 19-52z"/><path fill="#1fb36b" d="M108 66c8-15 26-22 40-13 9 6 11 17 7 28-7 22-26 44-52 57-10 5-20 8-30 17 3-18 8-34 14-47 6-15 13-29 21-42z"/><path fill="#d9f2d0" d="M147 96c-9 17-24 32-44 42-9 4-17 7-25 13 14-24 36-44 57-55z"/><path fill="#ef3b4f" d="M156 73c1 12-4 25-13 35-9-3-16-11-15-22 8-3 19-7 28-13z"/><path fill="#f6f0dd" d="M154 57c13-4 25-11 37-21-8 14-20 25-35 33z"/><path fill="#7fe0c0" d="M118 92C103 60 68 32 12 24c5 13 12 23 21 29-4 5-1 11 9 16-2 6 3 11 13 13 0 7 7 11 17 11 3 7 14 10 28 8z"/><path fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round" d="M36 53c22 5 42 13 60 27M44 69c18 2 34 8 48 17M57 83c12 0 23 3 33 8"/><circle cx="142" cy="64" r="5.5" fill="#0a1f20"/><circle cx="144" cy="62" r="1.8" fill="#fff"/></svg><div><h1>Humm‑onizer</h1><p>The Humming Harmonizer</p><a href="https://prologicstrategies.com/home/">Prologic Strategies</a></div></div>
+<div class="row"><input id="song" aria-label="Song name" value="New idea" maxlength="60"><select id="songs" aria-label="Open a saved song"></select><button id="new">New</button></div>
+<div class="set">
+ <div class="row">
+  <label>BPM <input id="bpm" type="number" inputmode="numeric" min="50" max="200" value="90"></label>
+  <button id="tap">Tap tempo</button>
+  <label>Loop <select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select></label>
+  <button id="click" class="on" aria-pressed="true">Click on</button>
+ </div>
+ <p class="hint" id="lock" hidden>Tempo locks once you record, so every lane lines up. Tap New to use a different one.</p>
+ <div class="row"><button id="cal">Match timing</button><span class="hint" id="calnote" style="flex:1 1 180px">Do this once per headset so takes land on the beat.</span></div>
+</div>
+<div id="warn" role="alert" hidden></div>
+</header>
+<style>
+main{padding-top:16px}
+.lane{background:var(--c);color:#10191a;border-radius:16px;padding:10px;margin-bottom:12px}
+.lane .top{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.lane .nm{flex:1;border:0;background:none;font-weight:700;font-size:19px;min-height:44px;padding:0 4px}
+.lane button{background:rgba(255,255,255,.42);color:#10191a;font-weight:700}
+.lane .sq{width:46px;padding:0}
+.lane button.sel{background:#10191a;color:var(--c)}
+.body{display:flex;gap:10px;align-items:center}
+.lane .rec{flex:none;width:72px;height:72px;border-radius:50%;background:#10191a;color:#fff;padding:0;font-size:14px}
+.lane .rec i{display:block;width:24px;height:24px;border-radius:50%;background:var(--rec);margin:0 auto 3px}
+.lane.live .rec{background:var(--rec);color:#200500}.lane.live .rec i{background:#200500;border-radius:4px}
+.lane.wait .rec{background:var(--go);color:#10191a}
+.wave{position:relative;flex:1;height:84px;border-radius:10px;background:rgba(16,25,26,.14);overflow:hidden}
+.wave canvas{width:100%;height:100%;display:block}
+.wave span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;padding:0 8px;text-align:center}
+.head{position:absolute;top:0;bottom:0;left:0;width:3px;background:#10191a;opacity:0;will-change:transform}
+.more{display:grid;gap:4px;margin-top:10px}
+.more label{display:grid;grid-template-columns:62px 1fr 64px;gap:8px;align-items:center;min-height:44px}
+.more output{text-align:right;font-weight:700}
+input[type=range]{width:100%;accent-color:#10191a;min-height:36px}
+.lane.off .wave{opacity:.4}
+</style>
+<main><div id="lanes"></div><button id="add">Add a lane</button></main>
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:10px max(16px,calc(50vw - 414px)) calc(12px + env(safe-area-inset-bottom,0px))}
+#status{min-height:24px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+#meter{height:8px;border-radius:4px;background:var(--panel);margin:7px 0 9px;overflow:hidden}
+#meter i{display:block;height:100%;background:var(--go);transform-origin:left;transform:scaleX(0)}
+#dock .row{flex-wrap:nowrap}
+#play,#save{padding:0 6px;white-space:nowrap}#play{flex:1;background:var(--ink);color:#10191a;font-weight:700;font-size:18px;min-height:52px}
+#save{flex:1;background:var(--go);color:#1b1a10;font-weight:700;font-size:18px;min-height:52px}
+#mic{min-height:52px;padding:0 12px;white-space:nowrap}
+#beats{display:flex;gap:5px;align-items:center;flex:none}
+#beats i{width:12px;height:12px;border-radius:50%;background:var(--panel)}#beats i.b{background:var(--go)}
+</style>
+<div id="dock">
+ <div id="status"><span id="say" role="status">Headphones in, then tap a red button and hum.</span><span id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+ <div id="meter" aria-hidden="true"><i></i></div>
+ <div class="row"><button id="play">Play</button><button id="save">Save tracks</button><button id="mic" hidden>Mic off</button></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),SR=48000,COL=['#ff9d6e','#f7c843','#7fd0e8','#a9dc8b','#f59bb6','#d9c7a0','#b7b5f2','#7fe0c0'];
+const NAMES=['Melody','Bass','Chords','Drums'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lane=(n,i)=>({id:uid(),name:n,color:COL[i%8],vol:.8,pan:0,nudge:0,mute:false,solo:false,take:null,prev:null});
+const fresh=()=>({id:uid(),name:'New idea',bpm:90,bars:4,click:true,lanes:NAMES.map(lane),at:Date.now()});
+let S=fresh(),ctx,master,mic,cap,job=null,playing=false,t0=0,nodes={},clickSrc=[],clickGain,open=null,taps=[],busy=false,calib=null,lvl=0;
+let lat=null;try{const v=localStorage.getItem('hum-lat');if(v!==null)lat=+v}catch{}
+const say=t=>$('say').textContent=t, warn=t=>{$('warn').hidden=!t;$('warn').textContent=t||''};
+const beat=()=>60/S.bpm, N=(b=S.bars)=>Math.round(b*240/S.bpm*SR), dur=()=>N()/SR;
+const hasTakes=()=>S.lanes.some(l=>l.take||l.prev);
+/* ---------- saving on this phone ---------- */
+const idb=new Promise(r=>{try{const q=indexedDB.open('hum-stacker',1);q.onupgradeneeded=()=>q.result.createObjectStore('songs',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const store=async(m,f)=>{const d=await idb;if(!d)return null;return new Promise(r=>{try{const t=d.transaction('songs',m),q=f(t.objectStore('songs'));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>{warn('Your phone would not store that take. Save tracks now so you do not lose it.');r(null)}}catch{r(null)}})};
+let tm;const keep=()=>{clearTimeout(tm);tm=setTimeout(async()=>{S.at=Date.now();if(hasTakes()){await store('readwrite',s=>s.put(S));list()}},350)};
+async function list(){const a=(await store('readonly',s=>s.getAll())||[]).sort((x,y)=>y.at-x.at);
+ $('songs').innerHTML='<option value="">Saved ('+a.length+')</option>'+a.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');return a}
+/* ---------- audio ---------- */
+async function wake(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:SR,latencyHint:'interactive'});
+  master=ctx.createDynamicsCompressor();master.threshold.value=-6;master.ratio.value=12;master.connect(ctx.destination);
+  clickGain=ctx.createGain();clickGain.connect(ctx.destination)}
+ if(ctx.state!=='running')await ctx.resume();
+ if(lat===null)lat=Math.round(((ctx.outputLatency||.04)+(ctx.baseLatency||.01)+.03)*1000)}
+const WK=`class C extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}
+process(i){const x=i[0][0];if(x){if(!this.n)this.f=currentFrame;this.b.set(x,this.n);this.n+=x.length;if(this.n>=1024){this.port.postMessage({f:this.f,d:this.b.slice(0)});this.n=0}}return true}}registerProcessor('cap',C)`;
+async function openMic(){if(mic)return true;
+ if(!navigator.mediaDevices?.getUserMedia){noMic();return false}
+ try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
+ catch(e){noMic(e);return false}
+ warn('');const src=ctx.createMediaStreamSource(mic),mute=ctx.createGain();mute.gain.value=0;mute.connect(ctx.destination);
+ try{if(!ctx.wk){const u=URL.createObjectURL(new Blob([WK],{type:'text/javascript'}));await ctx.audioWorklet.addModule(u);ctx.wk=1}
+  cap=new AudioWorkletNode(ctx,'cap');cap.port.onmessage=e=>hear(e.data.f,e.data.d)}
+ catch{cap=ctx.createScriptProcessor(1024,1,1);cap.onaudioprocess=e=>hear(Math.round(e.playbackTime*SR)-2048,new Float32Array(e.inputBuffer.getChannelData(0)))}
+ src.connect(cap);cap.connect(mute);cap.src=src;$('mic').hidden=false;loopUI();return true}
+function closeMic(){if(!mic)return;mic.getTracks().forEach(t=>t.stop());cap.src.disconnect();cap.disconnect();mic=cap=null;$('mic').hidden=true;lvl=0}
+function noMic(e){const none=e&&e.name==='NotFoundError';
+ warn(none?'No microphone found on this device.':(window.claude?.use?'The Claude app does not pass the mic through. Open prologicstrategies.com/humm in Chrome or Opera instead.':'The mic is blocked for this page. Tap the icon beside the web address, open Permissions, allow the microphone, then reload.'));say('Waiting on the mic')}
+function hear(f,d){let p=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>p)p=a}lvl=Math.max(p,lvl*.8);
+ for(const j of [job,calib]){if(!j)continue;const o=f-j.from,a=Math.max(0,-o),b=Math.min(d.length,j.buf.length-o);
+  if(b>a)j.buf.set(d.subarray(a,b),o+a);if(o+d.length>=j.buf.length){j===job?finish():(j.done(),calib=null)}}}
+const buf=a=>{const b=ctx.createBuffer(1,a.length,SR);b.copyToChannel(a,0);return b};
+const spin=(a,ms)=>{const k=((Math.round(ms*SR/1000)%a.length)+a.length)%a.length;if(!k)return a;const o=new Float32Array(a.length);o.set(a.subarray(a.length-k),0);o.set(a.subarray(0,a.length-k),k);return o};
+const tick=(a,at,hi)=>{const w=2*Math.PI*(hi?1800:1200)/SR;for(let i=0;i<1400&&at+i<a.length;i++)a[at+i]+=Math.sin(w*i)*Math.exp(-i/260)*(hi?.7:.45)};
+const aud=l=>!l.mute&&(!S.lanes.some(x=>x.solo)||l.solo)?l.vol*(l.take?l.take.gain:1):0;
+function drop(id){const n=nodes[id];if(n){try{n.s.stop()}catch{}n.p.disconnect();delete nodes[id]}}
+function start(l){drop(l.id);if(!playing||!l.take)return;const s=ctx.createBufferSource(),g=ctx.createGain(),p=ctx.createStereoPanner();
+ s.buffer=buf(spin(l.take.pcm,l.nudge));s.loop=true;g.gain.value=aud(l);p.pan.value=l.pan;s.connect(g).connect(p).connect(master);
+ const w=Math.max(t0,ctx.currentTime+.02),L=l.take.pcm.length/SR;s.start(w,(w-t0)%L);nodes[l.id]={s,g,p}}
+function mix(){for(const l of S.lanes){const n=nodes[l.id];if(n){n.g.gain.cancelScheduledValues(0);n.g.gain.setTargetAtTime(aud(l),ctx.currentTime,.01);n.p.pan.value=l.pan;if(job&&job.id===l.id)n.g.gain.setValueAtTime(0,Math.max(job.at,ctx.currentTime))}}
+ if(clickGain)clickGain.gain.value=S.click?1:0}
+function run(countIn){const b=beat();t0=ctx.currentTime+.12+(countIn?4*b:0);playing=true;
+ const a=new Float32Array(N());for(let i=0;i<S.bars*4;i++)tick(a,Math.round(i*b*SR),i%4===0);
+ const s=ctx.createBufferSource();s.buffer=buf(a);s.loop=true;s.connect(clickGain);s.start(t0);clickSrc=[s];
+ if(countIn){const c=new Float32Array(Math.round(4*b*SR));for(let i=0;i<4;i++)tick(c,Math.round(i*b*SR),i===0);const q=ctx.createBufferSource();q.buffer=buf(c);q.connect(ctx.destination);q.start(t0-4*b);clickSrc.push(q)}
+ S.lanes.forEach(start);mix();$('play').textContent='Stop';loopUI()}
+function halt(){job=null;playing=false;clickSrc.forEach(s=>{try{s.stop()}catch{}});clickSrc=[];Object.keys(nodes).forEach(drop);$('play').textContent='Play';draw();say('Stopped')}
+async function rec(id){if(busy||calib)return;
+ if(job){if(job.id===id){const solo=!S.lanes.some(l=>l.take);job=null;solo?halt():(mix(),draw());say('Take cancelled')}return}
+ busy=true;try{await wake();if(!await openMic())return;
+ if(!playing)run(true);const now=ctx.currentTime,at=now<t0?t0:t0+Math.ceil((now+.15-t0)/dur())*dur();
+ job={id,at,from:Math.round((at+lat/1000)*SR),buf:new Float32Array(N())};mix();draw()}catch(e){say('Audio could not start: '+(e.message||e.name))}finally{busy=false}}
+function finish(){const j=job,l=S.lanes.find(x=>x.id===j.id);job=null;if(!l)return;const a=j.buf,F=240;let m=0;
+ for(let i=0;i<a.length;i++)m+=a[i];m/=a.length;let p=0;for(let i=0;i<a.length;i++){a[i]-=m;p=Math.max(p,Math.abs(a[i]))}
+ for(let i=0;i<F;i++){a[i]*=i/F;a[a.length-1-i]*=i/F}
+ l.prev=l.take;l.take={pcm:a,gain:Math.min(12,.6/Math.max(p,.001)),bars:S.bars};l.nudge=0;start(l);mix();draw();keep();
+ say(p<.012?l.name+' came in very quiet. Get closer to the mic.':p>.985?l.name+' is in, but it clipped. Back off a little.':l.name+' is in. Tap another lane to stack.')}
+/* ---------- timing match: play ticks, hear them, measure the gap ---------- */
+function gap(a,step,n){const r=[];for(let k=0;k<n;k++){const o=Math.round(k*step),w=a.subarray(o,o+Math.round(step*.9));let m=0,s=0;const h=new Float32Array(w.length);
+  for(let i=1;i<w.length;i++){h[i]=Math.abs(w[i]-w[i-1]);s+=h[i];if(h[i]>m)m=h[i]}if(m<8*s/w.length)continue;r.push(h.findIndex(v=>v>m*.4)/SR*1000)}
+ r.sort((x,y)=>x-y);if(r.length<4)return null;const c=r[r.length>>1];return r.filter(x=>Math.abs(x-c)<12).length>=4?Math.round(c):null}
+$('cal').onclick=async()=>{if(job||busy||calib)return;if(playing)halt();await wake();if(!await openMic())return;
+ const st=.6*SR,a=new Float32Array(6*st);for(let i=0;i<6;i++)tick(a,i*st,true);const s=ctx.createBufferSource(),at=ctx.currentTime+.4;s.buffer=buf(a);s.connect(ctx.destination);s.start(at);
+ say('Listening for 6 ticks. Stay quiet.');calib={from:Math.round(at*SR),buf:new Float32Array(6*st),done(){const g=gap(this.buf,st,6);
+  if(g===null){$('calnote').textContent='Could not hear the ticks. Turn it up, or hold one earbud right against the mic.';say('Timing not matched')}
+  else{lat=g;try{localStorage.setItem('hum-lat',g)}catch{}$('calnote').textContent='Matched: takes shift '+g+' ms earlier to sit on the beat.';say('Timing matched')}}}};
+/* ---------- drawing ---------- */
+function draw(){const has=hasTakes();$('bpm').disabled=$('tap').disabled=has||playing;$('lock').hidden=!has;
+ const mb=Math.max(1,...S.lanes.map(l=>Math.max(l.take?.bars||0,l.prev?.bars||0)));for(const o of $('bars').options)o.disabled=+o.value<mb;$('bars').disabled=!!job;
+ $('save').disabled=!S.lanes.some(l=>l.take);
+ $('lanes').innerHTML=S.lanes.map(l=>{const j=job&&job.id===l.id;return `<section class="lane${j?' wait':''}${l.take&&!aud(l)?' off':''}" style="--c:${l.color}" data-id="${esc(l.id)}">
+<div class="top"><input class="nm" id="n-${esc(l.id)}" aria-label="Lane name" maxlength="30" value="${esc(l.name)}"><button class="sq${l.mute?' sel':''}" data-a="mute" aria-pressed="${l.mute}" aria-label="Mute ${esc(l.name)}">M</button><button class="sq${l.solo?' sel':''}" data-a="solo" aria-pressed="${l.solo}" aria-label="Solo ${esc(l.name)}">S</button><button class="${open===l.id?'sel':''}" data-a="more" aria-expanded="${open===l.id}">Edit</button></div>
+<div class="body"><button class="rec" data-a="rec" aria-label="Record ${esc(l.name)}"><i></i><b>${j?'Cancel':l.take?'Redo':'Rec'}</b></button><div class="wave"><canvas></canvas><div class="head"></div>${l.take||j?'':'<span>Empty. Tap Rec and hum it.</span>'}</div></div>
+${open===l.id?`<div class="more">${[['vol','Volume',0,1.5,.01],['pan','Pan',-1,1,.05],['nudge','Nudge',-200,200,5]].map(([k,t,a,b,s])=>`<label>${t}<input type="range" id="${k}-${esc(l.id)}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}"><output>${fmt(k,l[k])}</output></label>`).join('')}
+<div class="row"><button data-a="undo" ${l.prev?'':'disabled'}>Swap to last take</button><button data-a="clear" ${l.take?'':'disabled'}>Clear</button><button data-a="del" ${S.lanes.length<2?'disabled':''}>Remove lane</button></div></div>`:''}</section>`}).join('');
+ $('add').hidden=S.lanes.length>=8;S.lanes.forEach(waveOf)}
+const fmt=(k,v)=>k==='vol'?Math.round(v*100)+'%':k==='pan'?(Math.abs(v)<.03?'Center':(v<0?'L ':'R ')+Math.round(Math.abs(v)*100)):v+' ms';
+const el=id=>document.querySelector(`[data-id="${id}"]`);
+function waveOf(l){const c=el(l.id)?.querySelector('canvas');if(!c)return;const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+ g.fillStyle='rgba(16,25,26,.22)';for(let i=1;i<S.bars*4;i++)if(i%4===0||S.bars<=4)g.fillRect(i*w/(S.bars*4),0,i%4?1:2,h);
+ const j=job&&job.id===l.id,a=j?job.buf:l.take&&spin(l.take.pcm,l.nudge);if(!a)return;let G=j?6:l.take.gain;const T=N(),st=T/w;g.fillStyle='#10191a';
+ for(let x=0;x<w;x+=3){let p=0;const o=Math.floor(x*st);for(let i=0;i<st*3;i+=8){const v=Math.abs(a[(o+i)%a.length]);if(v>p)p=v}const H=Math.max(1.5,Math.min(1,p*G*1.5)*h*.94);g.fillRect(x,(h-H)/2,2,H)}}
+let last=0,looping=false;function loopUI(){if(looping)return;looping=true;requestAnimationFrame(frame)}
+function frame(t){$('meter').firstElementChild.style.transform=`scaleX(${Math.min(1,Math.sqrt(lvl))})`;if(!mic)lvl=0;
+ const D=$('beats').children;if(playing){const n=ctx.currentTime-(ctx.outputLatency||0),x=n-t0,b=Math.floor(x/beat());for(let i=0;i<4;i++)D[i].className=((b%4)+4)%4===i?'b':'';
+  const f=x<0?0:(x%dur())/dur();document.querySelectorAll('.head').forEach(h=>{h.style.opacity=x<0?0:.8;h.style.transform=`translateX(${f*h.parentNode.clientWidth}px)`});
+  if(job){const w=job.at-n,e=el(job.id);if(w>0){const k=Math.ceil(w/beat());say(k<=4?'Hum in '+k:'Hum when the loop comes around, '+k+' beats')}
+   else{if(e&&!e.classList.contains('live')){e.className='lane live'}const nm=S.lanes.find(l=>l.id===job.id)?.name;say('Recording '+nm+', bar '+Math.min(S.bars,1+Math.floor(-w/(4*beat())))+' of '+S.bars);if(t-last>120){last=t;waveOf(S.lanes.find(l=>l.id===job.id))}}}}
+ else{for(const d of D)d.className='';document.querySelectorAll('.head').forEach(h=>h.style.opacity=0)}
+ if(playing||mic)requestAnimationFrame(frame);else{looping=false;$('meter').firstElementChild.style.transform='scaleX(0)'}}
+/* ---------- export ---------- */
+function wav(ch){const n=ch[0].length,c=ch.length,b=new ArrayBuffer(44+n*c*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*c*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,c,true);v.setUint32(24,SR,true);v.setUint32(28,SR*c*2,true);v.setUint16(32,c*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*c*2,true);
+ const o=new Int16Array(b,44);for(let i=0;i<n;i++)for(let k=0;k<c;k++)o[i*c+k]=Math.round(Math.max(-1,Math.min(1,ch[k][i]))*32767);return new Uint8Array(b)}
+const CT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const te=new TextEncoder(),out=[],cd=[];let off=0;const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),ti=(d.getHours()<<11)|(d.getMinutes()<<5);
+ for(const [name,data] of files){const nm=te.encode(name),c=crc(data),h=(sig,x)=>{const b=new Uint8Array((x?46:30)+nm.length),v=new DataView(b.buffer);let p=0;const s=n=>{v.setUint16(p,n,true);p+=2},l=n=>{v.setUint32(p,n,true);p+=4};
+   l(sig);if(x)s(20);s(20);s(0x800);s(0);s(ti);s(dt);l(c);l(data.length);l(data.length);s(nm.length);s(0);if(x){s(0);s(0);s(0);l(0);l(off)}b.set(nm,p);return b};
+  const a=h(0x04034b50),z=h(0x02014b50,1);out.push(a,data);cd.push(z);off+=a.length+data.length}
+ const cl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+ return new Blob([...out,...cd,e.buffer],{type:'application/zip'})}
+const safe=s=>s.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Untitled';
+function pack(){const T=N(),L=new Float32Array(T),R=new Float32Array(T),f=[],info=[];let k=0;
+ for(const l of S.lanes){if(!l.take)continue;k++;const a=spin(l.take.pcm,l.nudge),g=aud(l),th=(l.pan+1)*Math.PI/4,gl=g*Math.cos(th),gr=g*Math.sin(th),m=new Float32Array(T),q=Math.min(40,l.take.gain*1.4);
+  for(let i=0;i<T;i++){const v=a[i%a.length];m[i]=v*q;L[i]+=v*gl;R[i]+=v*gr}
+  const n=String(k).padStart(2,'0')+' '+safe(l.name)+' mono.wav';f.push([n,wav([m])]);info.push(n+(g?'':' (muted in the mix)'))}
+ let p=0;for(let i=0;i<T;i++)p=Math.max(p,Math.abs(L[i]),Math.abs(R[i]));if(p>.95)for(let i=0;i<T;i++){L[i]*=.95/p;R[i]*=.95/p}
+ f.unshift(['00 Stereo mix.wav',wav([L,R])]);
+ f.push(['Session info.txt',new TextEncoder().encode(`Song: ${S.name}\nTempo: ${S.bpm} BPM, 4/4\nLength: ${S.bars} bars (${dur().toFixed(3)} seconds, seamless loop)\nAudio: 48 kHz, 16-bit WAV. Every file starts on bar 1, beat 1.\n\nTracks:\n${info.join('\n')}\n\nNext step: turn each mono file into its own MIDI track at this tempo. They are hummed or beatboxed parts; the file name says what each one is meant to be.\n`)]);
+ return zip(f)}
+$('save').onclick=async()=>{if(!S.lanes.some(l=>l.take))return;say('Packing your tracks');const data=pack(),filename=`${safe(S.name)} ${S.bpm}bpm.zip`;
+ try{const c=window.claude;if(c?.use){const d=await c.use('downloads');if(!d){say('Saving is not available here. Open prologicstrategies.com/humm in Chrome.');return}await d.save({filename,data});say('Saved '+filename)}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();say('Saved '+filename)}}
+ catch(e){say(e.code==='declined'?'Save cancelled. Your takes are still here.':e.code==='rate_limited'?'One moment, then tap Save again.':'Could not save here. Open the page in Chrome and try again.')}};
+/* ---------- controls ---------- */
+$('play').onclick=async()=>{if(playing)return halt();if(calib||busy)return;await wake();run(false);say(S.lanes.some(l=>l.take)?'Looping. Tap Rec on any lane to add to it.':'Click is running. Tap Rec when you feel it.');draw()};
+$('mic').onclick=()=>{if(job)halt();calib=null;closeMic();say('Mic is off')};
+$('click').onclick=()=>{S.click=!S.click;top_();mix();keep()};
+$('bpm').onchange=()=>{S.bpm=Math.max(50,Math.min(200,Math.round(+$('bpm').value)||90));top_();draw()};
+$('bars').onchange=()=>{const p=playing;if(p)halt();S.bars=+$('bars').value;draw();keep();if(p)run(false)};
+$('tap').onclick=()=>{const n=performance.now();if(n-taps.at(-1)>2000)taps=[];taps.push(n);taps=taps.slice(-6);if(taps.length>2){S.bpm=Math.max(50,Math.min(200,Math.round(60000*(taps.length-1)/(n-taps[0]))));top_();draw()}say(taps.length>2?S.bpm+' BPM':'Keep tapping')};
+$('song').oninput=()=>{S.name=$('song').value||'Untitled';keep()};
+$('new').onclick=()=>{if(playing)halt();S={...fresh(),click:S.click};open=null;top_();draw();list();say('New song. Set the tempo, then hum.')};
+$('songs').onchange=async()=>{const id=$('songs').value;if(!id)return;const s=await store('readonly',o=>o.get(id));if(s){if(playing)halt();S=s;open=null;top_();draw();say('Opened '+s.name)}$('songs').value=''};
+$('add').onclick=()=>{S.lanes.push(lane('Lane '+(S.lanes.length+1),S.lanes.length));draw();keep()};
+$('lanes').addEventListener('input',e=>{const l=S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id),k=e.target.dataset.k;if(k){l[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(k,l[k]);if(k==='nudge')waveOf(l);else mix()}else l.name=e.target.value||'Lane';keep()});
+$('lanes').addEventListener('change',e=>{if(e.target.dataset.k==='nudge'){start(S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id));mix()}});
+$('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const l=S.lanes.find(x=>x.id===b.closest('.lane').dataset.id),a=b.dataset.a;if(a==='rec')return rec(l.id);
+ if(job&&job.id===l.id&&a!=='mute'&&a!=='solo')return;
+ if(a==='mute'||a==='solo')l[a]=!l[a];if(a==='more')open=open===l.id?null:l.id;if(a==='undo'){[l.take,l.prev]=[l.prev,l.take];start(l)}
+ if(a==='clear'){l.prev=l.take;l.take=null;drop(l.id);say(l.name+' cleared. Swap to last take brings it back.')}
+ if(a==='del'){drop(l.id);S.lanes=S.lanes.filter(x=>x!==l)}mix();draw();if(a!=='more')keep()});
+function top_(){$('song').value=S.name;$('bpm').value=S.bpm;$('bars').value=S.bars;$('click').textContent=S.click?'Click on':'Click off';$('click').className=S.click?'on':'';$('click').setAttribute('aria-pressed',S.click)}
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;S.lanes.forEach(waveOf)}});
+addEventListener('pagehide',closeMic);
+if(lat!==null)$('calnote').textContent='Matched at '+lat+' ms. Redo it when you switch headphones.';
+top_();draw();list().then(a=>{if(a[0]&&!hasTakes()&&!playing&&!job){S=a[0];top_();draw();say('Picked up where you left off: '+S.name)}});
+}
+</script></body></html>
