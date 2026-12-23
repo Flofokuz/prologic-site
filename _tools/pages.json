@@ -770,6 +770,34 @@
    "area": "tool",
    "status": "draft",
    "sitemap": false
+  },
+  {
+   "path": "/hum/",
+   "name": "short address -> /humm/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/hummonizer/",
+   "name": "short address -> /humm/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/humm-onizer/",
+   "name": "short address -> /humm/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/harmonizer/",
+   "name": "short address -> /humm/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
   }
  ]
 }
