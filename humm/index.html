@@ -48,11 +48,12 @@ h1{font-size:clamp(27px,8.4vw,42px);line-height:1.05;margin:0;font-weight:700}
   <label>Loop <select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select></label>
   <button id="click" class="on" aria-pressed="true">Click on</button>
   <label class="cv">Click volume <input id="clickvol" type="range" min="0" max="1.5" step=".05" value=".6"></label>
+  <label id="skw" hidden>Song key <select id="skey"></select></label>
   <button id="clearmix" class="on" aria-pressed="true">Clear mix on</button>
  </div>
  <p class="hint" id="lock" hidden>Tempo locks once you record, so every lane lines up. Tap New to use a different one.</p>
  <div class="row" id="microw" hidden><label style="flex:1">Mic <select id="micsel" style="flex:1"></select></label></div>
- <div class="row"><button id="cal">Match timing</button><span class="hint" id="calnote" style="flex:1 1 180px">Do this once per headset so takes land on the beat.</span></div>
+ <div class="row"><button id="calopen">Match timing</button><button id="cal" hidden>Speaker check</button><span class="hint" id="calnote" style="flex:1 1 180px">Do this once per headset so takes land on the beat.</span></div>
 </div>
 <div id="warn" role="alert" hidden></div>
 </header>
@@ -97,7 +98,7 @@ input[type=range]{width:100%;accent-color:#10191a;min-height:36px}
 </style>
 <style>#ask{background:var(--go);color:#1b1a10;border-radius:12px;padding:12px;margin-bottom:10px}#ask p{margin:0 0 10px;font-weight:700}#ask button{background:#1b1a10;color:var(--ink)}#ask #askno{background:none;color:#1b1a10;text-decoration:underline}</style>
 <div id="dock">
- <div id="ask" role="group" aria-label="Timing check" hidden><p>One timing check first. Unplug headphones, turn the volume up and stay quiet for 4 seconds.</p><button id="askgo">Match timing</button><button id="askno">Skip</button></div>
+ <div id="ask" role="group" aria-label="Timing check" hidden><p>Match your timing first. On Bluetooth or any headphones, say a short "ta" right with each click. No headphones? Use the speaker check and stay quiet.</p><button id="tacal">Headphones: say ta</button> <button id="askgo">Speaker check</button> <button id="askno">Skip</button></div>
  <div id="status"><span id="say" role="status">Headphones in, then tap a red button and hum.</span><span id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
  <div id="meter" aria-hidden="true"><i></i></div>
  <div class="row"><button id="play">Play</button><button id="save">Save tracks</button><button id="mic" hidden>Mic off</button></div>
@@ -107,7 +108,7 @@ input[type=range]{width:100%;accent-color:#10191a;min-height:36px}
 <p style="margin:0">Your mouth sound decides what the MIDI hears. Say it one way for clean notes, then rebuild the flavor in Reason.</p>
 <h3>Notes</h3><dl><dt>doo, dah</dt><dd><b>You get:</b> One clean note each. The d marks where it starts.</dd><dd><b>Tweak in Reason:</b> Sine or triangle sound, fast attack, medium decay.</dd><dt>dat, bop, dut</dt><dd><b>You get:</b> Short, punchy notes.</dd><dd><b>Tweak in Reason:</b> Turn amp sustain to zero and decay to about 150 ms.</dd><dt>mmm, ooh</dt><dd><b>You get:</b> One long held note.</dd><dd><b>Tweak in Reason:</b> Slow the attack, close the low-pass filter. Good for pads.</dd><dt>wah, wow</dt><dd><b>You get:</b> The slide is folded into the note you land on.</dd><dd><b>Tweak in Reason:</b> Low-pass filter with an envelope that opens over about 100 ms, plus some resonance. That is the wah.</dd><dt>nyow, yeah</dt><dd><b>You get:</b> Lands on one note. The bend is not kept.</dd><dd><b>Tweak in Reason:</b> Turn on portamento, 60 to 120 ms, or draw pitch bend.</dd><dt>wi-di, diddle</dt><dd><b>You get:</b> Fast runs. Quick middle notes can drop out.</dd><dd><b>Tweak in Reason:</b> Hum it at a slower BPM, set Detail to More notes, then speed up in Reason.</dd></dl>
 <h3>Drums</h3><dl><dt>boom, buh</dt><dd><b>You get:</b> Kick, note 36.</dd><dd><b>Tip:</b> Keep it low and short. Layer an 808 under it.</dd><dt>ka, psh</dt><dd><b>You get:</b> Snare, note 38.</dd><dd><b>Tip:</b> Push air, no low tone. Add a clap on top.</dd><dt>ts</dt><dd><b>You get:</b> Closed hat, note 42.</dd><dd><b>Tip:</b> Teeth together, quick.</dd><dt>tsss</dt><dd><b>You get:</b> Open hat, note 46.</dd><dd><b>Tip:</b> Hold the hiss a little longer.</dd></dl>
-<h3>If it came out wrong</h3><dl><dt>Everything is muddy</dt><dd>Keep Clear mix on, hum the bass low and the melody high, and use wired headphones. Bluetooth mics record in phone-call quality.</dd><dt>You cannot hear your other lanes</dt><dd>Turn the click volume down and the lane volumes up. Tap S to solo the one you are following.</dd><dt>Two notes became one</dt><dd>Put a d or t in front of the second one, or set Detail to More notes.</dd><dt>One note became several</dt><dd>Hold the vowel steady, or set Detail to Smooth.</dd><dt>Notes are off key</dt><dd>Edit, then pick your Key.</dd><dt>Too low or too high</dt><dd>Edit, then change Octave.</dd><dt>It lost your swing</dt><dd>Set Grid to Off, my feel.</dd><dt>A kick came out as a snare</dt><dd>Make it lower and rounder: boom, not puh.</dd></dl></dialog>
+<h3>If it came out wrong</h3><dl><dt>Everything is muddy</dt><dd>Keep Clear mix on, hum the bass low and the melody high, and use wired headphones. Bluetooth mics record in phone-call quality.</dd><dt>A take is late or drifts</dt><dd>Tap Line up on that lane. It cuts at every sound and sets each one on the beat. If the feel is wrong, tap Try next spot. Swap to last take in Edit brings back the original.</dd><dt>You cannot hear your other lanes</dt><dd>Turn the click volume down and the lane volumes up. Tap S to solo the one you are following.</dd><dt>Two notes became one</dt><dd>Put a d or t in front of the second one, or set Detail to More notes.</dd><dt>One note became several</dt><dd>Hold the vowel steady, or set Detail to Smooth.</dd><dt>Notes are off key</dt><dd>Edit, then pick your Key.</dd><dt>Too low or too high</dt><dd>Edit, then change Octave.</dd><dt>It lost your swing</dt><dd>Set Grid to Off, my feel.</dd><dt>A kick came out as a snare</dt><dd>Make it lower and rounder: boom, not puh.</dd></dl></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),SR=48000,COL=['#ff9d6e','#f7c843','#7fd0e8','#a9dc8b','#f59bb6','#d9c7a0','#b7b5f2','#7fe0c0'];
@@ -147,10 +148,10 @@ async function openMic(){if(mic)return true;
  src.connect(cap);cap.connect(mute);cap.src=src;$('mic').hidden=false;loopUI();return true}
 let micId='';try{micId=localStorage.getItem('hum-mic')||''}catch{}
 async function mics(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'&&x.deviceId),cur=mic?.getAudioTracks()[0]?.getSettings?.().deviceId;$('microw').hidden=d.length<2;$('micsel').innerHTML=d.map((x,i)=>`<option value="${esc(x.deviceId)}"${x.deviceId===cur?' selected':''}>${esc(x.label||'Mic '+(i+1))}</option>`).join('');const L=d.find(x=>x.deviceId===cur)?.label||mic?.getAudioTracks()[0]?.label||'';if(/bluetooth|airpod|buds|hands-?free/i.test(L))btWarn()}catch{}}
-const btWarn=()=>warn('This sounds like a Bluetooth headset mic. It records in phone-call quality and can drop your playback to match, which turns everything muddy. Best fix: wired headphones, or pick your phone\'s own mic under Mic, then tap Match timing.');
+const btWarn=()=>warn('This sounds like a Bluetooth headset mic. It records in phone-call quality and can drop your playback to match, which turns everything muddy. Best fix: wired headphones, or pick your phone\'s own mic under Mic. Staying on Bluetooth? Tap Match timing and say ta with the clicks.');
 /* headset mics stop dead at 8 kHz: compare just above that line with just below it */
-function checkMic(a){const e=f=>{let q=0;const w=2*Math.PI*f/SR,c=2*Math.cos(w),n=2048;for(let o=0;o+n<=a.length;o+=n*3){let x=0,y=0;for(let i=0;i<n;i++){const z=a[o+i]*(.5-.5*Math.cos(2*Math.PI*i/n))+c*x-y;y=x;x=z}q+=x*x+y*y-c*x*y}return q};
- const lo=[5000,5600,6200,6800,7300].reduce((x,f)=>x+e(f),0),hi=[8800,9400,10000,10600,11200].reduce((x,f)=>x+e(f),0);const bad=lo>1e-3&&hi<lo*.004;if(bad)btWarn();return bad}
+function checkMic(a,quiet){const e=f=>{let q=0;const w=2*Math.PI*f/SR,c=2*Math.cos(w),n=2048;for(let o=0;o+n<=a.length;o+=n*3){let x=0,y=0;for(let i=0;i<n;i++){const z=a[o+i]*(.5-.5*Math.cos(2*Math.PI*i/n))+c*x-y;y=x;x=z}q+=x*x+y*y-c*x*y}return q};
+ const lo=[5000,5600,6200,6800,7300].reduce((x,f)=>x+e(f),0),hi=[8800,9400,10000,10600,11200].reduce((x,f)=>x+e(f),0);const bad=lo>1e-3&&hi<lo*.004;if(bad&&!quiet)btWarn();return bad}
 function closeMic(){if(!mic)return;mic.getTracks().forEach(t=>t.stop());cap.src.disconnect();cap.disconnect();mic=cap=null;$('mic').hidden=true;lvl=0}
 function noMic(e){const none=e&&e.name==='NotFoundError';
  warn(none?'No microphone found on this device.':(window.claude?.use?'The Claude app does not pass the mic through. Open prologicstrategies.com/humm in Chrome or Opera instead.':'The mic is blocked for this page. Tap the icon beside the web address, open Permissions, allow the microphone, then reload.'));say('Waiting on the mic')}
@@ -183,7 +184,7 @@ function run(countIn){const b=beat();t0=ctx.currentTime+.12+(countIn?4*b:0);play
  S.lanes.forEach(start);mix();$('play').textContent='Stop';loopUI()}
 function halt(){job=null;playing=false;clickSrc.forEach(s=>{try{s.stop()}catch{}});clickSrc=[];Object.keys(nodes).forEach(drop);$('play').textContent='Play';draw();say('Stopped')}
 const ask=v=>$('ask').hidden=!v;
-async function rec(id){if(busy||calib)return;if(!job&&!matched&&!skip){ask(true);$('askgo').focus();return}
+async function rec(id){if(busy||calib)return;if(!job&&!matched&&!skip){ask(true);$('tacal').focus();return}
  if(job){if(job.id===id){const solo=!S.lanes.some(l=>l.take);job=null;solo?halt():(mix(),draw());say('Take cancelled')}return}
  busy=true;try{await wake();if(!await openMic())return;
  if(!playing)run(true);const now=ctx.currentTime,at=now<t0?t0:t0+Math.ceil((now+.15-t0)/dur())*dur();
@@ -192,7 +193,7 @@ function finish(){const j=job,l=S.lanes.find(x=>x.id===j.id);job=null;if(!l)retu
  const o=Math.min(Math.round(lat*SR/1000),j.buf.length-N()),a=j.buf.slice(o,o+N()),F=240;let m=0;
  for(let i=0;i<a.length;i++)m+=a[i];m/=a.length;let p=0;for(let i=0;i<a.length;i++){a[i]-=m;p=Math.max(p,Math.abs(a[i]))}
  for(let i=0;i<F;i++){a[i]*=i/F;a[a.length-1-i]*=i/F}
- l.prev=l.take;l.take={pcm:a,gain:1,bars:S.bars,at:uid()};level(l.take);checkMic(a);l.mode='voice';l.nudge=0;lastTake=l.id;start(l);mix();draw();keep();
+ l.prev=l.take;l.take={pcm:a,gain:1,bars:S.bars,at:uid()};level(l.take);l.take.bt=checkMic(a);l.fit=null;l.mode='voice';l.nudge=0;lastTake=l.id;start(l);mix();draw();keep();
  say(p<.012?l.name+' came in very quiet. Get closer to the mic.':p>.985?l.name+' is in, but it clipped. Back off a little.':heard?l.name+' is in. The click got into the mic, so use headphones for a clean take.':l.name+' is in. Off the beat? Use Earlier or Later on its lane.')}
 /* ---------- timing match: play ticks, hear them, measure the gap ---------- */
 const beatsAt=()=>Array.from({length:S.bars*4},(_,i)=>Math.round(i*beat()*SR));
@@ -204,6 +205,11 @@ function lag(a,at,hz){let best=null;const W=Math.min(Math.round(.5*SR),Math.roun
   let q=0,c=0;for(let o=0;o<W;o+=2)if(Math.abs(o-pk)>900){q+=r[o]*r[o];c++}const z=r[pk]/Math.sqrt(q/c+1e-12);if(!best||z>best.z)best={z,ms:pk/SR*1000}}
  lag.z=best?best.z:0;return best&&best.z>LZ?best.ms:null}
 const LZ=9;
+$('tacal').onclick=async()=>{if(job||busy||calib)return;if(playing)halt();await wake();if(!await openMic())return;ask(true);const st=.75*SR,n=14,a=new Float32Array(n*st);for(let i=0;i<n;i++)tick(a,i*st,i%4===0);const s=ctx.createBufferSource(),at=ctx.currentTime+.5,pre=.15*SR;s.buffer=buf(a);s.connect(master);s.start(at);
+ for(let i=0;i<n;i++)setTimeout(()=>{if(calib)say(i<4?'Listen: '+(i+1)+' of 4':'Say ta with the click: '+(i-3)+' of 10')},500+i*750+(ctx.outputLatency||0)*1000);
+ calib={from:Math.round(at*SR),buf:new Float32Array(Math.round(n*st+.45*SR)),done(){const on=attacks(this.buf),r=[];for(let i=4;i<n;i++){const w=on.filter(o=>o.s>=i*st-pre&&o.s<(i+1)*st-pre).sort((x,y)=>y.w-x.w)[0];if(w)r.push((w.s-i*st)/48)}
+  r.sort((x,y)=>x-y);const m=r[r.length>>1],ok=r.filter(x=>Math.abs(x-m)<65);if(ok.length<6){$('calnote').textContent='Those did not line up. Try again: a short, sharp ta, right with each click.';say('Timing not matched yet');return}
+  setLat(ok.reduce((x,y)=>x+y,0)/ok.length);ask(false);say('Timing matched to you and your headphones')}}};
 $('cal').onclick=async()=>{if(job||busy||calib)return;if(playing)halt();await wake();if(!await openMic())return;
  const st=.6*SR,a=new Float32Array(6*st);for(let i=0;i<6;i++)tick(a,i*st,true);const s=ctx.createBufferSource(),at=ctx.currentTime+.4;s.buffer=buf(a);s.connect(master);s.start(at);
  say('Listening for ticks. Stay quiet.');calib={from:Math.round(at*SR),buf:new Float32Array(6*st),done(){const g=lag(this.buf,[0,1,2,3,4].map(i=>i*st),()=>1800);
@@ -245,8 +251,20 @@ function toNotes(tr,sens){const F=tr.f.length,srt=Float32Array.from(tr.e).sort()
  /* a short blip far from both neighbours is a lip pop, not a note */
  for(let k=out.length-1;k>=0;k--){const a=out[k],z=out[k-1],b=out[k+1];if(a.t-a.s<25&&(z||b)&&(!z||Math.abs(z.p-a.p)>8.5)&&(!b||Math.abs(b.p-a.p)>8.5))out.splice(k,1)}
  const mv=out.reduce((x,o)=>Math.max(x,o.v),1e-9);let br=0,vv=0;for(let k=0;k<F;k++)if(tr.e[k]>floor){vv++;if(tr.c[k]<.6)br++}
- return{notes:out.map(o=>({t:o.s/100+tr.off*.5,d:(o.t-o.s)/100,p:o.p,n:Math.round(o.p),v:Math.round(45+75*Math.sqrt(o.v/mv))})),slides,breath:vv?br/vv:0}}
+ return{vec:[sx,sy],notes:out.map(o=>({t:o.s/100+tr.off,d:(o.t-o.s)/100,raw:o.p+tune,p:o.p,n:Math.round(o.p),v:Math.round(45+75*Math.sqrt(o.v/mv))})),slides,breath:vv?br/vv:0}}
 function findKey(ns){const h=new Array(12).fill(0);ns.forEach(o=>h[((o.n%12)+12)%12]+=Math.min(o.d,1.5));let b=null;for(let r=0;r<12;r++)for(const mi of[0,1]){const sc=(mi?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11]).map(x=>(x+r)%12);let s=0;sc.forEach(x=>s+=h[x]);s+=.35*h[r]+.18*h[(r+7)%12]+.12*h[(r+(mi?3:4))%12];const z=ns.at(-1);if(z&&z.n%12===r)s+=.2;if(!b||s>b.s)b={s,r,mi,sc}}return b&&{name:NN[b.r]+(b.mi?' minor':' major'),sc:b.sc}}
+/* Nobody hums at concert pitch, and lanes drift. Try every key at every small detuning, and keep the pair the notes sit closest to. */
+let SK=null;
+function retune(){SK=null;const L=S.lanes.filter(l=>hasMidi(l)&&l.kind!=='drums'&&l.midi.notes.length),pick=KEYS.indexOf(S.key||'');if(!L.length)return;
+ const G=[];for(let t=-.7;t<.71;t+=.05)G.push(t);const D=L.map(l=>({ba:role(l)==='bass',n:l.midi.notes.map(n=>[n.raw??n.p,Math.min(n.d,1)*(.4+.6*n.v/127)])}));D.forEach(d=>d.w=d.n.reduce((x,o)=>x+o[1],0));const W=D.reduce((x,d)=>x+d.w,0);let b=null;
+ for(let r=0;r<12;r++)for(const mi of[1,0]){if(pick>=0&&pick!==r+(mi?0:12))continue;const st=mi?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],F=D.map(d=>G.map(t=>{let v=0;for(const[p,w]of d.n){const q=(((p-t-r)%12)+12)%12;let e=9,z=0;for(const x of st){const y=Math.min(Math.abs(q-x),12-Math.abs(q-x));if(y<e){e=y;z=x}}const g=Math.exp(-e*e/.13)*w;v+=g*(1+(z===0?.35+(d.ba?.5:0):z===7?.15:z===(mi?3:4)?.12:0))}return v}));
+  for(let i=0;i<G.length;i++){if(Math.abs(G[i])>.46)continue;let v=0;const own=F.map(f=>{let m=-1,k=i;for(let j=Math.max(0,i-7);j<=Math.min(G.length-1,i+7);j++){const u=f[j]*(1-.25*Math.abs(G[j]-G[i]));if(u>m){m=u;k=j}}v+=m;return G[k]});v=v/W-.12*Math.abs(G[i]);if(!b||v>b.v)b={v,own,r,mi,sc:st.map(x=>(x+r)%12)}}}
+ const flat=(b.mi?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(b.r);b.nm=i=>(flat?['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']:NN)[((i%12)+12)%12];b.name=b.nm(b.r)+(b.mi?' minor':' major');SK=b;
+ L.forEach((l,i)=>{for(const n of l.midi.notes)if(n.raw!==undefined){n.p=n.raw-b.own[i];n.n=Math.round(n.p)}})}
+const songKey=()=>{if(!SK)retune();return SK};
+/* the chord a hummed note stands for: built in the song's key, checked against the bass and melody under it */
+function chordAt(n,t,K){const pc=((n%12)+12)%12,ds=q=>Math.min((q-pc+12)%12,(pc-q+12)%12),near=K.sc.includes(pc)?pc:K.sc.reduce((a,b)=>ds(b)<ds(a)?b:a),now=r=>{const l=S.lanes.find(x=>role(x)===r&&hasMidi(x)&&x.kind!=='drums'&&!x.mute);if(!l)return null;let z=null;for(const x of final(l,1))if(x.t<=t+.06&&t-x.t<beat()*(r==='bass'?3:1))z=x;return z?((z.n%12)+12)%12:null},B=now('bass'),M=now('melody');let b=null;
+ K.sc.forEach((r,i)=>{const c=[0,2,4,6].map(k=>K.sc[(i+k)%7]),tri=c.slice(0,3);if(!tri.includes(near))return;let v=r===near?.5:0;if(B!==null)v+=B===r?.6:tri.includes(B)?.25:0;if(M!==null&&tri.includes(M))v+=.25;const m3=(c[1]-r+12)%12===3,d5=(c[2]-r+12)%12===6;if(d5)v-=.5;if(!b||v>b.v)b={v,c,name:K.nm(r)+(d5?'dim':m3?'m':'')+((c[3]-r+12)%12===11?'maj7':'7')}});return b}
 const inKey=(o,k)=>{if(!k||k.sc.includes(o.n%12))return o.n;const u=o.n+1,w=o.n-1,U=k.sc.includes(u%12),D=k.sc.includes((w+12)%12);return U&&D?(o.p>o.n?u:w):U?u:D?w:o.n};
 /* beatbox: find hits, sort them by where their energy sits */
 function toHits(pcm){const H=480,F=Math.floor(pcm.length/H),A=hp(pcm,60,SR),B=hp(pcm,1200,SR),C=hp(pcm,5000,SR),lo=new Float32Array(F),mid=new Float32Array(F),hi=new Float32Array(F);
@@ -262,29 +280,42 @@ function toHits(pcm){const H=480,F=Math.floor(pcm.length/H),A=hp(pcm,60,SR),B=hp
 
 const FL=`<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4a30" d="M12 1c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 2-5 3-7 1 1 1.500 2 1.500 3C12 9 12.500 5 12 1z"/><path fill="#f7c843" d="M12 12c.6 2.500 3 3.300 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z"/></svg>`;
 const SND={keys:['Keys',[1,.5,.25,.12,.06],.004,.7,0,4],bass:['Bass',[1,.6,.35,.18,.08],.006,1.6,.55,38],lead:['Lead',[1,.5,.33,.25,.2,.166,.14,.125,.11,.1],.01,2,.75,81],pad:['Pad',[1,.4,.5,.2,.1],.13,4,.8,89]};
-const setup=l=>{if(l.kind)return l;const n=l.name.toLowerCase();l.kind=/drum|beat|kick|perc|hat|snare/.test(n)?'drums':'notes';l.sound=/bass|808/.test(n)?'bass':/chord|pad|string/.test(n)?'pad':/lead|horn|guitar/.test(n)?'lead':'keys';l.oct=0;l.grid='16';l.key='off';l.sens=0;l.mode='voice';return l};
+const setup=l=>{if(l.kind)return l;const n=l.name.toLowerCase();l.kind=/drum|beat|kick|perc|hat|snare/.test(n)?'drums':'notes';l.sound=/bass|808/.test(n)?'bass':/chord|pad|string/.test(n)?'pad':/lead|horn|guitar/.test(n)?'lead':'keys';l.oct=0;l.voic=/chord|pad|organ/.test(n)?'full':'one';l.grid='16';l.key='off';l.sens=0;l.mode='voice';return l};
 const hasMidi=l=>!!(l.take&&l.midi&&l.midi.src===l.take.at);
 const isM=l=>l.mode==='midi'&&hasMidi(l);
 const KEYS=[...NN.map(n=>n+' minor'),...NN.map(n=>n+' major')];
-const keyOf=l=>{if(l.key==='off')return null;if(l.key==='auto')return findKey(l.midi.notes);const i=KEYS.indexOf(l.key);return{name:l.key,sc:(i<12?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11]).map(x=>(x+i)%12)}};
+const keyOf=l=>{if(l.key==='off')return null;if(l.key==='auto')return songKey();const i=KEYS.indexOf(l.key);return{name:l.key,sc:(i<12?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11]).map(x=>(x+i)%12)}};
 /* what the lane plays: nudge, grid, key and octave applied to what was heard */
-function final(l){const T=l.take.pcm.length/SR,g=l.grid==='off'?0:beat()/(l.grid==='8'?2:4),k=l.kind==='drums'?null:keyOf(l),o=l.midi.notes.map(x=>{let t=x.t+l.nudge/1000;if(g)t=Math.round(t/g)*g;t=((t%T)+T)%T;if(T-t<.004)t=0;return{t,d:Math.max(.05,x.d),v:x.v,n:l.kind==='drums'?x.n:Math.max(12,Math.min(115,inKey(x,k)+12*l.oct))}}).sort((a,b)=>a.t-b.t||b.d-a.d);
+function final(l,single){const T=l.take.pcm.length/SR,g=l.grid==='off'?0:beat()/(l.grid==='8'?2:4),k=l.kind==='drums'?null:keyOf(l),o=l.midi.notes.map(x=>{let t=x.t+l.nudge/1000;if(g)t=Math.round(t/g)*g;t=((t%T)+T)%T;if(T-t<.004)t=0;return{t,d:Math.max(.05,x.d),v:x.v,p:x.p,n:l.kind==='drums'?x.n:Math.max(12,Math.min(115,inKey(x,k)+12*l.oct))}}).sort((a,b)=>a.t-b.t||b.d-a.d);
  const r=[];for(const x of o){const z=r.at(-1);if(z&&x.t-z.t<.01){if(l.kind==='drums'){if(!r.some(q=>Math.abs(q.t-x.t)<.01&&q.n===x.n))r.push(x);continue}if(g&&x.d>g*.6&&!o.some(q=>Math.abs(q.t-x.t-g)<.01)&&x.t+g<T){z.d=Math.min(z.d,g);r.push({...x,t:x.t+g})}continue}r.push(x)}
- if(l.kind!=='drums')r.forEach((x,i)=>{const n=r[i+1]?r[i+1].t:T+(r[0]?r[0].t:0);x.d=Math.min(x.d,n-x.t)});return r}
+ if(l.kind!=='drums')r.forEach((x,i)=>{const n=r[i+1]?r[i+1].t:T+(r[0]?r[0].t:0);x.d=Math.min(x.d,n-x.t)});
+ if(single||l.kind==='drums'||l.voic!=='full')return r;const K=songKey();if(!K)return r;l.names=[];return r.filter(x=>x.d>=.16||r.length<3).flatMap(x=>{const c=chordAt(inKey({n:x.n-12*l.oct,p:x.p??x.n},K),x.t,K);if(!c)return[x];if(l.names.at(-1)!==c.name)l.names.push(c.name);return c.c.map(p=>{let n=p+48;while(n<56)n+=12;return{...x,n:n+12*l.oct,v:Math.round(x.v*.8)}})})}
 function synth(l){const T=l.take.pcm.length,a=new Float32Array(T),N0=final(l);
  if(l.kind==='drums')for(const x of N0){const o=Math.round(x.t*SR),v=x.v/127,L=x.n===46?.35:x.n===36?.3:x.n===38?.22:.07;let p=0,z=0;for(let i=0;i<L*SR;i++){const u=i/SR,n=Math.random()*2-1;let y;if(x.n===36){p+=2*Math.PI*(50+110*Math.exp(-u/.03))/SR;y=Math.tanh(2*Math.sin(p)*Math.exp(-u/.13))}else if(x.n===38)y=.55*n*Math.exp(-u/.07)+.5*Math.sin(2*Math.PI*190*u)*Math.exp(-u/.05);else{y=(n-z)*.3*Math.exp(-u/(x.n===46?.11:.022));z=n}a[(o+i)%T]+=y*v}}
  else{const[,H,at,dc,su]=SND[l.sound],W=2048,tb=new Float32Array(W+1);H.forEach((h,k)=>{for(let i=0;i<=W;i++)tb[i]+=h*Math.sin(2*Math.PI*(k+1)*i/W)});
   for(const x of N0){const f=440*2**((x.n-69)/12)/SR*W,o=Math.round(x.t*SR),D=Math.round(x.d*SR),rl=l.sound==='pad'?.25:.06,L=Math.min(T,D+Math.round(rl*SR));let p=0;for(let i=0;i<L;i++){const u=i/SR;let e=Math.min(1,u/at)*(su+(1-su)*Math.exp(-u/dc));if(i>D)e*=1-(i-D)/(L-D);p+=f;if(p>=W)p-=W;const q=p|0;a[(o+i)%T]+=(tb[q]+(tb[q+1]-tb[q])*(p-q))*e*x.v/127}}}
  let m=0;for(const v of a)m=Math.max(m,Math.abs(v));if(m)for(let i=0;i<T;i++)a[i]*=.6/m;return a}
+/* where each sound starts */
+function attacks(a){const H=480,F=Math.floor((a.length-960)/H),E=new Float32Array(F);let mx=0;for(let i=0;i<F;i++){let q=0;for(let k=0;k<960;k++)q+=a[i*H+k]**2;E[i]=Math.sqrt(q/960);mx=Math.max(mx,E[i])}const av=(s,t)=>{let q=0,c=0;for(let k=Math.max(0,s);k<Math.min(F,t);k++){q+=E[k];c++}return c?q/c:0},o=[];
+ for(let i=0;i<F-3;i++){const n=av(i,i+4),p=av(i-7,i)+.012*mx;if(n>.13*mx&&n/p>1.75&&(!o.length||i-o.at(-1).i>12)){/* walk to the steepest climb */let b=-9,g=i;for(let k=Math.max(0,i-4);k<=Math.min(F-3,i+7);k++){const r=Math.log(av(k,k+2)+.03*mx)-Math.log(av(k-4,k)+.03*mx);if(r>b){b=r;g=k}}if(!o.length||g-o.at(-1).i>9)o.push({i:g})}}
+ o.forEach((x,k)=>{x.s=x.i*H;const e=k+1<o.length?o[k+1].i:F;let q=0,c=0;for(let j=x.i;j<e;j++){if(E[j]>.1*mx){q+=E[j];c++}}x.w=Math.min(c/100,beat()*1.3)*(c?q/c/mx:0)+.02});return o}
+/* slide the take until its long, loud sounds sit on strong beats, preferring spots that lock with lanes already lined up */
+function spots(l,a,on){const bt=l.take.bt??checkMic(a,1),oth=S.lanes.filter(x=>x!==l&&x.take&&x.take.fit&&!x.mute).flatMap(x=>attacks(x.take.pcm).map(o=>o.s/SR)),T=a.length/SR,c=[];for(let m=-60;m<=900;m+=5){const s=m/1000;let v=0;for(const o of on){const t=o.s/SR-s,q=t/beat()*4,k=Math.round(q),z=(q-k)/4*beat()/.05,g=Math.exp(-z*z/2);v+=o.w*g*(k%16===0?1:k%4===0?.75:k%2===0?.5:.22);if(oth.length&&oth.some(u=>{const d=Math.abs((((t-u)%T)+T*1.5)%T-T/2);return d<.045}))v+=o.w*.3}
+   const u=bt?(s-.33)/.27:s/.25;c.push({m,v:v*(.35+.65*Math.exp(-u*u/2))})}c.sort((x,y)=>y.v-x.v);const r=[];for(const x of c){if(r.every(y=>Math.abs(y-x.m)>60))r.push(x.m);if(r.length===4)break}return r}
+/* cut at every attack and set each piece on its 16th */
+function tighten(a,on,ms){const T=a.length,g=beat()/4*SR,o=new Float32Array(T),P=on.map((x,i)=>({s:x.s,e:i+1<on.length?on[i+1].s:T,k:Math.round((x.s-ms*SR/1000)/g)}));for(let i=1;i<P.length;i++)if(P[i].k<=P[i-1].k)P[i].k=P[i-1].k+1;
+ P.forEach((p,i)=>{const nx=i+1<P.length?P[i+1].k:P[0].k+Math.round(T/g),pre=480,L=Math.min(p.e-p.s,Math.round((nx-p.k)*g)+300),to=Math.round(p.k*g),f=290,r=Math.min(2000,L>>1);for(let j=-pre;j<L;j++){const v=a[p.s+j];if(v===undefined)continue;let e=1;if(j<-pre+f)e=(j+pre)/f;if(j>L-r)e*=(L-j)/r;o[((to+j)%T+T)%T]+=v*e}});return o}
+function lineUp(l){if(!(l.take.fit&&l.fit)){const b=l.take,a=l.nudge?spin(b.pcm,l.nudge):b.pcm,on=attacks(a);if(on.length<2)return null;l.fit={base:b,a,on,c:spots(l,a,on),i:-1}}
+ const f=l.fit;f.i=(f.i+1)%f.c.length;l.nudge=0;l.prev=f.base;l.take={...f.base,pcm:tighten(f.a,f.on,f.c[f.i]),at:uid(),fit:1,lv:0};return f}
 const sound=l=>isM(l)?synth(l):spin(l.take.pcm,l.nudge);
 const amp=l=>{if(!l.take)return 1;level(l.take);return isM(l)?.8:l.take.gain};
 const cache=new WeakMap();let reading=null;
 async function midify(l,quiet){setup(l);if(!l.take.at)l.take.at=uid();const tk=l.take;let r;reading=l.id;
  try{const tell=f=>say('Reading '+l.name+', '+Math.round(f*100)+'%');if(!quiet){tell(0);draw();await nap()}
-  if(l.kind==='drums')r={notes:toHits(tk.pcm),slides:0,breath:0};else{let t=cache.get(tk);if(!t){t=await pitchTrack(tk.pcm,tell);cache.set(tk,t)}r=toNotes(t,l.sens)}}finally{reading=null}
- if(l.take!==tk)return;l.midi={src:tk.at,...r}}
+  if(l.kind==='drums')r={notes:toHits(tk.pcm),slides:0,breath:0};else{let t=cache.get(tk);if(!t){t=await pitchTrack(tk.pcm,quiet?null:tell);cache.set(tk,t)}r=toNotes(t,l.sens)}}finally{reading=null}
+ if(l.take!==tk)return;l.midi={src:tk.at,...r};retune();keyUI()}
 function report(l){const m=l.midi,n=m.notes;if(l.kind==='drums'){if(!n.length)return'No hits heard. Get closer and hit harder: boom, ka, ts.';const c=k=>n.filter(x=>x.n===k).length,w=(k,a)=>c(k)+' '+a+(c(k)===1?'':'s');const all=n.length>5&&(c(36)===n.length||c(38)===n.length);return[w(36,'kick'),w(38,'snare'),w(42,'closed hat'),w(46,'open hat')].filter(x=>x[0]!=='0').join(', ')+'.'+(all?' They all sound alike to me. Go airy for snares (ka, psh) and hissy for hats (ts), with no low hum behind them.':'')}
- if(!n.length)return'No clear notes heard. Hum louder and hold each note, like doo.';const md=n.map(x=>x.d).sort((a,b)=>a-b)[n.length>>1],k=findKey(n),h=n.length+(n.length===1?' note':' notes')+(l.key==='off'||l.key==='auto'?', closest key '+k.name:', set to '+l.key)+'. ';
+ if(!n.length)return'No clear notes heard. Hum louder and hold each note, like doo.';const md=n.map(x=>x.d).sort((a,b)=>a-b)[n.length>>1],k=songKey(),h=n.length+(n.length===1?' note':' notes')+(l.key==='off'||l.key==='auto'?', song key '+k.name:', set to '+l.key)+'. '+(l.voic==='full'?(final(l),'Chords: '+[...new Set(l.names||[])].join(', ')+'. '):'');
  return h+(m.breath>.3?'It is breathy, so notes may be missing. More tone, less air.':m.slides>n.length*.35?'You slide into a lot of notes. Say doo or dah to pin them down.':md<.13?'Quick notes. Slow the BPM to hum it, then speed it up in Reason.':'Clean read.')}
 function smf(parts){const vl=n=>{const b=[n&127];while(n>>=7)b.unshift(n&127|128);return b},be=(n,k)=>Array.from({length:k},(_,i)=>n>>>8*(k-1-i)&255),ck=(t,b)=>[...t].map(c=>c.charCodeAt(0)).concat(be(b.length,4),b),nm=t=>{const u=[...new TextEncoder().encode(t)];return[0,255,3,...vl(u.length),...u]};
  const out=[ck('MThd',[0,1,...be(parts.length+1,2),1,224]),ck('MTrk',[...nm(S.name),0,255,81,3,...be(Math.round(6e7/S.bpm),3),0,255,88,4,4,2,24,8,0,255,47,0])],tk=t=>Math.round(t/beat()*480),end=S.bars*1920;
@@ -298,17 +329,17 @@ function draw(){const has=hasTakes();$('bpm').disabled=$('tap').disabled=has||pl
 <div class="top"><input class="nm" id="n-${esc(l.id)}" aria-label="Lane name" maxlength="30" value="${esc(l.name)}"><button class="sq${l.mute?' sel':''}" data-a="mute" aria-pressed="${l.mute}" aria-label="Mute ${esc(l.name)}">M</button><button class="sq${l.solo?' sel':''}" data-a="solo" aria-pressed="${l.solo}" aria-label="Solo ${esc(l.name)}">S</button><button class="${open===l.id?'sel':''}" data-a="more" aria-expanded="${open===l.id}">Edit</button></div>
 <div class="body"><button class="rec" data-a="rec" aria-label="Record ${esc(l.name)}"><i></i><b>${j?'Cancel':l.take?'Redo':'Rec'}</b></button><div class="wave"><canvas></canvas><div class="head"></div>${l.take||j?'':'<span>Empty. Tap Rec and hum it.</span>'}</div></div>
 ${l.take&&!j?`<label class="vol"><span>Volume</span><input type="range" id="vol-${esc(l.id)}" data-k="vol" min="0" max="2" step=".02" value="${l.vol}"><output>${fmt('vol',l.vol)}</output></label>`:''}
-${l.take&&!j?`<div class="mid">${reading===l.id?`<button disabled>${FL}Reading your hum</button>`:hasMidi(l)?`<div class="seg" role="group" aria-label="What ${esc(l.name)} plays"><button data-a="voice" aria-pressed="${!isM(l)}" class="${isM(l)?'':'sel'}">Voice</button><button data-a="midi" aria-pressed="${isM(l)}" class="${isM(l)?'sel':''}">${FL}MIDI</button></div>`:`<button data-a="fy">${FL}Humm-midi-fy it</button>`}<button data-a="guide">Sound guide</button></div>${hasMidi(l)&&reading!==l.id?`<p class="rep">${esc(report(l))}</p>`:''}`:''}
+${l.take&&!j?`<div class="mid">${reading===l.id?`<button disabled>${FL}Reading your hum</button>`:hasMidi(l)?`<div class="seg" role="group" aria-label="What ${esc(l.name)} plays"><button data-a="voice" aria-pressed="${!isM(l)}" class="${isM(l)?'':'sel'}">Voice</button><button data-a="midi" aria-pressed="${isM(l)}" class="${isM(l)?'sel':''}">${FL}MIDI</button></div>`:`<button data-a="fy">${FL}Humm-midi-fy it</button>`}<button data-a="line">${l.take.fit?"Try next spot":"Line up"}</button><button data-a="guide">Sound guide</button></div>${hasMidi(l)&&reading!==l.id?`<p class="rep">${esc(report(l))}</p>`:''}`:''}
 ${lastTake===l.id&&l.take&&!j?`<div class="fix"><button data-a="early" aria-label="Move this take 10 milliseconds earlier">Earlier</button><button data-a="late" aria-label="Move this take 10 milliseconds later">Later</button><b>${fmt('nudge',l.nudge)}</b></div>`:''}
 ${open===l.id?`<div class="more">${[['pan','Pan',-1,1,.05],['nudge','Nudge',-500,500,5]].map(([k,t,a,b,s])=>`<label>${t}<input type="range" id="${k}-${esc(l.id)}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}"><output>${fmt(k,l[k])}</output></label>`).join('')}
-${hasMidi(l)?[['kind','Type',[['notes','Notes'],['drums','Drums']]],...(l.kind==='drums'?[]:[['sound','Sound',Object.entries(SND).map(([k,v])=>[k,v[0]])],['oct','Octave',[[-2,'Down 2'],[-1,'Down 1'],[0,'As hummed'],[1,'Up 1'],[2,'Up 2']]],['key','Key',[['off','As hummed'],['auto','Closest key'],...KEYS.map(k=>[k,k])]],['sens','Detail',[[0,'Smooth'],[1,'More notes'],[2,'Every wiggle']]]]),['grid','Grid',[['off','Off, my feel'],['16','16th notes'],['8','8th notes']]]].map(([k,t,o])=>`<label>${t}<select id="${k}-${esc(l.id)}" data-m="${k}">${o.map(([v,n])=>`<option value="${v}"${String(l[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`).join(''):''}
+${hasMidi(l)?[['kind','Type',[['notes','Notes'],['drums','Drums']]],...(l.kind==='drums'?[]:[['sound','Sound',Object.entries(SND).map(([k,v])=>[k,v[0]])],['voic','Play as',[['one','Single notes'],['full','Full chords']]],['oct','Octave',[[-2,'Down 2'],[-1,'Down 1'],[0,'As hummed'],[1,'Up 1'],[2,'Up 2']]],['key','Key',[['off','As hummed'],['auto','Song key'],...KEYS.map(k=>[k,k])]],['sens','Detail',[[0,'Smooth'],[1,'More notes'],[2,'Every wiggle']]]]),['grid','Grid',[['off','Off, my feel'],['16','16th notes'],['8','8th notes']]]].map(([k,t,o])=>`<label>${t}<select id="${k}-${esc(l.id)}" data-m="${k}">${o.map(([v,n])=>`<option value="${v}"${String(l[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`).join(''):''}
 <div class="row"><button data-a="undo" ${l.prev?'':'disabled'}>Swap to last take</button><button data-a="clear" ${l.take?'':'disabled'}>Clear</button><button data-a="del" ${S.lanes.length<2?'disabled':''}>Remove lane</button></div></div>`:''}</section>`}).join('');
  $('add').hidden=S.lanes.length>=8;S.lanes.forEach(waveOf)}
 const fmt=(k,v)=>k==='vol'?Math.round(v*100)+'%':k==='pan'?(Math.abs(v)<.03?'Center':(v<0?'L ':'R ')+Math.round(Math.abs(v)*100)):v+' ms';
 const el=id=>document.querySelector(`[data-id="${id}"]`);
 function waveOf(l){const c=el(l.id)?.querySelector('canvas');if(!c)return;const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
  g.fillStyle='rgba(16,25,26,.22)';for(let i=1;i<S.bars*4;i++)if(i%4===0||S.bars<=4)g.fillRect(i*w/(S.bars*4),0,i%4?1:2,h);
- const j=job&&job.id===l.id;if(!j&&isM(l)){const o=final(l),T=l.take.pcm.length/SR,dr=l.kind==='drums',rows=dr?[36,38,42,46]:null,lo=dr?0:Math.min(...o.map(x=>x.n))-1,hi=dr?3:Math.max(...o.map(x=>x.n))+1,bh=dr?h/5:Math.max(4,Math.min(12,h/(hi-lo+1)));g.fillStyle='#10191a';for(let r=0;r<Math.round(S.bars/l.take.bars);r++)for(const x of o){const y=dr?rows.indexOf(x.n):x.n;g.fillRect((x.t+r*T)/dur()*w,h-bh-(y-lo)/(hi-lo||1)*(h-bh),Math.max(3,x.d/dur()*w-1),bh)}return}
+ const j=job&&job.id===l.id;if(!j&&isM(l)){const o=final(l),T=l.take.pcm.length/SR,dr=l.kind==='drums',rows=dr?[36,38,42,46]:null,lo=dr?0:Math.min(...o.map(x=>x.n))-1,hi=dr?3:Math.max(...o.map(x=>x.n))+1,bh=dr?h/5:Math.max(3,Math.min(12,h/(hi-lo+1)));g.fillStyle='#10191a';for(let r=0;r<Math.round(S.bars/l.take.bars);r++)for(const x of o){const y=dr?rows.indexOf(x.n):x.n;g.fillRect((x.t+r*T)/dur()*w,h-bh-(y-lo)/(hi-lo||1)*(h-bh),Math.max(3,x.d/dur()*w-1),bh)}return}
  const a=j?job.buf:l.take&&spin(l.take.pcm,l.nudge);if(!a)return;let G=j?6:l.take.gain;const T=N(),st=T/w;g.fillStyle='#10191a';
  for(let x=0;x<w;x+=3){let p=0;const o=Math.floor(x*st);for(let i=0;i<st*3;i+=8){const v=Math.abs(a[(o+i)%a.length]);if(v>p)p=v}const H=Math.max(1.5,Math.min(1,p*G*1.5)*h*.94);g.fillRect(x,(h-H)/2,2,H)}}
 let last=0,looping=false;function loopUI(){if(looping)return;looping=true;requestAnimationFrame(frame)}
@@ -350,18 +381,19 @@ $('save').onclick=async()=>{if(!S.lanes.some(l=>l.take)||reading)return;say('Pac
 $('play').onclick=async()=>{if(playing)return halt();if(calib||busy)return;await wake();run(false);say(S.lanes.some(l=>l.take)?'Looping. Tap Rec on any lane to add to it.':'Click is running. Tap Rec when you feel it.');draw()};
 $('gopen').onclick=()=>guide();
 const guide=()=>{const d=$('guide');d.showModal?d.showModal():d.setAttribute('open','')};$('gx').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close()};
-$('askgo').onclick=()=>$('cal').click();$('askno').onclick=()=>{skip=true;ask(false);say('Skipped. Tap Rec, then line takes up by ear.')};
+$('calopen').onclick=()=>{ask(true);$('tacal').focus()};$('askgo').onclick=()=>$('cal').click();$('askno').onclick=()=>{skip=true;ask(false);say('Skipped. Tap Rec, then line takes up by ear.')};
 $('micsel').onchange=async()=>{micId=$('micsel').value;try{localStorage.setItem('hum-mic',micId)}catch{}if(job)halt();closeMic();matched=false;skip=false;await wake();if(await openMic())say('Mic changed. Tap Match timing before you record.')};
 $('mic').onclick=()=>{if(job)halt();calib=null;closeMic();say('Mic is off')};
 $('click').onclick=()=>{S.click=!S.click;top_();mix();keep()};
+$('skey').onchange=()=>{S.key=$('skey').value;retune();S.lanes.forEach(l=>{if(isM(l))start(l)});mix();top_();draw();keep();say('Song key: '+songKey().name)};
 $('clickvol').oninput=()=>{S.clickVol=+$('clickvol').value;mix();keep()};
 $('clearmix').onclick=()=>{S.clear=!clear();top_();if(playing)S.lanes.forEach(start);mix();keep();say(clear()?'Clear mix is on. Each part gets its own space.':'Clear mix is off. Raw voices.')};
 $('bpm').onchange=()=>{S.bpm=Math.max(50,Math.min(200,Math.round(+$('bpm').value)||90));top_();draw()};
 $('bars').onchange=()=>{const p=playing;if(p)halt();S.bars=+$('bars').value;draw();keep();if(p)run(false)};
 $('tap').onclick=()=>{const n=performance.now();if(n-taps.at(-1)>2000)taps=[];taps.push(n);taps=taps.slice(-6);if(taps.length>2){S.bpm=Math.max(50,Math.min(200,Math.round(60000*(taps.length-1)/(n-taps[0]))));top_();draw()}say(taps.length>2?S.bpm+' BPM':'Keep tapping')};
 $('song').oninput=()=>{S.name=$('song').value||'Untitled';keep()};
-$('new').onclick=()=>{if(playing)halt();S={...fresh(),click:S.click,clickVol:S.clickVol,clear:S.clear};open=lastTake=null;top_();draw();list();say('New song. Set the tempo, then hum.')};
-$('songs').onchange=async()=>{const id=$('songs').value;if(!id)return;const s=await store('readonly',o=>o.get(id));if(s){if(playing)halt();S=s;open=lastTake=null;top_();draw();say('Opened '+s.name)}$('songs').value=''};
+$('new').onclick=()=>{if(playing)halt();SK=null;S={...fresh(),click:S.click,clickVol:S.clickVol,clear:S.clear};open=lastTake=null;top_();draw();list();say('New song. Set the tempo, then hum.')};
+$('songs').onchange=async()=>{const id=$('songs').value;if(!id)return;const s=await store('readonly',o=>o.get(id));if(s){if(playing)halt();S=s;SK=null;open=lastTake=null;top_();draw();say('Opened '+s.name)}$('songs').value=''};
 $('add').onclick=()=>{S.lanes.push(lane('Lane '+(S.lanes.length+1),S.lanes.length));draw();keep()};
 $('lanes').addEventListener('input',e=>{if(e.target.dataset.m)return;const l=S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id),k=e.target.dataset.k;if(k){l[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(k,l[k]);if(k==='nudge')waveOf(l);else mix()}else l.name=e.target.value||'Lane';keep()});
 $('lanes').addEventListener('change',async e=>{if(e.target.classList.contains('nm')){const l=S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id);start(l);mix();return}const mk=e.target.dataset.m;if(mk){const l=S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id),v=e.target.value;l[mk]=mk==='oct'||mk==='sens'?+v:v;if(mk==='kind'||mk==='sens')await midify(l,true);if(!hasMidi(l))return;l.mode='midi';start(l);mix();draw();keep();say(report(l));$(mk+'-'+l.id)?.focus();return}if(e.target.dataset.k==='nudge'){start(S.lanes.find(x=>x.id===e.target.closest('.lane').dataset.id));mix()}});
@@ -369,12 +401,14 @@ $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
  if(job&&job.id===l.id&&a!=='mute'&&a!=='solo')return;
  if(a==='early'||a==='late'){const was=l.nudge,to=was+(a==='late'?10:-10);l.nudge=Math.max(-500,Math.min(500,to));setLat(lat-(l.nudge-was));start(l);mix();draw();keep();el(l.id).querySelector(`[data-a=${a}]`).focus();say(l.name+' moved 10 ms '+(a==='early'?'earlier':'later')+'. New takes follow this too.');return}
  if(a==='guide')return guide();
+ if(a==='line'){if(reading||busy)return;if(!S.key&&SK)S.key=KEYS[SK.r+(SK.mi?0:12)];/* moving sounds in time must not change the key */const wasM=isM(l),had=!!l.midi,f=lineUp(l);if(!f){say('Not enough separate sounds to line up. Use Earlier and Later.');return}start(l);mix();draw();keep();const m=f.c[f.i],t=l.name+' lined up, spot '+(f.i+1)+' of '+f.c.length+': moved '+Math.abs(m)+' ms '+(m<0?'later':'earlier')+'. Wrong feel? Try next spot.';say(t);if(had)midify(l,true).then(()=>{if(wasM)l.mode='midi';start(l);mix();draw();keep()});return}
  if(a==='fy'){if(reading)return;midify(l).then(()=>{if(hasMidi(l)){l.mode='midi';start(l);mix();say(l.name+' is MIDI now. Flip Voice and MIDI to compare.')}draw();keep()}).catch(e=>{draw();say('Could not read that take: '+(e.message||e.name))});return}
  if(a==='voice'||a==='midi'){l.mode=a;start(l);mix();draw();keep();el(l.id).querySelector(`[data-a=${a}]`).focus();return}
- if(a==='mute'||a==='solo')l[a]=!l[a];if(a==='more')open=open===l.id?null:l.id;if(a==='undo'){[l.take,l.prev]=[l.prev,l.take];start(l)}
+ if(a==='mute'||a==='solo')l[a]=!l[a];if(a==='more')open=open===l.id?null:l.id;if(a==='undo'){[l.take,l.prev]=[l.prev,l.take];l.fit=null;start(l)}
  if(a==='clear'){l.prev=l.take;l.take=null;drop(l.id);say(l.name+' cleared. Swap to last take brings it back.')}
  if(a==='del'){drop(l.id);S.lanes=S.lanes.filter(x=>x!==l)}mix();draw();if(a!=='more')keep()});
-function top_(){$('song').value=S.name;$('bpm').value=S.bpm;$('bars').value=S.bars;$('click').textContent=S.click?'Click on':'Click off';$('click').className=S.click?'on':'';$('click').setAttribute('aria-pressed',S.click);$('clickvol').value=S.clickVol??.6;const c=clear();$('clearmix').textContent=c?'Clear mix on':'Clear mix off';$('clearmix').className=c?'on':'';$('clearmix').setAttribute('aria-pressed',c)}
+function top_(){$('song').value=S.name;$('bpm').value=S.bpm;$('bars').value=S.bars;$('click').textContent=S.click?'Click on':'Click off';$('click').className=S.click?'on':'';$('click').setAttribute('aria-pressed',S.click);$('clickvol').value=S.clickVol??.6;const c=clear();$('clearmix').textContent=c?'Clear mix on':'Clear mix off';$('clearmix').className=c?'on':'';$('clearmix').setAttribute('aria-pressed',c);keyUI()}
+function keyUI(){const K=songKey();$('skw').hidden=!K;if(!K)return;const v=S.key||'';S.key='';if(v)retune();const auto=songKey()?.name;S.key=v;if(v)retune();$('skey').innerHTML=`<option value="">Auto (${esc(auto)})</option>`+KEYS.map(k=>`<option${k===v?' selected':''}>${k}</option>`).join('')}
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;S.lanes.forEach(waveOf)}});
 addEventListener('pagehide',closeMic);
 if(matched)setLat(lat);
