@@ -104,7 +104,10 @@
         ["Rentals & housing.", "Stability, dignity, and what sustainable living looks like right now."],
         ["Food resources & access.", "Stretching your dollar without sacrificing quality and nutrition."],
         ["Community & peace of mind.", "How we support one another instead of carrying it all alone."]
-      ] }
+      ] },
+    { date: "2026-12-25", show: "Cooler Talk",
+      title: "Christmas Day",
+      blurb: "It's Christmas Day. Tap in and have some fun with us." }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */

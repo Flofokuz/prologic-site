@@ -9,6 +9,13 @@
    "sitemap": true
   },
   {
+   "path": "/doors/",
+   "name": "Splash (front door), same page at a name you can type; exact copy of /index.html",
+   "area": "grounds",
+   "status": "live",
+   "sitemap": false
+  },
+  {
    "path": "/gameplan/business/",
    "name": "The Front Desk (official business, no pop-ups)",
    "area": "grounds",

@@ -98,6 +98,11 @@ etan = open('assets/etan-data.js', encoding='utf-8').read()
 for i in re.findall(r'\bid:\s*"([a-z0-9_-]+)"', etan):
     if page_key(f'/network/team/{i}/'): graph['/network/team/'].add(f'/network/team/{i}/')
 
+# 5b. the front door lives at / and /doors/: the two files must stay the same
+if os.path.exists('doors/index.html') and open('doors/index.html', encoding='utf-8').read() != open('index.html', encoding='utf-8').read():
+    fails.append("doors/index.html must be an exact copy of index.html (the front door at /doors/)")
+if '/doors/' in pages: graph['/'].add('/doors/')   # same page as the front door; the menu links it as "The front door"
+
 # 4. buried pages: anything live that you can't click to from the front door
 seen, q = {'/'}, deque(['/'])
 while q:
