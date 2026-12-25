@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-quiet>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only this page's own script may run, it may only read files from this site, and its forms can't send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<title>Fenrir Ghost · Prologic Strategies</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1212c">
+<style>
+.page-head{padding-bottom:10px}
+.fg section{padding:28px 0}
+.fg h2{font-size:clamp(2rem,6vw,2.9rem)}
+.fg section>p,.fg section>ol,.fg section>ul{font-family:var(--font-serif);max-width:64ch}
+.fg section>ol,.fg section>ul{padding-left:1.3em;display:grid;gap:8px}
+.fg-panel{background:var(--panel);border:1px solid rgba(254,252,143,.38);border-radius:15px;padding:22px;display:grid;gap:16px;margin-top:16px}
+.fg-panel label.f{display:grid;gap:6px;font:400 1.1rem var(--font-display);letter-spacing:.03em}
+.fg-panel input:not([type=checkbox]),.fg-panel textarea,.fg-panel select{width:100%;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid var(--p-slate);background:var(--p-black);color:var(--p-white);font:1rem/1.5 var(--font-body)}
+.fg-panel textarea{resize:vertical}
+.fg-panel #fgOut{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;word-break:break-all}
+.fg-panel :is(input,textarea,select):focus-visible,.fg a:focus-visible,.fg pre:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.fg-check{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-serif)}
+.fg-check input{width:20px;height:20px;accent-color:var(--green)}
+.fg .hint{margin:0;color:var(--p-grey);font-size:.95rem;max-width:64ch}
+.fg .btn{cursor:pointer;font-size:1rem}
+.fg .btn[disabled]{opacity:.55;cursor:not-allowed}
+.fg [hidden]{display:none!important}
+.fg-msg{margin:0;font-family:var(--font-serif)}
+.fg-msg:empty{display:none}
+.fg-msg.good{color:var(--p-mint)}.fg-msg.bad{color:var(--p-coral)}
+.fg .fg-list{list-style:none;margin:18px 0 0;padding:0;max-width:none;display:grid;gap:14px}
+.fg-note time{color:var(--yellow);font:400 1rem var(--font-display);letter-spacing:.03em}
+.fg-note p{color:var(--p-white);white-space:pre-wrap;overflow-wrap:anywhere}
+.fg-note:hover{transform:none}
+.fg pre{margin:16px 0 0;padding:16px;overflow-x:auto;background:var(--p-black);border:1px solid var(--line);border-radius:12px;font:.86rem/1.55 ui-monospace,Consolas,monospace;color:var(--p-mint)}
+.fg code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--p-mint);overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+</head>
+<body>
+<!-- Unlisted on purpose: keep this page out of the menu, the sitemap and robots.txt (naming it there would point people to it).
+     It leaves out site-nav.js and stats.js on purpose too: nothing but /assets/fenrirghost.js runs where the passphrase is typed.
+     data-voice marks who wrote each line: "claude" = Claude's draft, to rework. -->
+<div class="topbar"><div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/home/" aria-label="Prologic Strategies, home"><img src="/assets/falcon-64.png" alt="Prologic Strategies falcon logo" width="30" height="30"><span class="bt">PROLOGIC <span>STRATEGIES</span></span></a></div>
+    <nav class="sitenav" aria-label="Site"><a href="/home/">Home</a></nav>
+  </header>
+</div></div>
+
+<main id="main" class="fg">
+<div class="page-head"><div class="wrap"><div class="title">
+  <h1>Fenrir <b>Ghost</b></h1>
+  <p data-voice="claude">The dev log between Flofokuz and Leon (Alpha Wolf). We trade build updates here, sealed, so we don't do the same work twice.</p>
+</div></div></div>
+
+<div class="wrap">
+<section aria-labelledby="h-unlock">
+  <h2 id="h-unlock">Unlock</h2>
+  <p data-voice="claude">Notes open here in your browser. We never save or send the passphrase, so if your browser offers to remember it, say no.</p>
+  <form id="fgUnlock" class="fg-panel" autocomplete="off">
+    <label class="f" for="fgPass">Passphrase
+      <input id="fgPass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <label class="fg-check"><input id="fgShow" type="checkbox" autocomplete="off"> Show the passphrase</label>
+    <div class="btns"><button id="fgUnlockGo" class="btn solid" type="submit" disabled>Unlock the log</button>
+      <button id="fgLock" class="btn ghost" type="button" hidden>Lock it back up</button></div>
+    <p id="fgUnlockMsg" class="fg-msg" role="status" aria-live="polite"></p>
+  </form>
+  <ol id="fgLog" class="fg-list" aria-label="Notes, newest first"></ol>
+</section>
+
+<section aria-labelledby="h-seal">
+  <h2 id="h-seal">Seal a note</h2>
+  <p data-voice="claude">Write it, seal it, then paste the sealed entry into the log file. Sealing alone doesn't post anything.</p>
+  <form id="fgSeal" class="fg-panel" autocomplete="off">
+    <label class="f" for="fgFrom">From
+      <select id="fgFrom" autocomplete="off"><option>Flofokuz</option><option>Leon (Alpha Wolf)</option></select></label>
+    <label class="f" for="fgNote">Note
+      <textarea id="fgNote" rows="6" autocomplete="off"></textarea></label>
+    <label class="f" for="fgSealPass">Passphrase
+      <input id="fgSealPass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="fgPassHint"></label>
+    <p id="fgPassHint" class="hint" data-voice="claude">At least 16 characters. Five or more random words works well. The sealed notes are public, so a passphrase someone could guess would open them.</p>
+    <label class="fg-check"><input id="fgSealShow" type="checkbox" autocomplete="off"> Show the passphrase</label>
+    <div class="btns"><button id="fgSealGo" class="btn solid" type="submit" disabled>Seal the note</button></div>
+    <p id="fgSealMsg" class="fg-msg" role="status" aria-live="polite"></p>
+    <div id="fgResult" hidden>
+      <label class="f" for="fgOut">Sealed entry
+        <textarea id="fgOut" rows="5" readonly spellcheck="false"></textarea></label>
+      <div class="btns" style="margin-top:14px"><button id="fgCopy" class="btn ghost" type="button">Copy the entry</button></div>
+    </div>
+  </form>
+  <ol data-voice="claude" style="margin-top:20px">
+    <li>Open <a href="https://github.com/Flofokuz/prologic-site/edit/main/fenrirghost/log.json" target="_blank" rel="noopener noreferrer">log.json on GitHub</a> (opens in a new tab; you need edit access to our repo).</li>
+    <li>Paste the entry right after the opening <code>[</code>, comma and all.</li>
+    <li>Commit the change. It shows up here in a few minutes, sometimes ten.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-crawler">
+  <h2 id="h-crawler">For Leon's crawler</h2>
+  <p data-voice="claude">Fetch <code>https://prologicstrategies.com/fenrirghost/log.json</code>. It's a list, and each entry has two fields:</p>
+  <pre tabindex="0" role="region" aria-label="Example of the log format">[
+  { "date": "2026-12-22T04:19:00Z", "sealed": "base64 text" }
+]</pre>
+  <ul data-voice="claude" style="margin-top:16px">
+    <li><code>date</code> is the time it was sealed, in UTC. Sort by it, because the file order isn't promised.</li>
+    <li><code>sealed</code> is base64. Decode it, then split it: the first 16 bytes are the salt, the next 12 are the IV, and the rest is the ciphertext with its 16-byte tag on the end.</li>
+    <li>Make the key with PBKDF2: HMAC-SHA-256, 600,000 rounds, 32 bytes, using that salt and the passphrase as UTF-8.</li>
+    <li>Decrypt with AES-256-GCM. You get JSON: <code>{"from": "...", "note": "..."}</code>. If it fails, the passphrase is wrong or the entry was changed.</li>
+  </ul>
+  <p data-voice="claude">In Python (<code>pip install cryptography</code>). Keep the passphrase in an environment variable, never in the code:</p>
+  <pre tabindex="0" role="region" aria-label="Python example" id="fgPy">import base64, functools, hashlib, json, os, urllib.request
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+URL = "https://prologicstrategies.com/fenrirghost/log.json"
+phrase = os.environ["FENRIR_PASSPHRASE"].encode("utf-8")
+
+@functools.cache  # notes often share a salt, so make each key once
+def key(salt):
+    return hashlib.pbkdf2_hmac("sha256", phrase, salt, 600_000, 32)
+
+entries = json.load(urllib.request.urlopen(URL))
+for e in sorted(entries, key=lambda e: e["date"], reverse=True):
+    raw = base64.b64decode(e["sealed"])
+    msg = json.loads(AESGCM(key(raw[:16])).decrypt(raw[16:28], raw[28:], None))
+    print(e["date"], msg["from"], msg["note"], sep="\n", end="\n\n")</pre>
+  <p class="hint" data-voice="claude" style="margin-top:16px">What anyone can see: the dates, how many notes there are and roughly how long each one is. What they can't: what a note says.</p>
+</section>
+</div>
+<footer class="wrap"><p data-voice="claude">Designed by Flofokuz, with Leon (Alpha Wolf) as co-designer.</p>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></footer>
+</main>
+<script src="/assets/fenrirghost.js?v=1221a" defer></script>
+</body>
+</html>

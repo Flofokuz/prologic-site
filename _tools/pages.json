@@ -254,6 +254,13 @@
    "sitemap": false
   },
   {
+   "path": "/fenrirghost/",
+   "name": "Fenrir Ghost (sealed dev log, unlisted on purpose: no menu, no sitemap)",
+   "area": "tool",
+   "status": "unlisted",
+   "sitemap": false
+  },
+  {
    "path": "/master/",
    "name": "Master desk: music and motion (admin, behind sign-in)",
    "area": "tool",

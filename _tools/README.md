@@ -156,3 +156,10 @@ The site's music player and its short pose or move loops play only what you uplo
 - **Player:** waits for a press of Play (browsers block sound until then). It plays the songs in order, shows on the phone's lock screen, and when a visitor moves to another page with a player it picks the song up where it was.
 - **Loops:** silent, start on their own when they scroll into view and pause when they leave it. Visitors who asked their device for less motion, or to save data, see the still picture and a **Play the move** button. Every loop has a **Pause the move** button and its name written under it. A spot with several loops plays each one three times, then the next.
 - **Adding a spot:** add a line to `SPOTS` at the top of `assets/media.js`, then put `<figure data-loop="name" hidden></figure>` on the page (inside a `<section data-media-section data-nav="off" hidden>` if the whole section should wait for uploads) and load `/assets/media.js`.
+
+## Fenrir Ghost (/fenrirghost/)
+The sealed dev log between Flofokuz and Leon (Alpha Wolf, co-designer). Unlisted on purpose: keep it out of the menu, `sitemap.xml` and `robots.txt`. Its status in `pages.json` is `unlisted`, so the site check doesn't call it buried.
+- **Notes** live in `fenrirghost/log.json` as a date plus encrypted text. Seal a note on the page, then paste the entry right after the opening `[` and commit. The format and decryption steps are on the page, under "For Leon's crawler".
+- **The passphrase never goes in this repo**, in a commit message, an issue or a pull request. The repo's history is public and permanent, so a leaked passphrase opens every note sealed with it, even after a note is deleted.
+- **Changing the passphrase:** start sealing with the new one. Older notes still need the old one.
+- The page loads only `assets/fenrirghost.js`. Leave `site-nav.js`, `stats.js` and anything else off it, so no other code runs where the passphrase is typed.
