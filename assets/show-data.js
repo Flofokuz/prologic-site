@@ -106,8 +106,14 @@
         ["Community & peace of mind.", "How we support one another instead of carrying it all alone."]
       ] },
     { date: "2026-12-25", show: "Cooler Talk",
-      title: "Christmas Day",
-      blurb: "It's Christmas Day. Tap in and have some fun with us." }
+      title: "This Year in Review",
+      blurb: "The Xtra Hype year in review. We shared a lot of information on this show in 2026, so tonight Marcus and FloFokuz put you in the hot seat with three real questions about what you took from it and what you're doing with it. It's Christmas night, so tap in and talk it out with us.",
+      short: "The Xtra Hype year in review: what stuck with you from our show, the big decision that came with it, and the result you won't go without.",
+      points: [
+        ["The Takeaway.", "What lesson or information from our show actually stuck with you and changed how you move?"],
+        ["The Next Move.", "What big decision came with it that you're finally ready to make?"],
+        ["The Proof.", "A year from now, what concrete result do you refuse to walk away without?"]
+      ] }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
