@@ -1,0 +1,23 @@
+{
+ "name": "Humm-onizer",
+ "short_name": "Humm-onizer",
+ "start_url": "/humm/",
+ "scope": "/humm/",
+ "display": "standalone",
+ "background_color": "#0f2b2c",
+ "theme_color": "#0f2b2c",
+ "icons": [
+  {
+   "src": "/humm/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/humm/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

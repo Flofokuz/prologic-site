@@ -9,6 +9,19 @@
    /Sanctum or /XtraHype lands here and gets sent to the lowercase page. */
 (function(){
   var p=location.pathname, low=p.toLowerCase();
+  /* Humm-onizer near misses (/humonizer, /humidifier, /harmoniser...) go to /humm/.
+     Short words must match exactly, so /human or /home don't get pulled in.
+     To add another spelling, put it in one of these two lists. */
+  var exact=["hum","hums","humm","hummm","hummmm","hume","humn","hmm","hmmm","huum","huumm","hummer","humming","huming","hummin","humit","humapp","hummapp","humtool","harmony","harmonize","harmonise","harmonic","humbeat","hummidi","humidi","humtomidi","hummtomidi","midifier","midify","midifire","hummingbird","humstack","humstacker","hummify","hummidify","humidify","hummidifyit"],
+      close=["hummonizer","hummonizor","humanizor","humenizer","harmonizer","hummingharmonizer","hummidifier","hummidifire"],
+      keep=["humanizer","humanize","humanizing","human","humane","humans","humanity","humanities"];
+  var word=low.split("/")[1]||"";
+  try{ word=decodeURIComponent(word); }catch(e){}
+  word=word.replace(/\.html?$/,"").replace(/[^a-z]/g,"").replace(/^(the|my|our)(?=h)/,"").replace(/(app|page|tool)$/,"");
+  function off(a,b){ var d=[],i,j,x,y; for(j=0;j<=b.length;j++)d[j]=j;
+    for(i=1;i<=a.length;i++){ x=d[0]; d[0]=i; for(j=1;j<=b.length;j++){ y=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,x+(a[i-1]===b[j-1]?0:1)); x=y; } } return d[b.length]; }
+  var isHumm=word!=="" && keep.indexOf(word)<0 && (exact.indexOf(word)>=0 || (word.length>6 && close.some(function(c){ return off(word,c)<=(c.length>12?4:2); })));
+  if(isHumm && !/^\/humm\/?$/.test(p)){ location.replace("/humm/"+location.search+location.hash); return; }
   /* Dashes don't matter in a short address either: /xtra-hype and /quest_board go to /xtrahype and /questboard. */
   if(/^\/[^\/]+\/?$/.test(low)) low=low.replace(/[-_]|%20/g,"");
   if(p!==low){ location.replace(low+location.search+location.hash); }
