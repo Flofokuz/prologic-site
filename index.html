@@ -10,12 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prologic Strategies">
 <script>
-/* Returns within the same visit and deep links skip the splash; every new visit plays it. ?intro always shows it. */
+/* The front door always opens here, at the .com and at /doors/ (doors/index.html is an exact copy of this file: change both).
+   Deep links with a #section go on to that spot on the home page. Coming back in the same visit skips the eye and shows the falcon. */
 (function(){
   var q=location.search, h=location.hash, seen=false;
   try{seen=sessionStorage.getItem("ps-entered")==="1";}catch(e){}
-  if(/[?&]intro\b/.test(q)) return;
-  if(h || seen){ location.replace("/home/"+q+h); document.documentElement.className+=" going"; }
+  if(h && !/[?&]intro\b/.test(q)){ location.replace("/home/"+q+h); document.documentElement.className+=" going"; return; }
+  if(seen) document.documentElement.className+=" back";
 })();
 </script>
 <meta name="description" content="Prologic Strategies is a Bronx-based network for community development and business strategy. Find your floor. Choose your path. Build something that outlives you.">
@@ -118,7 +119,8 @@ html.going body{visibility:hidden}
   var s=document.getElementById("splash"), revealed=false, leaving=false;
   var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   var REVEAL_MS=reduce?2000:2800;   // when the falcon is fully in
-  setTimeout(function(){revealed=true;}, REVEAL_MS);
+  if(document.documentElement.classList.contains("back")){ s.classList.add("go"); revealed=true; }
+  else setTimeout(function(){revealed=true;}, REVEAL_MS);
   function remember(){try{sessionStorage.setItem("ps-entered","1");}catch(e){}}
   /* sound cues (if the visitor turned them on): the swell as the intro opens, a click on the way in */
   function cue(n){ if(window.PrologicAudioCues) PrologicAudioCues.cue(n); }
