@@ -9,8 +9,8 @@
      bucket: _tools/win-setup.sql.
    • Visitors use a signed-out client: they can add a sign-up or an order,
      upload a resume into the private bucket, and read approved cards only.
-   • The nine categories line up with the federal occupation groups (SOC),
-     so they can feed the hat and occupation fit app later.
+   • The 20 kinds of work cover all 23 federal occupation groups (SOC major
+     groups), so they can feed the hat and occupation fit app later.
    Words written by Claude are marked data-voice="claude" where they show.
    ===================================================================== */
 (function () {
@@ -20,17 +20,30 @@
   var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
   var BUCKET = "win-resumes";
 
-  /* id, name, SOC groups, examples, pin color (a site palette variable) */
+  /* id, name, SOC groups, examples, pin color (a site palette variable).
+     The id goes into the card code (W-CARE-001), so it has to be 3 to 6 capital letters.
+     Between them, the 20 kinds cover all 23 SOC major groups, 11 through 55. */
   var CATS = [
-    { id: "CARE", name: "Home health & care", soc: "31, 39", ex: "HHA, companion and personal care", pin: "var(--p-flame)" },
-    { id: "TECH", name: "Tech & digital", soc: "15", ex: "TechUp, device setup, help desk", pin: "var(--p-sky)" },
-    { id: "MEDIA", name: "Media & creative", soc: "27", ex: "Video, editing, music, design", pin: "var(--p-coral)" },
+    { id: "CARE", name: "Home health & care", soc: "31, 39", ex: "HHA, companion, childcare, hair", pin: "var(--p-flame)" },
+    { id: "HEALTH", name: "Medical & clinical", soc: "29", ex: "Nursing, EMT, pharmacy tech", pin: "var(--p-teal-pale)" },
+    { id: "SAFETY", name: "Security & safety", soc: "33", ex: "Security, lifeguard, crossing guard, bus monitor", pin: "var(--p-yellow)" },
+    { id: "CLEAN", name: "Cleaning & grounds", soc: "37", ex: "Janitorial, housekeeping, landscaping", pin: "var(--p-mint)" },
+    { id: "EVENTS", name: "Events, food & hospitality", soc: "35", ex: "Setup, catering, front of house", pin: "var(--p-blush)" },
     { id: "SALES", name: "Sales & outreach", soc: "41", ex: "Door to door, retail, promo", pin: "var(--p-orange)" },
     { id: "OFFICE", name: "Office & admin", soc: "43", ex: "Front desk, data entry, scheduling", pin: "var(--p-teal)" },
-    { id: "TRADES", name: "Trades & repair", soc: "47, 49", ex: "Handyman, installs, upkeep", pin: "var(--p-slate)" },
-    { id: "EVENTS", name: "Events, food & hospitality", soc: "35", ex: "Setup, catering, front of house", pin: "var(--p-blush)" },
+    { id: "MANAGE", name: "Management & supervising", soc: "11", ex: "Store manager, crew lead, program director", pin: "var(--p-parch)" },
+    { id: "BIZ", name: "Business & money", soc: "13", ex: "Accounting, HR, taxes, event planning", pin: "var(--p-bronze)" },
+    { id: "LEGAL", name: "Legal", soc: "23", ex: "Paralegal, title search, mediation", pin: "var(--p-white)" },
+    { id: "TECH", name: "Tech & digital", soc: "15", ex: "TechUp, device setup, help desk", pin: "var(--p-sky)" },
+    { id: "MEDIA", name: "Media & creative", soc: "27", ex: "Video, editing, music, design", pin: "var(--p-coral)" },
+    { id: "ENGIN", name: "Architecture & engineering", soc: "17", ex: "Drafting, CAD, surveying", pin: "var(--p-sky)" },
+    { id: "LAB", name: "Science & research", soc: "19", ex: "Lab tech, field studies, research", pin: "var(--p-teal)" },
     { id: "YOUTH", name: "Youth, coaching & community", soc: "21, 25", ex: "Mentoring, coaching, tutoring", pin: "var(--p-green)" },
-    { id: "MOVE", name: "Driving & delivery", soc: "53", ex: "Delivery, moving, loading", pin: "var(--p-gold)" }
+    { id: "TRADES", name: "Trades & repair", soc: "47, 49", ex: "Handyman, installs, upkeep", pin: "var(--p-slate)" },
+    { id: "MAKE", name: "Making & production", soc: "51", ex: "Sewing, baking, assembly, welding", pin: "var(--p-orange)" },
+    { id: "MOVE", name: "Driving & delivery", soc: "53", ex: "Delivery, moving, warehouse", pin: "var(--p-gold)" },
+    { id: "FARM", name: "Farming, fishing & forestry", soc: "45", ex: "Farm hand, greenhouse, fishing, logging", pin: "var(--p-green)" },
+    { id: "MIL", name: "Military service", soc: "55", ex: "Any branch, active, reserve or veteran", pin: "var(--p-gold)" }
   ];
   var OTHER = { id: "OTHER", name: "Something else", soc: "", ex: "", pin: "var(--p-grey)" };
   var AV = { wkd: "Weekdays", eve: "Evenings", wke: "Weekends" };
@@ -60,6 +73,17 @@
     EVENTS: '<path d="M3 18.5h18M5 18.5a7 7 0 0 1 14 0M12 9.5V7.5M10 7.5h4"/>',
     YOUTH: '<path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.6l-5.3 2.9 1.1-6-4.4-4.1 6-.7z"/>',
     MOVE: '<path d="M2 6.5h11.5v9.5H2zM13.5 10h4l3.5 3.5V16h-7.5"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+    HEALTH: '<path d="M6 3H4.5v5a4 4 0 0 0 8 0V3H11M8.5 12v3.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="17.5" cy="10.8" r="2.2"/>',
+    SAFETY: '<path d="M12 2.8l7.5 2.7v5.7c0 4.7-3.1 8-7.5 10-4.4-2-7.5-5.3-7.5-10V5.5z"/><path d="M8.8 11.8l2.3 2.3 4.2-4.3"/>',
+    CLEAN: '<path d="M19.5 3L13 10.5M9.5 9.5l5.5 5M9.5 9.5C8 13 6 15 3 16l7.5 5c2.5-1.5 4-3.5 4.5-6.5M7 14.8l3 2.7"/>',
+    MANAGE: '<circle cx="12" cy="6" r="2.8"/><circle cx="5" cy="18" r="2.3"/><circle cx="12" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M12 8.8v6.9M5 15.7v-3.2h14v3.2"/>',
+    BIZ: '<path d="M3 20.5h18M5 20.5v-6h3.5v6M10.3 20.5V10h3.5v10.5M15.5 20.5V5.5H19v15"/><path d="M4 9l5-4.5"/>',
+    LEGAL: '<path d="M12 3.5v17M7.5 20.5h9M4.5 6.5h15M4.5 6.5L2 13h5zM19.5 6.5L17 13h5z"/><path d="M2 13a2.5 2.5 0 0 0 5 0M17 13a2.5 2.5 0 0 0 5 0"/>',
+    ENGIN: '<circle cx="12" cy="4.8" r="1.8"/><path d="M11.2 6.5L5.5 20.5M12.8 6.5l5.7 14M7.5 15.5c3 1.6 6 1.6 9 0"/>',
+    LAB: '<path d="M9 3h6M10 3v6.5L4.8 18.5a1.5 1.5 0 0 0 1.3 2.3h11.8a1.5 1.5 0 0 0 1.3-2.3L14 9.5V3M7.3 14.5h9.4"/>',
+    MAKE: '<path d="M3 20.5V10l5.5 3.5V10l5.5 3.5V10l3 1.9V4h4v16.5z"/><path d="M7 17h2M12 17h2"/>',
+    FARM: '<path d="M12 21v-9M12 12c0-4 2.5-6.5 7.5-6.5 0 4.5-2.5 7-7.5 6.5zM12 15.5c0-3.5-2.2-5.5-6.5-5.5 0 4 2.2 6 6.5 5.5zM6 21h12"/>',
+    MIL: '<path d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"/>',
     OTHER: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'
   };
   function icon(id) { return '<svg class="win-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[id] || ICONS.OTHER) + "</svg>"; }
