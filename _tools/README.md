@@ -90,6 +90,8 @@ The board lives in the same **W.I.N. Database** Supabase project as sign-in. Vis
 
 What's public: a card shows its code (like W-CARE-001), kind of work, headline, skills, past jobs, level and when the person can work. Never a name, phone, email, address or resume. Those stay in `win_intake` and the `win-resumes` bucket, which only admins can read.
 
+Kinds of work: 20, set in `CATS` in `assets/win-core.js`, covering all 23 SOC major groups. Both "Kind of work" menus, the cubby wall and the desk read that list. An id is 3 to 6 capital letters because it goes into the card code (W-SAFETY-001). The tables take any id that fits, so adding a kind needs no SQL. The resume reader's guesses are in `JOBS` and `TERMS` in `assets/win-scrub.js`.
+
 ### 1. Tables (once)
 1. In the W.I.N. Database project: SQL Editor > New query > paste all of `_tools/supabase-setup.sql` > Run (sign-in's `players` table, if you haven't already).
 2. New query > paste all of `_tools/win-setup.sql` > Run. This makes `win_admins`, `win_intake`, `win_listings`, `win_orders`, the `win_is_admin()` check, the private `win-resumes` bucket (5 MB, PDF and Word only) and all their row rules. Running it again is safe.

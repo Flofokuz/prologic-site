@@ -26,8 +26,25 @@
 
   /* ---------- the cubby wall ---------- */
   function counts(c, a) { return listings.filter(function (l) { return l.category === c && (!a || (l.availability || []).indexOf(a) >= 0); }).length; }
+  /* Twenty rows is a long wall, on a phone above all. The kinds with someone listed show first
+     (topped up to six), and a button opens the rest. The row being filtered always shows. */
+  var FEW = 6, allKinds = false;
+  function wallRows() {
+    var has = W.CATS.filter(function (c) { return counts(c.id) > 0; });
+    var none = W.CATS.filter(function (c) { return has.indexOf(c) < 0; });
+    if (allKinds) return has.concat(none);
+    var show = has.concat(none.slice(0, Math.max(0, FEW - has.length)));
+    if (filt.cat && !show.some(function (c) { return c.id === filt.cat; })) show.push(W.cat(filt.cat));
+    return show;
+  }
   function renderMatrix() {
-    $("#matrix tbody").innerHTML = W.CATS.map(function (c) {
+    var rows = wallRows(), more = $("#moreKinds");
+    if (more) {
+      more.hidden = !allKinds && rows.length === W.CATS.length;
+      more.setAttribute("aria-expanded", String(allKinds));
+      more.textContent = allKinds ? "Show fewer kinds of work" : "Show all " + W.CATS.length + " kinds of work";
+    }
+    $("#matrix tbody").innerHTML = rows.map(function (c) {
       function cell(a) {
         var n = counts(c.id, a), on = filt.cat === c.id && filt.av === (a || null);
         var when = a ? W.AV[a] : "ready now, any time";
@@ -90,6 +107,10 @@
     if (filt.cat === c && filt.av === a) { filt.cat = null; filt.av = null; cue("reverse"); } else { filt.cat = c; filt.av = a; cue("forward"); }
     render(true);
     var again = $("#matrix button[data-cat=\"" + c + "\"][data-av=\"" + (a || "") + "\"]"); if (again) again.focus();
+  });
+  if ($("#moreKinds")) $("#moreKinds").addEventListener("click", function () {
+    allKinds = !allKinds; renderMatrix(); cue(allKinds ? "forward" : "reverse");
+    $("#board-status").textContent = allKinds ? "Showing all " + W.CATS.length + " kinds of work." : describe(loaded ? shown().length : 0);
   });
   $("#active").addEventListener("click", function (e) {
     if (e.target.id !== "clearFilter") return;
