@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Near-miss catcher on the 404 page: typos and other names land on the right page, near words don't.
+      - run: node _tools/test_404.js
       - run: npm install --no-save --no-package-lock jsdom@24 axe-core@4
       - run: node _tools/a11y_check.js
