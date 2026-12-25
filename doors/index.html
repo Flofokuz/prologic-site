@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="facebook-domain-verification" content="jj9f02aggkdh3ctpiy9uqnn2motppy" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prologic Strategies by FloFokuz</title>
+<link rel="canonical" href="https://prologicstrategies.com/">
+<meta property="og:url" content="https://prologicstrategies.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<script>
+/* The front door always opens here, at the .com and at /doors/ (doors/index.html is an exact copy of this file: change both).
+   Deep links with a #section go on to that spot on the home page. Coming back in the same visit skips the eye and shows the falcon. */
+(function(){
+  var q=location.search, h=location.hash, seen=false;
+  try{seen=sessionStorage.getItem("ps-entered")==="1";}catch(e){}
+  if(h && !/[?&]intro\b/.test(q)){ location.replace("/home/"+q+h); document.documentElement.className+=" going"; return; }
+  if(seen) document.documentElement.className+=" back";
+})();
+</script>
+<meta name="description" content="Prologic Strategies is a Bronx-based network for community development and business strategy. Find your floor. Choose your path. Build something that outlives you.">
+<meta property="og:title" content="Prologic Strategies">
+<meta property="og:description" content="Find your floor. Choose your path. Build something that outlives you.">
+<meta property="og:image" content="https://prologicstrategies.com/assets/crest.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" as="image" href="/assets/flo-eye.jpg">
+<link rel="preload" as="image" href="/assets/crest.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/motion.css?v=1129b">
+<style>
+/* Splash: the flo eye looks at you, then slides away to reveal the falcon. Tap, scroll, swipe or press a key to enter. */
+:root{--green:var(--p-green);--yellow:var(--p-yellow);--font-display:"Oswald","Arial Narrow",Impact,sans-serif;--font-serif:"Playfair Display",Georgia,serif;--font-mark:"Archivo Black","Arial Black",Impact,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--p-black);color:var(--p-white);overflow:hidden}
+html.going body{visibility:hidden}
+.splash{position:fixed;inset:0;display:grid;place-items:center;cursor:pointer;overscroll-behavior:none;touch-action:none}
+
+/* the reveal: falcon crest and the mark */
+.reveal{background:radial-gradient(closest-side,rgba(81,191,87,.14),rgba(0,0,0,0));display:grid;justify-items:center;gap:clamp(10px,2.2vh,22px);padding:24px;text-align:center}
+.crest{width:min(56vw,36vh,320px);height:auto;display:block;opacity:0;transform:scale(.86)}
+.mark{display:grid;justify-items:center;line-height:1;opacity:0;transform:translateY(14px)}
+.mark .ps{font:200 clamp(1.7rem,6vw,3.2rem)/1.05 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.mark .by{font:200 clamp(1.1rem,3.6vw,1.8rem)/1.3 var(--font-display)}
+.mark .ff{font:400 clamp(2.1rem,9vw,4.6rem)/.95 var(--font-mark);background:linear-gradient(180deg,var(--p-mint) 0%,var(--p-green) 42%,var(--p-leaf) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
+.enter{margin-top:clamp(6px,2vh,18px);display:inline-flex;align-items:center;gap:10px;font:600 1.05rem var(--font-serif);color:var(--p-black);background:var(--yellow);border:2px solid var(--p-black);box-shadow:0 0 0 2px var(--yellow);border-radius:999px;padding:11px 22px;text-decoration:none;opacity:0;transform:translateY(10px)}
+.enter svg{width:16px;height:16px}
+.enter:focus-visible,.desk:focus-visible,.skip:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.desk{font:400 1.05rem var(--font-serif);color:var(--p-white);text-decoration:underline;text-underline-offset:4px;padding:10px 14px;opacity:0;transform:translateY(10px)}
+.desk:hover{color:var(--yellow)}
+.hint{font:300 .95rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--p-white);opacity:0}
+
+/* the flo eye, on top until it slides off */
+.eye{position:fixed;inset:0;z-index:2;background:var(--p-black);display:grid;place-items:center;will-change:transform}
+/* the whole flo eye, uncropped (it's the logo), edges melting into the black */
+.eye img{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent,var(--p-black) 9%,var(--p-black) 91%,transparent),linear-gradient(to bottom,transparent,var(--p-black) 7%,var(--p-black) 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,var(--p-black) 9%,var(--p-black) 91%,transparent),linear-gradient(to bottom,transparent,var(--p-black) 7%,var(--p-black) 93%,transparent);mask-composite:intersect}
+@media (orientation:portrait) and (max-aspect-ratio:3/4){
+  .eye img{width:100vw;height:100vh;object-position:63% 50%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,var(--p-black) 6%,var(--p-black) 96%,transparent);mask-image:linear-gradient(to bottom,transparent,var(--p-black) 6%,var(--p-black) 96%,transparent)}
+}
+.eye .edge{position:absolute;top:0;bottom:0;right:-6px;width:6px;background:var(--green);box-shadow:0 0 28px 6px rgba(81,191,87,.55)}
+.skip{position:fixed;z-index:3;top:16px;right:16px;font:300 1rem var(--font-display);letter-spacing:.08em;color:var(--p-white);text-decoration:none;padding:8px 14px;border:1px solid rgba(254,252,143,.5);border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.skip:hover{color:var(--p-black);background:var(--yellow)}
+
+@media (prefers-reduced-motion:no-preference){
+  .eye{animation:stare 1.6s ease-out both,slide 1.15s cubic-bezier(.7,0,.25,1) 1.6s forwards}
+  .crest{animation:crest 1.1s cubic-bezier(.2,.7,.2,1) 2.2s forwards}
+  .mark{animation:up .8s ease 2.75s forwards}
+  .enter,.desk{animation:up .7s ease 3.2s forwards}
+  .hint{animation:fade .7s ease 3.5s forwards}
+  .enter svg{animation:nudge 1.6s ease-in-out 4.2s infinite}
+  .splash.go .eye{animation:none;transform:translateX(-104%)}
+}
+@media (prefers-reduced-motion:reduce){
+  /* no sliding: the eye holds, then fades to the falcon */
+  .eye{animation:fadeout .6s ease 1.4s forwards}
+  .eye .edge{display:none}
+  .crest,.mark,.enter,.desk,.hint{transform:none;animation:fade .6s ease 1.7s forwards}
+  .splash.go .eye{animation:none;opacity:0;visibility:hidden}
+}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+/* the person tapped early: finish the reveal now */
+.splash.go .crest,.splash.go .mark,.splash.go .enter,.splash.go .desk,.splash.go .hint{animation:none;opacity:1;transform:none}
+@media (max-height:640px){.hint{display:none}.crest{width:min(56vw,32vh,320px)}}
+/* a phone turned sideways: everything still fits on one screen */
+@media (max-height:480px){.reveal{gap:6px;padding:8px}.crest{width:24vh}.mark .ps{font-size:1.5rem}.mark .by{font-size:1rem}.mark .ff{font-size:2.2rem}.enter{margin-top:4px;padding:8px 18px}.desk{padding:4px 12px}}
+@keyframes stare{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes slide{to{transform:translateX(-104%)}}
+@keyframes crest{to{opacity:1;transform:none}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
+</style>
+<link rel="stylesheet" href="/assets/backdrop.css?v=1207q">
+<script src="/assets/stats.js?v=1212a" defer></script>
+</head>
+<body>
+<main class="splash" id="splash">
+  <div class="reveal">
+    <img class="crest" src="/assets/crest.webp" alt="The Prologic Strategies falcon: a crowned falcon over gold sacred geometry" width="488" height="574">
+    <h1 class="mark"><span class="ps">Prologic Strategies</span><span class="by">by</span><span class="ff">FLOFOKUZ</span></h1>
+    <a class="enter" href="/home/" id="enter">Step inside <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a class="desk" href="/gameplan/business/" data-voice="claude">Here on business? The Front Desk</a>
+    <p class="hint">Tap or scroll to enter</p>
+  </div>
+  <div class="eye" aria-hidden="true"><img src="/assets/flo-eye.jpg" alt="" width="552" height="552"><span class="edge"></span></div>
+</main>
+<nav aria-label="Skip intro"><a class="skip" href="/home/">Skip intro</a></nav>
+<script>
+(function(){
+  "use strict";
+  var s=document.getElementById("splash"), revealed=false, leaving=false;
+  var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var REVEAL_MS=reduce?2000:2800;   // when the falcon is fully in
+  if(document.documentElement.classList.contains("back")){ s.classList.add("go"); revealed=true; }
+  else setTimeout(function(){revealed=true;}, REVEAL_MS);
+  function remember(){try{sessionStorage.setItem("ps-entered","1");}catch(e){}}
+  /* sound cues (if the visitor turned them on): the swell as the intro opens, a click on the way in */
+  function cue(n){ if(window.PrologicAudioCues) PrologicAudioCues.cue(n); }
+  function on(){ return !!(window.PrologicAudioCues&&PrologicAudioCues.enabled()); }
+  function enter(){ if(leaving) return; leaving=true; remember(); cue("bypass"); setTimeout(function(){ location.href="/home/"; }, on()?170:0); }
+  /* first tap during the eye: skip ahead to the falcon. Next tap (or any tap once revealed): go in. */
+  function act(e){
+    if(e && e.target.closest && e.target.closest("a")){ remember(); return; }
+    if(!revealed){ s.classList.add("go"); revealed=true; cue("intro"); return; }
+    enter();
+  }
+  s.addEventListener("click",act);
+  document.querySelector(".skip").addEventListener("click",remember);
+  var acc=0;
+  window.addEventListener("wheel",function(e){ acc+=Math.abs(e.deltaY); if(acc>60){acc=0; act();} },{passive:true});
+  var y0=null;
+  window.addEventListener("touchstart",function(e){y0=e.touches[0].clientY;},{passive:true});
+  window.addEventListener("touchend",function(e){ if(y0==null) return; var dy=y0-e.changedTouches[0].clientY; y0=null; if(dy>40) act(); },{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Tab"||e.key==="Shift"||e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==="Enter"&&document.activeElement&&document.activeElement.tagName==="A") { remember(); return; }
+    if(/^(Enter| |ArrowDown|PageDown|ArrowRight|Escape)$/.test(e.key)){ e.preventDefault(); e.key==="Escape"?enter():act(); }
+  });
+  /* coming back with the Back button: show the reveal, not the eye again */
+  window.addEventListener("pageshow",function(e){ if(e.persisted){ leaving=false; s.classList.add("go"); revealed=true; } });
+})();
+</script>
+<!-- sound cues: opt-in accessibility option, off until turned on in the top bar -->
+<script src="/assets/audio-cues.js?v=1207i" defer></script>
+</body>
+</html>

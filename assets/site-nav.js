@@ -16,6 +16,7 @@
   /* The Crossroads is the home page: the bar shows it first, with a house, and the brand links there too. */
   var HOME=["/home/","Crossroads"];
   var HOUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M3.8 6.3V13.5h3V9.8h2.4v3.7h3V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var DOOR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 14V2.5h8V14M2.5 14h11M9.6 8.4h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SPEAKER='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var BARS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   /* Plain words first, the lore name second: write a label as "Plain|Lore" and the menu shows the lore as a subtitle.
@@ -224,6 +225,7 @@
     var side=document.createElement("nav"); side.className="sn-side"; side.id="sn-side"; side.setAttribute("aria-label","Campus");
     side.innerHTML='<div class="sn-top"><h2>Campus</h2><button type="button" class="sn-x">Close</button></div>'+
       '<a class="sn-home2" href="/home/"'+(here("/home/")?' aria-current="page"':'')+'>'+HOUSE+'Home &middot; the Crossroads</a>'+
+      '<a class="sn-home2" href="/doors/">'+DOOR+'The front door</a>'+
       AREAS.map(function(ar){
         var lp=ar.label.split("|");
         return '<details class="lane-'+ar.key+'"'+(ar.key===cur?' open':'')+'><summary>'+

@@ -328,7 +328,7 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
   </section>
 
 <style>
-/* The premiere box under "Next up": picture beside the words, stacked on phones. */
+/* The film box under "Next up": picture beside the words, stacked on phones. */
 .prem{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 22px;align-items:center;margin:0 0 22px;padding:16px;border:2px solid var(--lane-show,#ff3b2f);border-radius:16px;background:var(--panel)}
 .prem[hidden]{display:none}
 .prem img{display:block;width:100%;height:auto;border-radius:10px}
@@ -347,29 +347,6 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
   <section aria-labelledby="h-next" data-nav-label="Next up">
     <h2 id="h-next">Next up</h2>
     <p class="lead">Come through, or catch it here afterward.</p>
-    <!-- PREMIERE: the first box shows until 7:00 PM Eastern on Dec 23, 2026, then the second takes over (/assets/timed.js).
-         PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
-    <div class="prem" id="premiere" data-until="2026-12-24T00:00:00Z">
-      <a class="pic" href="https://youtu.be/O-AgHT3M-6c" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/cinema-gift-from-the-gods.webp" alt="Two stones strike and throw sparks. The words read: A gift from the gods?" width="1280" height="720" loading="lazy"></a>
-      <div>
-        <p class="pc"><a href="/network/cinema/"><img src="/assets/cinema-mark-small.svg" alt="" width="40" height="40">Prologic Cinema</a></p>
-        <p class="pw">Wed, Dec 23 &middot; 7:00 PM Eastern on YouTube</p>
-        <h3 data-voice="claude">They Thought Fire Was a Gift From the Gods</h3>
-        <p data-voice="claude">A Prologic Cinema premiere of The Light Amongst the Mire, a motion comic by Flofokuz.</p>
-        <p data-voice="claude">Fire didn&rsquo;t come from the gods. Somebody carried it. Join Flofokuz live in the chat for the first Prologic Cinema motion comic.</p>
-        <a class="go2" href="https://youtu.be/O-AgHT3M-6c" target="_blank" rel="noopener">Watch the Premiere</a>
-      </div>
-    </div>
-    <div class="prem" data-from="2026-12-24T00:00:00Z" hidden>
-      <a class="pic" href="/network/cinema/" tabindex="-1"><img src="/assets/cinema-gift-from-the-gods.webp" alt="Two stones strike and throw sparks. The words read: A gift from the gods?" width="1280" height="720" loading="lazy"></a>
-      <div>
-        <p class="pc"><a href="/network/cinema/"><img src="/assets/cinema-mark-small.svg" alt="" width="40" height="40">Prologic Cinema</a></p>
-        <p class="pw">Now showing in The Cinema</p>
-        <h3>The Light Amongst the Mire</h3>
-        <p data-voice="claude">Fire didn&rsquo;t come from the gods. Somebody carried it. The first Prologic Cinema motion comic, by Flofokuz.</p>
-        <a class="go2" href="/network/cinema/">Watch the film</a>
-      </div>
-    </div>
     <img class="xhc-logo" src="/assets/xhc-logo.webp" alt="The Xtra Hype Connection podcast logo: a winged emblem over a cracked green egg" width="600" height="337" loading="lazy">
     <!-- Next up and Last show fill themselves in from /assets/show-data.js (the one list of shows and episodes).
          Add an episode there and this box, the show page and the Quest Board all follow.
@@ -382,6 +359,17 @@ button.btn{cursor:pointer;font-size:1rem;line-height:inherit}
       <span><a href="https://cal.com/flo-fokuz-yriw4c/xtra-hype-live" target="_blank" rel="noopener">RSVP to the show</a> &middot; <a href="/network/xtra-hype/#guest">Be a guest</a></span>
     </div>
     <p class="last" id="ns-last"><b>Last show, Friday, December 4:</b> Cooler Talk, &ldquo;Creating and Working from a Foundation to Support Our Seniors.&rdquo; <a href="https://www.youtube.com/@FloFokuz/streams" target="_blank" rel="noopener">Watch the replays</a></p>
+    <!-- The film, now that it has premiered. PLACEHOLDER COPY: drafted by Claude for Flofokuz to rewrite in his own voice. -->
+    <div class="prem" style="margin:22px 0 0">
+      <a class="pic" href="/network/cinema/" tabindex="-1"><img src="/assets/cinema-gift-from-the-gods.webp" alt="Two stones strike and throw sparks. The words read: A gift from the gods?" width="1280" height="720" loading="lazy"></a>
+      <div>
+        <p class="pc"><a href="/network/cinema/"><img src="/assets/cinema-mark-small.svg" alt="" width="40" height="40">Prologic Cinema</a></p>
+        <p class="pw">Now live</p>
+        <h3>The Light Amongst the Mire</h3>
+        <p data-voice="claude">Fire didn&rsquo;t come from the gods. Somebody carried it. The first Prologic Cinema motion comic, by Flofokuz.</p>
+        <a class="go2" href="/network/cinema/">Watch the film</a>
+      </div>
+    </div>
   </section>
 <script src="/assets/show-data.js?v=1221a"></script>
 <script src="/assets/timed.js?v=1222a"></script>
