@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://prologicstrategies.com/study/sanctum/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prologic Strategies">
-<meta name="description" content="The Sanctum: Fault-lines Inquiry, Edification, Lineage and Discussion. Every book, prophet and phrase lane, traced end to end.">
+<meta name="description" content="The Sanctum: start with what you believe, follow it through texts from many traditions, then see the world through time. Books, prophets and phrase lanes, traced end to end.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,7 @@ a{color:var(--wax)}a:focus-visible,button:focus-visible,input:focus-visible,sele
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}.small{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/sanctum-opening.css?v=1226a">
 <script src="/assets/stats.js?v=1212a" defer></script>
 </head>
 <body>
@@ -67,12 +68,17 @@ header h1{font-size:clamp(28px,4vw,42px)}
 .doors{display:flex;flex-wrap:wrap;gap:8px}
 .door{font:inherit;font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.04em;text-transform:uppercase;min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:12px;color:var(--soft);text-decoration:none;display:flex;align-items:center;gap:8px}
 .door[aria-current=true]{border-color:var(--wax);color:#000;background:var(--wax)}
+/* At the opening there are no rooms to list, and on phones the doors slide in one row so the first question shows sooner. */
+body.at-start #rooms-l,body.at-start #tabs{display:none}
+body.at-start header{padding-bottom:16px}
+@media(max-width:700px){body.at-start .doors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ body.at-start .doors::-webkit-scrollbar{display:none}body.at-start .door{flex:none;font-size:16px;padding:6px 14px}}
 .door small{font-family:inherit;font-size:13px;text-transform:none;letter-spacing:0;opacity:.8}
 </style>
 <header><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline">
 <div><p class="small" style="margin:0;letter-spacing:.08em">PROLOGIC STRATEGIES · F.I.E.L.D.</p><h1>The Sanctum</h1></div>
-<p class="sumline" data-voice="claude">A study room for the Bible: its books, prophets and phrases, traced end to end. Pick a door, then a room. Anything you pin lands in Side by side, ready to compare.</p>
+<p class="sumline" data-voice="claude">Start with your own answers, then follow them through texts, places and time. Or open a door and pick a room.</p>
 
 </div>
 <p class="small jumpl" id="jump-l" style="margin:10px 0 4px">Pick a door:</p><nav class="doors" aria-labelledby="jump-l" id="doors"></nav>
@@ -111,6 +117,87 @@ blockquote{margin:6px 0;padding:6px 14px;border-left:4px solid var(--olive);font
 @media(max-width:560px){.trad{grid-template-columns:1fr}}
 </style>
 <main><div class="wrap">
+
+<section class="page" id="p-start">
+<div class="sopen" id="so-root">
+<div class="keepnote"><span data-voice="claude">Your answers stay on this page, are never sent, and are gone when you close it. Only texts you put on your desk are kept, on this device, until you unpin them.</span><button id="so-voice" aria-pressed="false">Show whose words</button></div>
+<p class="vnote" id="so-vnote" hidden>The two questions at the start are Flofokuz's own words, marked in green. The rest of this opening, map notes included, was drafted with AI from the sources listed at the bottom, and is marked with dotted lines where he may still put it his way.</p>
+<nav aria-label="Steps"><ol class="so-steps" id="so-steps"></ol></nav>
+<div id="so-main" tabindex="-1" style="outline:0">
+
+<section id="so-s-desk">
+<div class="head" data-orn="desk" data-n="I"><h2 data-voice="prince">What do you believe in? <br>Who do you believe in?</h2></div>
+<p class="why" data-voice="claude">You start here because this is yours. Pick as many as you like, or none. There's no right answer, and the list is only in ABC order.</p>
+<ul class="so-picks" data-set="believe"></ul>
+<div class="pair">
+<div><label for="so-own1" data-voice="claude">Not listed? Say it your way</label><form class="add" data-own="believe"><input type="text" id="so-own1" maxlength="60" autocomplete="off"><button>Add</button></form></div>
+<div><label for="so-who" data-voice="claude">Who do you believe in? Anyone counts, or leave it blank</label><input type="text" id="so-who" maxlength="80" autocomplete="off"></div>
+</div>
+<div class="so-row"><button class="go" data-go="taught">Next: what you were taught</button><button data-go="branches">Skip to the branches</button></div>
+</section>
+
+<section id="so-s-taught" hidden>
+<div class="head" data-orn="taught" data-n="II"><h2 data-voice="claude">What were you taught?</h2></div>
+<p class="why" data-voice="claude">This comes second because it got to you before you could choose. It might match your first answer. It might not.</p>
+<ul class="so-picks" data-set="taught"></ul>
+<form class="add" data-own="taught"><input type="text" aria-label="Something else you were taught" placeholder="Something else you were taught" maxlength="60" autocomplete="off"><button>Add</button></form>
+<div class="so-row"><button class="go" data-go="others">Next: everyone else</button><button data-go="desk">Back</button></div>
+</section>
+
+<section id="so-s-others" hidden>
+<div class="head" data-orn="others" data-n="III"><h2 data-voice="claude">What does everyone else say?</h2></div>
+<p class="why" data-voice="claude">Now that your own answers are on the desk, who do you want to hear from? Pick anyone, near or far from you.</p>
+<ul class="so-picks" data-set="hear"></ul>
+<form class="add" data-own="hear"><input type="text" aria-label="Someone else you want to hear from" placeholder="Someone else you want to hear from" maxlength="60" autocomplete="off"><button>Add</button></form>
+<div class="so-row"><button class="go" data-go="branches">Next: follow a branch</button><button data-go="taught">Back</button></div>
+</section>
+
+<section id="so-s-branches" hidden>
+<div class="head" data-orn="branches" data-n="IV"><h2 data-voice="claude">Look over there, another branch</h2></div>
+<p class="why" data-voice="claude">From where you started, follow one idea from text to text. Each line is something people really wrote or carried, in order of time. Some branches never touch, and that's fine.</p>
+<div class="so-row" style="margin-top:0"><button class="go" id="so-another">Show me another branch</button><button id="so-alllanes">Show them all</button></div>
+<div class="lanechips" id="so-lanechips"></div>
+<div class="two"><div>
+<div class="stage" id="so-lanes" tabindex="0" role="group" aria-label="Map of branches. Drag to move, scroll or pinch to zoom, arrow keys also work."></div>
+<p class="hint" data-voice="claude">Drag to move. Pinch or scroll to zoom. Tap any text to open it.</p>
+</div><div class="card" id="so-lanepanel" aria-live="polite"></div></div>
+<div class="so-row"><button class="go" data-go="world">Next: the world, through time</button><button data-go="others">Back</button></div>
+</section>
+
+<section id="so-s-world" hidden>
+<div class="head" data-orn="world" data-n="V"><h2 data-voice="claude">The world, through time</h2></div>
+<p class="why" data-voice="claude">Last step out: who believed what, where, and when. Each ring is one tradition. Rings overlap because people do. Every ring is the same size, so size tells you nothing about numbers.</p>
+<div class="stage" id="so-world" tabindex="0" role="group" aria-label="World map. Drag to move, scroll or pinch to zoom, arrow keys also work."></div>
+<div class="stage" id="so-dial" tabindex="0" role="slider" aria-label="Year" aria-valuemin="-2000" aria-valuemax="2026"></div>
+<p class="hint" data-voice="claude">Drag the map to travel and the year strip to move through time. Pinch or scroll zooms whichever one you're on, and zooming into the years brings up smaller moments.</p>
+<div class="so-row"><button class="go" id="so-play">Play</button><button id="so-prev">Earlier moment</button><button id="so-next">Later moment</button></div>
+<div class="two" style="margin-top:14px"><div class="card moment" id="so-moment" aria-live="polite"></div><div><ul class="so-key" id="so-legend" style="margin-top:0"></ul><p class="small soft" data-voice="claude" style="margin:0">Dashed ring: arriving, fading, or the dates are argued over.</p></div></div>
+<div class="card" id="so-region" style="margin-top:16px" aria-live="polite"></div>
+<div class="so-row"><button class="go" data-go="jobs">Next: same job, different names</button><button data-go="branches">Back</button></div>
+</section>
+
+<section id="so-s-jobs" hidden>
+<div class="head" data-orn="jobs" data-n="VI"><h2 data-voice="claude">Same job, different names</h2></div>
+<p class="why" data-voice="claude">Every week you say the names of old gods. Greeks, Romans, Egyptians and northern peoples matched their gods by the job each one did. That's people comparing notes, not proof that they're the same god.</p>
+<div class="days" id="so-days"></div>
+<div class="two"><div><svg class="four" id="so-four" viewBox="0 0 480 400" role="img"></svg></div><div class="card" id="so-daycard" aria-live="polite"></div></div>
+<h3 class="mid" data-voice="claude">Who's in charge of that?</h3>
+<p data-voice="claude" class="soft midp">In many places people honor whoever looks after a thing. Some are gods, some are ancestors or saints, and people do pray to them.</p>
+<div class="jobs" id="so-jobs"></div>
+<div class="so-row"><button class="go" data-go="desk">Back to your desk</button></div>
+</section>
+</div>
+
+<section aria-label="Your desk" style="margin-top:40px;border-top:1px solid var(--line);padding-top:22px">
+<div class="head" data-orn="kept"><h2 data-voice="claude">On your desk</h2></div>
+<div class="venn"><div id="so-venn"></div><div class="lists" id="so-lists" aria-live="polite"></div></div>
+<p class="soft" data-voice="claude" style="margin-top:22px">Ready to go deeper? These rooms pick up where the steps leave off.</p>
+<ul class="deeper"><li><a href="#books">The books</a></li><li><a href="#prophets">Prophets</a></li><li><a href="#web">Phrase lanes</a></li><li><a href="#desk">Side by side: everything you pinned</a></li></ul>
+</section>
+
+<details><summary>Where the facts come from</summary><ul id="so-sources"></ul><p class="small soft">Outline of the land: Natural Earth, public domain.</p></details>
+</div>
+</section>
 
 <section class="page" id="p-books">
 <p class="intro">Every book in every major Bible, plus texts outside every canon. Pick a canon and a section, then open a book. Badges: <b>T</b> Tanakh, <b>P</b> Protestant, <b>C</b> Catholic, <b>O</b> Orthodox, <b>E</b> Ethiopian.</p>
@@ -731,7 +818,9 @@ const qref=s=>String(s).split('; ').map(p=>{const m=p.match(/^(\d+):(\d+)/);retu
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let pins=store.get('field.pins',[]),journal=store.get('field.journal',[]),pos=store.get('field.pos',{});
 const NODE=Object.fromEntries(N_ALL.map(n=>[n.id,n]));
-const find=(type,id)=>({book:B,prophet:P,lane:L,node:N,fault:F}[type]||[]).find(x=>x.id===id);
+/* EXTRA: texts that live only in the opening (assets/sanctum-opening.js adds them), so they can be pinned like any other. */
+const EXTRA=[];
+const find=(type,id)=>({book:B,prophet:P,lane:L,node:N,fault:F}[type]||[]).find(x=>x.id===id)||(type==='node'?EXTRA.find(x=>x.id===id):undefined);
 const titleOf=(type,o)=>type==='lane'?o.t:type==='node'?o.label:type==='fault'?o.ref:o.n;
 const pinBtn=(type,id)=>{const on=pins.some(p=>p.type===type&&p.id===id);return `<button class="btn" data-pin="${type}|${esc(id)}" aria-pressed="${on}">${on?'Pinned':'Pin to the desk'}</button>`};
 
@@ -746,7 +835,7 @@ book:b=>`<h2>${esc(b.n)}</h2><dl class="meta"><dt>Section</dt><dd>${esc(b.s)}</d
 prophet:p=>`<h2>${esc(p.n)}</h2>${p.alt&&p.alt!=='—'?`<p class="small" style="margin:4px 0 0">Also: ${esc(p.alt)}</p>`:''}<p>${esc(p.note)}</p>
 <div class="trad"><b>Hebrew Bible</b><span>${refs(p.hb)}</span></div><div class="trad"><b>New Testament</b><span>${refs(p.nt)}</span></div><div class="trad"><b>Beyond the canons</b><span>${esc(p.be)}</span></div><div class="trad"><b>Quran</b><span>${qref(p.q)}</span></div>`,
 lane:l=>`<h2 style="color:${l.col}">${esc(l.t)}</h2><p>${esc(l.sum)}</p><ol class="steps">${l.steps.map((s,i)=>`<li><b>${i+1}. ${esc(NODE[s.n].label)}</b><span class="kind k-${s.k}">${KIND[s.k]}</span> <span class="era">· ${esc(E[NODE[s.n].col])} · ${refs(s.ref)}</span>${s.kjv?`<blockquote>"${esc(s.txt)}" <span class="small">(KJV)</span></blockquote>`:`<p style="margin:4px 0">${esc(s.txt)}</p>`}</li>`).join('')}</ol>`,
-node:n=>{const ls=L.filter(l=>l.steps.some(s=>s.n===n.id));return `<h2>${esc(n.label)}${n.lore?'<span class="kind k-l">Lore</span>':''}</h2><dl class="meta"><dt>Tradition</dt><dd>${esc(R_ALL[n.row])}</dd><dt>Era</dt><dd>${esc(E[n.col])}</dd></dl>${n.note?`<p>${esc(n.note)}</p>`:''}<p><b>Lanes through this text:</b></p><ul class="reads">${ls.map(l=>{const s=l.steps.find(x=>x.n===n.id);return `<li><a href="#web" data-lane="${l.id}">${esc(l.t)}</a>: ${refs(s.ref)}. ${esc(s.txt)}</li>`}).join('')}</ul>`},
+node:n=>{if(n.html)return n.html;const ls=L.filter(l=>l.steps.some(s=>s.n===n.id));return `<h2>${esc(n.label)}${n.lore?'<span class="kind k-l">Lore</span>':''}</h2><dl class="meta"><dt>Tradition</dt><dd>${esc(R_ALL[n.row])}</dd><dt>Era</dt><dd>${esc(E[n.col])}</dd></dl>${n.note?`<p>${esc(n.note)}</p>`:''}<p><b>Lanes through this text:</b></p><ul class="reads">${ls.map(l=>{const s=l.steps.find(x=>x.n===n.id);return `<li><a href="#web" data-lane="${l.id}">${esc(l.t)}</a>: ${refs(s.ref)}. ${esc(s.txt)}</li>`}).join('')}</ul>`},
 fault:f=>{const m=f.ref.match(/^((?:\d )?[A-Z][a-z]+) (\d+):(\d+)/);const bk=m&&(m[1]==='Psalm'?'psalms':slug(m[1]));return `<h2>${esc(f.t)}</h2><p class="small" style="color:var(--wax)">${esc(f.ref)}</p><p>${esc(f.why)}</p><ul class="reads">${f.reads.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p><i>${esc(f.note)}</i></p>${m?`<ul class="links"><li><a href="https://biblehub.com/${bk}/${m[2]}-${m[3]}.htm" target="_blank" rel="noopener">See it in every translation<small>Bible Hub parallel</small></a></li><li><a href="https://biblehub.com/interlinear/${bk}/${m[2]}-${m[3]}.htm" target="_blank" rel="noopener">Word for word in the original<small>Bible Hub interlinear</small></a></li></ul>`:''}`}
 };
 const laneHits=name=>{const n=N.find(x=>x.label===name||x.label.endsWith(name));if(!n)return '';const ls=L.filter(l=>l.steps.some(s=>s.n===n.id));return ls.length?`<p><b>Phrase lanes through this book:</b> ${ls.map(l=>`<a href="#web" data-lane="${l.id}">${esc(l.t)}</a>`).join(', ')}</p>`:''};
@@ -758,12 +847,14 @@ const DOORS=[['bookshelf','The Bookshelf',[['books','The books'],['tree','The tr
  ['lens','The Lens',[['prophets','Prophets'],['web','Phrase lanes'],['faults','Fault lines'],['melanin','Melanin & the Image']]],
  ['yourdesk','Your Desk',[['desk','Side by side'],['journal','Journal'],['bags','Your bags'],['send','Pull up']]]];
 const PAGES=DOORS.flatMap(d=>d[2]);
+const START=h=>!h||/^start(-|$)/.test(h);
 const doorOf=k=>DOORS.find(d=>d[2].some(r=>r[0]===k));
 /* Plaque numbers run I to XI across the three doors, so each room keeps its number wherever you open it. */
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const FLAME='<svg class="tf" viewBox="0 0 9 14" aria-hidden="true"><path d="M4.5 0C5.6 2.6 8.6 4.6 8.6 8.6A4.1 4.1 0 0 1 .4 8.6C.4 6.2 2 5 2.6 3.2c.5 1.4 1.3 2 1.9 2.2C4.9 3.8 4.6 1.9 4.5 0z" fill="currentColor"/></svg>';
-$('doors').innerHTML=DOORS.map(([id,t,rs])=>`<a class="door" href="#${rs[0][0]}" data-door="${id}" data-voice="claude">${t} <small>· ${rs.length} rooms</small></a>`).join('');
-const route=()=>{const h=location.hash.slice(1);const k=PAGES.some(p=>p[0]===h)?h:'books';const d=doorOf(k);
+$('doors').innerHTML=`<a class="door" href="#start" data-door="start" data-voice="claude">Start here <small>· 6 steps</small></a>`+DOORS.map(([id,t,rs])=>`<a class="door" href="#${rs[0][0]}" data-door="${id}" data-voice="claude">${t} <small>· ${rs.length} rooms</small></a>`).join('');
+/* No address, or #start and its steps, opens the desk (section p-start, run by assets/sanctum-opening.js). Every room keeps its own address. */
+const route=()=>{const h=location.hash.slice(1);const k=START(h)?'start':PAGES.some(p=>p[0]===h)?h:'books';const d=k==='start'?['start','',[]]:doorOf(k);document.body.classList.toggle('at-start',k==='start');
  document.querySelectorAll('.door').forEach(a=>a.dataset.door===d[0]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
  $('rooms-l').textContent=`Rooms in ${d[1]}:`;
  $('tabs').innerHTML=d[2].map(([r,t])=>`<a class="tab" href="#${r}" data-p="${r}"${r===k?' aria-current="page"':''}><span class="tn" aria-hidden="true">${ROMAN[PAGES.findIndex(p=>p[0]===r)]}</span><span class="tt">${FLAME}${t}</span></a>`).join('');
@@ -842,7 +933,7 @@ $('graph').addEventListener('keydown',e=>{const g=e.target.closest('[data-node]'
 
 /* desk and journal */
 const savePins=()=>{store.set('field.pins',pins);drawPins()};
-const drawPins=()=>{$('pins').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);return o?`<span class="pin">${esc(titleOf(p.type,o))}<button data-unpin="${i}" aria-label="Unpin ${esc(titleOf(p.type,o))}">✕</button></span>`:''}).join(''):'<span class="small">Nothing pinned yet. Use "Pin to the desk" on anything.</span>'};
+const drawPins=()=>{$('pins').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);return o?`<span class="pin">${esc(titleOf(p.type,o))}<button data-unpin="${i}" aria-label="Unpin ${esc(titleOf(p.type,o))}">✕</button></span>`:''}).join(''):'<span class="small">Nothing pinned yet. Use "Pin to the desk" on anything.</span>';document.dispatchEvent(new Event('sanctum:pins'))};
 const drawDesk=()=>{$('deskGrid').innerHTML=pins.length?pins.map((p,i)=>{const o=find(p.type,p.id);if(!o)return '';return `<article class="detail">${R_[p.type](o)}<label class="small" for="dn${i}" style="display:block;margin-top:12px">Note to journal</label><textarea id="dn${i}" rows="3"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn solid" data-note="${i}">Save note</button><button class="btn" data-unpin="${i}">Unpin</button></div></article>`}).join(''):'<p class="small">Nothing pinned yet. Open a book, prophet, lane, text or verse and tap "Pin to the desk."</p>'};
 const saveJ=()=>store.set('field.journal',journal);
 const stamp=()=>new Date().toLocaleString();
@@ -898,21 +989,22 @@ let clearArm=false;$('bagClear').addEventListener('click',e=>{if(!clearArm){clea
 
 /* the sheet for the Pull Up form */
 const PAGE_OF={book:'The books',prophet:'Prophets',lane:'Phrase lanes',node:'Phrase lanes',fault:'Fault lines'};
+const pageOf=(type,o)=>o.html?'The branches':PAGE_OF[type];
 const srcOf=(type,o)=>type==='book'?links(o).map(l=>l[0]):type==='prophet'?[o.hb,o.nt,o.q&&('Quran '+o.q)].filter(x=>x&&x!=='—'):type==='lane'?o.steps.map(s=>s.ref):type==='fault'?[o.ref]:[o.note];
 const sheetData=()=>{const name=$('sname').value.trim(),intent=(document.querySelector('[name=intent]:checked')||{}).value||'',thoughts=$('sthoughts').value.trim();
  const P2=$('spins').checked?pins.map(p=>({p,o:find(p.type,p.id)})).filter(x=>x.o):[];const J=$('snotes').checked?journal:[];
- const refs=new Map();P2.forEach(({p,o})=>refs.set(p.type+'|'+p.id,{label:`Sanctum › ${PAGE_OF[p.type]} › ${titleOf(p.type,o)}`,src:srcOf(p.type,o)}));
+ const refs=new Map();P2.forEach(({p,o})=>refs.set(p.type+'|'+p.id,{label:`Sanctum › ${pageOf(p.type,o)} › ${titleOf(p.type,o)}`,src:srcOf(p.type,o)}));
  J.forEach(j=>{if(j.ref&&![...refs.values()].some(r=>r.label.endsWith('› '+j.ref)))refs.set('j|'+j.ref,{label:'Sanctum › Journal note on '+j.ref,src:[]})});
  return {name,intent,thoughts,P2,J,refs:[...refs.values()]}};
 const drawSheet=()=>{const d=sheetData();
  $('sheet').innerHTML=`<h2>Sanctum notes for FloFokuz</h2><p style="margin:4px 0 0">${d.name?'From '+esc(d.name)+' · ':''}${esc(new Date().toLocaleDateString())} · ${esc(d.intent)}</p>
  <h3>My thoughts</h3>${d.thoughts?`<p style="white-space:pre-wrap">${esc(d.thoughts)}</p>`:'<p style="color:#6b5a40">Write your thoughts above and they appear here.</p>'}
- ${d.P2.length?`<h3>What I pinned</h3><ul>${d.P2.map(({p,o})=>`<li><b>${esc(titleOf(p.type,o))}</b> (${esc(PAGE_OF[p.type])})</li>`).join('')}</ul>`:''}
+ ${d.P2.length?`<h3>What I pinned</h3><ul>${d.P2.map(({p,o})=>`<li><b>${esc(titleOf(p.type,o))}</b> (${esc(pageOf(p.type,o))})</li>`).join('')}</ul>`:''}
  ${d.J.length?`<h3>My journal notes</h3>${d.J.map(j=>`<p style="margin:6px 0"><span style="color:#6b5a40;font-size:14px">${esc(j.at)}${j.ref?' · on '+esc(j.ref):''}</span><br>${esc(j.text)}</p>`).join('')}`:''}
  <h3>References</h3>${d.refs.length?`<ol>${d.refs.map(r=>`<li>${esc(r.label)}${r.src.length?`<br><span style="font-size:14px;color:#4a3c28">${r.src.map(u=>/^https?:/.test(u)?`<a href="${esc(u)}">${esc(u)}</a>`:esc(u)).join(' · ')}</span>`:''}</li>`).join('')}</ol>`:'<p style="color:#6b5a40">Nothing from the Sanctum is included yet.</p>'}
  <p style="font-size:13px;color:#4a3c28;margin-top:18px">From the Sanctum, prologicstrategies.com/sanctum. Bible quotes in the Sanctum are KJV (public domain); summaries organized with Claude.</p>`};
 const sheetText=()=>{const d=sheetData();return [`Sanctum notes for FloFokuz${d.name?' — from '+d.name:''}`,`What I'd like: ${d.intent}`,'',`My thoughts:`,d.thoughts||'(none yet)',
- ...(d.P2.length?['','What I pinned:',...d.P2.map(({p,o})=>`- ${titleOf(p.type,o)} (${PAGE_OF[p.type]})`)]:[]),
+ ...(d.P2.length?['','What I pinned:',...d.P2.map(({p,o})=>`- ${titleOf(p.type,o)} (${pageOf(p.type,o)})`)]:[]),
  ...(d.J.length?['','My journal notes:',...d.J.map(j=>`- ${j.ref?'['+j.ref+'] ':''}${j.text}`)]:[]),
  '','References:',...(d.refs.length?d.refs.map((r,i)=>`${i+1}. ${r.label}${r.src.length?' — '+r.src.join('; '):''}`):['(none)']),'','From the Sanctum, prologicstrategies.com/sanctum'].join('\n')};
 ['sname','sthoughts'].forEach(id=>$(id).addEventListener('input',drawSheet));['spins','snotes'].forEach(id=>$(id).addEventListener('change',drawSheet));$('sintent').addEventListener('change',drawSheet);
@@ -935,12 +1027,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-n
 $('wit').innerHTML=`<table><thead><tr><th>Witness</th><th>Date</th><th>Why it matters</th></tr></thead><tbody>${W.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table>`;
 $('styl').innerHTML=S.map(s=>`<div class="detail" style="min-height:0"><h3 style="font-size:24px">${esc(s[0])}</h3><p class="small" style="margin:4px 0 8px">${esc(s[1])}</p><p style="margin:0;font-size:16px">${esc(s[2])}</p></div>`).join('');
 drawBooks();drawProphets();drawFaults();drawPins();route();
+/* what the opening borrows from the rooms */
+window.SanctumRooms={R_ALL,E,N_ALL,L_ALL,pinned:id=>pins.some(p=>p.type==='node'&&p.id===id),
+ togglePin(id){const i=pins.findIndex(p=>p.type==='node'&&p.id===id);if(i>-1)pins.splice(i,1);else pins.push({type:'node',id});savePins()},
+ addTexts(list){EXTRA.push(...list);drawPins();if(location.hash==='#desk')drawDesk()}};
 }
 </script>
 <style>
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
 @media(max-width:600px){thead{display:none}tr{display:grid;padding-block:8px}td{border:0;padding:2px 0}}
 </style>
+<script src="/assets/sanctum-opening.js?v=1226a" defer></script>
 <script src="/assets/site-nav.js?v=1221a" defer></script>
 </body>
 </html>

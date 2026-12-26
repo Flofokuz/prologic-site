@@ -1,0 +1,104 @@
+/* The Sanctum's opening: the six steps from the desk out to the world map.
+   Used only by /study/sanctum/ (section p-start). Everything is scoped to .sopen so the rooms keep their own look.
+   Script and facts: /assets/sanctum-opening.js */
+.sopen{--ui:Oswald,'Arial Narrow',Arial,sans-serif;max-width:1120px;margin:0 auto;padding-bottom:30px}
+.sopen [hidden]{display:none!important}
+.sopen h2,.sopen h3,.sopen .ui,.sopen button{font-family:var(--ui);font-weight:300}
+.sopen .keepnote{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:0 0 6px;font:300 15px/1.45 var(--ui);color:var(--soft)}
+.sopen .keepnote span{flex:1 1 300px}
+.sopen .so-steps{scroll-margin-top:70px}
+.sopen .deeper{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.sopen .deeper a{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);font:300 16px var(--ui);text-decoration:none}
+.sopen .deeper a:hover{border-color:var(--wax)}
+.sopen .goto{font:300 16px var(--ui)}
+.sopen h2{color:var(--olive);font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:.2em 0 .3em;text-wrap:balance}
+.sopen h3{color:var(--wax);font-size:20px;margin:0 0 .3em}
+.sopen p{margin:.4em 0 .9em;max-width:66ch}
+.sopen .soft{color:var(--soft)}
+.sopen .small{font-size:15px}
+.sopen a{color:var(--wax)}
+.sopen button{font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+.sopen button:hover{border-color:var(--wax)}
+.sopen button[aria-pressed=true],.sopen button.go{background:var(--wax);color:#111;border-color:var(--wax)}
+.sopen :focus-visible{outline:2px solid var(--wax);outline-offset:3px}
+.sopen input[type=text]{width:100%;font:17px 'Playfair Display',Georgia,serif;color:var(--ink);background:#0a0a0a;border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:46px}
+.sopen label{display:block;font-family:var(--ui);font-weight:300;color:var(--wax);margin:0 0 4px}
+.sopen .so-steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0;list-style:none;scrollbar-width:thin}
+.sopen .so-steps li{flex:1 0 auto}
+.sopen .so-steps button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap}
+.sopen .so-steps button{border-radius:10px;border-color:rgba(254,252,143,.24);background:linear-gradient(180deg,#1a1710,#0a0906)}
+.sopen .so-steps i{min-width:1.1em;text-align:center;font:22px 'IM Fell English SC',Georgia,serif;color:var(--wax);font-style:normal}
+.sopen .so-steps button[aria-current=step]{border-color:var(--wax);background:radial-gradient(ellipse 90% 120% at 50% 0%,#4a3d18,#14110a 75%);box-shadow:0 0 16px rgba(254,214,120,.18),inset 0 0 0 1px rgba(254,252,143,.25)}
+.sopen .why{border-left:2px solid var(--olive);padding-left:14px;color:var(--soft);max-width:62ch}
+.sopen .so-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0 18px;padding:0;list-style:none}
+.sopen .so-picks button{width:100%;height:100%;padding:8px 10px;line-height:1.25}
+.sopen .so-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.sopen .add{display:flex;gap:8px;max-width:520px}
+.sopen .add button{flex:none}
+.sopen .two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.sopen .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.sopen .card p:last-child{margin-bottom:0}
+/* headings: gilded text in a brass frame, one small picture per room */
+.sopen .head{position:relative;isolation:isolate;text-align:center;margin:14px 0 18px;padding:14px clamp(20px,5vw,56px) 12px;border-radius:10px;background:radial-gradient(ellipse 70% 90% at 50% 40%,rgba(254,214,120,.13),rgba(8,7,3,.62) 75%)}
+.sopen .head h2{font:400 clamp(27px,7.2vw,58px)/1.16 'IM Fell English SC','Playfair Display',Georgia,serif;color:#f8e08a;margin:.12em 0 .1em;padding:0 0 .08em;text-wrap:balance;overflow-wrap:break-word}
+.sopen .head:not([data-orn=desk]) h2{font-size:clamp(28px,5.6vw,48px)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.sopen .head h2{background:linear-gradient(180deg,#fffce6 8%,#fbe797 45%,#dfb14a 78%,#f7e29a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px rgba(0,0,0,.85))}}
+.sopen.voice .head [data-voice="prince"]{-webkit-text-fill-color:#fefc8f}
+@media(forced-colors:active){.sopen .head h2{-webkit-text-fill-color:CanvasText;background:none;filter:none}}
+.sopen .crest{display:flex;align-items:center;justify-content:center;gap:4px}
+.sopen .crest .fl{flex:0 1 230px;min-width:0;height:auto}.sopen .crest .flip{transform:scaleX(-1)}
+.sopen .crest .medal{flex:none;width:clamp(70px,11vw,94px);height:auto;filter:drop-shadow(0 0 10px rgba(254,214,120,.28))}
+.sopen .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+.sopen .rule i{flex:0 1 210px;height:5px;border:solid #e8c667;border-width:1px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.sopen .rule i:last-child{-webkit-mask-image:linear-gradient(270deg,transparent,#000);mask-image:linear-gradient(270deg,transparent,#000)}
+.sopen .rule .motif{flex:none;width:80px;height:42px}
+.sopen .cor{position:absolute;z-index:-1;width:clamp(34px,6vw,58px);height:auto}
+.sopen .cor.tl{left:0;top:0}.sopen .cor.tr{right:0;top:0;transform:scaleX(-1)}.sopen .cor.bl{left:0;bottom:0;transform:scaleY(-1)}.sopen .cor.br{right:0;bottom:0;transform:scale(-1)}
+.sopen .head+.why{border:0;padding:0;text-align:center;margin:0 auto 1.1em;text-wrap:pretty}
+.sopen .card h3,.sopen .lists h3,.sopen h3.mid{font:400 23px/1.25 'IM Fell English SC','Playfair Display',Georgia,serif;letter-spacing:.02em}
+.sopen .card h3::after,.sopen h3.mid::after{content:"";display:block;height:9px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4.5 .5L8.5 4.5L4.5 8.5L.5 4.5Z' fill='%23f3d77a'/%3E%3C/svg%3E") left center/9px 9px no-repeat,linear-gradient(90deg,#e8c667,transparent) 14px center/100% 1px no-repeat}
+.sopen h3.mid{font-size:clamp(25px,4vw,32px);text-align:center;margin:38px 0 .3em}
+.sopen h3.mid::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4.5 .5L8.5 4.5L4.5 8.5L.5 4.5Z' fill='%23f3d77a'/%3E%3C/svg%3E") center/9px 9px no-repeat,linear-gradient(90deg,transparent,#e8c667 47%,transparent 47%,transparent 53%,#e8c667 53%,transparent) center/min(100%,420px) 1px no-repeat}
+.sopen .midp{text-align:center;margin-inline:auto}
+/* maps */
+.sopen .stage{position:relative;border:1px solid var(--line);border-radius:6px;background:#070707;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;touch-action:pan-y}
+.sopen .stage.drag{cursor:grabbing}
+.sopen .stage svg{display:block;width:100%;height:100%;pointer-events:auto}
+.sopen .stage text{font-family:var(--ui);font-weight:300}
+.sopen #so-lanes{height:clamp(320px,58vh,600px)}
+.sopen #so-world{height:clamp(300px,54vh,540px);border-radius:6px 6px 0 0}
+.sopen #so-dial{height:104px;border-top:0;border-radius:0 0 6px 6px;background:#0b0b08}
+.sopen .so-zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;cursor:default}
+.sopen .so-zoom button{min-width:44px;padding:6px 12px;background:rgba(14,14,14,.92)}
+.sopen .yr{position:absolute;left:12px;top:8px;pointer-events:none;font:200 clamp(26px,5vw,40px)/1.1 var(--ui);color:#fff;text-shadow:0 0 12px #000,0 0 4px #000}
+.sopen .hint{font-size:15px;color:var(--soft);margin:8px 0 0}
+.sopen .lanechips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.sopen .lanechips button{flex:none;white-space:nowrap}
+.sopen .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:0}
+.sopen .so-key{display:flex;flex-wrap:wrap;gap:4px 18px;font:300 15px var(--ui);color:var(--soft);margin:10px 0;padding:0;list-style:none}
+.sopen .tl{list-style:none;margin:8px 0 0;padding:0}
+.sopen .tl li{border-top:1px solid rgba(254,252,143,.16);padding:9px 0}
+.sopen .tl b{font:400 17px var(--ui);color:var(--ink)}
+.sopen .tl .st{font:300 15px var(--ui);color:var(--soft)}
+.sopen .tl p{margin:.1em 0 0;font-size:16px;color:var(--soft)}
+.sopen .src{font:300 14px var(--ui)}
+.sopen .moment{min-height:118px}
+.sopen .venn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center}
+.sopen .venn svg{width:100%;max-width:440px;margin:0 auto;display:block}
+.sopen .venn text,.sopen .four text{font-family:var(--ui);font-weight:300}
+.sopen .lists{display:grid;gap:10px}
+.sopen .lists h3{margin:0}
+.sopen .lists p{margin:0}
+.sopen .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0}
+.sopen .four{max-width:480px;width:100%;display:block;margin:0 auto}
+.sopen .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.sopen .jobs .card{padding:14px 16px}
+.sopen .jobs .who{font:300 15px var(--ui);color:var(--soft)}
+.sopen details{margin:18px 0;border-top:1px solid var(--line);padding-top:10px}
+.sopen summary{font-family:var(--ui);font-weight:300;color:var(--wax);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.sopen details li{margin:4px 0;font-size:15px;overflow-wrap:anywhere}
+.sopen.voice [data-voice="prince"]{background:rgba(81,191,87,.22);outline:1px solid var(--olive)}
+.sopen.voice [data-voice="claude"]{text-decoration:underline dotted var(--wax);text-underline-offset:4px}
+.sopen .vnote{font-size:15px;color:var(--soft)}
+@media(min-width:860px){.sopen .two{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.sopen .venn{grid-template-columns:440px 1fr}.sopen .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+@media(prefers-reduced-motion:reduce){.sopen *{transition:none!important}}
