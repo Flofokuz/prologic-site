@@ -807,13 +807,6 @@
    "sitemap": false
   },
   {
-   "path": "/harmonizer/",
-   "name": "short address -> /humm/",
-   "area": "redirect",
-   "status": "redirect",
-   "sitemap": false
-  },
-  {
    "path": "/cinema/",
    "name": "short address -> /network/cinema/",
    "area": "redirect",

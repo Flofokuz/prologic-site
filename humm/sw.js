@@ -1,5 +1,5 @@
 /* Humm-onizer offline copy. Online you always get the newest page; with no signal you get the last one saved here. */
-const V='humm-05cbf52adf',FILES=['/humm/','/humm/app.webmanifest','/humm/icon-192.png','/humm/icon-512.png','/humm/familjen.woff2','/humm/sing/','/humm/sing/sing.webmanifest','/humm/lame.js'];
+const V='humm-03cdf9c0db',FILES=['/humm/','/humm/app.webmanifest','/humm/icon-192.png','/humm/icon-512.png','/humm/familjen.woff2','/humm/sing/','/humm/sing/sing.webmanifest','/humm/lame.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('humm-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/humm/'))return;
