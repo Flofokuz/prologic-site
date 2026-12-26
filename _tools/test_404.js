@@ -17,9 +17,9 @@ const hit={
   "/strategem":"/workshop/playtest/strategems/","/stratagems":"/workshop/playtest/strategems/","/driftland":"/workshop/playtest/driftown/",
   "/casebok":"/study/casebook/","/casestudies":"/study/casebook/","/whistelblower":"/study/casebook/ai-whistleblower/",
   "/door":"/","/front-door":"/","/frontdoor":"/","/entrance":"/","/welcome":"/","/fornt-door":"/",
-  "/humonizer":"/humm/","/humidifier":"/humm/","/harmony":"/humm/"
+  "/humonizer":"/hum/","/humidifier":"/hum/","/hum-midi-fire":"/hum/","/Hum":"/hum/","/Sing":"/sing","/singing":"/sing/"
 };
-const miss=["/human","/hub","/home2","/contract","/strategies","/facebook","/james","/marco","/marcos","/leonn","/ronny","/leo","/leonard","/mark","/ron","/clem",
+const miss=["/human","/harmony","/harmonizer","/sign","/hub","/home2","/contract","/strategies","/facebook","/james","/marco","/marcos","/leonn","/ronny","/leo","/leonard","/mark","/ron","/clem",
   "/cinemax","/throw","/xyz","/network/cinmea","/thermal","/live","/livemusicplayer"];
 let bad=0;
 for(const [p,want] of Object.entries(hit)){ const got=land(p); if(got!==want){ bad++; console.log("FAIL hit ",p,"->",got,"want",want); } }

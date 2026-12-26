@@ -9,7 +9,7 @@
    /Sanctum or /XtraHype lands here and gets sent to the lowercase page. */
 (function(){
   var p=location.pathname, low=p.toLowerCase();
-  /* Humm-onizer near misses (/humonizer, /humidifier, /hum-midi-fire...) go to /humm/.
+  /* Humm-onizer near misses (/humonizer, /humidifier, /hum-midi-fire...) go to /hum/.
      Short words must match exactly, so /human or /home don't get pulled in.
      To add another spelling, put it in one of these two lists. */
   var exact=["hum","hums","humm","hummm","hummmm","hume","humn","hmm","hmmm","huum","huumm","hummer","humming","huming","hummin","humit","humapp","hummapp","humtool","humbeat","hummidi","humidi","humtomidi","hummtomidi","midifier","midify","midifire","hummingbird","humstack","humstacker","hummify","hummidify","humidify","hummidifyit"],
@@ -21,7 +21,7 @@
   function off(a,b){ var d=[],i,j,x,y; for(j=0;j<=b.length;j++)d[j]=j;
     for(i=1;i<=a.length;i++){ x=d[0]; d[0]=i; for(j=1;j<=b.length;j++){ y=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,x+(a[i-1]===b[j-1]?0:1)); x=y; } } return d[b.length]; }
   var isHumm=word!=="" && word.indexOf("harmon")!==0 && keep.indexOf(word)<0 && (exact.indexOf(word)>=0 || (word.length>6 && close.some(function(c){ return off(word,c)<=(c.length>12?4:2); })));
-  if(isHumm && !/^\/humm\/?$/.test(p)){ location.replace("/humm/"+location.search+location.hash); return; }
+  if(isHumm && !/^\/hum\/?$/.test(p)){ location.replace("/hum/"+location.search+location.hash); return; }
   /* Near misses for the short addresses and the front door (/cinmea, /podcasts, /flowfocus, /frontdoor...).
      Only a one-word address that isn't a real page lands here, so real pages always win.
      ALSO: other names that go straight to a page. CLOSE: words where one wrong letter (two for long words)
@@ -43,6 +43,7 @@
     "/gameplan/ground-level/tour/":["tours","taketour","takethetour","guidedtour"],
     "/gameplan/quest-board/":["questboards","bounties","bountyboard","missions","job","gigs","careers","hiring"],
     "/gameplan/services/":["service","offers","offerings","hireus","pricing"],
+    "/sing/":["sings","singing","singer","singalong","singsong","singit","singasong"],
     "/workshop/playtest/":["game","arcade","play"],
     "/workshop/playtest/driftown/":["driftland","drifttown"],
     "/workshop/playtest/strategems/":["strategem","stratagems","stratagem"],

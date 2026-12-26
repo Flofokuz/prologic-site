@@ -772,36 +772,43 @@
    "sitemap": true
   },
   {
-   "path": "/humm/",
-   "name": "Humm-onizer (hum loop recorder; direct link only, not in the menu yet)",
+   "path": "/hum/",
+   "name": "Humm-onizer (hum loop recorder; in the Workshop menu, hidden from Google for now)",
+   "area": "tool",
+   "status": "live",
+   "sitemap": false
+  },
+  {
+   "path": "/sing/",
+   "name": "Sing (full songs; part of the Humm-onizer, opens from its button or this address)",
    "area": "tool",
    "status": "draft",
+   "sitemap": false
+  },
+  {
+   "path": "/humm/",
+   "name": "short address -> /hum/",
+   "area": "redirect",
+   "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/humm/sing/",
-   "name": "Sing (full song vocal recorder; opens from the Humm-onizer or a direct link)",
-   "area": "tool",
-   "status": "draft",
-   "sitemap": false
-  },
-  {
-   "path": "/hum/",
-   "name": "short address -> /humm/",
+   "name": "short address -> /sing/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/hummonizer/",
-   "name": "short address -> /humm/",
+   "name": "short address -> /hum/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
   },
   {
    "path": "/humm-onizer/",
-   "name": "short address -> /humm/",
+   "name": "short address -> /hum/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
