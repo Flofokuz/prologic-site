@@ -1,0 +1,1 @@
+{"name":"Sing","short_name":"Sing","description":"Sing over a song or your own beat, and save a full song.","start_url":"/humm/sing/","scope":"/humm/","display":"standalone","background_color":"#102a2c","theme_color":"#102a2c","icons":[{"src":"/humm/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/humm/icon-512.png","sizes":"512x512","type":"image/png"}]}

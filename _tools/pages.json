@@ -779,6 +779,13 @@
    "sitemap": false
   },
   {
+   "path": "/humm/sing/",
+   "name": "Sing (full song vocal recorder; opens from the Humm-onizer or a direct link)",
+   "area": "tool",
+   "status": "draft",
+   "sitemap": false
+  },
+  {
    "path": "/hum/",
    "name": "short address -> /humm/",
    "area": "redirect",
