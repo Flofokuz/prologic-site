@@ -10,6 +10,9 @@
 .sopen .deeper{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .sopen .deeper a{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);font:300 16px var(--ui);text-decoration:none}
 .sopen .deeper a:hover{border-color:var(--wax)}
+.sopen .so-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;margin:14px 0 0}
+.sopen .so-doors .deeper{margin:8px 0 0}
+.sopen .so-n{font:14px/1 'IM Fell English SC',Georgia,serif;letter-spacing:.08em;color:var(--wax);margin-right:8px}
 .sopen .goto{font:300 16px var(--ui)}
 .sopen h2{color:var(--olive);font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:.2em 0 .3em;text-wrap:balance}
 .sopen h3{color:var(--wax);font-size:20px;margin:0 0 .3em}
