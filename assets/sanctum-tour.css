@@ -1,0 +1,43 @@
+/* How the Sanctum works: the two header buttons, the video window and the walk-through.
+   Used only by /study/sanctum/. Script and words: /assets/sanctum-tour.js */
+.howrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.howrow button,.how-dlg button,.how-tour button{font:300 16px/1.2 Oswald,'Arial Narrow',sans-serif;letter-spacing:.04em;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.howrow button:hover,.how-dlg button:hover,.how-tour button:hover{border-color:var(--wax)}
+.howrow button.main,.how-dlg button.main,.how-tour button.main{background:var(--wax);color:#111;border-color:var(--wax);font-weight:400}
+.howrow button:focus-visible,.how-dlg :focus-visible,.how-tour :focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+.howrow [data-how=rooms]{display:none}
+body.at-start .howrow [data-how=rooms]{display:inline-block}
+
+.how-dlg{width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow-y:auto;border:1px solid var(--wax);border-radius:10px;background:#0a0a0a;color:var(--ink)}
+.how-dlg::backdrop{background:rgba(0,0,0,.8)}
+.how-in{padding:16px clamp(14px,3vw,26px) 22px}
+.how-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.how-dlg h2{font-size:clamp(24px,4vw,32px)}
+.how-dlg h3{font-size:19px;color:var(--wax);margin:16px 0 4px}
+.how-dlg video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px}
+.how-dlg p{margin:8px 0}
+.how-chap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.how-chap button[aria-current=true]{border-color:var(--wax);color:var(--wax);box-shadow:inset 0 -3px 0 var(--wax)}
+.how-act{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.how-act p{flex:1 1 260px;margin:0}
+.how-dlg details{margin:16px 0 0;border-top:1px solid var(--line)}
+.how-dlg summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:300 18px Oswald,'Arial Narrow',sans-serif;color:var(--wax)}
+.how-dlg summary::-webkit-details-marker{display:none}
+.how-dlg summary::after{content:"+";font-size:24px;margin-left:auto}
+.how-dlg details[open]>summary::after{content:"\2212"}
+.how-dlg dl{margin:0;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 16px;font-size:16px;line-height:1.5}
+.how-dlg dt{color:var(--wax);font-family:Oswald,'Arial Narrow',sans-serif;font-weight:300}
+.how-dlg dd{margin:0}
+@media(max-width:560px){.how-dlg dl{grid-template-columns:1fr;gap:2px}.how-dlg dd{margin:0 0 10px}}
+
+/* The lit box never takes a tap, so visitors can use the real page under it while the walk-through waits. */
+.how-spot{position:fixed;z-index:80;pointer-events:none;border:2px solid var(--wax);border-radius:10px;box-shadow:0 0 0 200vmax rgba(0,0,0,.62),0 0 26px rgba(254,214,120,.45)}
+.how-tour{position:fixed;z-index:81;left:50%;bottom:calc(var(--how-tray,56px) + 10px);transform:translateX(-50%);width:min(640px,calc(100vw - 20px));max-height:46vh;overflow-y:auto;padding:14px 18px;border:1px solid var(--wax);border-radius:10px;background:#0a0a0a;color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.8)}
+.how-tour .n{margin:0;font:300 14px Oswald,'Arial Narrow',sans-serif;letter-spacing:.08em;color:var(--soft)}
+.how-tour h2{font-size:22px;color:var(--wax);margin:2px 0 4px;outline:0}
+.how-tour p{margin:0;font-size:16px;line-height:1.45}
+.how-tour .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.how-tour .row2 [data-t=close]{margin-left:auto}
+body.touring{padding-bottom:calc(var(--how-pad,240px) + 90px)}
+@media(max-width:560px){.how-tour{padding:12px 14px}.how-tour h2{font-size:20px}.how-tour p{font-size:15px}}
+@media print{.howrow,.how-tour,.how-spot{display:none!important}}
