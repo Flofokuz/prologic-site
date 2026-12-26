@@ -137,6 +137,18 @@ window.PROLOGIC_CARDS = [
     cta: "Scan to subscribe",
     url: "https://www.youtube.com/@FloFokuz?sub_confirmation=1",
     where: "stream"
+  },
+  {
+    /* Added Dec 25, 2026: Leon's own site, not a page of ours, so the band is named here. */
+    tag: "From our Extended Team",
+    head: "The Apex Collective, <em>live</em>",
+    body: "A community network across the five boroughs, run by Leon, the Alpha Wolf.",
+    cta: "theapexcollective.us/live",
+    url: "https://theapexcollective.us/live",
+    page: "The Apex Collective",
+    color: "#ff9f43",
+    where: "stream",
+    voice: "claude"
   }
 ];
 
