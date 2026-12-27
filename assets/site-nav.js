@@ -37,7 +37,7 @@
     {key:"workshop",name:"Workshop",label:"Tools and games|The Workshop",links:[
       ["/workshop/","Overview|The Workshop"],
       ["","Prologic OS"],["/workshop/os/","All tools|Prologic OS","new"],["/workshop/os/flow-state/","Flow check|Flow State","new"],["/workshop/os/quest-ledger/","Player sheet|Quest Ledger","new"],["/workshop/os/floup/","Lead ledger|FloUp","new"],["/workshop/os/tree/","Table costs|T.R.E.E.","new"],
-      ["","Playtest"],["/workshop/playtest/","Games|The Playtest Table","new"],["/workshop/playtest/driftown/","Driftown","new"],["/workshop/playtest/strategems/","StrateGems","new"],["/workshop/playtest/falcon-trials/","Falcon Trials","new"],["/workshop/playtest/blockage/","Blockage","new"],
+      ["","Playtest"],["/workshop/playtest/","Games|The Playtest Table","new"],["/workshop/playtest/siege-a-salt/","Zombie survival|Siege A Salt","new"],["/workshop/playtest/driftown/","Driftown","new"],["/workshop/playtest/strategems/","StrateGems","new"],["/workshop/playtest/falcon-trials/","Falcon Trials","new"],["/workshop/playtest/blockage/","Blockage","new"],
       ["","Music"],["/hum/","Hum a beat, sing a song|Humm-onizer","new"],
       ["","Shortcut to The Study"],["/study/casebook/workbench/","Fix a system|Five Gates Workbench","new lane-study"]
     ]},
