@@ -212,6 +212,20 @@
    "sitemap": true
   },
   {
+   "path": "/workshop/playtest/siege-a-salt/",
+   "name": "Siege A Salt",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/workshop/playtest/siege-a-salt/play/",
+   "name": "Play Siege A Salt",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/workshop/playtest/driftown/",
    "name": "Driftown (playtest)",
    "area": "game",
@@ -1040,6 +1054,34 @@
   {
    "path": "/dangerousai/",
    "name": "short address -> /study/casebook/dangerous-ai-in-fiction/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/salt/",
+   "name": "short address -> /workshop/playtest/siege-a-salt/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/siege/",
+   "name": "short address -> /workshop/playtest/siege-a-salt/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/siegeasalt/",
+   "name": "short address -> /workshop/playtest/siege-a-salt/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/seigeasalt/",
+   "name": "short address -> /workshop/playtest/siege-a-salt/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
