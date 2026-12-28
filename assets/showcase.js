@@ -7,14 +7,18 @@
    • Hidden, it shrinks to a small "Offers" tab; tapping it brings it back.
    • Pause and hide are remembered in this browser.
    • Phones and tablets: starts as the tab, above the section-menu pill.
-   • Site feedback (assets/site-feedback.js, loaded from here): on a device's
-     first visit a Site feedback card pops up first. OK slides it into this
-     corner and the cards start rotating; Close leaves just the Offers tab.
-     The Site feedback card also takes its turn in the rotation, and the
-     Feedback button under the cards opens the feedback panel any time.
-   Add to a page:
+   • Offers show for everyone from the first visit. The Site feedback card
+     (assets/site-feedback.js, loaded from here) comes later, on its own, and
+     never holds the offers back. It also takes its turn in the rotation, and
+     the Feedback button under the cards opens the feedback panel any time.
+   • Back to top (assets/to-top.js) sits beside this corner. This file says
+     "prologic:offers" on the window whenever the card opens or closes.
+   • site-nav.js loads this on every page with the site menu, so a new page
+     can't miss it. To leave offers off a page, put data-offers="off" on its
+     <html> tag (data-quiet does it too) and say why in _tools/pages.json.
+     Tools with their own frame add the two lines themselves:
      <script src="/assets/stream-cards.js" defer></script>
-     <script src="/assets/showcase.js?v=1207q" defer></script>
+     <script src="/assets/showcase.js" defer></script>
    ===================================================================== */
 (function () {
   "use strict";
@@ -34,12 +38,10 @@
     color: "#ff8c00"
   });
 
-  /* Load the feedback card and panel. Until a visitor answers the pop-up, the corner stays empty. */
-  var FB_KEY = "prologic.feedback.v1";
-  var asking = (function () { try { return !(JSON.parse(localStorage.getItem(FB_KEY) || "{}") || {}).choice; } catch (e) { return false; } })();
+  /* Load the feedback card and panel. */
   if (!window.PrologicFeedback) {
     var fs = document.createElement("script");
-    fs.src = "/assets/site-feedback.js?v=1220b";
+    fs.src = "/assets/site-feedback.js?v=1228a";
     fs.defer = true;
     (document.head || document.documentElement).appendChild(fs);
   }
@@ -55,7 +57,9 @@
   var narrow = window.innerWidth < WIDE;
   var hidden = st.hidden === true || (st.hidden === undefined && narrow);
   var paused = st.paused === true || reduce;
-  var i = 0, timer = null;
+  /* Until the Site feedback pop-up has had its turn, start on the first offer, so nobody gets the same question twice at once. */
+  var asked = (function () { try { return !!(JSON.parse(localStorage.getItem("prologic.feedback.v1") || "{}") || {}).choice; } catch (e) { return true; } })();
+  var i = !asked && all.length > 1 ? 1 : 0, timer = null;
 
   var css =
     ".sc-box{position:fixed;left:16px;bottom:16px;z-index:58;width:min(340px,calc(100vw - 32px));font-family:Oswald,'Arial Narrow',system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease}" +
@@ -95,7 +99,11 @@
     /* One floater per corner: offers own the bottom left, the page-tools dock owns the bottom right.
        Where the open card is too wide to sit beside the dock, it sits just above the bottom row. */
     "@media (max-width:760px){.sc-box{bottom:70px}}" +
+    /* a guided walk's panel owns the bottom of smaller screens while it's open */
+    "@media (max-width:1239px){body.pl-on .sc-box,body.pl-on .sc-tab{display:none}}" +
     "@media (max-width:640px){body.ql-lift .sc-tab{bottom:78px}body.ql-lift .sc-box{bottom:132px}}" +
+    /* below wide screens: a page's floating Role and Ruse switch moves above the open card instead of under it */
+    "@media (max-width:1239px){body.sc-open .mode-switch,body.sc-open .flip-float{bottom:var(--sc-top,280px)}}" +
     "@media (prefers-reduced-motion:reduce){.sc-box,.sc-fade{transition:none;animation:none}}" +
     "@media print{.sc-box,.sc-tab{display:none!important}}";
 
@@ -173,6 +181,7 @@
         '<span class="sc-body">' + c.body + '</span></span></span>' +
         '<span class="sc-bar' + (paused || hidden ? "" : " sc-run") + '"></span>';
       count.textContent = (i + 1) + " / " + all.length;
+      if (!box.classList.contains("sc-off")) fit();
     }
     function setPlay() {
       play.innerHTML = paused ? "&#9654;" : "&#10074;&#10074;";
@@ -186,6 +195,15 @@
       timer = setInterval(function () { i = (i + 1) % all.length; render(); }, SECS * 1000);
     }
     function go(d) { i = (i + d + all.length) % all.length; render(); start(); announce(); }
+    /* How high the open card reaches, so a page's floating switch can sit above it (cards differ in height). */
+    function fit() { document.body.style.setProperty("--sc-top", Math.round((parseFloat(getComputedStyle(box).bottom) || 16) + box.offsetHeight + 12) + "px"); }
+    /* Back to top (to-top.js) sits beside this corner and moves with it. */
+    function tell() {
+      var open = !box.classList.contains("sc-off");
+      document.body.classList.toggle("sc-open", open);
+      if (open) fit();
+      try { window.dispatchEvent(new Event("prologic:offers")); } catch (e) {}
+    }
     function showBox(now) {
       hidden = false; st.hidden = false; put(st);
       tab.classList.remove("sc-show");
@@ -194,13 +212,13 @@
         setTimeout(function () { box.classList.remove("sc-now"); }, 60);
       }
       box.classList.remove("sc-off");
-      render(); start();
+      render(); start(); tell();
     }
     function hideBox() {
       hidden = true; st.hidden = true; put(st);
       stop();
       box.classList.add("sc-off");
-      tab.classList.add("sc-show");
+      tab.classList.add("sc-show"); tell();
     }
 
     box.querySelector(".sc-prev").addEventListener("click", function () { go(-1); });
@@ -220,8 +238,8 @@
 
     /* Used by the site feedback pop-up (assets/site-feedback.js). */
     window.PrologicShowcaseAPI = {
-      show: function (now) { asking = false; showBox(now); },
-      hide: function () { asking = false; hidden = true; st.hidden = true; put(st); stop(); box.classList.add("sc-off"); tab.classList.add("sc-show"); },
+      show: showBox,
+      hide: hideBox,
       /* Where the corner cards sit: the box is laid out even while hidden (it is only shifted 16px down). */
       target: function () {
         var r = box.getBoundingClientRect();
@@ -237,18 +255,10 @@
 
     setPlay();
     render();
-    if (asking) {
-      /* Wait for the visitor's answer to the feedback pop-up. If that script never arrives, carry on as before. */
-      setTimeout(function () {
-        if (!asking || window.PrologicFeedback) return;
-        asking = false;
-        if (hidden) tab.classList.add("sc-show");
-        else { box.classList.remove("sc-off"); start(); }
-      }, 6000);
-    } else if (hidden) {
-      tab.classList.add("sc-show");
+    if (hidden) {
+      tab.classList.add("sc-show"); tell();
     } else {
-      setTimeout(function () { box.classList.remove("sc-off"); start(); }, reduce ? 0 : 1800);
+      setTimeout(function () { if (hidden) return; box.classList.remove("sc-off"); start(); tell(); }, reduce ? 0 : 1800);
     }
   }
 

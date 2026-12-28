@@ -95,7 +95,8 @@ body.feeding p.f,body.feeding b.f{display:inline}
 .ms-knob{width:46px;height:24px;border-radius:999px;background:var(--p-forest);position:relative;box-shadow:inset 0 0 0 2px var(--heal);transition:background .4s,box-shadow .4s}
 .ms-knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--heal);transition:transform .4s,background .4s}
 .ms-heal{color:var(--heal)}.ms-feed{color:var(--p-grey)}
-@media (max-width:760px){.mode-switch{bottom:70px;font-size:.85rem}}
+@media (max-width:1000px){.mode-switch{bottom:70px}}
+@media (max-width:760px){.mode-switch{font-size:.85rem}}
 
 /* the veil of tiles */
 .veil{position:fixed;inset:0;z-index:70;display:grid;pointer-events:none;overflow:hidden}

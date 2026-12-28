@@ -45,6 +45,7 @@
       ["/study/","Overview|The Study"],
       ["","The Hall"],["/study/hall/","Roles explained|Hall of the Empty Throne"],["/study/hall/#round-table","The eight offices|The Round Table"],["/study/hall/empty-throne/","The empty seat|Throne of Context"],["/study/hall/role-translator/","Job title decoder|Role Translator","new"],
       ["","The Casebook"],["/study/casebook/","Case studies|The Casebook"],["/study/casebook/ai-whistleblower/","Case file|The AI whistleblower"],["/study/casebook/dangerous-ai-in-fiction/","Case file|Dangerous AI in fiction"],["/study/casebook/workbench/","Fix a system|Five Gates Workbench","new"],
+      ["","How it works"],["/study/explainers/","How it works|Explainers"],["/study/explainers/ladder-of-law/","Know your rights|Ladder of Law"],["/study/explainers/two-snakes/","Two loops|The Two Snakes"],["/study/explainers/storybook/","Picture archive|The Storybook"],["/study/explainers/strategems-abilities/","Card rules|StrateGems: the 12 abilities"],
       ["","The Sanctum"],["/study/sanctum/","Study room|The Sanctum"]
     ]},
     {key:"pocket",name:"Pocket",label:"Your progress|Your Pocket",links:[["/gameplan/ground-level/pocket/","Your progress|Your Pocket"]]}
@@ -279,7 +280,7 @@
 
   /* The ladder, the front door tour and the Town Map's rung toasts (list lives in town.js). */
   if(!window.PrologicTown&&!document.querySelector('script[src*="town.js"]')){
-    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1220c"; tw.defer=true; document.head.appendChild(tw);
+    var tw=document.createElement("script"); tw.src="/assets/town.js?v=1228a"; tw.defer=true; document.head.appendChild(tw);
   }
 
   /* Footer strip: privacy, terms and our partner network on every page. */
@@ -291,9 +292,22 @@
     document.body.appendChild(ft);
   }
 
+  /* Shared corner pieces, loaded from here so a new page can't miss them:
+     the Offers cards (bottom left) and Back to top beside them.
+     data-offers="off" or data-quiet on <html> leaves the offers off a page. */
+  function piece(file,ver,flag){
+    if((flag&&window[flag])||document.querySelector('script[src*="/'+file+'"]')) return;
+    var s=document.createElement("script"); s.src="/assets/"+file+"?v="+ver; s.async=false; document.head.appendChild(s);
+  }
+  var root=document.documentElement;
+  if(!root.hasAttribute("data-quiet")&&root.getAttribute("data-offers")!=="off"){
+    piece("stream-cards.js","1225a","PROLOGIC_CARDS"); piece("showcase.js","1228a","PrologicShowcase");
+  }
+  piece("to-top.js","1228a","PrologicToTop");
+
   /* Path lines: colored walks through the campus (list lives in path-lines.js). */
   if(!window.PrologicWalk&&!document.querySelector('script[src*="path-lines.js"]')){
-    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1212d"; pl.defer=true; document.head.appendChild(pl);
+    var pl=document.createElement("script"); pl.src="/assets/path-lines.js?v=1228a"; pl.defer=true; document.head.appendChild(pl);
   }
 
   /* Sign-in (settings in auth-config.js; off until they're filled in). Config first, then the script. */
@@ -302,7 +316,7 @@
   }
   /* Blue-pencil pins on art still open for commission (list lives in commissions.js). */
   if(!window.Commissions&&!document.querySelector('script[src*="commissions.js"]')){
-    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1205s"; cs.defer=true; document.head.appendChild(cs);
+    var cs=document.createElement("script"); cs.src="/assets/commissions.js?v=1228a"; cs.defer=true; document.head.appendChild(cs);
   }
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();

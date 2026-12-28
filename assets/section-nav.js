@@ -58,7 +58,6 @@
   ".snav-sheet a{padding:12px;font-size:16px}",
   ".snav-totop{display:flex;align-items:center;gap:8px;width:100%;margin-top:4px;padding:8px 10px;border:0;border-top:1px solid var(--sn-line);border-radius:0 0 8px 8px;background:transparent;color:var(--sn-hi);font:600 14px/1.2 var(--font-body,system-ui,sans-serif);cursor:pointer;text-align:left}",
   ".snav-totop:hover{color:var(--sn-text)}",
-  ".snav-rail>.snav-totop{border:1px solid var(--sn-line);border-radius:999px;margin-top:8px;width:auto;padding:7px 12px;background:color-mix(in srgb,var(--sn-bg) 88%,transparent)}",
   ".snav-sheet .snav-totop{padding:12px;font-size:16px}",
   "@media (max-width:"+(WIDE-1)+"px){.snav-rail{display:none}.snav-pill{display:inline-flex}}",
   /* pages with a sticky bottom button (Home internet) lift the Quest Log; lift the pill with it */
@@ -95,7 +94,7 @@
 
     var list=items.map(function(it,i){return '<li><a href="#'+it.id+'" data-i="'+i+'"><i>'+(i+1)+'</i>'+esc(it.label)+'</a></li>';}).join("");
     var rail=document.createElement("nav"); rail.className="snav snav-rail"; rail.setAttribute("aria-label","On this page");
-    rail.innerHTML='<button type="button" class="snav-now" aria-expanded="false"><small>On this page · <span class="snav-n"></span></small><span class="snav-cur"></span><i class="snav-bar"><b></b></i></button><ol class="snav-list">'+list+'</ol><button type="button" class="snav-totop" data-top>&uarr; Back to top</button>';
+    rail.innerHTML='<button type="button" class="snav-now" aria-expanded="false"><small>On this page · <span class="snav-n"></span></small><span class="snav-cur"></span><i class="snav-bar"><b></b></i></button><ol class="snav-list">'+list+'</ol>';   /* Back to top is beside the Offers corner now (to-top.js); the phone sheet below keeps its own */
 
     var pill=document.createElement("button"); pill.type="button"; pill.className="snav snav-pill";
     pill.setAttribute("aria-expanded","false"); pill.setAttribute("aria-controls","snav-sheet"); pill.setAttribute("aria-label","Sections on this page");

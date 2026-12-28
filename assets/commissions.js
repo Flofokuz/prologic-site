@@ -41,7 +41,26 @@
     { id: 'switch-heart',   file: '/assets/hearts/heart-cultivated.webp', name: 'The Switch Heart (Cultivated / Corrupted)', where: '/study/hall/', place: 'Hall of the Empty Throne, plays when the switch flips' },
     { id: 'empty-throne-full', file: '/assets/banners/empty-throne-full.webp', name: 'The Empty Throne, full hall', where: '',       place: 'The Study' },
     { id: 'weave-lab',      file: '/assets/banners/weave-lab.webp',       name: 'The Weave Lab',              where: '',              place: 'The Workshop' },
-    { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' }
+    { id: 'courier',        file: '/assets/courier-banner.webp',          name: 'The Courier',                where: '',              place: 'Emails and the Pull Up page' },
+    /* the Round Table emblems: both sides of all eight offices, and the two crests */
+    { id: 'emblem-steward-light', file: '/assets/offices/steward-light.jpg', name: 'The Steward emblem, light side', where: '/study/hall/offices/steward/', place: 'Round Table office' },
+    { id: 'emblem-steward-dark', file: '/assets/offices/steward-dark.jpg', name: 'The Steward emblem, dark side', where: '/study/hall/offices/steward/', place: 'Round Table office' },
+    { id: 'emblem-settler-light', file: '/assets/offices/settler-light.jpg', name: 'The Settler emblem, light side', where: '/study/hall/offices/settler/', place: 'Round Table office' },
+    { id: 'emblem-settler-dark', file: '/assets/offices/settler-dark.jpg', name: 'The Settler emblem, dark side', where: '/study/hall/offices/settler/', place: 'Round Table office' },
+    { id: 'emblem-recordkeeper-light', file: '/assets/offices/recordkeeper-light.jpg', name: 'The Recordkeeper emblem, light side', where: '/study/hall/offices/recordkeeper/', place: 'Round Table office' },
+    { id: 'emblem-recordkeeper-dark', file: '/assets/offices/recordkeeper-dark.jpg', name: 'The Recordkeeper emblem, dark side', where: '/study/hall/offices/recordkeeper/', place: 'Round Table office' },
+    { id: 'emblem-checker-light', file: '/assets/offices/checker-light.jpg', name: 'The Checker emblem, light side', where: '/study/hall/offices/checker/', place: 'Round Table office' },
+    { id: 'emblem-checker-dark', file: '/assets/offices/checker-dark.jpg', name: 'The Checker emblem, dark side', where: '/study/hall/offices/checker/', place: 'Round Table office' },
+    { id: 'emblem-monitor-light', file: '/assets/offices/monitor-light.jpg', name: 'The Monitor emblem, light side', where: '/study/hall/offices/monitor/', place: 'Round Table office' },
+    { id: 'emblem-monitor-dark', file: '/assets/offices/monitor-dark.jpg', name: 'The Monitor emblem, dark side', where: '/study/hall/offices/monitor/', place: 'Round Table office' },
+    { id: 'emblem-ombud-light', file: '/assets/offices/ombud-light.jpg', name: 'The Ombud emblem, light side', where: '/study/hall/offices/ombud/', place: 'Round Table office' },
+    { id: 'emblem-ombud-dark', file: '/assets/offices/ombud-dark.jpg', name: 'The Ombud emblem, dark side', where: '/study/hall/offices/ombud/', place: 'Round Table office' },
+    { id: 'emblem-peacekeeper-light', file: '/assets/offices/peacekeeper-light.jpg', name: 'The Peacekeeper emblem, light side', where: '/study/hall/offices/peacekeeper/', place: 'Round Table office' },
+    { id: 'emblem-peacekeeper-dark', file: '/assets/offices/peacekeeper-dark.jpg', name: 'The Peacekeeper emblem, dark side', where: '/study/hall/offices/peacekeeper/', place: 'Round Table office' },
+    { id: 'emblem-breaker-light', file: '/assets/offices/breaker-light.jpg', name: 'The Breaker emblem, light side', where: '/study/hall/offices/breaker/', place: 'Round Table office' },
+    { id: 'emblem-breaker-dark', file: '/assets/offices/breaker-dark.jpg', name: 'The Breaker emblem, dark side', where: '/study/hall/offices/breaker/', place: 'Round Table office' },
+    { id: 'crest-role', file: '/assets/offices/throne-light.jpg', name: 'Knowledge of the Role crest', where: '/study/hall/empty-throne/', place: 'The Empty Throne, light side' },
+    { id: 'crest-ruse', file: '/assets/offices/throne-dark.jpg', name: 'Knowledge of the Ruse crest', where: '/study/hall/empty-throne/', place: 'The Empty Throne, dark side' }
   ];
   PIECES.forEach(function (p) { p.status = p.status || 'open'; });
 
@@ -81,7 +100,7 @@
     '.cm-pinbox{position:absolute;left:0;top:0;z-index:5;pointer-events:none}' +
     '.cm-pinbox:hover,.cm-pinbox:focus-within{z-index:8}' +
     '.cm-frame.cm-img{bottom:0;border-radius:inherit}' +
-    '.cm-host{position:relative}' +
+    '.cm-host{position:relative}.cm-hug{position:relative;display:inline-block;width:fit-content;max-width:100%;align-self:center}.cm-hug>img{display:block;max-width:100%}' +
     '.cm-pin{pointer-events:auto;position:absolute;top:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 10px;border-radius:999px;border:2px solid #0b2a33;background:var(--sketch);color:#0b2a33;font:600 .78rem/1 Oswald,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.45)}' +
     '.cm-pin svg{width:17px;height:17px;flex:none}' +
     '.cm-pin:hover{filter:brightness(1.06)}' +
@@ -240,6 +259,12 @@
       if (!p || p.status === 'done') return;
       img.setAttribute('data-cm', p.id);
       var host = img.parentElement;
+      /* An emblem that shares its box with text gets a wrapper of its own, so the blue frame hugs the
+         art and never runs through the words beside it. */
+      if (/^(emblem|crest)-/.test(p.id)) {
+        var hug = document.createElement('span'); hug.className = 'cm-hug';
+        host.insertBefore(hug, img); hug.appendChild(img); host = hug;
+      }
       if (getComputedStyle(host).position === 'static') host.classList.add('cm-host');
       host.appendChild(pinFor(p, 'img'));
     });

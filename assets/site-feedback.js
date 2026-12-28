@@ -2,11 +2,13 @@
    SITE FEEDBACK: the "how does the site feel?" card and its feedback panel.
    ---------------------------------------------------------------------
    Loaded by assets/showcase.js (no page needs its own script line).
-   • First visit on a device: a Site feedback card pops up near the bottom.
-       OK        the card slides into the bottom-left corner and becomes the
-                 rotating offer cards (the showcase).
+   • Once per device: a Site feedback card pops up near the bottom, after the
+     visitor has scrolled or stayed a while. One pop-up at a time: it waits for
+     the welcome window, guided walks, the menu and any other panel to close,
+     then gives them a few seconds before it speaks up (busy() below).
+       OK        the card slides into the offers in the bottom-left corner.
        Feedback  opens the feedback panel.
-       Close     closes the card; the offers stay tucked in their small tab.
+       Close     closes the card and leaves the offers the way they were.
      The choice is remembered on this device ("prologic.feedback.v1"), so the
      card pops up once. The panel stays one press away: the Site feedback card
      in the corner rotation, and the Feedback button under the corner cards.
@@ -108,6 +110,8 @@
     ".fb-msg{min-height:1.4em;margin:10px 0 0!important;color:#fefc8f!important}" +
     /* Below wide screens the card sits above the bottom row, clear of the offers tab and the page-tools dock. */
     "@media (max-width:1239px){.fb-pop{bottom:76px}}" +
+    /* pages with a Role and Ruse switch floating at the bottom: sit above it */
+    ".fb-pop.fb-up{bottom:92px}@media (max-width:640px){.fb-pop.fb-up{bottom:140px}}" +
     "@media (max-width:640px){body.ql-lift .fb-pop{bottom:140px}}" +
     "@media (max-width:640px){.fb-keep legend{float:none;max-width:none}.fb-head{font-size:19px}}" +
     "@media (prefers-reduced-motion:reduce){.fb-pop,.fb-pop.fb-in,.fb-pop.fb-go,.fb-pop.fb-bye{animation:none;transition:none}}" +
@@ -138,7 +142,7 @@
   function popUp() {
     style();
     var pop = document.createElement("section");
-    pop.className = "fb-pop" + (reduce ? "" : " fb-in");
+    pop.className = "fb-pop" + (reduce ? "" : " fb-in") + (document.querySelector(".mode-switch,.flip-float") ? " fb-up" : "");
     pop.setAttribute("aria-labelledby", "fb-pop-h");
     pop.setAttribute("aria-describedby", "fb-pop-d");
     pop.setAttribute("data-noref", "");
@@ -149,7 +153,7 @@
       '<p class="fb-tag" data-voice="claude">New here or back again?</p>' +
       '<h2 class="fb-head" id="fb-pop-h" data-voice="claude">Is the site <em>easy on the eyes</em>, or too much?</h2>' +
       '<p class="fb-body" id="fb-pop-d" data-voice="claude">We&rsquo;re tidying up. Tell Flofokuz what works for you and what feels like clutter.</p>' +
-      '<p class="fb-hint" id="fb-pop-hint" data-voice="claude">OK tucks this card into the bottom corner, where it shows our offers.</p>' +
+      '<p class="fb-hint" id="fb-pop-hint" data-voice="claude">OK tucks this card in with our offers, in the bottom corner.</p>' +
       '<div class="fb-row">' +
       '<button type="button" class="fb-b fb-main-b" data-fb="ok" data-cue="forward" aria-describedby="fb-pop-hint">OK</button>' +
       '<button type="button" class="fb-b" data-fb="open" data-cue="forward" aria-haspopup="dialog">Feedback</button>' +
@@ -194,7 +198,7 @@
       if (pop.parentNode) pop.parentNode.removeChild(pop);
       if (sc) sc.show(true);
       if (hadFocus && sc && sc.focus) sc.focus();
-      say("Thanks. The card moved to the bottom left corner and now shows our offers. The Feedback button is under the cards whenever you want it.");
+      say("Thanks. The card moved in with our offers in the bottom left corner. The Feedback button is under the cards whenever you want it.");
     }
     if (reduce || !sc || !sc.target) { finish(); return; }
     var from = pop.getBoundingClientRect();
@@ -217,12 +221,10 @@
 
   function closePop(pop) {
     var hadFocus = pop.contains(document.activeElement);
-    var sc = api();
     function finish() {
       if (pop.parentNode) pop.parentNode.removeChild(pop);
-      if (sc) sc.hide(true);
       if (hadFocus) focusMain();
-      say("Site feedback card closed. Our offers stay in the small Offers tab at the bottom left.");
+      say("Site feedback card closed. Our offers are still at the bottom left.");
     }
     if (reduce) { finish(); return; }
     pop.classList.remove("fb-in");
@@ -390,8 +392,12 @@
     if (!st.choice && canRemember()) whenReady(popUp);
   }
 
-  /* Another floater is open: the Quest Log, the sections sheet, an offer card's panel or any dialog. */
+  /* Another floater is open: the welcome window, a guided walk, the Campus menu, the Quest Log,
+     the sections sheet, an offer card's panel or any dialog. One pop-up at a time. */
   function busy() {
+    if (document.querySelector(".tw-back, .tw-toast, .pl-panel, .sn-side.open, .ql-gate:not([hidden])")) return true;
+    /* smaller screens: the open Offers card sits where this one would */
+    if (window.innerWidth < 1240 && document.querySelector(".sc-box:not(.sc-off)")) return true;
     var q = document.querySelector(".ql-panel");
     if (q && !q.hidden) return true;
     /* Someone is at a form that sends to us: stay out of the way until they're done with it. */
@@ -405,12 +411,14 @@
   }
   /* Wait until the visitor has scrolled a little or stayed a while, and nothing else is open. */
   function whenReady(fn) {
-    var went = false, t0 = Date.now(), timer;
+    var went = false, t0 = Date.now(), last = 0, timer;
     function check() {
       if (went) return;
+      if (busy()) { last = Date.now(); return; }
+      if (last && Date.now() - last < 6000) return;   /* something just closed: let them breathe first */
       var scrolled = (window.pageYOffset || 0) > window.innerHeight * 0.4;
       var stayed = Date.now() - t0 > 20000;
-      if ((scrolled || stayed) && !busy()) {
+      if (scrolled || stayed) {
         went = true; clearInterval(timer); window.removeEventListener("scroll", check);
         fn(); watch();
       }

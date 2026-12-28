@@ -1,0 +1,31 @@
+{
+ "_about": "Things the site must not lose. If a change removes or renames one of these, the site check fails and says so, so it only goes away on purpose. Taking something off for good? Delete its line here in the same change and say why in the pull request. Adding something you'd miss? Add a line: what it is, the file, and a few words from that file.",
+ "keep": [
+  {"what": "Back to top button", "file": "assets/to-top.js", "text": "class=\"tt-w\""},
+  {"what": "Back to top loaded on every page", "file": "assets/site-nav.js", "text": "piece(\"to-top.js\""},
+  {"what": "Offers corner loaded on every page", "file": "assets/site-nav.js", "text": "piece(\"showcase.js\""},
+  {"what": "Feedback button under the Offers cards", "file": "assets/showcase.js", "text": "class=\"sc-fb\""},
+  {"what": "One pop-up at a time (feedback waits for the welcome window)", "file": "assets/site-feedback.js", "text": ".tw-back"},
+  {"what": "Section menu on long pages", "file": "assets/section-nav.js", "text": "snav-pill"},
+  {"what": "Welcome window and walk", "file": "assets/town.js", "text": "Welcome to town."},
+  {"what": "Guided campus tour, Wanderer to Party Leader", "file": "assets/path-lines.js", "text": "Resume the campus tour"},
+  {"what": "Start button for the guided tour", "file": "gameplan/ground-level/tour/index.html", "text": "data-walk=\"campus\""},
+  {"what": "Four colored path lines", "file": "assets/path-lines.js", "text": "Gameplan line"},
+  {"what": "Quest Log (My list)", "file": "assets/questlog.js", "text": "ql-tray"},
+  {"what": "Sound cues switch in the top bar", "file": "assets/site-nav.js", "text": "data-cues-toggle"},
+  {"what": "Explainers in the menu", "file": "assets/site-nav.js", "text": "/study/explainers/"},
+  {"what": "Ladder of Law", "file": "study/explainers/ladder-of-law/index.html", "text": "Rodriguez v. United States"},
+  {"what": "The Two Snakes", "file": "study/explainers/two-snakes/index.html", "text": "The feeding ouroboros"},
+  {"what": "The Storybook", "file": "study/explainers/storybook/index.html", "text": "The Strategy Ledger"},
+  {"what": "StrateGems abilities walkthrough", "file": "study/explainers/strategems-abilities/index.html", "text": "Bridging: toll or fair share"},
+  {"what": "Office emblems open for commission", "file": "assets/commissions.js", "text": "emblem-steward-light"},
+  {"what": "Scam rules on Commissions", "file": "network/commissions/index.html", "text": "We never charge artists"},
+  {"what": "YouTube playlist of the show", "file": "network/xtra-hype/index.html", "text": "PLm0_IP2xF3VaD_bKAubNlrRkJ6dVQIbje"},
+  {"what": "Replays link", "file": "network/xtra-hype/index.html", "text": "@FloFokuz/streams"},
+  {"what": "Career and job-readiness card", "file": "network/team/flofokuz/index.html", "text": "Career and job-readiness help"},
+  {"what": "Network programs card", "file": "network/team/flofokuz/index.html", "text": "Network programs"},
+  {"what": "Clement and Ronnie credited on Tech Buddy", "file": "gameplan/services/tech-buddy/index.html", "text": "Ronnie (Lowkey)"},
+  {"what": "Healing and Feeding heart switch", "file": "assets/heart-flip.js", "text": "hf-stage"},
+  {"what": "Pull up form", "file": "home/index.html", "text": "id=\"pullup\""}
+ ]
+}
