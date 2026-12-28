@@ -41,7 +41,7 @@
   /* Load the feedback card and panel. */
   if (!window.PrologicFeedback) {
     var fs = document.createElement("script");
-    fs.src = "/assets/site-feedback.js?v=1228a";
+    fs.src = "/assets/site-feedback.js?v=1228b";
     fs.defer = true;
     (document.head || document.documentElement).appendChild(fs);
   }
