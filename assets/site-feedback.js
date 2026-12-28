@@ -109,6 +109,8 @@
     ".fb-dlg .fb-row{margin-top:14px}" +
     ".fb-msg{min-height:1.4em;margin:10px 0 0!important;color:#fefc8f!important}" +
     /* Below wide screens the card sits above the bottom row, clear of the offers tab and the page-tools dock. */
+    /* already up when someone starts on a form that sends to us: step aside until they leave it */
+    'body:has(form[action*="formsubmit.co"]:focus-within) .fb-pop,body:has(form[data-calm]:focus-within) .fb-pop{visibility:hidden}' +
     "@media (max-width:1239px){.fb-pop{bottom:76px}}" +
     /* pages with a Role and Ruse switch floating at the bottom: sit above it */
     ".fb-pop.fb-up{bottom:92px}@media (max-width:640px){.fb-pop.fb-up{bottom:140px}}" +
@@ -401,7 +403,7 @@
     var q = document.querySelector(".ql-panel");
     if (q && !q.hidden) return true;
     /* Someone is at a form that sends to us: stay out of the way until they're done with it. */
-    var fs = document.querySelectorAll('form[action*="formsubmit.co"]');
+    var fs = document.querySelectorAll('form[action*="formsubmit.co"], form[data-calm]');
     for (var i = 0; i < fs.length; i++) {
       var r = fs[i].getBoundingClientRect();
       if (fs[i].contains(document.activeElement) || (r.height && r.top < window.innerHeight * 0.85 && r.bottom > 80)) return true;
