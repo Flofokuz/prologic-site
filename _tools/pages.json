@@ -205,6 +205,13 @@
    "sitemap": true
   },
   {
+   "path": "/workshop/playtest/feedback/",
+   "name": "Tell us what broke",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/workshop/playtest/blockage/",
    "name": "Blockage (playtest)",
    "area": "game",
@@ -1082,6 +1089,13 @@
   {
    "path": "/seigeasalt/",
    "name": "short address -> /workshop/playtest/siege-a-salt/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/feedback/",
+   "name": "short address -> /workshop/playtest/feedback/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
