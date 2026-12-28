@@ -206,7 +206,7 @@
   },
   {
    "path": "/workshop/playtest/feedback/",
-   "name": "Tell us what broke",
+   "name": "Playtest feedback",
    "area": "game",
    "status": "live",
    "sitemap": true
