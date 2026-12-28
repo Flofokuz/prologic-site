@@ -16,6 +16,7 @@
   {"what": "Explainers in the menu", "file": "assets/site-nav.js", "text": "/study/explainers/"},
   {"what": "Ladder of Law", "file": "study/explainers/ladder-of-law/laws.js", "text": "Rodriguez v. United States"},
   {"what": "Ladder of Law: state picker and map", "file": "study/explainers/ladder-of-law/index.html", "text": "State laws researched"},
+  {"what": "Ladder of Law: Request my state button", "file": "study/explainers/ladder-of-law/index.html", "text": "Request my state"},
   {"what": "Ladder of Law: where the states agree", "file": "study/explainers/ladder-of-law/index.html", "text": "Where the states agree"},
   {"what": "The Two Snakes", "file": "study/explainers/two-snakes/index.html", "text": "The feeding ouroboros"},
   {"what": "The Storybook", "file": "study/explainers/storybook/index.html", "text": "The Strategy Ledger"},

@@ -75,13 +75,19 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 .cmp th[scope=row]{font-weight:600;width:22%}
 .cmp td.up{background:light-dark(#e8f7f4,#12302b)}.cmp td.warn{background:light-dark(#fff6e6,#2e2615)}
 .cmp td.open{color:var(--soft);background:repeating-linear-gradient(135deg,transparent 0 9px,light-dark(#efedf3,#221f2e) 9px 10px)}
-.where{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;margin-top:22px}
+.where{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start;margin-top:22px}
 .map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
 .map button{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;background:transparent;border:1px solid #6a5f8a;color:#cfc8e0;font:600 clamp(11px,1.1vw,13px) Archivo,sans-serif}
 .map button.in{background:#4fd1c1;border-color:#4fd1c1;color:#0d1f1d}
 .map button.me{outline:3px solid #fff;outline-offset:1px;z-index:1}
 .map button:hover{border-color:#fff}
 .status{margin:0 0 12px;max-width:58ch;font-size:17px}.status b{display:block;font:800 22px/1.2 Archivo,sans-serif;margin-bottom:4px}
+.ask{margin:0 0 16px}.go{background:#fefc8f;color:#17141f}.go[disabled]{opacity:.6;cursor:default}
+#askForm{display:grid;gap:6px;max-width:420px;margin-top:12px;padding:16px;border:1px solid #6a5f8a;border-radius:12px;background:#1a1529}#askForm[hidden]{display:none}
+#askForm label{font-weight:600;margin-top:4px}#askForm .opt{font-weight:400;font-size:14px;color:#cfc8e0}
+#askForm input{font:inherit;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #6a5f8a;background:#fff;color:#17141f}#askForm .go{margin-top:4px}
+#askForm input::placeholder{color:#645d75}#askForm input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.askmsg{margin:8px 0 0;max-width:58ch;color:#fefc8f}.askmsg:empty{display:none}.askmsg a{color:inherit}
 .key{margin:0 0 6px;font-size:14px;color:#cfc8e0;max-width:62ch}
 .k{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #8c80ae;margin-inline:0 6px;vertical-align:-2px}.k+.k,.key .k:not(:first-child){margin-inline-start:16px}.k.in{background:#4fd1c1;border-color:#4fd1c1}
 .pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:16px}
@@ -123,6 +129,16 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
   <div class="where">
    <div id="map" class="map" aria-hidden="true"></div>
    <div><p id="status" class="status" role="status"></p>
+    <div class="ask"><button type="button" class="go" id="askBtn" aria-expanded="false" aria-controls="askForm">Request my state</button>
+     <form id="askForm" data-stat="Ladder of Law: state requested" hidden>
+      <label for="askState">Which state should we do next?</label>
+      <select id="askState" name="state" required></select>
+      <label for="askWhy">What do you want to know? <span class="opt">Optional</span></label>
+      <input id="askWhy" name="why" type="text" maxlength="200" autocomplete="off" placeholder="Searches, recording, a certain town">
+      <p class="key">Please leave out names and details of a real case. We don't ask who you are.</p>
+      <button type="submit" class="go">Send request</button>
+     </form>
+     <p id="askMsg" class="askmsg" role="status"></p></div>
     <p class="key"><span class="k in"></span>State laws researched <span class="k"></span>Federal floor so far</p>
     <p class="key" id="tally"></p></div>
   </div>
@@ -168,7 +184,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 </div></section>
 </main>
 
-<script src="laws.js?v=1228a"></script>
+<script src="laws.js?v=1228b"></script>
 <script>
 {
 const {PLACES,CIRCUITS,ASK,RULES:LAWS}=window.LADDER;
@@ -288,7 +304,7 @@ function findingsText(){
  f.forEach(x=>lines.push(`- ${x.lvl==="red"?"Likely violation":x.lvl==="mid"?"Look into":"Allowed"}: ${x.r.t} (${x.r.c}). ${x.why}`));
  lines.push("Research tool, not legal advice.");return lines.join("\n");
 }
-function go(k){J=k;store.set("lol-j",J);$("#juris").value=J;drawMark();drawLadder();drawQs();drawFlags();drawCmp()}
+function go(k){J=k;store.set("lol-j",J);$("#juris").value=J;$("#askMsg").textContent="";askLabel();drawMark();drawLadder();drawQs();drawFlags();drawCmp()}
 $("#juris").addEventListener("change",e=>go(e.target.value));
 $("#map").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)go(b.dataset.k)});
 $("#pattern").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;if(b.dataset.k!==J){B=b.dataset.k;store.set("lol-b",B);drawCmp()}$("#compare").scrollIntoView({block:"start"})});
@@ -296,7 +312,48 @@ $("#other").addEventListener("change",e=>{B=e.target.value;store.set("lol-b",B);
 $("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const q=b.dataset.q;A[q]=A[q]===b.dataset.a?undefined:b.dataset.a;if(A[q]===undefined)delete A[q];store.set("lol-a",A);drawQs();drawFlags()});
 $("#flags").addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a)return;const d=[...document.querySelectorAll(".rung")][6-Number(a.dataset.open)];if(d)d.open=true});
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(findingsText());$("#askNote").textContent="Findings copied."}catch(e){$("#askNote").textContent="Copy didn't work here. Select the text and copy it by hand."}});
-drawPick();drawLadder();drawQs();drawFlags();drawCmp();drawPattern();
+/* Request my state. Saved in the same database table as site feedback and emailed to the team
+   through FormSubmit like the site's other forms; either one landing counts as sent. If neither
+   does, the visitor's own email app opens. One request per state per device. */
+const asked=new Set([].concat(store.get("lol-asked")||[]));
+const FORM_ID="3b9d9b3f7d2fcb9dd865025c5daf24c0";
+function askLabel(){
+ const b=$("#askBtn");
+ b.textContent=done(J)?"Request my state":asked.has(J)?`${name(J)} requested`:`Request ${name(J)} next`;
+ b.disabled=!done(J)&&asked.has(J);
+ if($("#askForm").hidden)return;
+ if(!done(J)&&!asked.has(J))$("#askState").value=J;else if(!done(J))openAsk(false);
+}
+function openAsk(on){$("#askForm").hidden=!on;$("#askBtn").setAttribute("aria-expanded",on)}
+function askOptions(){$("#askState").innerHTML=`<option value="">Pick a state</option>`+TODO.filter(k=>!asked.has(k)).map(k=>`<option value="${k}">${esc(name(k))}</option>`).join("")}
+$("#askBtn").addEventListener("click",()=>{
+ const on=$("#askForm").hidden;$("#askMsg").textContent="";
+ if(on){askOptions();if(!done(J))$("#askState").value=J}
+ openAsk(on);if(on)$("#askState").focus();
+});
+function config(){
+ if(window.PrologicAuthConfig)return Promise.resolve(window.PrologicAuthConfig);
+ return new Promise(ok=>{const t=document.createElement("script");t.src="/assets/auth-config.js?v=1212b";t.onload=()=>ok(window.PrologicAuthConfig||{});t.onerror=()=>ok({});document.head.appendChild(t)});
+}
+const post=(url,headers,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ return fetch(url,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json",...headers},body:JSON.stringify(body)}).finally(()=>clearTimeout(t)).then(r=>{if(!r.ok)throw new Error(r.status);return r})};
+async function toDatabase(state,why){
+ const c=await config();if(!c.url||!c.anonKey)throw new Error("no database");
+ return post(c.url.replace(/\/+$/,"")+"/rest/v1/site_feedback",{apikey:c.anonKey,Authorization:"Bearer "+c.anonKey,Prefer:"return=minimal"},{page:location.pathname.slice(0,200),answers:{kind:"ladder-state-request",state,name:name(state),why}});
+}
+const toEmail=(state,why)=>post("https://formsubmit.co/ajax/"+FORM_ID,{},{_subject:`Ladder of Law request: ${name(state)}`,_template:"table",_captcha:"false",State:name(state),"What they want to know":why||"(left blank)",Page:"Ladder of Law"}).then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw new Error("not sent")});
+$("#askForm").addEventListener("submit",async e=>{
+ e.preventDefault();const state=$("#askState").value,why=$("#askWhy").value.trim(),b=$("#askForm .go");if(!PLACES[state]||b.disabled)return;
+ b.disabled=true;$("#askMsg").textContent="Sending…";
+ const got=await Promise.allSettled([toDatabase(state,why),toEmail(state,why)]);b.disabled=false;
+ if(!got.some(x=>x.status==="fulfilled")){
+  const href="mailto:prologicstrategies@gmail.com?subject="+encodeURIComponent(`Ladder of Law request: ${name(state)}`)+"&body="+encodeURIComponent(`Please add ${name(state)} to the Ladder of Law.${why?"\n\nI want to know: "+why:""}`);
+  $("#askMsg").innerHTML=`We couldn't send that from here. <a href="${esc(href)}">Email your request instead</a>.`;return}
+ asked.add(state);store.set("lol-asked",[...asked]);$("#askWhy").value="";openAsk(false);askLabel();if(!$("#askBtn").disabled)$("#askBtn").focus();else $("#juris").focus();
+ $("#askMsg").textContent=`Got it. ${name(state)} is on the request list. The most requested states get researched first.`;
+});
+
+drawPick();drawLadder();drawQs();drawFlags();drawCmp();drawPattern();askLabel();
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
