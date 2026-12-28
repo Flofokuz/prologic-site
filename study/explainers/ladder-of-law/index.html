@@ -17,7 +17,10 @@
 --bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
 --soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
 --line:light-dark(#dcd8e4,#34304a);--red:light-dark(#c8102e,#ff5a6e);--teal:light-dark(#0f766e,#4fd1c1);
---amber:light-dark(#9a5b00,#f0b45a)}
+--amber:light-dark(#9a5b00,#f0b45a);
+--gfill:#4cc38a;--gink:#06170f;--yfill:#ffd84d;--yink:#1f1800;--rfill:#c62843;--rink:#fff;
+--gtxt:light-dark(#11693f,#5fd49b);--ytxt:light-dark(#7a5a00,#ffd84d);--rtxt:light-dark(#b01c37,#ff8a99);
+--gbg:light-dark(#e8f7ef,#12291f);--ybg:light-dark(#fff8dc,#2b2612);--rbg:light-dark(#fdebee,#331822)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -73,12 +76,13 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 .cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 .cmp thead th{background:var(--field);color:var(--fieldink);font-family:Archivo,sans-serif}
 .cmp th[scope=row]{font-weight:600;width:22%}
-.cmp td.up{background:light-dark(#e8f7f4,#12302b)}.cmp td.warn{background:light-dark(#fff6e6,#2e2615)}
+.cmp td.g{background:var(--gbg)}.cmp td.y{background:var(--ybg)}.cmp td.r{background:var(--rbg)}.cmp td .rate{display:block;width:fit-content;margin-bottom:5px}
 .cmp td.open{color:var(--soft);background:repeating-linear-gradient(135deg,transparent 0 9px,light-dark(#efedf3,#221f2e) 9px 10px)}
 .where{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start;margin-top:22px}
 .map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
 .map button{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;background:transparent;border:1px solid #6a5f8a;color:#cfc8e0;font:600 clamp(11px,1.1vw,13px) Archivo,sans-serif}
-.map button.in{background:#4fd1c1;border-color:#4fd1c1;color:#0d1f1d}
+.map button{position:relative}.map button.g{background:#4cc38a;border-color:#4cc38a;color:#06170f}.map button.y{background:#ffd84d;border-color:#ffd84d;color:#1f1800}.map button.r{background:#c62843;border-color:#ff8a99;color:#fff}
+.map button::after{position:absolute;right:2px;bottom:1px;font-size:8px;line-height:1}.map button.g::after{content:"●"}.map button.y::after{content:"▲"}.map button.r::after{content:"■"}
 .map button.me{outline:3px solid #fff;outline-offset:1px;z-index:1}
 .map button:hover{border-color:#fff}
 .status{margin:0 0 12px;max-width:58ch;font-size:17px}.status b{display:block;font:800 22px/1.2 Archivo,sans-serif;margin-bottom:4px}
@@ -89,18 +93,28 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 #askForm input::placeholder{color:#645d75}#askForm input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .askmsg{margin:8px 0 0;max-width:58ch;color:#fefc8f}.askmsg:empty{display:none}.askmsg a{color:inherit}
 .key{margin:0 0 6px;font-size:14px;color:#cfc8e0;max-width:62ch}
-.k{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #8c80ae;margin-inline:0 6px;vertical-align:-2px}.k+.k,.key .k:not(:first-child){margin-inline-start:16px}.k.in{background:#4fd1c1;border-color:#4fd1c1}
+.k{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #8c80ae;margin-inline-end:6px;vertical-align:-2px}.k.g{background:#4cc38a;border-color:#4cc38a}.k.y{background:#ffd84d;border-color:#ffd84d}.k.r{background:#c62843;border-color:#ff8a99}
+.by{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}.by label{font-weight:600}.by select{max-width:100%}
+.mapkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.score{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.score:empty{display:none}
+.rate{display:inline-block;font-size:13px;font-weight:600;line-height:1.5;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.rate.g,.lead .rate.g{background:var(--gfill);color:var(--gink)}.rate.y{background:var(--yfill);color:var(--yink)}.rate.r{background:var(--rfill);color:var(--rink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags .tag{margin:0}
+.legend{margin:0 0 26px;max-width:80ch}.legend ul{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.legend li{display:grid;grid-template-columns:9em 1fr;gap:12px;align-items:start}.legend li .rate{justify-self:start}
+.dot{margin-inline-end:10px;font-weight:600}.dot>span:first-child{margin-inline-end:3px}.dot.g{color:var(--gtxt)}.dot.y{color:var(--ytxt)}.dot.r{color:var(--rtxt)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:16px}
 .pat h3{font-size:18px;font-weight:700;padding-inline-end:34px}.big{margin:6px 0 10px;color:var(--soft)}.big b{font:800 28px Archivo,sans-serif;color:var(--ink)}
-.pl{display:grid;grid-template-columns:4.6em 1fr;gap:8px;border-top:1px solid var(--line);padding:8px 0}
-.pk{font-weight:600;font-size:14px;padding-top:4px}.pl.up .pk{color:var(--teal)}.pl.warn .pk{color:var(--amber)}.pl.open .pk,.pl.same .pk{color:var(--soft)}
+.pl{display:grid;grid-template-columns:7.6em 1fr;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.pk{font-weight:600;font-size:14px;padding-top:4px}.pl.g .pk{color:var(--gtxt)}.pl.y .pk{color:var(--ytxt)}.pl.r .pk{color:var(--rtxt)}.pl.open .pk{color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:32px;padding:3px 10px;font-size:14px;font-weight:500;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--ink)}
-.pl.up .chip{border-color:var(--teal)}.pl.open .chip{border-style:dashed;color:var(--soft)}
+.pl.g .chip{border-color:var(--gtxt)}.pl.y .chip{border-color:var(--ytxt)}.pl.r .chip{border-color:var(--rtxt)}.pl.open .chip{border-style:dashed;color:var(--soft)}
 .chip:hover{border-color:var(--ink)}
 .rule,#compare{scroll-margin-top:90px}
 @media(max-width:820px){.where{grid-template-columns:minmax(0,1fr)}.map{max-width:420px}}
-@media(max-width:600px){table.cmp{min-width:0;border:0;background:transparent}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack th[scope=row]{padding-inline-start:0;font-size:16px}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--soft)}}
+@media(max-width:600px){table.cmp{min-width:0;border:0;background:transparent}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack th[scope=row]{padding-inline-start:0;font-size:16px}.stack td.g,.stack td.y,.stack td.r,.stack td.open{padding-block:8px;padding-inline-end:10px;margin-top:4px;border-radius:8px}.stack td::before{padding-inline-start:10px;content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--soft)}}
+@media(max-width:480px){.rung>summary{grid-template-columns:auto 1fr}.count{grid-column:2}.legend ul{gap:14px}.legend li{grid-template-columns:1fr;gap:4px}}
 @media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.rule dl{grid-template-columns:minmax(0,1fr)}.rule dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.rung[open]{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.6}}}
 </style>
@@ -127,8 +141,11 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
    <select id="juris"></select>
   </div>
   <div class="where">
-   <div id="map" class="map" aria-hidden="true"></div>
+   <div><div class="by"><label for="by">Color the map by</label><select id="by"></select></div>
+    <div id="map" class="map" aria-hidden="true"></div>
+    <p class="key mapkey"><span><span class="k g"></span>Good practice</span><span><span class="k y"></span>Sketchy</span><span><span class="k r"></span>Harmful</span><span><span class="k"></span>Not confirmed</span></p></div>
    <div><p id="status" class="status" role="status"></p>
+    <p id="score" class="score"></p>
     <div class="ask"><button type="button" class="go" id="askBtn" aria-expanded="false" aria-controls="askForm">Request my state</button>
      <form id="askForm" data-calm data-stat="Ladder of Law: state requested" hidden>
       <label for="askState">Which state should we do next?</label>
@@ -139,7 +156,6 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
       <button type="submit" class="go">Send request</button>
      </form>
      <p id="askMsg" class="askmsg" role="status"></p></div>
-    <p class="key"><span class="k in"></span>State laws researched <span class="k"></span>Federal floor so far</p>
     <p class="key" id="tally"></p></div>
   </div>
  </div>
@@ -147,13 +163,22 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 
 <main id="main">
 <section class="band"><div class="wrap">
+ <div class="legend">
+  <h2>What the colors mean</h2>
+  <ul>
+   <li><span class="rate g"><span aria-hidden="true">●</span> Good practice</span> Protects people, or makes police explain themselves or keep records.</li>
+   <li><span class="rate y"><span aria-hidden="true">▲</span> Sketchy</span> Leaves a loophole, isn't settled, or puts the work of proving it on you.</li>
+   <li><span class="rate r"><span aria-hidden="true">■</span> Harmful</span> Takes away a remedy, leaves you with the cost, or lets nobody keep track.</li>
+  </ul>
+  <p class="note">The colors are Prologic Strategies' own reading of what each rule does to the person who was stopped. They aren't a court's opinion.</p>
+ </div>
  <div class="ladder" id="ladder"></div>
  <p class="note">A <span class="tag chk">check</span> tag means the rule exists but whether it covers your exact situation still needs confirming. This is a research tool, not legal advice. For a real case, talk to a civil rights lawyer.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
  <h2 id="compare">Compare states</h2>
- <p class="note" style="max-width:70ch">The federal column is the floor everywhere: no state can give you less. Green gives you more than the floor, amber is a weaker remedy, and dashed gray is a spot we still have to confirm.</p>
+ <p class="note" style="max-width:70ch">The federal column is the floor everywhere: no state can give you less. The colors work the same way as above, and dashed gray is a spot we still have to confirm.</p>
  <div class="pick" style="margin:12px 0"><label for="other">Compare your pick with</label><select id="other"></select></div>
  <div class="scroll"><table class="cmp stack" id="cmp"></table></div>
 </div></section>
@@ -184,10 +209,10 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 </div></section>
 </main>
 
-<script src="laws.js?v=1228c"></script>
+<script src="laws.js?v=1228d"></script>
 <script>
 {
-const {PLACES,CIRCUITS,ASK,RULES:LAWS}=window.LADDER;
+const {PLACES,CIRCUITS,ASK,RULES:LAWS,RATE}=window.LADDER;
 const RUNGS=[
  {n:6,name:"U.S. Constitution",sub:"The top. Overrules everything below."},
  {n:5,name:"Federal law",sub:"Congress's laws for holding officers accountable"},
@@ -210,6 +235,10 @@ const QS=[
  {id:"race",q:"Did race or appearance (car, rims, clothes) seem to be the reason?",a:["Yes","No","Not sure"]},
  {id:"id",q:"Did the officer refuse to give a name or badge number?",a:["Yes","No"]}
 ];
+// Color code. Each color also has a shape and a word, so it never depends on color alone.
+const RC={g:{s:"●",w:"Good practice"},y:{s:"▲",w:"Sketchy"},r:{s:"■",w:"Harmful"}};
+const SHORT={pretext:"Limits on pretext stops",ask:"Limits on asking to search",widen:"Limits on widening a stop",rec:"Right to record police",sue:"Suing under state or local law",data:"Stops recorded with reason and race"};
+const badge=c=>RC[c]?`<span class="rate ${c}"><span aria-hidden="true">${RC[c].s}</span> ${RC[c].w}</span>`:"";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -227,7 +256,7 @@ const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-
 const RECSURVEY="https://hrlr.law.columbia.edu/files/2025/09/Rose_Codifying-the-Right-to-Record-Police_Updated-Converted.pdf";
 const CIRC=Object.entries(CIRCUITS).map(([k,c])=>{
  const inside=list(Object.keys(PLACES).filter(p=>PLACES[p].cir===k&&p!=="NYC").map(p=>p==="NY"?"New York":PLACES[p].n).sort());
- return {id:"rec-"+k,r:6,cir:k,o:"Monitor",chk:!c.ok,
+ return {id:"rec-"+k,r:6,cir:k,g:c.ok?"g":"y",gw:"Without a clear ruling, you may have to fight over a right that most of the country already has.",o:"Monitor",chk:!c.ok,
   t:c.ok?`1st Amendment: right to record police (${c.n})`:`1st Amendment: recording police (no clear ${c.n} ruling yet)`,
   c:c.ok?c.c:"U.S. Const. amend. I",
   d:c.ok?`The federal appeals court covering ${inside} ${c.d||"has held that the First Amendment protects recording police officers doing their jobs in public."}`
@@ -237,12 +266,12 @@ const CIRC=Object.entries(CIRCUITS).map(([k,c])=>{
   x:"§ 1983 claim.",u:c.u||RECSURVEY,ul:c.ul||"Law review survey of these rulings",
   f:[{l:c.ok?"red":"mid",on:{rec:["Yes"]},w:c.ok?`The ${c.n} protects recording police in public.`:`Most federal circuits protect this; the ${c.n} hasn't clearly said so yet.`}]};
 });
-const RULES=[...LAWS,...CIRC];
+const RULES=[...LAWS.map(r=>{const x=[].concat(RATE[r.id]||"");return {...r,g:x[0],gw:x[1]}}),...CIRC];
 const inJ=r=>{if(r.cir)return r.cir===PLACES[J].cir;const js=[].concat(r.j);return js.includes("ALL")||js.includes(J)||js.includes(PLACES[J].also)};
 const rulesNow=()=>RULES.filter(inJ);
 function cell(k,q){
  const p=PLACES[k];if(p.cmp&&p.cmp[q])return p.cmp[q];
- if(q==="rec"){const c=CIRCUITS[p.cir];return c.ok?[`Yes (${c.n}${c.c.match(/\d{4}/)?", "+c.c.match(/\d{4}/)[0]:""})`,"up"]:[`No clear ${c.n} ruling yet`,"open"]}
+ if(q==="rec"){const c=CIRCUITS[p.cir];return c.ok?[`Yes (${c.n}${c.c.match(/\d{4}/)?", "+c.c.match(/\d{4}/)[0]:""})`,"g"]:[`No clear ${c.n} ruling yet`,"y"]}
  return ["Not researched yet; the federal floor applies","open"];
 }
 
@@ -252,15 +281,20 @@ function drawPick(){
  $("#juris").value=J;
  const n=DONE.filter(k=>k!=="NYC").length;
  $("#tally").textContent=`State laws are researched for ${n} of 51 so far (50 states plus D.C.), with New York City as its own entry. The rest show the federal rules that apply everywhere.`;
- $("#map").innerHTML=Object.entries(PLACES).filter(([,p])=>p.at).map(([k,p])=>`<button tabindex="-1" data-k="${k}" class="${done(k)?"in":""}" style="grid-area:${p.at[0]}/${p.at[1]}" title="${esc(name(k))}">${k}</button>`).join("");
+ $("#map").innerHTML=Object.entries(PLACES).filter(([,p])=>p.at).map(([k,p])=>`<button tabindex="-1" data-k="${k}" style="grid-area:${p.at[0]}/${p.at[1]}">${k}</button>`).join("");
  drawMark();
 }
+let Q=store.get("lol-q");if(!SHORT[Q])Q="rec";
 function drawMark(){
+ $("#by").value=Q;
+ document.querySelectorAll("#map button").forEach(b=>{const c=cell(b.dataset.k,Q)[1];b.classList.remove("g","y","r");if(RC[c])b.classList.add(c);b.title=`${name(b.dataset.k)}: ${RC[c]?RC[c].w:"not confirmed yet"}`});
  document.querySelectorAll("#map button").forEach(b=>b.classList.toggle("me",b.dataset.k===J||(J==="NYC"&&b.dataset.k==="NY")));
  const p=PLACES[J],c=CIRCUITS[p.cir];
  $("#status").className="status "+(done(J)?"in":"");
  $("#status").innerHTML=done(J)?`<b>${esc(name(J))}</b> State${J==="NYC"?" and city":""} rules loaded. Sources checked ${esc(p.ck)}. Spots marked "not confirmed" are still open.`
   :`<b>${esc(name(J))}</b> We haven't researched ${esc(name(J))}'s own laws yet. Everything below is federal: it applies there too, including where the ${esc(c.n)} stands on recording police. State law can add protection on top of this.`;
+ const own=rulesNow().filter(r=>!r.cir&&r.j!=="ALL"),n=c=>own.filter(r=>r.g===c).length;
+ $("#score").innerHTML=own.length?["g","y","r"].map(c=>`<span class="rate ${c}"><span aria-hidden="true">${RC[c].s}</span> ${n(c)} ${RC[c].w.toLowerCase()}</span>`).join(""):"";
 }
 function emptyRung(n){
  if(!done(J))return `Not researched yet for ${name(J)}.`;
@@ -268,22 +302,22 @@ function emptyRung(n){
  return `Nothing loaded for ${name(J)} on this rung yet.`;
 }
 function drawLadder(){
- $("#ladder").innerHTML=RUNGS.map(g=>{const rs=rulesNow().filter(r=>r.r===g.n);return `<details class="rung"${g.n===6?" open":""}><summary><span class="num">${g.n}</span><span><span class="rname">${esc(g.name)}</span><br><span class="rsub">${esc(g.sub)}</span></span><span class="count">${rs.length} rule${rs.length===1?"":"s"}</span></summary><div class="rules">${rs.map(r=>`<div class="rule" id="r-${r.id}"><h3>${esc(r.t)}</h3><div class="cite">${esc(r.c)}</div><div style="margin-top:6px"><span class="tag">KOTR: ${esc(r.o)}</span>${r.allowed?'<span class="tag" style="color:var(--teal);border-color:var(--teal)">allowed</span>':""}${r.chk?'<span class="tag chk">check</span>':""}</div><dl><dt>The duty</dt><dd>${esc(r.d)}</dd><dt>Violation looks like</dt><dd>${esc(r.v)}</dd><dt>How courts read it</dt><dd>${esc(r.k)}</dd><dt>Teeth</dt><dd>${esc(r.x)}</dd><dt>Source</dt><dd><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.ul||"Read it")}</a></dd></dl></div>`).join("")||`<p class="note">${esc(emptyRung(g.n))}</p>`}</div></details>`}).join("");
+ $("#ladder").innerHTML=RUNGS.map(g=>{const rs=rulesNow().filter(r=>r.r===g.n);return `<details class="rung"${g.n===6?" open":""}><summary><span class="num">${g.n}</span><span><span class="rname">${esc(g.name)}</span><br><span class="rsub">${esc(g.sub)}</span></span><span class="count">${["g","y","r"].map(c=>{const n=rs.filter(r=>r.g===c).length;return n?`<span class="dot ${c}"><span aria-hidden="true">${RC[c].s}</span>${n}<span class="vh"> ${RC[c].w.toLowerCase()}</span></span>`:""}).join("")}<span class="cn">${rs.length} rule${rs.length===1?"":"s"}</span></span></summary><div class="rules">${rs.map(r=>`<div class="rule" id="r-${r.id}"><h3>${esc(r.t)}</h3><div class="cite">${esc(r.c)}</div><div class="tags">${badge(r.g)}<span class="tag">KOTR: ${esc(r.o)}</span>${r.allowed?'<span class="tag" style="color:var(--teal);border-color:var(--teal)">allowed</span>':""}${r.chk?'<span class="tag chk">check</span>':""}</div><dl>${r.gw&&r.g!=="g"?`<dt>Why ${RC[r.g].w.toLowerCase()}</dt><dd>${esc(r.gw)}</dd>`:""}<dt>The duty</dt><dd>${esc(r.d)}</dd><dt>Violation looks like</dt><dd>${esc(r.v)}</dd><dt>How courts read it</dt><dd>${esc(r.k)}</dd><dt>Teeth</dt><dd>${esc(r.x)}</dd><dt>Source</dt><dd><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.ul||"Read it")}</a></dd></dl></div>`).join("")||`<p class="note">${esc(emptyRung(g.n))}</p>`}</div></details>`}).join("");
 }
 function drawCmp(){
  $("#other").innerHTML=DONE.filter(k=>k!==J).map(k=>`<option value="${k}">${esc(PLACES[k].n)}</option>`).join("");
  if(B===J)B=J==="NYC"?"NJ":"NYC";
  $("#other").value=B;
  const cols=[J,B];
- $("#cmp").innerHTML=`<thead><tr><th>Question</th><th>Federal floor</th>${cols.map(k=>`<th>${esc(PLACES[k].n)}</th>`).join("")}</tr></thead><tbody>${ASK.map(q=>`<tr><th scope="row">${esc(q.q)}</th><td data-l="Federal floor">${esc(q.fed)}</td>${cols.map(k=>{const[c,cl]=cell(k,q.id);return `<td data-l="${esc(PLACES[k].n)}" class="${cl}">${esc(c)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+ $("#cmp").innerHTML=`<thead><tr><th>Question</th><th>Federal floor</th>${cols.map(k=>`<th>${esc(PLACES[k].n)}</th>`).join("")}</tr></thead><tbody>${ASK.map(q=>`<tr><th scope="row">${esc(q.q)}</th><td data-l="Federal floor" class="${q.fc}">${badge(q.fc)}${esc(q.fed)}</td>${cols.map(k=>{const[c,cl]=cell(k,q.id);return `<td data-l="${esc(PLACES[k].n)}" class="${cl}">${badge(cl)}${esc(c)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
 }
 function drawPattern(){
- const short={pretext:"Limits on pretext stops",ask:"Limits on asking to search",widen:"Limits on widening a stop",rec:"Right to record police",sue:"Suing under state or local law",data:"Stops recorded with reason and race"};
  $("#pattern").innerHTML=ASK.map(q=>{
-  const g={up:[],"":[],warn:[],open:[]};DONE.forEach(k=>g[cell(k,q.id)[1]].push(k));
+  const g={g:[],y:[],r:[],open:[]};DONE.forEach(k=>g[cell(k,q.id)[1]].push(k));
   const names=a=>a.map(k=>`<button class="chip" data-k="${k}">${esc(k==="NYC"?"New York City":name(k).replace("Washington, ",""))}</button>`).join("");
   const line=(l,cl,a)=>a.length?`<div class="pl ${cl}"><span class="pk">${l}</span><span class="chips">${names(a)}</span></div>`:"";
-  return `<div class="card pat"><h3>${short[q.id]}</h3><p class="big"><b>${g.up.length}</b> of ${DONE.length} go past the federal floor</p>${line("More","up",g.up)}${line("Same","same",g[""])}${line("Weaker","warn",g.warn)}${line("Open","open",g.open)}</div>`}).join("");
+  const line2=c=>line(`<span aria-hidden="true">${RC[c].s}</span> ${RC[c].w}`,c,g[c]);
+  return `<div class="card pat"><h3>${SHORT[q.id]}</h3><p class="big"><b>${g.g.length}</b> of ${DONE.length} rate as good practice</p>${line2("g")}${line2("y")}${line2("r")}${line("Not confirmed","open",g.open)}</div>`}).join("");
 }
 function drawQs(){
  const live=new Set(rulesNow().flatMap(r=>(r.f||[]).flatMap(f=>Object.keys(f.on))));
@@ -306,6 +340,8 @@ function findingsText(){
 }
 function go(k){J=k;store.set("lol-j",J);$("#juris").value=J;$("#askMsg").textContent="";askLabel();drawMark();drawLadder();drawQs();drawFlags();drawCmp()}
 $("#juris").addEventListener("change",e=>go(e.target.value));
+$("#by").innerHTML=Object.entries(SHORT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#by").addEventListener("change",e=>{Q=e.target.value;store.set("lol-q",Q);drawMark()});
 $("#map").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)go(b.dataset.k)});
 $("#pattern").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;if(b.dataset.k!==J){B=b.dataset.k;store.set("lol-b",B);drawCmp()}$("#compare").scrollIntoView({block:"start"})});
 $("#other").addEventListener("change",e=>{B=e.target.value;store.set("lol-b",B);drawCmp()});
