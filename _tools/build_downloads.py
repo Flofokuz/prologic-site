@@ -9,7 +9,7 @@ Built: one .html per tool and game, README.html (from the /workshop/take-home/ p
 prologic-toolkit.zip (all of them plus Prologic OS and the ReadMe, with the tools linking to each other).
 
 Each copy inlines its own styles and scripts (and the falcon logo), points every site link at
-https://prologicstrategies.com, and leaves out site-only extras (My list, stream cards, sound cues).
+https://prologicstrategies.com, and leaves out site-only extras (My list, stream cards, Back to top, sound cues).
 A copy keeps its own saves on the device it's opened on; the in-app Backup moves them between copies.
 To add a tool: add a line to APPS (and to FILES in assets/member-downloads.js)."""
 import base64, io, os, re, sys, zipfile
@@ -26,7 +26,7 @@ APPS = {  # download name: page folder
 }
 EXTRA_IN_ZIP = {"prologic-os": "workshop/os", "README": "workshop/take-home"}
 OUT = os.path.join(ROOT, "_downloads")
-DROP = ("questlog.js", "stream-cards.js", "showcase.js", "audio-cues.js", "site-nav.js", "section-nav.js", "downloads-status.js", "stats.js")
+DROP = ("questlog.js", "stream-cards.js", "showcase.js", "to-top.js", "audio-cues.js", "site-nav.js", "section-nav.js", "downloads-status.js", "stats.js")
 
 def asset(path):
     return open(os.path.join(ROOT, path.split("?")[0].lstrip("/")), encoding="utf-8").read()

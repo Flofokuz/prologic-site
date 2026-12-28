@@ -8,6 +8,9 @@ It fails (exit 1) when the site has drifted out of sync:
   4. a live page can't be reached by clicking from the front door (it's buried)
   5. the menu (assets/site-nav.js) links to a page that doesn't exist
   6. the show list (assets/show-data.js) has a bad date, an out-of-order episode or a missing banner
+  7. a page is missing a shared piece (the menu, the Offers corner, Back to top) and _tools/pages.json
+     doesn't give a reason under "without"
+  8. something on the must-keep list (_tools/keep.json) is gone, so nothing drops off the site by accident
 It warns (no failure) when the same script or stylesheet is loaded with different ?v= numbers,
 which means some pages are holding an older copy.
 GitHub runs this on every push (.github/workflows/site-check.yml)."""
@@ -125,6 +128,26 @@ for e in eps:
     except ValueError: fails.append(f"assets/show-data.js: bad date {e}")
 for img in re.findall(r'img:\s*"([^"]+)"', sd):
     if not exists(img): fails.append(f"assets/show-data.js: banner {img} doesn't exist")
+
+# 7. shared pieces: every real page has them, or says why not
+for p in reg:
+    if p['status'] not in ('live', 'draft', 'unlisted') or p['area'] in ('redirect', 'template') or p['path'] not in pages: continue
+    s, why = pages[p['path']], p.get('without', {})
+    tag = re.search(r'<html[^>]*>', s); tag = tag.group(0) if tag else ''
+    nav_on, quiet = 'assets/site-nav.js' in s, 'data-quiet' in tag or 'data-offers="off"' in tag
+    has = {'menu': nav_on or 'data-ps-frame' in s,
+           'offers': (nav_on and not quiet) or 'assets/showcase.js' in s,
+           'top': nav_on or 'assets/to-top.js' in s}
+    names = {'menu': 'the site menu', 'offers': 'the Offers corner', 'top': 'Back to top'}
+    for k, ok in has.items():
+        if not ok and not why.get(k):
+            fails.append(f"{p['path']} is missing {names[k]} (load /assets/site-nav.js, or give the reason in pages.json: \"without\": {{\"{k}\": \"why\"}})")
+        if ok and k in why: warns.append(f"{p['path']} has {names[k]} now, but pages.json still says it's left out: {why[k]}")
+
+# 8. the must-keep list
+for k in json.load(open('_tools/keep.json', encoding='utf-8'))['keep']:
+    if not os.path.exists(k['file']): fails.append(f"LOST: {k['what']}. {k['file']} is gone. Put it back, or take its line out of _tools/keep.json on purpose")
+    elif k['text'] not in open(k['file'], encoding='utf-8').read(): fails.append(f"LOST: {k['what']}. It's no longer in {k['file']}. Put it back, or take its line out of _tools/keep.json on purpose")
 
 # version drift
 vers = defaultdict(set)

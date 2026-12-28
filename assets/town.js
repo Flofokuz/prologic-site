@@ -353,7 +353,7 @@
       after();
       document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-town-tour]"); if (t) { e.preventDefault(); openTour(); } });
       var s = read(), q = location.search;
-      var walking = false; try { walking = !!sessionStorage.getItem("prologic.walk") || /[?&]walk=/.test(q); } catch (e) {}
+      var walking = false; try { walking = !!(sessionStorage.getItem("prologic.walk") || localStorage.getItem("prologic.walk")) || /[?&]walk=/.test(q); } catch (e) {}
       if (/[?&]tour\b/.test(q) || (!walking && !s.toured && !quiet() && /^\/home\/?(index\.html)?$/.test(location.pathname))) setTimeout(openTour, 600);
     });
   }

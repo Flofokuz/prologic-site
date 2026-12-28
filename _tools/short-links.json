@@ -38,6 +38,12 @@
   "casebook": "/study/casebook/",
   "workbench": "/study/casebook/workbench/",
   "whistleblower": "/study/casebook/ai-whistleblower/",
-  "dangerousai": "/study/casebook/dangerous-ai-in-fiction/"
+  "dangerousai": "/study/casebook/dangerous-ai-in-fiction/",
+  "explain": "/study/explainers/",
+  "explainers": "/study/explainers/",
+  "ladderoflaw": "/study/explainers/ladder-of-law/",
+  "twosnakes": "/study/explainers/two-snakes/",
+  "storybook": "/study/explainers/storybook/",
+  "abilities": "/study/explainers/strategems-abilities/"
  }
 }

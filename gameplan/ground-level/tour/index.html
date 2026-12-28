@@ -111,6 +111,24 @@
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </section>
 
+  <section aria-labelledby="h-walk" id="walk">
+    <h2 id="h-walk" data-voice="claude">Walk the whole campus</h2>
+    <p class="sub" data-voice="claude">Nine stops, page by page, from Wanderer to Party Leader. Step off whenever you want: a Resume button follows you around the site and holds your place on this device for a week.</p>
+    <p><button class="b main" type="button" data-walk="campus">Start the guided tour</button></p>
+    <details class="stops"><summary data-voice="claude">See the nine stops</summary>
+    <ol>
+      <li><a href="/home/">The Crossroads</a>, Wanderer</li>
+      <li><a href="/gameplan/ground-level/pocket/">Your Pocket</a>, Guest, the First Pivot</li>
+      <li><a href="/network/xtra-hype/">The Xtra Hype Connection</a>, Herald</li>
+      <li><a href="/workshop/playtest/">The Playtest Table</a>, Regular</li>
+      <li><a href="/network/commissions/">Commissions</a>, Patron, the Second Pivot</li>
+      <li><a href="/gameplan/quest-board/">The Quest Board</a>, Adventurer</li>
+      <li><a href="/network/team/">The Extended Team</a>, Party Member</li>
+      <li><a href="/study/hall/#round-table">The Round Table</a>, Party Leader</li>
+      <li>Back here to the Town Map</li>
+    </ol></details>
+  </section>
+
   <section aria-labelledby="h-rungs">
     <h2 id="h-rungs">Jump to here</h2>
     <p class="sub" data-voice="claude">Every rung has a jump. Taking the jump is the promotion. Money steps are coming soon; when they open they stack: $6 in all by Herald, $16 by Regular, $24 by Patron.</p>
@@ -143,7 +161,7 @@
 </main>
 
 <script src="/assets/profile.js"></script>
-<script src="/assets/town.js?v=1220c"></script>
+<script src="/assets/town.js?v=1228a"></script>
 <script src="/assets/auth-config.js?v=1212b"></script>
 <script src="/assets/auth.js?v=1212a"></script>
 <script>
@@ -226,6 +244,6 @@
   if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
 })();
 </script>
-<script src="/assets/site-nav.js?v=1221a" defer></script>
+<script src="/assets/site-nav.js?v=1228a" defer></script>
 </body>
 </html>

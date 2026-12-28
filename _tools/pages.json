@@ -1,26 +1,39 @@
 {
- "_about": "Every page on prologicstrategies.com, in one list. Add a page here when you add it to the site; the site check (_tools/check_site.py) fails if a page is missing from this list, from sitemap.xml, or can't be reached by clicking from the home page. area: grounds, archive, sanctum, tool, game, overlay, template, redirect, system.",
+ "_about": "Every page on prologicstrategies.com, in one list. Add a page here when you add it to the site; the site check (_tools/check_site.py) fails if a page is missing from this list, from sitemap.xml, or can't be reached by clicking from the home page. area: grounds, archive, sanctum, tool, game, overlay, template, redirect, system. without: the shared pieces a page leaves out ON PURPOSE (menu, offers, top), each with the reason; the check fails if a page is missing one and has no reason here.",
  "pages": [
   {
    "path": "/",
    "name": "Splash (front door)",
    "area": "grounds",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "menu": "the front door is one screen",
+    "offers": "the front door is one screen",
+    "top": "the front door is one screen"
+   }
   },
   {
    "path": "/doors/",
    "name": "Splash (front door), same page at a name you can type; exact copy of /index.html",
    "area": "grounds",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "same page as the front door",
+    "offers": "same page as the front door",
+    "top": "same page as the front door"
+   }
   },
   {
    "path": "/gameplan/business/",
    "name": "The Front Desk (official business, no pop-ups)",
    "area": "grounds",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "the Front Desk stays quiet on purpose"
+   }
   },
   {
    "path": "/business/",
@@ -209,14 +222,20 @@
    "name": "Playtest feedback",
    "area": "game",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "a form page; nothing should compete with it"
+   }
   },
   {
    "path": "/workshop/playtest/blockage/",
    "name": "Blockage (playtest)",
    "area": "game",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "the game board needs the corner"
+   }
   },
   {
    "path": "/workshop/playtest/siege-a-salt/",
@@ -230,14 +249,23 @@
    "name": "Play Siege A Salt",
    "area": "game",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "full-screen game",
+    "top": "full-screen game",
+    "menu": "full-screen game"
+   }
   },
   {
    "path": "/workshop/playtest/driftown/",
    "name": "Driftown (playtest)",
    "area": "game",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "full-screen game",
+    "top": "full-screen game"
+   }
   },
   {
    "path": "/workshop/playtest/falcon-trials/",
@@ -251,7 +279,10 @@
    "name": "StrateGems (playtest)",
    "area": "game",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "the game board needs the corner"
+   }
   },
   {
    "path": "/network/commissions/",
@@ -272,14 +303,24 @@
    "name": "W.I.N. desk (admin, behind sign-in)",
    "area": "tool",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "private desk",
+    "offers": "private desk",
+    "top": "private desk"
+   }
   },
   {
    "path": "/master/",
    "name": "Master desk: music and motion (admin, behind sign-in)",
    "area": "tool",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "private desk",
+    "offers": "private desk",
+    "top": "private desk"
+   }
   },
   {
    "path": "/network/team/flofokuz/",
@@ -433,14 +474,22 @@
    "name": "The Sanctum",
    "area": "sanctum",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "kept apart from the rest of town"
+   }
   },
   {
    "path": "/network/xtra-hype/cards/",
    "name": "Stream cards (OBS overlay)",
    "area": "overlay",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "stream overlay",
+    "offers": "stream overlay",
+    "top": "stream overlay"
+   }
   },
   {
    "path": "/show/",
@@ -475,7 +524,12 @@
    "name": "Page not found",
    "area": "system",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "not a real page",
+    "offers": "not a real page",
+    "top": "not a real page"
+   }
   },
   {
    "path": "/GroundLevel/",
@@ -783,28 +837,44 @@
    "name": "Privacy policy",
    "area": "system",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "legal page"
+   }
   },
   {
    "path": "/terms/",
    "name": "Terms of use",
    "area": "system",
    "status": "live",
-   "sitemap": true
+   "sitemap": true,
+   "without": {
+    "offers": "legal page"
+   }
   },
   {
    "path": "/hum/",
    "name": "Humm-onizer (hum loop recorder; in the Workshop menu, hidden from Google for now)",
    "area": "tool",
    "status": "live",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "has its own full-screen layout and way home",
+    "offers": "has its own full-screen layout",
+    "top": "has its own controls along the bottom"
+   }
   },
   {
    "path": "/sing/",
    "name": "Sing (full songs; part of the Humm-onizer, opens from its button or this address)",
    "area": "tool",
    "status": "draft",
-   "sitemap": false
+   "sitemap": false,
+   "without": {
+    "menu": "has its own full-screen layout and way home",
+    "offers": "has its own full-screen layout",
+    "top": "has its own controls along the bottom"
+   }
   },
   {
    "path": "/humm/",
@@ -1096,6 +1166,83 @@
   {
    "path": "/feedback/",
    "name": "short address -> /workshop/playtest/feedback/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/study/explainers/",
+   "name": "Explainers (how it works)",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/explainers/ladder-of-law/",
+   "name": "Ladder of Law: traffic stops",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/explainers/two-snakes/",
+   "name": "The Two Snakes",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/explainers/storybook/",
+   "name": "The Prologic Storybook, Volume I",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/explainers/strategems-abilities/",
+   "name": "StrateGems: the 12 abilities",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/explain/",
+   "name": "short address -> /study/explainers/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/explainers/",
+   "name": "short address -> /study/explainers/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/ladderoflaw/",
+   "name": "short address -> /study/explainers/ladder-of-law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/twosnakes/",
+   "name": "short address -> /study/explainers/two-snakes/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/storybook/",
+   "name": "short address -> /study/explainers/storybook/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/abilities/",
+   "name": "short address -> /study/explainers/strategems-abilities/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

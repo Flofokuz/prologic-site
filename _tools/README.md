@@ -18,6 +18,9 @@ The open-quest count on the home page counts the cards on the Quest Board by its
 
 **Prologic Cinema art:** the logo is `assets/cinema-mark.svg` (150px and up) and `cinema-mark-small.svg` (smaller). On a Cinema reel card, `data-art` puts a picture on the screen and `one-sheet` holds the poster. `cinema-share.jpg` is the picture people see when the page is shared; swap it for each new feature.
 
+**Shared pieces and the must-keep list:** the Offers corner and Back to top load from `assets/site-nav.js`, so every page with the menu gets them. A page that leaves one out on purpose says why in `_tools/pages.json` (`"without": {"offers": "why"}`). `_tools/keep.json` lists things the site must not lose; if a change drops one, the site check fails and names it. Built something you'd miss? Add a line there.
+**The guided campus tour:** the `campus` line in `assets/path-lines.js`, started from the Town Map. Nine stops, Wanderer to Party Leader; the visitor's place is held on their device for a week. Its rungs match `RUNGS` in `assets/town.js`.
+
 Run `python3 _tools/check_site.py` before pushing. GitHub runs it on every push too (Actions tab, "Site check").
 Folders that start with `_` are not published, so this folder stays private to the repo.
 
