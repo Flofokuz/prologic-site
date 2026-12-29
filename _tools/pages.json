@@ -1281,6 +1281,20 @@
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
+  },
+  {
+   "path": "/letter/",
+   "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/lol/",
+   "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
   }
  ]
 }
