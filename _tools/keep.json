@@ -24,6 +24,8 @@
   {"what": "Flo FOIA: the warning", "file": "study/foia/index.html", "text": "ALWAYS KNOW YOUR RIGHTS"},
   {"what": "Ladder of Law: the warning", "file": "study/explainers/ladder-of-law/index.html", "text": "ALWAYS KNOW YOUR RIGHTS"},
   {"what": "The Constitution: the warning", "file": "study/explainers/constitution/index.html", "text": "ALWAYS KNOW YOUR RIGHTS"},
+  {"what": "How Far Do I Take It?: the warning", "file": "study/how-far/index.html", "text": "ALWAYS KNOW YOUR RIGHTS"},
+  {"what": "How Far Do I Take It?: credit to the ladder makers", "file": "study/how-far/ladders.js", "text": "Chris Argyris"},
   {"what": "Settle It Between Us: the warning", "file": "study/settle/index.html", "text": "ALWAYS KNOW YOUR RIGHTS"},
   {"what": "Settle It Between Us: the danger step", "file": "study/settle/paths.js", "text": "get safe first"},
   {"what": "Settle It Between Us: the deal sheet", "file": "study/settle/index.html", "text": "Print it to sign"},

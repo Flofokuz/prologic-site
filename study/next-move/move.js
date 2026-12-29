@@ -4,6 +4,7 @@ const M=window.MOVES,P=M.PATHS[document.body.dataset.path],S=P.STEPS,$=s=>docume
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const WARN="Warning: This is only an overview. It is not legal advice, and it takes a professional to tell you what applies to you. Get professional help with every issue, case and situation. But ALWAYS KNOW YOUR RIGHTS.";
+const dk=s=>P.ONE||s.k;
 const step=k=>S.find(s=>s.k===k);let D=store.get(P.ID+"-dates")||{},at=location.hash.slice(1);
 if(!step(at))at=store.get(P.ID+"-at");if(!step(at))at=P.START;
 const nice=d=>new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(d);
@@ -19,7 +20,7 @@ $("#chart").innerHTML=danger.map(s=>`<li class="danger"><button type="button" da
 $("#pname").textContent=P.n;$("#about").textContent=P.about;$("#fee").textContent=P.FEE;$("#ck").textContent=M.CHECKED;
 $("#helpl").innerHTML=P.HELP.map(([n,w,t,u])=>`<li><b>${esc(n)}</b>${esc(w)}<br>${t?`<a href="tel:+${t.replace(/\D/g,"").replace(/^(?=\d{10}$)/,"1")}">${t}</a><br>`:""}<a href="${u}" aria-label="${esc(n)} website">Go to website</a></li>`).join("");
 function dates(s){
- const d=day(D[s.k]);
+ const d=day(D[dk(s)]);
  if(s.date)return !d?"":s.date[1].map(([n,t])=>{const e=plus(d,n);return `<p>${esc(t)}<span class="big">${nice(e)}</span>${left(e)}</p>`}).join("")+(plus(d,s.date[1][0][0])<today()?'<p>Don\'t give up. <button type="button" class="link" style="color:#7fe3d6" data-go="late">See what to do if you\'re late</button></p>':"");
  return !d?"":`<p>${esc(s.back[2])}<span class="big">${nice(back(d,s.back[1]))}</span>${left(back(d,s.back[1]))}</p>`}
 function draw(focus){
@@ -27,7 +28,7 @@ function draw(focus){
  document.querySelectorAll("#chart button").forEach(b=>{const on=b.dataset.k===at;on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.parentElement.classList.toggle("on",on)});
  const lab=s.date?s.date[0]:s.back&&s.back[0];
  $("#card").innerHTML=`<p class="at">${esc(s.pick)}. Your next move:</p><h2 tabindex="-1">${esc(s.go)}</h2><p style="margin-top:8px">${esc(s.what)}</p><p class="right"><span class="lb right">${P.RIGHT}</span>${esc(s.right)}</p>
- ${lab?`<div class="due"><span class="lb due">Deadline</span><label for="dt">${esc(lab)}</label><input type="date" id="dt" value="${esc(D[s.k]||"")}"><div class="out" id="out" aria-live="polite">${dates(s)}</div><small>${s.date?"Counted as "+(s.date[1][0][0]===15?"10 days, or 60 days to appeal,":"60 days")+" plus 5 days for the mail. They have to receive it by then, not just have it in the mail, so don't wait. Go by your letter if it says something different.":"Evidence is due 5 business days before. We added a day to be safe."}</small></div>`:""}
+ ${lab?`<div class="due"><span class="lb due">Deadline</span><label for="dt">${esc(lab)}</label><input type="date" id="dt" value="${esc(D[dk(s)]||"")}"><div class="out" id="out" aria-live="polite">${dates(s)}</div><small>${s.date&&s.date[2]?esc(s.date[2]):s.date?"Counted as "+(s.date[1][0][0]===15?"10 days, or 60 days to appeal,":"60 days")+" plus 5 days for the mail. They have to receive it by then, not just have it in the mail, so don't wait. Go by your letter if it says something different.":"Evidence is due 5 business days before. We added a day to be safe."}</small></div>`:""}
  <h3><span class="lb do">Do this</span></h3><ol>${s.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${s.tool?`<p style="margin-top:14px"><a class="go" href="${s.tool[1]}">${esc(s.tool[0])}</a></p>`:""}
  <h3><span class="lb you">Say this</span></h3><div class="say">${s.say.map(x=>`<p>“${esc(x)}”</p>`).join("")}</div>
  ${s.doors?`<h3>Your three choices</h3><div class="doors">${P.DOORS.map(([a,b,c])=>`<div><b class="${c}">${a}</b><span>${b}</span></div>`).join("")}</div>`:""}
@@ -41,7 +42,7 @@ $("#chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 $("#card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go)return go(b.dataset.go);
  if(b.id==="print"){const s=step(at),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");$("#paper").innerHTML=`<p class="w">${WARN}</p><h1>${esc(s.go)}</h1><p>${esc(s.what)}</p>${dates(s).replace(/<button.*?<\/button>/,"")}<h2>Do this</h2><ol>${li(s.do)}</ol><h2>Say this</h2><ul>${li(s.say)}</ul><h2>Who can help</h2><ul>${li(P.HELP.map(h=>h[0]+(h[2]?": "+h[2]:": "+h[3])))}</ul>`;document.body.classList.add("pp");window.print()}});
 addEventListener("afterprint",()=>{document.body.classList.remove("pp");$("#paper").innerHTML=""});
-$("#card").addEventListener("input",e=>{if(e.target.id==="dt"){D[at]=e.target.value;store.set(P.ID+"-dates",D);$("#out").innerHTML=dates(step(at))}});
+$("#card").addEventListener("input",e=>{if(e.target.id==="dt"){D[dk(step(at))]=e.target.value;store.set(P.ID+"-dates",D);$("#out").innerHTML=dates(step(at))}});
 addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(step(k)&&k!==at)go(k)});
 draw();
 }
