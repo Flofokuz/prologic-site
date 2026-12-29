@@ -1178,6 +1178,13 @@
    "sitemap": true
   },
   {
+   "path": "/study/next-move/",
+   "name": "What's My Next Move?",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/foia/",
    "name": "Flo FOIA",
    "area": "archive",
@@ -1327,6 +1334,27 @@
   {
    "path": "/opra/",
    "name": "short address -> /study/foia/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/nextmove/",
+   "name": "short address -> /study/next-move/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/ssi/",
+   "name": "short address -> /study/next-move/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/ssd/",
+   "name": "short address -> /study/next-move/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

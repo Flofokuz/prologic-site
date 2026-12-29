@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's My Next Move? · Prologic Strategies</title>
+<meta name="description" content="Denied, waiting or stuck? Tap where you are and see your next move, your deadline, what to say and who can help. Starting with SSI and SSD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: someone sitting next to you with the letter in their hand
+   IDEA: nobody starts at step one. The chart is the menu, so you tap where you already are
+   PICTURE: a transit line. One main line down, coral side stops where people get jammed up and regroup
+   COLOUR and TYPE: sister page to The Letter of the Law. Yellow is where you are. Coral is the regroup lane
+   LAYOUT: chart on one side, one step on the other. Nothing else to scroll through */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
+--soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
+--line:light-dark(#dcd8e4,#34304a);--teal:light-dark(#0f766e,#4fd1c1);
+--h:#4cc38a;--hink:#06170f;--b:#ffd84d;--bink:#1f1800;--f:#c62843;--fink:#fff;--a:#8fb4ff;--aink:#0b1633}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:800}h2{font-size:clamp(23px,2.6vw,29px);font-weight:800}
+p{margin:0}a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto}.band{padding:clamp(20px,3vw,34px) max(5vw,16px)}
+.lead{background:var(--field);color:var(--fieldink)}.lede{margin:8px 0 0;color:#d9d3e8}
+.note{font-size:15px;color:var(--soft);max-width:104ch}.sub{max-width:96ch;margin-top:6px}
+button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:is(a,button,select,textarea,summary,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
+:root{--jam:light-dark(#b23a1e,#ff9a7d);--main:light-dark(#0f766e,#4fd1c1)}
+.lede{max-width:62ch;font-size:19px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.chart h2,.path{font-size:22px}.chart ol{list-style:none;margin:12px 0 0;padding:0}
+.chart li{position:relative;padding-inline-start:34px}
+.chart li::before{content:"";position:absolute;inset-inline-start:10px;top:0;bottom:0;width:4px;background:var(--main)}
+.chart li.first::before{top:23px}.chart li.last::before{bottom:calc(100% - 23px)}
+.chart li::after{content:"";position:absolute;inset-inline-start:3px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--main)}
+.chart li.side{padding-inline-start:70px}.chart li.side::after{inset-inline-start:40px;border-color:var(--jam)}
+.chart li.side i{position:absolute;inset-inline-start:14px;top:21px;width:27px;border-top:3px dashed var(--jam)}
+.chart li.on::after{background:#fefc8f;border-color:#fefc8f;box-shadow:0 0 0 4px color-mix(in srgb,#fefc8f 30%,transparent)}
+.chart button{display:block;width:100%;text-align:start;min-height:46px;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);line-height:1.3}
+.chart button:hover{background:var(--panel)}.chart .side button{color:var(--jam)}
+.chart button[aria-current=step]{background:#fefc8f;color:#17141f;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft);margin-top:14px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:7px;border:3px solid var(--main);vertical-align:-1px}.key .j::before{border-color:var(--jam)}
+.card{background:var(--panel);border-radius:14px;padding:clamp(18px,2.6vw,30px);scroll-margin-top:76px}
+.card .at{color:var(--soft)}.card h2{font-size:clamp(25px,2.8vw,32px);margin-top:2px;outline:0}.card h3{font-size:17px;font-weight:700;margin:20px 0 4px}.card ol{margin:0;padding-inline-start:1.35em}.card li+li{margin-top:6px}
+.right{font-size:19px;font-weight:600;line-height:1.4;margin-top:12px}
+.due{background:var(--field);color:var(--fieldink);border-radius:10px;padding:16px 18px;margin-top:18px}
+.due label{font-weight:600;display:block;margin-bottom:4px}.due input{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:8px;border:1px solid #6d5f97;background:#fff;color:#17141f;max-width:100%}
+.due .out p{margin-top:12px}.due .big{display:block;font:800 25px/1.2 Archivo,sans-serif;color:#fefc8f}.due small{font-size:15px;color:#d9d3e8;display:block;margin-top:8px}
+.say{background:#fefc8f;color:#17141f;border-radius:10px;padding:14px 18px}.say p{font:700 20px/1.3 Archivo,sans-serif}.say p+p{margin-top:8px}
+.doors{display:grid;gap:0;border-top:1px solid var(--line)}.doors div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line)}.doors b{font-weight:600}.doors .j{color:var(--jam)}
+.btn,.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.go{border-color:#fefc8f;background:#fefc8f;color:#17141f}
+.link{min-height:44px;padding:0;border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:16px;text-align:start}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:20px}.src{display:flex;flex-wrap:wrap;gap:2px 20px}.src a{min-height:32px}
+.nextm{border-top:3px solid var(--main);margin-top:22px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.help{border-top:1px solid var(--line);margin-top:38px;padding-top:24px}.help h2{font-size:23px}.help>p{max-width:78ch;margin-top:6px}
+.help ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.help b{font:700 18px/1.25 Archivo,sans-serif;display:block}.help li a{display:inline-flex;min-height:44px;align-items:center}
+#paper{display:none}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.help ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.help ul,.doors div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.in{animation:in .2s ease-out}@keyframes in{from{opacity:.3}}}
+@media print{body.pp>*:not(#paper){display:none!important}body.pp{background:#fff;color:#000}body.pp #paper{display:block;font:12pt/1.45 sans-serif}#paper .w{border:2pt solid #000;padding:8pt 12pt;margin-bottom:12pt;font-weight:700}#paper h1{font-size:20pt}#paper h2{font-size:14pt;margin:12pt 0 3pt}#paper ol,#paper ul{margin:0;padding-inline-start:18pt}}
+</style>
+<link rel="canonical" href="https://prologicstrategies.com/study/next-move/">
+<meta property="og:url" content="https://prologicstrategies.com/study/next-move/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta property="og:title" content="What's My Next Move?">
+<meta property="og:description" content="Denied, waiting or stuck? Tap where you are and see your next move, your deadline, what to say and who can help. Starting with SSI and SSD.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<script src="/assets/stats.js?v=1212a" defer></script>
+<style>.warnband{background:#ffd84d;color:#1a1500;padding:14px max(5vw,16px);font:600 17px/1.45 "Source Sans 3",system-ui,sans-serif}.warnband p{max-width:1120px;margin:0 auto}.warnband b,.warnband strong{font:800 17px/1.3 Archivo,system-ui,sans-serif}.warnband strong{white-space:nowrap}.warnband a{color:#1a1500;text-underline-offset:3px}.warnband a:focus-visible{outline:3px solid #1a1500;outline-offset:2px}</style>
+<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+</head>
+<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/law/">&larr; The Letter of the Law</a></nav>
+<header class="band lead"><div class="wrap">
+ <h1>What's My Next Move?</h1>
+ <p class="lede">Denied, waiting or stuck? Tap where you are. We'll show you what comes next, how long you have and what to say.</p>
+</div></header>
+<aside class="warnband" aria-label="Warning"><p><b>Warning:</b> This is only an overview. It is not legal advice, and it takes a professional to tell you what applies to you. Get professional help with every issue, case and situation. But <strong>ALWAYS KNOW YOUR RIGHTS.</strong> <a href="#help">Find free help</a></p></aside>
+
+<main id="main" class="band"><div class="wrap">
+ <h2 class="path" id="pname"></h2><p class="sub" id="about" style="margin-bottom:24px;max-width:84ch"></p>
+ <div class="work">
+  <nav class="chart" aria-labelledby="h-where"><h2 id="h-where">Where are you right now?</h2><ol id="chart"></ol>
+   <p class="key"><span>Keep going</span><span class="j">Jammed up? Regroup here</span></p></nav>
+  <article class="card" id="card"></article>
+ </div>
+ <section class="help" id="help" aria-labelledby="h-help"><h2 id="h-help">Get a professional on your side</h2><p id="fee"></p><ul id="helpl"></ul></section>
+ <p class="note" style="margin-top:28px">Facts were checked at Social Security's own pages on <span id="ck"></span>. Rules change, so go by your letter and your lawyer first. Dates you type stay in this browser. Next up: credit denials, eviction, food stamps and Medicaid. Something wrong or missing? <a href="/home/#pullup">Tell us</a>.</p>
+</div>
+<noscript><p>This page needs JavaScript. Social Security explains appeals at <a href="https://www.ssa.gov/apply/appeal-decision-we-made">ssa.gov</a>.</p></noscript>
+</main>
+<div id="paper"></div>
+
+<script src="paths.js?v=1229a"></script>
+<script>
+{
+const M=window.MOVES,P=M.PATHS.ssi,S=P.STEPS,$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const WARN="Warning: This is only an overview. It is not legal advice, and it takes a professional to tell you what applies to you. Get professional help with every issue, case and situation. But ALWAYS KNOW YOUR RIGHTS.";
+const step=k=>S.find(s=>s.k===k);let D=store.get("nm-dates")||{},at=location.hash.slice(1);
+if(!step(at))at=store.get("nm-at");if(!step(at))at="no1";
+const nice=d=>new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(d);
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m&&+m[1]>1900?new Date(Date.UTC(+m[1],m[2]-1,+m[3])):null};
+const plus=(d,n)=>new Date(d.getTime()+n*864e5),today=()=>{const n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))};
+const left=d=>{const n=Math.round((d-today())/864e5);return n===0?"That's today":n===1?"1 day left":n>0?n+" days left":"This date has passed"};
+// Counting back to a hearing: weekdays only, with one extra day so a holiday can't catch anyone out
+const back=(d,n)=>{let x=d;n++;while(n>0){x=plus(x,-1);const w=x.getUTCDay();if(w&&w<6)n--}return x};
+
+// The chart: main stops in order, each regroup stop right after the step it hangs off
+const main=S.filter(s=>!s.lane),order=main.flatMap(s=>[s,...S.filter(x=>x.from===s.k)]);
+$("#chart").innerHTML=order.map((s,i)=>`<li class="${s.lane||""}${i===0?" first":""}${i===order.length-1?" last":""}">${s.lane?"<i></i>":""}<button type="button" data-k="${s.k}">${esc(s.pick)}</button></li>`).join("");
+$("#pname").textContent=P.n;$("#about").textContent=P.about;$("#fee").textContent=P.FEE;$("#ck").textContent=M.CHECKED;
+$("#helpl").innerHTML=P.HELP.map(([n,w,t,u])=>`<li><b>${esc(n)}</b>${esc(w)}<br>${t?`<a href="tel:+${t.replace(/\D/g,"").replace(/^(?=\d{10}$)/,"1")}">${t}</a><br>`:""}<a href="${u}" aria-label="${esc(n)} website">Go to website</a></li>`).join("");
+const DOORS=[["Appeal","Best for most people. It keeps your place and any back pay.",""],["Fix it and send more","Do this along with the appeal. Answer the reason they gave you.",""],["Start over","Usually the last choice. It can cost you money.","j"]];
+function dates(s){
+ const d=day(D[s.k]);
+ if(s.date)return !d?"":s.date[1].map(([n,t])=>{const e=plus(d,n);return `<p>${esc(t)}<span class="big">${nice(e)}</span>${left(e)}</p>`}).join("")+(plus(d,s.date[1][0][0])<today()?'<p>Don\'t give up. <button type="button" class="link" style="color:#7fe3d6" data-go="late">See what to do if you\'re late</button></p>':"");
+ return !d?"":`<p>${esc(s.back[2])}<span class="big">${nice(back(d,s.back[1]))}</span>${left(back(d,s.back[1]))}</p>`}
+function draw(focus){
+ const s=step(at),nx=s.no&&step(s.no[1]);store.set("nm-at",at);try{history.replaceState(null,"","#"+at)}catch(e){}
+ document.querySelectorAll("#chart button").forEach(b=>{const on=b.dataset.k===at;on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.parentElement.classList.toggle("on",on)});
+ const lab=s.date?s.date[0]:s.back&&s.back[0];
+ $("#card").innerHTML=`<p class="at">${esc(s.pick)}. Your next move:</p><h2 tabindex="-1">${esc(s.go)}</h2><p style="margin-top:8px">${esc(s.what)}</p><p class="right">Your right: ${esc(s.right.charAt(0).toLowerCase()+s.right.slice(1))}</p>
+ ${lab?`<div class="due"><label for="dt">${esc(lab)}</label><input type="date" id="dt" value="${esc(D[s.k]||"")}"><div class="out" id="out" aria-live="polite">${dates(s)}</div><small>${s.date?"Counted as "+(s.date[1][0][0]===15?"10 days, or 60 days to appeal,":"60 days")+" plus 5 days for the mail. They have to receive it by then, not just have it in the mail, so don't wait. Go by your letter if it says something different.":"Evidence is due 5 business days before. We added a day to be safe."}</small></div>`:""}
+ <h3>Do this</h3><ol>${s.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <h3>Say this</h3><div class="say">${s.say.map(x=>`<p>“${esc(x)}”</p>`).join("")}</div>
+ ${s.doors?`<h3>Your three choices</h3><div class="doors">${DOORS.map(([a,b,c])=>`<div><b class="${c}">${a}</b><span>${b}</span></div>`).join("")}</div>`:""}
+ <h3>Straight from Social Security</h3><p class="src">${s.links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("")}</p>
+ ${nx?`<div class="nextm"><span>${esc(s.no[0])}</span><button type="button" class="go" data-go="${nx.k}">Show me that step</button></div>`:""}
+ <div class="acts"><a class="btn" href="#help">Find someone to help</a><button type="button" class="btn" id="print">Print this step</button></div>`;
+ const c=$("#card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
+ if(focus){c.querySelector("h2").focus({preventScroll:true});const t=c.getBoundingClientRect().top;if(t<60||t>innerHeight*.5)c.scrollIntoView({block:"start"})}}
+const go=k=>{at=k;draw(true)};
+$("#chart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.k)});
+$("#card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go)return go(b.dataset.go);
+ if(b.id==="print"){const s=step(at),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");$("#paper").innerHTML=`<p class="w">${WARN}</p><h1>${esc(s.go)}</h1><p>${esc(s.what)}</p>${dates(s).replace(/<button.*?<\/button>/,"")}<h2>Do this</h2><ol>${li(s.do)}</ol><h2>Say this</h2><ul>${li(s.say)}</ul><h2>Who can help</h2><ul>${li(P.HELP.map(h=>h[0]+(h[2]?": "+h[2]:": "+h[3])))}</ul>`;document.body.classList.add("pp");window.print()}});
+addEventListener("afterprint",()=>{document.body.classList.remove("pp");$("#paper").innerHTML=""});
+$("#card").addEventListener("input",e=>{if(e.target.id==="dt"){D[at]=e.target.value;store.set("nm-dates",D);$("#out").innerHTML=dates(step(at))}});
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(step(k)&&k!==at)go(k)});
+draw();
+}
+</script>
+<script src="/assets/questlog.js?v=1220b" defer></script>
+<script src="/assets/site-nav.js?v=1229b" defer></script>
+</body>
+</html>
