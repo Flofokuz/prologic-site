@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Constitution in seven days · Prologic Strategies</title>
+<meta name="description" content="Read the U.S. Constitution in a week. See the exact words, plain English, what courts say, whether it held up, and who got left out. Day 4 is open: the Bill of Rights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient study partner who hands you the text first and the opinions second
+   IDEA: the words and the reading are two different things, so they never share a column or a typeface
+   PICTURE: the ten amendments in book type on the left, one reading at a time on the right; switch the reading and all ten change
+   COLOUR and TYPE: sister page to the Ladder of Law (same plum field, same mark colors); Source Serif 4 is only ever the Constitution's own words
+   LAYOUT: the week, who has to obey, then the ten with a sticky reading switch, the record, situations, self-check */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
+--soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
+--line:light-dark(#dcd8e4,#34304a);--teal:light-dark(#0f766e,#4fd1c1);--word:light-dark(#17141f,#fdf9ec);
+--h:#4cc38a;--hink:#06170f;--b:#ffd84d;--bink:#1f1800;--f:#c62843;--fink:#fff;--a:#8fb4ff;--aink:#0b1633;
+--htxt:light-dark(#11693f,#5fd49b);--btxt:light-dark(#7a5a00,#ffd84d);--ftxt:light-dark(#b01c37,#ff8a99);--atxt:light-dark(#2f55b0,#a9c4ff);--bar:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(25px,3vw,32px);font-weight:800}
+p{margin:0}a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(28px,4.5vw,56px) max(5vw,16px)}.band+.band{padding-top:0}
+.lead{background:var(--field);color:var(--fieldink)}
+.lede{max-width:62ch;margin:12px 0 0;color:#d9d3e8;font-size:18px}
+.note{font-size:15px;color:var(--soft);max-width:68ch}.sub{max-width:66ch;margin-top:8px}
+button,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:is(a,button,select,textarea,summary,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the week */
+.days{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days li{border-top:4px solid #57497c;padding:12px 6px 0 0;color:#cfc8e0;font-size:15px;line-height:1.4}
+.days b{display:block;font:700 16px/1.2 Archivo,sans-serif;color:#f3f0fa}.days span{display:block}
+.days .rd{margin:2px 0 6px;font-size:14px}.days .st{font-size:14px;margin-top:6px}
+.days li.on{border-color:#fefc8f}.days li.on .st{color:#fefc8f;font-weight:600}
+/* who has to obey */
+.obey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
+.obey dt{font:800 26px/1 Archivo,sans-serif}.obey dd{margin:8px 0 0}
+/* reading switch */
+.lens{position:sticky;top:var(--bar);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.lens .wrap{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.lens .lab{font-weight:600}.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.sw button:hover{border-color:var(--ink)}
+.sw button[aria-pressed=true]{background:#fefc8f;border-color:#fefc8f;color:#17141f}
+.lens select{display:none;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.prog{margin-inline-start:auto;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}.prog i{font-style:normal}
+/* an amendment */
+.am{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,52px);padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 76px)}
+.am:first-child{border-top:0}
+.am h3{font-size:clamp(20px,2.2vw,24px);font-weight:800}.am h3 small{display:block;font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--soft);margin-bottom:4px}
+.words{font:400 clamp(19px,1.9vw,22px)/1.5 "Source Serif 4",Georgia,serif;color:var(--word);margin:14px 0 0;text-wrap:pretty}
+.am[data-n="5"] .words,.am[data-n="6"] .words{font-size:clamp(18px,1.6vw,19px)}
+.who{margin-top:16px;font-size:15px}.who b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:15px}
+.acts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.acts input{width:20px;height:20px;accent-color:#4cc38a}
+.mine summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.mine summary::-webkit-details-marker{display:none}
+.mine[open]{flex-basis:100%}
+textarea{width:100%;min-height:110px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);line-height:1.5}
+.read h4{font-size:17px;font-weight:700;margin:22px 0 4px}.read section>h4:first-child{margin-top:0}
+.read section+section{margin-top:28px}
+.read ol{margin:8px 0 0;padding-inline-start:1.3em}.read li+li{margin-top:4px}
+.lenshead{font-size:15px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.src{display:block;font-size:15px;margin-top:4px}
+/* marks */
+.mk{display:inline-block;font-size:14px;font-weight:600;line-height:1.5;padding:1px 10px;border-radius:99px;white-space:nowrap}
+.mk.h{background:var(--h);color:var(--hink)}.mk.b{background:var(--b);color:var(--bink)}.mk.f{background:var(--f);color:var(--fink)}.mk.a{background:var(--a);color:var(--aink)}
+.case{padding:14px 0;border-top:1px solid var(--line)}.case:first-of-type{padding-top:0;border-top:0}
+.case .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:4px}.case .hd a{font-weight:600}.case .yr{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.fix{margin-top:6px}.fix b{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;margin:8px 0}.two p{padding-top:8px;border-top:3px solid var(--a)}
+.gapq{font:400 20px/1.45 "Source Serif 4",Georgia,serif;color:var(--word)}
+/* legend and record */
+.legend{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;max-width:760px}.legend li{display:grid;grid-template-columns:6.6em 1fr;gap:12px;align-items:start}.legend .mk{justify-self:start}
+.rec{width:100%;border-collapse:collapse;margin-top:22px}.rec th,.rec td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.rec th{width:34%;font-weight:600}.rec ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.rec li{font-size:16px}.rec li>span:first-child{margin-inline-end:5px}
+.t-h{color:var(--htxt)}.t-b{color:var(--btxt)}.t-f{color:var(--ftxt)}.t-a{color:var(--atxt)}
+/* situations */
+.sit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+.sit .list{display:grid;gap:6px}
+.sit .list button{text-align:start;min-height:46px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.sit .list button:hover{border-color:var(--ink)}
+.sit .list button[aria-pressed=true]{background:var(--field);color:var(--fieldink);border-color:var(--field);font-weight:600}
+.ans{background:var(--panel);border-radius:12px;padding:clamp(18px,2.6vw,28px);scroll-margin-top:calc(var(--bar) + 16px)}
+.ans h3{font-size:22px;font-weight:800;outline:0}.ans h4{font-size:16px;font-weight:700;margin:18px 0 4px}.ans ul{margin:0;padding-inline-start:1.2em}.ans .pick{font-size:15px;color:var(--soft);margin-bottom:6px}
+.sit select{display:none}
+/* quiz */
+.qz{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:26px;max-width:760px}
+.qz p{font-weight:600;margin-bottom:8px}.qz .o{display:grid;gap:6px}
+.qz button{text-align:start;min-height:46px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.qz button:not([disabled]):hover{border-color:var(--ink)}.qz button[disabled]{cursor:default}
+.qz .ok{border-color:var(--htxt);box-shadow:inset 0 0 0 1px var(--htxt)}.qz .no{border-color:var(--ftxt)}
+.qz .why{font-weight:400;margin:8px 0 0}
+.go{min-height:46px;padding:10px 18px;border-radius:8px;border:0;background:#fefc8f;color:#17141f;font-weight:600}
+.end{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}.days li{border-top:0;border-inline-start:4px solid #57497c;padding:8px 0 8px 14px}.days .rd{margin:0}.days .st{margin-top:2px}}
+@media(max-width:760px){.am{grid-template-columns:minmax(0,1fr)}.obey{grid-template-columns:minmax(0,1fr)}
+ .lens .sw{display:none}.lens select{display:block;flex:1}.lens .wrap{flex-wrap:nowrap}.lens .prog{flex:none}.prog i{display:none}
+ .sit{grid-template-columns:minmax(0,1fr)}.rec tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.rec th,.rec td{border:0;padding:2px 0;width:auto}.rec thead{display:none}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.legend li{grid-template-columns:minmax(0,1fr);gap:3px}}
+@media(prefers-reduced-motion:no-preference){.read.in{animation:in .22s ease-out}@keyframes in{from{opacity:.35;transform:translateY(4px)}}}
+@media print{.lens,.acts,.sit,.qz,.end{display:none}}
+</style>
+<link rel="canonical" href="https://prologicstrategies.com/study/explainers/constitution/">
+<meta property="og:url" content="https://prologicstrategies.com/study/explainers/constitution/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta property="og:title" content="The Constitution in seven days · Prologic Strategies">
+<meta property="og:description" content="Read the U.S. Constitution in a week. See the exact words, plain English, what courts say, whether it held up, and who got left out. Day 4 is open: the Bill of Rights.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<script src="/assets/stats.js?v=1212a" defer></script>
+<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+</head>
+<body><nav class="xp-crumb" aria-label="Explainers"><a href="/study/explainers/">&larr; All explainers</a></nav>
+<header class="band lead">
+ <div class="wrap">
+  <h1>The Constitution in seven days</h1>
+  <p class="lede">The whole thing is about 7,500 words, so ten minutes or so a day gets you through it in a week. Read the words first. Then see what judges did with them.</p>
+  <ol class="days" id="days"></ol>
+ </div>
+</header>
+
+<main id="main">
+<section class="band"><div class="wrap">
+ <h2>Day 4: What can't they do to you?</h2>
+ <p class="sub">Amendments 1 to 10, the Bill of Rights, approved December 15, 1791. All ten together are only <span id="wc"></span> words.</p>
+ <h3 style="font-size:20px;margin-top:30px">First, who has to obey it?</h3>
+ <p class="sub">These ten amendments tie the government's hands. They don't cover private people or companies, and at first they didn't even cover your state.</p>
+ <dl class="obey">
+  <div><dt>1833</dt><dd>The Court said the Bill of Rights only limits the federal government. States could ignore it. <a href="https://www.law.cornell.edu/supremecourt/text/32/243">Barron v. Baltimore</a></dd></div>
+  <div><dt>1868</dt><dd>After the Civil War, the 14th Amendment told the states they can't take away life, liberty or property without due process. <a href="https://www.law.cornell.edu/constitution/amendmentxiv">Read it</a></dd></div>
+  <div><dt>1897 to 2019</dt><dd>The Court used the 14th Amendment to hold states to these rights, one at a time. It took over 120 years and it still isn't all of them. <a href="https://www.law.cornell.edu/wex/incorporation_doctrine">The full list</a></dd></div>
+ </dl>
+</div></section>
+
+<form data-calm id="study" aria-label="Day 4 reading">
+<div class="lens" id="lens"><div class="wrap">
+ <span class="lab" id="lensLab">Read all ten as</span>
+ <div class="sw" role="group" aria-labelledby="lensLab" id="sw"></div>
+ <select id="lsel" aria-labelledby="lensLab"></select>
+ <span class="prog" id="prog" role="status"></span>
+</div></div>
+
+<section class="band" style="padding-top:0" aria-label="The ten amendments"><div class="wrap" id="ams"></div></section>
+</form>
+
+<section class="band" style="padding-top:clamp(28px,4.5vw,56px);border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Did it hold?</h2>
+ <p class="sub">Every case from Day 4 in one place. The words never changed. What changed is whether anybody made the government keep them.</p>
+ <ul class="legend">
+  <li><span class="mk h"><span aria-hidden="true">●</span> Held</span> The Court made the government keep the promise.</li>
+  <li><span class="mk b"><span aria-hidden="true">▲</span> Bent</span> The promise stands, but the Court left a hole in it.</li>
+  <li><span class="mk f"><span aria-hidden="true">■</span> Failed</span> The Court let the government break it, and something later had to undo that.</li>
+  <li><span class="mk a"><span aria-hidden="true">◆</span> Argued</span> Serious people still split on it. We show both sides and don't pick one.</li>
+ </ul>
+ <p class="note" style="margin-top:14px">The marks and the office on duty are Prologic Strategies' own reading. They aren't a court's opinion.</p>
+ <table class="rec" id="rec"></table>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>How would the law read this?</h2>
+ <p class="sub">Pick what happened. You'll see which words are in play, how courts have read them, and what could change the answer.</p>
+ <div class="sit"><div class="list" id="sl" role="group" aria-label="What happened"></div><div class="ans" id="ans" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Check yourself</h2>
+ <p class="sub">Five questions. Nobody sees your answers.</p>
+ <ol class="qz" id="qz"></ol>
+ <p id="score" role="status" style="margin-top:20px;font-weight:600"></p>
+ <div class="end"><button type="button" class="go" id="copy">Copy my notes</button><span id="copied" role="status"></span></div>
+ <p class="note" style="margin-top:26px">The amendments are copied word for word from the <a id="srcA">National Archives</a>, old spelling and all. Cases were checked against the opinions on <span id="ck"></span>. Your notes and check marks stay on this device. This is general information, not legal advice. For a real case, talk to a lawyer.</p>
+</div></section>
+<noscript><p class="band">This page needs JavaScript. You can read the amendments at the <a href="https://www.archives.gov/founding-docs/bill-of-rights-transcript">National Archives</a>.</p></noscript>
+</main>
+
+<script src="days.js?v=1228a"></script>
+<script>
+{
+const C=window.CONSTITUTION,P=C.PARTS,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MK={h:["●","Held"],b:["▲","Bent"],f:["■","Failed"],a:["◆","Argued"]};
+const mark=m=>`<span class="mk ${m}"><span aria-hidden="true">${MK[m][0]}</span> ${MK[m][1]}</span>`;
+const link=(u,t)=>`<a href="${esc(u)}">${esc(t)}</a>`;
+const LENS=[["plain","Plain English"],["today","What courts say now"],["held","Did it hold?"],["gap","Who got left out"],["duty","Who's on duty"],["all","Everything"]];
+const nth=n=>["","First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth"][n]+" Amendment";
+let lens=store.get("cg-lens");if(!LENS.some(l=>l[0]===lens))lens="plain";
+let notes=store.get("cg-notes")||{},read=new Set(store.get("cg-read")||[]);
+
+const R={
+ plain:p=>`${Array.isArray(p.plain)?`<p>${esc(p.plain[0])}</p><ol>${p.plain[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p>${esc(p.plain)}</p>`}
+  <h4>What it doesn't do</h4><p>${esc(p.not[0])}${p.not[1]?` <span class="src">${link(p.not[1],p.not[2])}</span>`:""}</p>
+  <h4>What you can do about it</h4><p>${esc(p.teeth)}</p>`,
+ today:p=>`<p>${esc(p.today)}</p>
+  <h4>Where people disagree: ${esc(p.argue.q)}</h4><div class="two"><p>${esc(p.argue.a)}</p><p>${esc(p.argue.b)}</p></div><p>${esc(p.argue.w)} <span class="src">${link(p.argue.u,p.argue.ul)}</span></p>
+  ${p.now?`<h4>Being decided now</h4><p>${esc(p.now[0])} <span class="src">${link(p.now[1],p.now[2])}</span></p>`:""}`,
+ held:p=>p.cases.map(c=>`<div class="case"><div class="hd">${mark(c.m)}${link(c.u,c.n)}<span class="yr">${c.y}${c.v?`, ${esc(c.v)}`:""}</span></div><p>${esc(c.w)}</p>${c.fix?`<p class="fix"><b>What undid it:</b> ${esc(c.fix)}</p>`:""}</div>`).join(""),
+ gap:p=>`<h4>The promise</h4><p class="gapq">${esc(p.gap.p)}</p><h4>Who got left out</h4><p><b>${esc(p.gap.who)}.</b> ${esc(p.gap.w)}</p><h4>When it changed</h4><p>${esc(p.gap.ch)} <span class="src">${link(p.gap.u,p.gap.ul)}</span></p>`,
+ duty:p=>`<h4>${link("/study/hall/offices/"+p.duty.o+"/",p.duty.n)}</h4><h4>The role</h4><p>${esc(p.duty.r)}</p><h4>The ruse</h4><p>${esc(p.duty.x)}</p>`
+};
+const reading=p=>lens==="all"?LENS.slice(0,5).map(([k,t])=>`<section><p class="lenshead">${t}</p>${R[k](p)}</section>`).join(""):`<section><p class="lenshead">${LENS.find(l=>l[0]===lens)[1]}</p>${R[lens](p)}</section>`;
+
+$("#days").innerHTML=C.DAYS.map(d=>`<li class="${d.open?"on":""}"><b>Day ${d.n}</b><span class="rd">${esc(d.read)}</span><span>${esc(d.q)}</span><span class="st">${d.open?"Open now":"Coming"}</span></li>`).join("");
+$("#wc").textContent=P.reduce((n,p)=>n+p.words.split(/\s+/).length,0);
+$("#ck").textContent=C.CHECKED;$("#srcA").href=C.SOURCE;
+$("#sw").innerHTML=LENS.map(([k,t])=>`<button type="button" data-k="${k}">${t}</button>`).join("");
+$("#lsel").innerHTML=LENS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
+$("#ams").innerHTML=P.map(p=>`<article class="am" id="a${p.n}" data-n="${p.n}" aria-labelledby="h${p.n}"><div>
+ <h3 id="h${p.n}"><small>${nth(p.n)}</small>${esc(p.t)}</h3>
+ <blockquote class="words" style="margin-inline:0">${esc(p.words)}</blockquote>
+ <p class="who"><b>Who has to obey:</b> ${p.states[0]==="yes"?"The federal government. ":""}${esc(p.states[1])}.</p>
+ <div class="acts"><label><input type="checkbox" data-r="${p.n}"${read.has(p.n)?" checked":""}> I read this one<span class="vh">, ${nth(p.n)}</span></label>
+ <details class="mine"${notes[p.n]?" open":""}><summary>Write your own read</summary><textarea data-t="${p.n}" aria-label="Your own read of the ${nth(p.n)}" placeholder="What do you think these words promise?">${esc(notes[p.n]||"")}</textarea></details></div>
+</div><div class="read" data-p="${p.n}"></div></article>`).join("");
+
+const drawProg=()=>{$("#prog").innerHTML=`${read.size} of ${P.length}<i> read</i>`};
+function drawLens(anim){
+ $$("#sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===lens));$("#lsel").value=lens;
+ $$(".read").forEach(d=>{d.innerHTML=reading(P[d.dataset.p-1]);if(anim){d.classList.remove("in");void d.offsetWidth;d.classList.add("in")}});
+}
+// Switching the reading changes every height on the page, so keep the amendment you're looking at where it was.
+function setLens(k){
+ const bar=$("#lens").getBoundingClientRect(),stuck=bar.top<=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar"))||0)+1;
+ const at=stuck&&$$(".am").filter(a=>a.getBoundingClientRect().top<bar.bottom+innerHeight*.35).pop(),was=at&&at.getBoundingClientRect().top;
+ lens=k;store.set("cg-lens",k);drawLens(true);
+ if(!at)return;
+ const move=y=>scrollBy({top:y,behavior:"instant"});
+ move(at.getBoundingClientRect().top-was);
+ // A shorter reading can end above the screen. Bring its start back into view.
+ if(at.getBoundingClientRect().bottom<bar.bottom+120)move(at.querySelector(".read").getBoundingClientRect().top-bar.bottom-24);
+}
+$("#sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLens(b.dataset.k)});
+$("#lsel").addEventListener("change",e=>setLens(e.target.value));
+$("#study").addEventListener("submit",e=>e.preventDefault());
+$("#ams").addEventListener("change",e=>{const n=+e.target.dataset.r;if(!n)return;e.target.checked?read.add(n):read.delete(n);store.set("cg-read",[...read]);drawProg()});
+$("#ams").addEventListener("input",e=>{const n=e.target.dataset.t;if(!n)return;notes[n]=e.target.value;store.set("cg-notes",notes)});
+
+$("#rec").innerHTML=`<caption class="vh">Every case by amendment, with its mark</caption><thead class="vh"><tr><th scope="col">Amendment</th><th scope="col">Cases</th></tr></thead><tbody>${P.map(p=>`<tr><th scope="row"><a href="#a${p.n}">${p.n}. ${esc(p.t)}</a></th><td><ul>${p.cases.map(c=>`<li><span class="t-${c.m}"><span aria-hidden="true">${MK[c.m][0]}</span> ${MK[c.m][1]}</span>${esc(c.n)} (${c.y})</li>`).join("")}</ul></td></tr>`).join("")}</tbody>`;
+
+const SI=C.SITUATIONS;
+const snip={phone:"secure in their persons, houses, papers, and effects",door:"secure in their persons, houses",miranda:"nor shall be compelled in any criminal case to be a witness against himself",film:"abridging the freedom of speech, or of the press",car:"nor excessive fines imposed",lawyer:"to have the Assistance of Counsel for his defence",school:"abridging the freedom of speech",boss:"Congress shall make no law"};
+$("#sl").innerHTML=SI.map(s=>`<button type="button" data-s="${s.id}">${esc(s.q)}</button>`).join("");
+function drawSit(id,move){
+ const s=SI.find(x=>x.id===id);$$("#sl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===id));
+ $("#ans").innerHTML=`<h3>${esc(s.s)}</h3><h4>The words in play</h4><p class="gapq">“${esc(snip[id])}”</p><p>${s.am.map(n=>`<a href="#a${n}">${nth(n)}</a>`).join(" and ")}</p>
+ <h4>How courts read it</h4>${s.r.map(x=>`<p style="margin-bottom:8px">${esc(x[0])} <span class="src">${link(x[1],x[2])}</span></p>`).join("")}
+ <h4>What could change the answer</h4><ul>${s.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>What to do</h4><p>${esc(s.d)}</p>`;
+ if(move&&matchMedia("(max-width:760px)").matches)$("#ans").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+$("#sl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)drawSit(b.dataset.s,true)});
+
+const got={};
+$("#qz").innerHTML=C.QUIZ.map((q,i)=>`<li><p id="q${i}">${i+1}. ${esc(q.q)}</p><div class="o" role="group" aria-labelledby="q${i}">${q.a.map((a,j)=>`<button type="button" data-i="${i}" data-j="${j}">${esc(a)}</button>`).join("")}</div><p class="why" role="status"></p></li>`).join("");
+$("#qz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,j=+b.dataset.j,q=C.QUIZ[i],li=b.closest("li");if(i in got)return;got[i]=j===q.k;
+ li.querySelectorAll("button").forEach((x,n)=>{x.setAttribute("aria-disabled","true");if(n===q.k)x.classList.add("ok");else if(n===j)x.classList.add("no")});
+ li.querySelector(".why").textContent=(j===q.k?"Right. ":`Not quite. It's “${q.a[q.k]}.” `)+q.w;
+ const n=Object.keys(got).length;if(n===C.QUIZ.length)$("#score").textContent=`You got ${Object.values(got).filter(Boolean).length} of ${n}.`});
+
+$("#copy").addEventListener("click",async()=>{const t=P.filter(p=>(notes[p.n]||"").trim()).map(p=>`${nth(p.n)}\n"${p.words}"\nMy read: ${notes[p.n].trim()}`).join("\n\n");
+ if(!t){$("#copied").textContent="You haven't written any yet. Use “Write your own read” under an amendment.";return}
+ try{await navigator.clipboard.writeText("The Constitution in seven days, Day 4\n\n"+t);$("#copied").textContent="Copied."}catch(e){$("#copied").textContent="Your browser blocked copying. Select your notes and copy them by hand."}});
+
+// Sit the reading switch right under the site's own top bar.
+const fit=()=>{const b=document.querySelector(".sn-bar");document.documentElement.style.setProperty("--bar",(b&&getComputedStyle(b).position==="sticky"?b.offsetHeight:0)+"px")};
+addEventListener("resize",fit);new MutationObserver(fit).observe(document.body,{childList:true});fit();
+drawLens();drawProg();drawSit("phone");
+if(/^#a\d+$/.test(location.hash)){const t=$(location.hash);if(t)t.scrollIntoView()}
+}
+</script>
+<script src="/assets/questlog.js?v=1220b" defer></script>
+<script src="/assets/site-nav.js?v=1228c" defer></script>
+</body>
+</html>

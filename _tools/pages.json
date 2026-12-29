@@ -1185,6 +1185,13 @@
    "sitemap": true
   },
   {
+   "path": "/study/explainers/constitution/",
+   "name": "The Constitution in seven days",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/explainers/two-snakes/",
    "name": "The Two Snakes",
    "area": "archive",
@@ -1243,6 +1250,13 @@
   {
    "path": "/abilities/",
    "name": "short address -> /study/explainers/strategems-abilities/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/constitution/",
+   "name": "short address -> /study/explainers/constitution/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
