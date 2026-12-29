@@ -1,5 +1,5 @@
 /* Humm-onizer offline copy. The same file sits in /hum/ and /sing/ (one app, two addresses); each keeps the whole app. Online you always get the newest page; with no signal you get the last one saved here. */
-const ME=new URL(self.registration.scope).pathname,MINE='hz'+ME,V=MINE+'ca9ac95ba0',FILES=['/hum/','/hum/app.webmanifest','/hum/icon-192.png','/hum/icon-512.png','/hum/familjen.woff2','/sing/','/sing/sing.webmanifest','/hum/lame.js'];
+const ME=new URL(self.registration.scope).pathname,MINE='hz'+ME,V=MINE+'4dd907d4d9',FILES=['/hum/','/hum/app.webmanifest','/hum/icon-192.png','/hum/icon-512.png','/hum/familjen.woff2','/sing/','/sing/sing.webmanifest','/hum/lame.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(MINE)&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!/^\/(hum|sing)\//.test(u.pathname))return;
