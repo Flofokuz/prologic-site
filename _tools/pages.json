@@ -1178,6 +1178,13 @@
    "sitemap": true
   },
   {
+   "path": "/study/settle/",
+   "name": "Settle It Between Us",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/next-move/",
    "name": "What's My Next Move?",
    "area": "archive",
@@ -1355,6 +1362,20 @@
   {
    "path": "/ssd/",
    "name": "short address -> /study/next-move/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/settle/",
+   "name": "short address -> /study/settle/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/settleit/",
+   "name": "short address -> /study/settle/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

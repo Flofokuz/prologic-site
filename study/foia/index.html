@@ -33,7 +33,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 
-:root{--paper:#f6efdc;--type:#221c12;--stamp:#c2273b}
+:root{--paper:#f6efdc;--type:#221c12;--stamp:#2550a8}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
 .hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:900;line-height:.95}
 .hero .lede{font-size:19px;max-width:52ch}
@@ -68,7 +68,7 @@ fieldset{border:0;margin:0 0 24px;padding:0}legend{font:800 21px/1.2 Archivo,san
 .stamp{display:inline-block;font:900 26px/1 Archivo,sans-serif;letter-spacing:.06em;color:var(--stamp);border:4px solid;border-radius:6px;padding:7px 11px 6px;transform:rotate(-7deg);white-space:nowrap}
 .paper .stamp{float:right;margin:0 0 10px 14px}
 .st-ok{color:#1c7a4c}.st-wait{color:#5d5670}
-.ask .st-ok{color:#4cc38a}.ask .st-wait{color:#b8b0cc}.ask .stamp{color:#ff7285}.ask .stamp.st-ok{color:#4cc38a}.ask .stamp.st-wait{color:#b8b0cc}
+.ask .st-ok{color:#4cc38a}.ask .st-wait{color:#b8b0cc}.ask .stamp{color:#ff7285}.ask .stamp.st-late{color:#ff9a7d}.ask .stamp.st-ok{color:#4cc38a}.ask .stamp.st-wait{color:#b8b0cc}
 /* tracking */
 .ask{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:start}
 .ask h3{font-size:21px}.ask .stamp{font-size:21px;margin-top:6px;justify-self:start}.ask .full{grid-column:1/-1}.ask .big{font:800 24px/1.25 Archivo,sans-serif;margin-top:8px}
@@ -97,10 +97,10 @@ fieldset{border:0;margin:0 0 24px;padding:0}legend{font:800 21px/1.2 Archivo,san
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <script src="/assets/stats.js?v=1212a" defer></script>
-<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+<link rel="stylesheet" href="/study/law/law.css?v=1229d">
 <style>.warnband{background:#ffd84d;color:#1a1500;padding:14px max(5vw,16px);font:600 17px/1.45 "Source Sans 3",system-ui,sans-serif}.warnband p{max-width:1120px;margin:0 auto}.warnband b,.warnband strong{font:800 17px/1.3 Archivo,system-ui,sans-serif}.warnband strong{white-space:nowrap}.warnband a{color:#1a1500;text-underline-offset:3px}.warnband a:focus-visible{outline:3px solid #1a1500;outline-offset:2px}</style>
 </head>
-<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/law/">&larr; The Letter of the Law</a></nav>
+<body data-calm><nav class="lawnav" data-here="/study/foia/" aria-label="Law tools"><a href="/study/law/">All law tools</a></nav><script src="/study/law/law.js?v=1229d"></script>
 <header class="band lead"><div class="wrap hero">
  <div><h1>Flo FOIA</h1>
  <p class="lede">The government works for you, so you get to see its files. We'll write the letter and count the days.</p></div>
@@ -109,6 +109,7 @@ fieldset{border:0;margin:0 0 24px;padding:0}legend{font:800 21px/1.2 Archivo,san
 <aside class="warnband" aria-label="Warning"><p><b>Warning:</b> This is only an overview. It is not legal advice, and it takes a professional to tell you what applies to you. Get professional help with every issue, case and situation. But <strong>ALWAYS KNOW YOUR RIGHTS.</strong> <a href="/study/law/#help">Find free help</a></p></aside>
 
 <main id="main" class="band"><div class="wrap">
+ <details class="ckey" data-key="foia"></details>
  <div class="secs" id="secs" role="tablist" aria-label="Flo FOIA sections"></div>
 
  <section class="pane" id="p-write" role="tabpanel" aria-labelledby="t-write">
@@ -239,10 +240,10 @@ function state(r){
   return{k:"DENIED",big:e?(left>=0?`${r.who==="nj"?"File":"Appeal"} by ${nice(e)}. ${left===0?"That's today.":left===1?"1 day left.":left+" days left."}`:`The ${l.ap} days ended ${nice(e)}. Ask a lawyer, or send a new request.`):"Look up your state's appeal deadline today.",date:e,app:true,
    p:r.who==="us"?"Your denial letter has the exact date. By law it's at least 90 days.":r.who==="nj"?"In New Jersey you don't appeal to the agency. You file a complaint with the state, or go to court.":r.who==="xx"?"It should be in the letter they sent you.":"Send the appeal below. The agency has 10 business days to answer it."}}
  if(r.st==="date"){const d=day(r.due);if(!d||d>=t)return{k:"PENDING",c:"st-wait",big:d?`They said ${nice(d)}.`:"When did they say they'd answer?",p:"We'll mark it late if that day passes."};
-  return{k:"LATE",big:`They missed ${nice(d)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
+  return{k:"LATE",c:"st-late",big:`They missed ${nice(d)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
  if(!l.bd)return{k:"SENT",c:"st-wait",big:"Waiting on their answer.",p:"We don't have this state's deadline yet. Look it up so you know when they're late."};
  const e=work(s,l.bd);if(e>=t)return{k:"SENT",c:"st-wait",big:`They should answer by about ${nice(e)}.`,date:e,p:"Counted from the day you sent it. Local holidays can add a day."};
- return{k:"LATE",big:`Their answer was due about ${nice(e)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
+ return{k:"LATE",c:"st-late",big:`Their answer was due about ${nice(e)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
 const lateTxt=r=>r.who==="us"?"Call the agency's FOIA contact and ask for a date. You can also get free help from the federal FOIA mediator. If they stay silent, the law lets you go to court without appealing first.":r.who==="nj"?"In New Jersey, no answer counts as a no. You have 45 days from the missed deadline to file with the state or in court.":r.who==="xx"?"Write back and ask for a date.":"In New York, no answer counts as a no, so you can appeal now. Do it within 30 days to be safe.";
 function appeal(r,late){
  const l=LAWS[r.who],when=nice(day(r.sent),{month:"long",day:"numeric",year:"numeric"}),body=late?`${r.who==="us"?"The law gave the agency 20 business days":"The law gave the agency 5 business days"} to respond. I have not received ${r.who==="us"?"a decision":"the answer the law requires"}.`:"The agency denied my request in whole or in part.";
@@ -280,6 +281,6 @@ const h=location.hash.slice(1);go(SECS.some(x=>x[0]===h)?h:"write");
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
-<script src="/assets/site-nav.js?v=1229b" defer></script>
+<script src="/assets/site-nav.js?v=1229d" defer></script>
 </body>
 </html>

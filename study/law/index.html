@@ -47,7 +47,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 .list button:hover{background:var(--panel)}.list button[aria-selected=true]{background:#fefc8f;color:#17141f;font-weight:600}
 .sit>select{display:none;width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .ans{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
-.ans h2{font-size:23px;padding-inline-end:40px}.ans h3{font-size:16px;font-weight:700;margin:16px 0 3px}.ans ul{margin:0;padding-inline-start:1.2em}.ans p+p{margin-top:6px}
+.ans h2{font-size:23px;padding-inline-end:40px}.ans h3{font-size:16px;font-weight:700;margin:16px 0 3px}.ans h3:has(.lb),.tips h3:has(.lb){margin-bottom:8px}.ans ul{margin:0;padding-inline-start:1.2em}.ans p+p{margin-top:6px}
 .short{font-size:20px;line-height:1.4;margin-top:8px;font-weight:600}.ans .mk{margin-inline-end:4px}
 .mk{display:inline-block;font-size:14px;font-weight:600;line-height:1.5;padding:1px 10px;border-radius:99px;white-space:nowrap}
 .mk.g{background:var(--h);color:var(--hink)}.mk.y{background:var(--b);color:var(--bink)}.mk.r{background:var(--f);color:var(--fink)}
@@ -101,10 +101,10 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <script src="/assets/stats.js?v=1212a" defer></script>
-<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+<link rel="stylesheet" href="/study/law/law.css?v=1229d">
 <style>.warnband{background:#ffd84d;color:#1a1500;padding:14px max(5vw,16px);font:600 17px/1.45 "Source Sans 3",system-ui,sans-serif}.warnband p{max-width:1120px;margin:0 auto}.warnband b,.warnband strong{font:800 17px/1.3 Archivo,system-ui,sans-serif}.warnband strong{white-space:nowrap}.warnband a{color:#1a1500;text-underline-offset:3px}.warnband a:focus-visible{outline:3px solid #1a1500;outline-offset:2px}</style>
 </head>
-<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/">&larr; Study</a></nav>
+<body data-calm><nav class="lawnav" data-here="/study/law/" aria-label="Law tools"><a href="/study/law/">All law tools</a></nav><script src="/study/law/law.js?v=1229d"></script>
 <header class="band lead">
  <div class="wrap">
   <div class="brand"><img src="/study/law/logo.svg" width="84" height="84" alt=""><div><h1>The Letter of the Law</h1>
@@ -115,6 +115,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 <aside class="warnband" aria-label="Warning"><p><b>Warning:</b> This is only an overview. It is not legal advice, and it takes a professional to tell you what applies to you. Get professional help with every issue, case and situation. But <strong>ALWAYS KNOW YOUR RIGHTS.</strong> <a href="#help">Find free help</a></p></aside>
 
 <main id="main" class="band"><div class="wrap">
+ <details class="ckey" data-key="law"></details>
  <div class="secs" id="secs" role="tablist" aria-label="The Letter of the Law sections"></div>
 
  <section class="pane" id="p-ask" role="tabpanel" aria-labelledby="t-ask">
@@ -153,9 +154,10 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
  <section class="deeper" aria-labelledby="h-deep">
   <h2 id="h-deep">Go deeper</h2>
   <div class="tools">
-   <a id="toLadder" href="/study/explainers/ladder-of-law/"><b>Ladder of Law</b>Every traffic stop rule, from department policy up to the Constitution. Compare states side by side.</a>
+   <a id="toLadder" href="/study/explainers/ladder-of-law/"><b>Ladder of Law</b>Police rules, state by state, from department policy up to the Constitution. Compare states side by side.</a>
    <a href="/study/foia/"><b>Flo FOIA</b>Ask the government for its records. We write the letter, count the days and help you appeal.</a>
    <a href="/study/next-move/"><b>What's My Next Move?</b>Denied, waiting or stuck? Tap where you are and see what comes next. Starting with SSI and SSD.</a>
+   <a href="/study/settle/"><b>Settle It Between Us</b>Is this with somebody you know? Work it out step by step before it turns into something bigger.</a>
    <a href="/study/explainers/constitution/"><b>The Constitution in seven days</b>The exact words, what courts did with them, and who got left out. The Bill of Rights is ready.</a>
   </div>
   <p class="note" style="margin-top:18px">This is general information, not legal advice, and we aren't lawyers. Phone numbers and deadlines were checked on <span id="ck"></span>. The green, yellow and red marks are our own reading of each state's rule. Something missing or wrong? <a href="/home/#pullup">Tell us</a>.</p>
@@ -207,7 +209,7 @@ function drawAns(){
  }
  const lad=t?`/study/explainers/ladder-of-law/?${J?"state="+J+"&":""}topic=${t}`:"";
  $("#ans").innerHTML=`<h2>${esc(s.q)}</h2><p class="short">${esc(s.s)}</p>${local}
-  <h3>What to do</h3><p>${esc(s.d)}</p>
+  <h3><span class="lb do">Do this</span></h3><p>${esc(s.d)}</p>
   <h3>What can change the answer</h3><ul>${s.c.map(x=>`<li>${esc(x)}${/[.?]$/.test(x)?"":"."}</li>`).join("")}</ul>
   <h3>${t?"The federal rule":"Where this comes from"}</h3>${s.r.map(r=>`<p>${esc(r[0])}${r[1]?" "+link(r[1],r[2]):""}</p>`).join("")}
   <div class="acts">${L.FOR[sit]?`<button type="button" class="go" data-say="${L.FOR[sit]}">What to say</button>`:""}<button type="button" class="btn" data-sec="notes">Write it down</button><button type="button" class="btn" data-sec="help">Get help</button>${L.FOR[sit]||s.topic?`<button type="button" class="btn" data-sec="records">Look up the officer</button>`:""}</div>
@@ -221,7 +223,7 @@ $("#ans").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 // What to say
 $("#picks").innerHTML=L.SAY.map(c=>`<button type="button" role="tab" aria-controls="say" data-k="${c.id}">${esc(c.sn)}</button>`).join("");
 function drawSay(){const c=L.SAY.find(x=>x.id===card),ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
- $("#say").innerHTML=`<article class="hold"><h2>${esc(c.n)}. Say:</h2>${c.say.map(x=>`<p>“${esc(x)}”</p>`).join("")}</article><div class="tips"><h3>Do</h3>${ul(c.do)}<h3>Don't</h3>${ul(c.no)}<h3>Good to know</h3><p>${esc(c.know)}</p></div>`;mark1($("#picks"),card)}
+ $("#say").innerHTML=`<article class="hold"><h2>${esc(c.n)}. Say:</h2>${c.say.map(x=>`<p>“${esc(x)}”</p>`).join("")}</article><div class="tips"><h3><span class="lb do">Do</span></h3>${ul(c.do)}<h3><span class="lb due">Don't</span></h3>${ul(c.no)}<h3><span class="lb right">Good to know</span></h3><p>${esc(c.know)}</p></div>`;mark1($("#picks"),card)}
 tabs($("#picks"),k=>{card=k;drawSay();addr()});
 
 // Write it down
@@ -246,7 +248,7 @@ let armed=0;$("#clear").addEventListener("click",()=>{const b=$("#clear"),m=$("#
 const plus=(d,n)=>new Date(d.getTime()+n*864e5);
 function drawDue(){
  const c=L.CLAIMS[J],d=day(N.date),el=$("#due"),now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
- let h="<h2>Don't miss the deadline</h2>";
+ let h='<span class="lb due">Deadline</span>'+"<h2 style='margin-top:10px'>Don't miss the deadline</h2>";
  if(!c)h+=J?`<p>We haven't checked ${esc(pname(J))}'s deadline yet. Many places make you give the government written notice before you can sue, and the time can be short.</p><p>Call a lawyer or legal aid this week.</p><button type="button" class="btn" data-sec="help">Find legal aid</button>`
   :"<p>Many places make you give the government written notice before you can sue, and the time can be short. Pick a place at the top. We have dates for New York and New Jersey so far.</p>";
  else{
@@ -302,6 +304,6 @@ $("#ck").textContent=L.CHECKED;drawDue();drawHelp();drawRecords();draw();addEven
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
-<script src="/assets/site-nav.js?v=1229b" defer></script>
+<script src="/assets/site-nav.js?v=1229d" defer></script>
 </body>
 </html>
