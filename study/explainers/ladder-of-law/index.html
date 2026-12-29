@@ -140,7 +140,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 <script src="/assets/stats.js?v=1212a" defer></script>
 <style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
 </head>
-<body><nav class="xp-crumb" aria-label="Back"><a href="/study/law/">&larr; The Letter of the Law</a></nav>
+<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/law/">&larr; The Letter of the Law</a></nav>
 <header class="band lead">
  <div class="wrap">
   <p class="eyebrow">Ladder of Law</p>
@@ -224,7 +224,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 </div></div>
 </main>
 
-<script src="laws.js?v=1228e"></script>
+<script src="laws.js?v=1228g"></script>
 <script>
 {
 const {PLACES,CIRCUITS,ASK,RULES:LAWS,RATE,TOPICS}=window.LADDER;
@@ -286,11 +286,7 @@ const RULES=[...LAWS.map(r=>{const x=[].concat(RATE[r.id]||"");return {...r,g:x[
 const inJ=r=>{if(r.cir)return r.cir===PLACES[J].cir;const js=[].concat(r.j);return js.includes("ALL")||js.includes(J)||js.includes(PLACES[J].also)};
 const rulesNow=()=>RULES.filter(inJ);
 const onTopic=r=>Q==="all"||(r.cir?Q==="rec":TOPICS[Q].ids.includes(r.id));
-function cell(k,q){
- const p=PLACES[k];if(p.cmp&&p.cmp[q])return p.cmp[q];
- if(q==="rec"){const c=CIRCUITS[p.cir];return c.ok?[`Yes (${c.n}${c.c.match(/\d{4}/)?", "+c.c.match(/\d{4}/)[0]:""})`,"g"]:[`No clear ${c.n} ruling yet`,"y"]}
- return ["Not researched yet; the federal floor applies","open"];
-}
+const cell=window.LADDER.cell;
 
 function drawPick(){
  const o=k=>`<option value="${k}">${esc(PLACES[k].n)}</option>`;
@@ -307,7 +303,7 @@ function drawHead(){
  $("#h1").textContent=`${t.t} in ${pl}`;$("#lede").textContent=t.d;
  document.title=`${t.t} in ${pl} · Ladder of Law · Prologic Strategies`;
  const ask=ASK.find(q=>q.id===Q),[tx,c]=ask?cell(J,Q):[];
- $("#now").innerHTML=ask?`${badge(c)}<b>${esc(tx)}.</b>${c==="open"||!done(J)?`<small>Everywhere in the U.S.: ${esc(ask.fed)}.</small>`:""}`:"";
+ $("#now").innerHTML=ask?`${badge(c)}<b>${esc(window.LADDER.full(tx,ask))}.</b>${c==="open"||!done(J)?`<small>Everywhere in the U.S.: ${esc(ask.fed)}.</small>`:""}`:"";
  try{const u=new URLSearchParams();u.set("state",J);if(Q!=="all")u.set("topic",Q);history.replaceState(null,"",location.pathname+"?"+u+location.hash)}catch(e){}
 }
 function drawMark(){
@@ -437,6 +433,6 @@ sec(SECS.some(x=>x[0]===at)?at:"rules");if(/^r-/.test(at))openRule(at);
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
-<script src="/assets/site-nav.js?v=1228c" defer></script>
+<script src="/assets/site-nav.js?v=1228e" defer></script>
 </body>
 </html>

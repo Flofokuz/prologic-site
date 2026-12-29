@@ -397,6 +397,8 @@
   /* Another floater is open: the welcome window, a guided walk, the Campus menu, the Quest Log,
      the sections sheet, an offer card's panel or any dialog. One pop-up at a time. */
   function busy() {
+    /* A page can ask for quiet altogether, like the law pages, where someone may be dealing with something right now. */
+    if (document.body.hasAttribute("data-calm")) return true;
     if (document.querySelector(".tw-back, .tw-toast, .pl-panel, .sn-side.open, .ql-gate:not([hidden])")) return true;
     /* smaller screens: the open Offers card sits where this one would */
     if (window.innerWidth < 1240 && document.querySelector(".sc-box:not(.sc-off)")) return true;

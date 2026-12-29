@@ -607,3 +607,12 @@ RULES:[
   f:[{l:"mid",on:{odor:["Yes"]},w:"In part of Florida the smell alone isn't enough for a search anymore. Find out which appeals district covers the county."}]}
 ]
 };
+
+// The answer for one place and one topic, as [text, color]. Used by the Ladder and by The Letter of the Law.
+window.LADDER.cell=(k,q)=>{
+ const L=window.LADDER,p=L.PLACES[k];if(p.cmp&&p.cmp[q])return p.cmp[q];
+ if(q==="rec"){const c=L.CIRCUITS[p.cir];return c.ok?[`Yes (${c.n}${c.c.match(/\d{4}/)?", "+c.c.match(/\d{4}/)[0]:""})`,"g"]:[`No clear ${c.n} ruling yet`,"y"]}
+ return ["Not researched yet; the federal floor applies","open"];
+};
+// Some cells only say "Federal rule". Spell out what that rule is when the cell stands alone.
+window.LADDER.full=(tx,ask)=>/^Federal rule\b/.test(tx)?"Same as the federal rule: "+ask.fed.charAt(0).toLowerCase()+ask.fed.slice(1)+tx.replace(/^Federal rule/,""):tx;
