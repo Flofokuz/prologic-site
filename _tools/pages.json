@@ -1178,6 +1178,13 @@
    "sitemap": true
   },
   {
+   "path": "/study/how-far/",
+   "name": "How Far Do I Take It?",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/settle/",
    "name": "Settle It Between Us",
    "area": "archive",
@@ -1376,6 +1383,20 @@
   {
    "path": "/settleit/",
    "name": "short address -> /study/settle/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/howfar/",
+   "name": "short address -> /study/how-far/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/ladders/",
+   "name": "short address -> /study/how-far/#ladders",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

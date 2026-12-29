@@ -1,7 +1,7 @@
 /* Shared by every law page. Put <nav class="lawnav" data-here="PATH"> at the top and this script right after it.
    A legend goes anywhere: <details class="ckey" data-key="steps|foia|law"></details>. Colors are defined in law.css. */
 {
-const TOOLS=[["/study/law/","The Letter of the Law","Start here"],["/study/explainers/ladder-of-law/","Ladder of Law","Police rules by state"],["/study/explainers/constitution/","The Constitution","Read it in a week"],["/study/foia/","Flo FOIA","Get the records"],["/study/next-move/","What's My Next Move?","Denied or stuck"],["/study/settle/","Settle It Between Us","Friends and family"]];
+const TOOLS=[["/study/law/","The Letter of the Law","Start here"],["/study/explainers/ladder-of-law/","Ladder of Law","Police rules by state"],["/study/explainers/constitution/","The Constitution","Read it in a week"],["/study/foia/","Flo FOIA","Get the records"],["/study/next-move/","What's My Next Move?","Denied or stuck"],["/study/settle/","Settle It Between Us","Friends and family"],["/study/how-far/","How Far Do I Take It?","Hold them to it"]];
 const nav=document.querySelector(".lawnav"),here=TOOLS.find(t=>t[0]===nav.dataset.here);
 nav.innerHTML=`<button type="button" aria-expanded="false"><span>You're on<b>${here[1]}</b></span><u>All law tools</u></button><ul>${TOOLS.map(t=>`<li><a href="${t[0]}"${t===here?' aria-current="page"':""}><b>${t[1]}</b><small>${t[2]}</small></a></li>`).join("")}</ul>`;
 nav.firstChild.addEventListener("click",e=>{const o=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o);e.currentTarget.lastChild.textContent=o?"Close":"All law tools"});

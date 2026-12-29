@@ -43,6 +43,8 @@
   "explainers": "/study/explainers/",
   "nextmove": "/study/next-move/",
   "settle": "/study/settle/",
+  "howfar": "/study/how-far/",
+  "ladders": "/study/how-far/#ladders",
   "settleit": "/study/settle/",
   "ssi": "/study/next-move/",
   "ssd": "/study/next-move/",

@@ -1,7 +1,7 @@
 /* What's My Next Move?: the paths. index.html only draws them. Add a path by adding to PATHS; every step uses the same boxes.
    k: id. pick: what the person would say about where they are. go: the move, as a headline. what: what this step is. right: your right here.
    do: steps in order. say: words to use. no: [text, next step id, "jam" if this is the regroup move]. tool: [button, link]. links: [text, address].
-   date: [label, [[days after the date, headline, color g|r], ...]] counts forward from a letter. back: business days before a hearing.
+   date: [label, [[days after the date, headline, color g|r], ...], small print] counts forward from a letter. back: business days before a hearing.
    lane "side" puts a step on the regroup lane, after the step named in "from". Re-check facts at the links before changing CHECKED. */
 window.MOVES={
 CHECKED:"December 29, 2026",

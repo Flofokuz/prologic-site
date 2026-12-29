@@ -4,13 +4,13 @@
 :root{--c-do:#4cc38a;--c-you:#fefc8f;--c-right:#8fb4ff;--c-due:#c62843;--c-jam:#ff9a7d;
 --t-do:light-dark(#11693f,#5fd49b);--t-jam:light-dark(#b23a1e,#ff9a7d);--t-due:light-dark(#b01c37,#ff8a99)}
 .lawnav{background:#000;min-height:58px;padding:0 max(5vw,16px);font-family:"Source Sans 3",system-ui,sans-serif}
-.lawnav ul{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:0 10px}
+.lawnav ul{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;gap:0 10px}
 .lawnav li a{display:block;height:100%;padding:9px 2px 7px;color:#fff;text-decoration:none;border-bottom:4px solid transparent;line-height:1.2}
 .lawnav b{display:block;font:700 15px/1.25 Archivo,system-ui,sans-serif}.lawnav small{font-size:14px;color:#c9c4d6}
 .lawnav a:hover b{text-decoration:underline;text-underline-offset:3px}.lawnav [aria-current] {border-color:#fefc8f}.lawnav [aria-current] b{color:#fefc8f}
 .lawnav a:focus-visible,.lawnav button:focus-visible{outline:3px solid #51bf57;outline-offset:-3px}
 .lawnav button{display:none}
-@media(max-width:1080px){.lawnav{padding:0}.lawnav button{display:flex;width:100%;min-height:58px;padding:7px max(5vw,16px);align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:0;background:#000;color:#fff;text-align:start;font:400 15px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+@media(max-width:1180px){.lawnav{padding:0}.lawnav button{display:flex;width:100%;min-height:58px;padding:7px max(5vw,16px);align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:0;background:#000;color:#fff;text-align:start;font:400 15px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
  .lawnav button b{color:#fefc8f;font-size:17px}.lawnav button u{flex:none;font-size:16px;text-underline-offset:3px}
  .lawnav ul{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:2px max(5vw,16px) 12px}.lawnav.open ul{display:grid}.lawnav li a{padding:10px 2px;border:0;border-top:1px solid #34304a}}
 .lb.lb{display:inline-block;font:700 15px/1.3 Archivo,system-ui,sans-serif;margin:0;padding:4px 11px;border-radius:6px;white-space:nowrap}
