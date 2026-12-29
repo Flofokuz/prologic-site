@@ -45,7 +45,7 @@
       ["/study/","Overview|The Study"],
       ["","The Hall"],["/study/hall/","Roles explained|Hall of the Empty Throne"],["/study/hall/#round-table","The eight offices|The Round Table"],["/study/hall/empty-throne/","The empty seat|Throne of Context"],["/study/hall/role-translator/","Job title decoder|Role Translator","new"],
       ["","The Casebook"],["/study/casebook/","Case studies|The Casebook"],["/study/casebook/ai-whistleblower/","Case file|The AI whistleblower"],["/study/casebook/dangerous-ai-in-fiction/","Case file|Dangerous AI in fiction"],["/study/casebook/workbench/","Fix a system|Five Gates Workbench","new"],
-      ["","Know your rights"],["/study/law/","Start here|The Letter of the Law","new"],["/study/foia/","Ask for the records|Flo FOIA","new"],["/study/explainers/ladder-of-law/","Traffic stops, by state|Ladder of Law"],["/study/explainers/constitution/","Read it in a week|The Constitution","new"],
+      ["","Know your rights"],["/study/law/","Start here|The Letter of the Law","new"],["/study/next-move/","Denied or stuck?|What's My Next Move?","new"],["/study/foia/","Ask for the records|Flo FOIA","new"],["/study/explainers/ladder-of-law/","Traffic stops, by state|Ladder of Law"],["/study/explainers/constitution/","Read it in a week|The Constitution","new"],
       ["","How it works"],["/study/explainers/","How it works|Explainers"],["/study/explainers/two-snakes/","Two loops|The Two Snakes"],["/study/explainers/storybook/","Picture archive|The Storybook"],["/study/explainers/strategems-abilities/","Card rules|StrateGems: the 12 abilities"],
       ["","The Sanctum"],["/study/sanctum/","Study room|The Sanctum"]
     ]},
