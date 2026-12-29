@@ -1178,6 +1178,13 @@
    "sitemap": true
   },
   {
+   "path": "/study/foia/",
+   "name": "Flo FOIA",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/law/",
    "name": "The Letter of the Law",
    "area": "archive",
@@ -1292,6 +1299,34 @@
   {
    "path": "/lol/",
    "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/foia/",
+   "name": "short address -> /study/foia/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/flofoia/",
+   "name": "short address -> /study/foia/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/foil/",
+   "name": "short address -> /study/foia/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/opra/",
+   "name": "short address -> /study/foia/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

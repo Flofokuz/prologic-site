@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flo FOIA: ask for the records · Prologic Strategies</title>
+<meta name="description" content="Write a public records request in a few minutes. We pick the right law, write the letter, count the days and help you appeal. Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Courier+Prime:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friend who has done this before and hands you the letter already written
+   IDEA: the government blacks things out; this page takes the bars off
+   PICTURE: a case file. Typed letter on cream paper, rubber stamps, black bars that slide away
+   COLOUR and TYPE: sister page to The Letter of the Law (plum field, yellow action). Cream paper and Courier are only ever the letter. Red is only ever a stamp
+   LAYOUT: three tabs. Write it (form beside a live letter), Track it, How it works */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
+--soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
+--line:light-dark(#dcd8e4,#34304a);--teal:light-dark(#0f766e,#4fd1c1);
+--h:#4cc38a;--hink:#06170f;--b:#ffd84d;--bink:#1f1800;--f:#c62843;--fink:#fff;--a:#8fb4ff;--aink:#0b1633}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:800}h2{font-size:clamp(23px,2.6vw,29px);font-weight:800}
+p{margin:0}a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto}.band{padding:clamp(20px,3vw,34px) max(5vw,16px)}
+.lead{background:var(--field);color:var(--fieldink)}.lede{margin:8px 0 0;color:#d9d3e8}
+.note{font-size:15px;color:var(--soft);max-width:104ch}.sub{max-width:96ch;margin-top:6px}
+button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:is(a,button,select,textarea,summary,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
+:root{--paper:#f6efdc;--type:#221c12;--stamp:#c2273b}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:900;line-height:.95}
+.hero .lede{font-size:19px;max-width:52ch}
+.words{display:grid;gap:7px;margin:0}
+.words div{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}.words dt{font:900 19px/1 Archivo,sans-serif;color:#fefc8f}.words dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.bar{position:relative;border:0;padding:5px 9px;background:none;color:#f3f0fa;font:700 18px/1.2 "Courier Prime",monospace;min-height:32px}
+.bar::after{content:"";position:absolute;inset:0;background:#000;border-radius:2px;transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.bar:hover::after{background:#1b1b1b}.bar.off::after{transform:scaleX(0)}
+.secs{scroll-margin-top:76px;display:flex;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid var(--line)}
+.secs button{min-height:46px;padding:8px 2px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);font-weight:600;font-size:17px}
+.secs button:hover{color:var(--ink)}.secs button[aria-selected=true]{color:var(--ink);border-color:#fefc8f}
+.pane{padding-top:22px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);align-items:start}
+fieldset{border:0;margin:0 0 24px;padding:0}legend{font:800 21px/1.2 Archivo,sans-serif;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:7px}.opts label{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.3}
+.opts label:hover{border-color:var(--ink)}.opts label:has(:checked){background:#fefc8f;color:#17141f;border-color:#fefc8f}.opts label:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.opts b{font-weight:600}.opts small{display:block;font-size:15px;color:var(--soft)}.opts label:has(:checked) small{color:#4a4530}
+.opts input{width:18px;height:18px;margin:0;accent-color:#17141f}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.f .w{grid-column:1/-1}
+.f label{display:block;font-weight:600;margin-bottom:3px}.f small{font-weight:400;font-size:15px;color:var(--soft)}
+.f input,.f textarea,.f select,.when input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);line-height:1.45}
+.f textarea{min-height:110px;resize:vertical}
+.tip{border-top:3px solid #fefc8f;padding-top:8px;margin-top:14px}
+.btn,.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.go{border-color:#fefc8f;background:#fefc8f;color:#17141f}
+.link{min-height:44px;padding:0;border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* the letter */
+.side{position:sticky;top:78px}
+.paper{position:relative;background:var(--paper);color:var(--type);border-radius:3px;padding:clamp(18px,2.6vw,34px);font:16px/1.5 "Courier Prime",monospace;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.paper pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.paper mark{background:#ffe36b;color:inherit;padding:0 2px}
+.stamp{display:inline-block;font:900 26px/1 Archivo,sans-serif;letter-spacing:.06em;color:var(--stamp);border:4px solid;border-radius:6px;padding:7px 11px 6px;transform:rotate(-7deg);white-space:nowrap}
+.paper .stamp{float:right;margin:0 0 10px 14px}
+.st-ok{color:#1c7a4c}.st-wait{color:#5d5670}
+.ask .st-ok{color:#4cc38a}.ask .st-wait{color:#b8b0cc}.ask .stamp{color:#ff7285}.ask .stamp.st-ok{color:#4cc38a}.ask .stamp.st-wait{color:#b8b0cc}
+/* tracking */
+.ask{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:start}
+.ask h3{font-size:21px}.ask .stamp{font-size:21px;margin-top:6px;justify-self:start}.ask .full{grid-column:1/-1}.ask .big{font:800 24px/1.25 Archivo,sans-serif;margin-top:8px}
+.when{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.when label{font-weight:600;display:block;margin-bottom:3px}.when input{width:180px;background:var(--bg)}
+.ask .paper{margin-top:4px}
+.empty{max-width:60ch}
+/* how it works */
+.laws{width:100%;border-collapse:collapse;margin-top:12px}.laws th,.laws td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}.laws thead th{border:0;font:800 23px/1 Archivo,sans-serif}.laws tbody th{font-weight:600;color:var(--soft);width:20%}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:30px}.two h2{font-size:21px;margin-bottom:6px}.two ul{margin:0;padding-inline-start:1.2em}.two li+li{margin-top:5px}
+.sm{display:none}#paper{display:none}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.side{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.lg{display:none}.sm{display:inline}.secs{gap:0;justify-content:space-between}.two,.ask{grid-template-columns:minmax(0,1fr)}.acts>*{flex:1 1 auto}.bar{font-size:16px;padding:5px 7px}.words div{grid-template-columns:50px 1fr;gap:8px}
+ .laws thead{display:none}.laws tr{display:block;border-top:1px solid var(--line);padding:12px 0}.laws th,.laws td{display:block;border:0;padding:3px 0;width:auto!important}.laws td::before{content:attr(data-l) ": ";font-weight:700}}
+@media(prefers-reduced-motion:no-preference){.thunk{animation:thunk .28s cubic-bezier(.2,1.6,.4,1)}@keyframes thunk{from{transform:rotate(-2deg) scale(1.7);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.bar::after{transition:none}}
+@media print{body.pp>*:not(#paper){display:none!important}body.pp{background:#fff;color:#000}body.pp #paper{display:block;white-space:pre-wrap;font:12pt/1.5 "Courier Prime",monospace}}
+</style>
+<link rel="canonical" href="https://prologicstrategies.com/study/foia/">
+<meta property="og:url" content="https://prologicstrategies.com/study/foia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta property="og:title" content="Flo FOIA: ask for the records">
+<meta property="og:description" content="Write a public records request in a few minutes. We pick the right law, write the letter, count the days and help you appeal. Free.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<script src="/assets/stats.js?v=1212a" defer></script>
+<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+</head>
+<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/law/">&larr; The Letter of the Law</a></nav>
+<header class="band lead"><div class="wrap hero">
+ <div><h1>Flo FOIA</h1>
+ <p class="lede">The government works for you, so you get to see its files. We'll write the letter and count the days.</p></div>
+ <dl class="words" id="words" aria-label="What the name stands for"></dl>
+</div></header>
+
+<main id="main" class="band"><div class="wrap">
+ <div class="secs" id="secs" role="tablist" aria-label="Flo FOIA sections"></div>
+
+ <section class="pane" id="p-write" role="tabpanel" aria-labelledby="t-write">
+  <article class="work">
+   <form id="form" data-calm onsubmit="return false">
+    <fieldset><legend>Who has the records?</legend><div class="opts" id="who"></div></fieldset>
+    <fieldset><legend>What do you want to see?</legend><div class="f"><div class="w"><label class="vh" for="want">What do you want to see?</label><select id="want"></select></div></div></fieldset>
+    <fieldset><legend>The details</legend><div class="f" id="details"></div><div class="tip" id="tip" hidden></div></fieldset>
+    <fieldset><legend>Who's asking?</legend><div class="f"><div class="w"><label for="me-name">Your name</label><input id="me-name" autocomplete="name"></div><div class="w"><label for="me-reach">Email or mailing address</label><input id="me-reach" autocomplete="email"></div><p class="note w" id="nameNote" style="margin:0"></p></div></fieldset>
+   </form>
+   <div class="side"><h2 class="vh">Your letter</h2>
+    <div class="paper"><span class="stamp" id="lawStamp" aria-live="polite"></span><pre id="letter"></pre></div>
+    <p style="margin-top:14px" id="how"></p>
+    <div class="acts"><button type="button" class="go" id="copy">Copy the letter</button><a class="btn" id="send" target="_blank" rel="noopener"></a><a class="btn" id="mail">Email it</a><button type="button" class="btn" id="print">Print</button></div>
+    <p class="note" id="msg" role="status" style="margin-top:8px"></p>
+    <div class="acts" style="border-top:1px solid var(--line);padding-top:14px"><button type="button" class="btn" id="sent">I sent it. Start the clock</button></div>
+   </div>
+  </article>
+ </section>
+
+ <section class="pane" id="p-track" role="tabpanel" aria-labelledby="t-track" hidden></section>
+
+ <section class="pane" id="p-how" role="tabpanel" aria-labelledby="t-how" hidden>
+  <h2>Three laws, three names</h2>
+  <p style="margin-top:6px;max-width:72ch">FOIA only covers federal agencies. New York and New Jersey each have their own law, and using the right name keeps your request moving.</p>
+  <table class="laws"><thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">FOIL</th><th scope="col">OPRA</th><th scope="col">FOIA</th></tr></thead><tbody>
+   <tr><th scope="row">Who it covers</th><td data-l="FOIL">New York State, cities, towns, schools, police</td><td data-l="OPRA">New Jersey, its counties, towns, schools, police</td><td data-l="FOIA">Federal agencies like the FBI or ICE</td></tr>
+   <tr><th scope="row">They have to answer in</th><td data-l="FOIL">5 business days. That can be a yes, a no, or a letter saying when</td><td data-l="OPRA">7 business days</td><td data-l="FOIA">20 business days. They can take 10 more in unusual cases</td></tr>
+   <tr><th scope="row">If they say no</th><td data-l="FOIL">Appeal to the agency within 30 days</td><td data-l="OPRA">File with the state's Government Records Council or in court within 45 days</td><td data-l="FOIA">Appeal to the agency. You get at least 90 days</td></tr>
+   <tr><th scope="row">If they ignore you</th><td data-l="FOIL">The law treats that as a no, so you can appeal</td><td data-l="OPRA">The law treats that as a no, so you can file</td><td data-l="FOIA">You can go to court without waiting for an appeal</td></tr>
+   <tr><th scope="row">The law itself</th><td data-l="FOIL"><a href="https://www.nysenate.gov/legislation/laws/PBO/89">Public Officers Law § 89</a></td><td data-l="OPRA"><a href="https://www.nj.gov/grc/register">Government Records Council</a></td><td data-l="FOIA"><a href="https://www.law.cornell.edu/uscode/text/5/552">5 U.S.C. § 552</a></td></tr>
+  </tbody></table>
+  <div class="two">
+   <div><h2>Get more back</h2><ul><li>Ask for records, not answers. “The contract for the new cameras” works. “Why did you buy cameras?” doesn't.</li><li>Name the place, the people and the dates.</li><li>Send two small requests instead of one huge one.</li><li>In New York, you don't have to say why you want it.</li></ul></div>
+   <div><h2>Don't stop at no</h2><p>New York City's Comptroller checked how the NYPD handled requests for body camera video from 2020 to 2024. People filed 355 appeals, and 344 of them were granted. <a href="https://comptroller.nyc.gov/newsroom/nypd-does-not-comply-with-foil-obligations-for-body-worn-camera-footage-nyc-comptroller-audit-finds/">Read the audit</a>.</p><p style="margin-top:8px">When we appeal, we make them explain it in writing.</p></div>
+  </div>
+ </section>
+
+ <p class="note" style="border-top:1px solid var(--line);margin-top:34px;padding-top:16px">What you type stays in this browser. We never see it. On a shared computer, clear your requests before you leave. This is general information, not legal advice, and we aren't lawyers. Deadlines were checked on <span id="ck"></span>. Got records back, or found a mistake? <a href="/home/#pullup">Tell us</a>.</p>
+</div>
+<noscript><p>This page needs JavaScript. New York has sample request letters at <a href="https://opengovernment.ny.gov/">opengovernment.ny.gov</a>.</p></noscript>
+</main>
+<div id="paper"></div>
+
+<script src="laws.js?v=1229a"></script>
+<script>
+{
+const {LAWS,AGENCY,ASKS,CHECKED}=window.FLO,$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const PARAMS=new URLSearchParams(location.search);
+let D=store.get("flo-draft")||{},R=store.get("flo-asks")||[];D.v=D.v||{};
+const lawPlace={NYC:"nyc",NY:"ny",NJ:"nj"}[store.get("lol-j")];
+if(LAWS[PARAMS.get("who")])D.who=PARAMS.get("who");if(!LAWS[D.who])D.who=lawPlace||"nyc";
+if(ASKS.some(a=>a.id===PARAMS.get("want")))D.want=PARAMS.get("want");
+const fits=()=>ASKS.filter(a=>a.for.includes(D.who)),ask=()=>fits().find(a=>a.id===D.want)||fits()[0];
+const save=()=>store.set("flo-draft",D);
+
+// The name: six bars to slide away
+$("#words").innerHTML=[["FLO",["Freedom","Liberty","Opportunity"]],["FOIA",["Facts Of","Inquired","Accountability"]]].map(([k,w])=>`<div><dt>${k}</dt><dd>${w.map(x=>`<button type="button" class="bar" title="Tap to uncover">${x}</button>`).join("")}</dd></div>`).join("");
+$("#words").addEventListener("click",e=>{const b=e.target.closest(".bar");if(b)b.classList.toggle("off")});
+setTimeout(()=>document.querySelectorAll(".bar").forEach((b,i)=>setTimeout(()=>b.classList.add("off"),i*260)),1500);
+
+// Dates. Business days skip weekends and federal holidays; the page says local holidays can add a day.
+const nice=(d,o={weekday:"long",month:"long",day:"numeric",year:"numeric"})=>new Intl.DateTimeFormat("en-US",{...o,timeZone:"UTC"}).format(d);
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m&&+m[1]>1900?new Date(Date.UTC(+m[1],m[2]-1,+m[3])):null};
+const iso=d=>d.toISOString().slice(0,10),plus=(d,n)=>new Date(d.getTime()+n*864e5);
+const today=()=>{const n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))};
+function holidays(y){const u=(m,d)=>new Date(Date.UTC(y,m,d)),nth=(m,w,n)=>{const f=u(m,1);return plus(f,(w-f.getUTCDay()+7)%7+(n-1)*7)},last=(m,w)=>{const l=u(m+1,0);return plus(l,-((l.getUTCDay()-w+7)%7))};
+ const fix=[u(0,1),u(5,19),u(6,4),u(10,11),u(11,25),new Date(Date.UTC(y+1,0,1))].map(d=>d.getUTCDay()===6?plus(d,-1):d.getUTCDay()===0?plus(d,1):d);
+ return new Set([...fix,nth(0,1,3),nth(1,1,3),last(4,1),nth(8,1,1),nth(9,1,2),nth(10,4,4)].map(iso))}
+const work=(d,n)=>{let x=d;while(n>0){x=plus(x,1);const w=x.getUTCDay();if(w&&w<6&&!holidays(x.getUTCFullYear()).has(iso(x)))n--}return x};
+
+// The form
+$("#who").innerHTML=Object.entries(LAWS).map(([k,l])=>`<label><input type="radio" name="who" value="${k}"><span><b>${esc(l.n)}</b><small>${esc(l.ex)}</small></span></label>`).join("");
+function drawForm(){
+ const l=LAWS[D.who],a=ask();D.want=a.id;
+ // Each kind of request keeps its own details; only the agency carries over.
+ if(D.last&&D.last!==a.id){D.by=D.by||{};D.by[D.last]=D.v;D.v={...(D.by[a.id]||{}),agency:D.v.agency||""}}D.last=a.id;save();
+ $(`#who [value=${D.who}]`).checked=true;
+ $("#want").innerHTML=fits().map(x=>`<option value="${x.id}">${esc(x.t)}</option>`).join("");$("#want").value=a.id;
+ const ag=AGENCY[D.who],box=([k,lab,t,h])=>`<div class="${t==="text"||t==="area"?"w":""}"><label for="d-${k}">${esc(lab)}${h?` <small>${esc(h)}</small>`:""}</label>${t==="area"?`<textarea id="d-${k}" data-k="${k}"></textarea>`:`<input id="d-${k}" data-k="${k}" type="${t}" autocomplete="off">`}</div>`;
+ const notes=store.get("law-notes"),canUse=(a.id==="video"||a.id==="report")&&notes&&(notes.date||notes.where);
+ $("#details").innerHTML=(canUse?'<div class="w"><button type="button" class="btn" id="useNotes">Fill in from my incident notes</button></div>':"")
+  +`<div class="w"><label for="d-agency">Which agency?</label><input id="d-agency" data-k="agency" list="ags" autocomplete="off"><datalist id="ags">${ag.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>`+a.f.map(box).join("");
+ document.querySelectorAll("#details [data-k]").forEach(i=>i.value=D.v[i.dataset.k]||"");
+ $("#me-name").value=D.name||"";$("#me-reach").value=D.reach||"";
+ const tip=a.tip&&a.tip[D.who];$("#tip").hidden=!tip;$("#tip").textContent=tip||"";
+ $("#nameNote").textContent=D.who==="nj"?"Use your real name. New Jersey won't let you challenge a no if you asked anonymously.":"They need a way to send the records back to you.";
+ $("#how").textContent=l.how;$("#send").href=l.send[0];$("#send").textContent=l.send[1];
+ const st=$("#lawStamp");if(st.textContent!==l.k){st.textContent=l.k;st.classList.remove("thunk");void st.offsetWidth;st.classList.add("thunk")}
+ drawLetter()}
+const human=v=>{const o={...v};for(const k of["date","from","till"])if(day(o[k]))o[k]=nice(day(o[k]),{month:"long",day:"numeric",year:"numeric"});
+ const t=/^(\d\d):(\d\d)$/.exec(o.time||"");if(t)o.time=((+t[1]+11)%12+1)+":"+t[2]+(+t[1]<12?" a.m.":" p.m.");return o};
+function letter(){
+ const l=LAWS[D.who],a=ask(),v=human(D.v),xs=[];
+ for(const k in v)if(k!=="agency"&&!a.f.some(f=>f[0]===k))delete v[k];
+ const add=a.add&&a.add[D.who];
+ const lines=[nice(today(),{month:"long",day:"numeric",year:"numeric"}),"",l.to,D.v.agency||"[agency name]","",`Re: ${l.k==="STATE LAW"?"Public records":l.k} request`,"",`Dear ${l.to}:`,"",
+  `Under ${l.full}, I am requesting:`,"",a.w(v),""];
+ if(add)lines.push(add,"");
+ lines.push("Please send electronic copies by email if you can. Please tell me before charging me anything.","");
+ if(D.who==="us")lines.push("I am asking as an individual, not for a business. If releasing these records would help the public understand how the government works, please waive any fees.","");
+ lines.push("If any part is denied, please release the rest, tell me in writing which rule you are relying on, and tell me how to appeal.","",
+  l.bd?`I look forward to your answer within ${l.bd} business days, as the law requires.`:"I look forward to your answer within the time the law allows.","","Thank you,",D.name||"[your name]",D.reach||"[email or mailing address]");
+ return lines.join("\n")}
+const show=t=>esc(t).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`);
+const subject=()=>`${LAWS[D.who].k==="STATE LAW"?"Public records":LAWS[D.who].k} request`;
+function drawLetter(){const t=letter();$("#letter").innerHTML=show(t);$("#mail").href="mailto:?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(t)}
+$("#who").addEventListener("change",e=>{D.who=e.target.value;D.v.agency="";save();drawForm()});
+$("#want").addEventListener("change",e=>{D.want=e.target.value;save();drawForm()});
+$("#details").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){D.v[k]=e.target.value;save();drawLetter()}});
+$("#details").addEventListener("click",e=>{if(e.target.id!=="useNotes")return;const n=store.get("law-notes")||{};D.v={...D.v,date:n.date||D.v.date,time:n.time||D.v.time,place:n.where||D.v.place,who:n.who||D.v.who};save();drawForm();$("#msg").textContent="Filled in from your notes. Check the letter."});
+$("#me-name").addEventListener("input",e=>{D.name=e.target.value;save();drawLetter()});$("#me-reach").addEventListener("input",e=>{D.reach=e.target.value;save();drawLetter()});
+const gaps=()=>(letter().match(/\[[^\]]+\]/g)||[]).length;
+async function copy(t,m){try{await navigator.clipboard.writeText(t);m.textContent="Copied."+(m.id==="msg"&&gaps()?" Fill in the yellow spots before you send it.":"")}catch(e){m.textContent="Your browser blocked copying. Use Print instead."}}
+$("#copy").addEventListener("click",()=>copy(letter(),$("#msg")));
+const out=t=>{$("#paper").textContent=t;document.body.classList.add("pp");window.print()};addEventListener("afterprint",()=>{document.body.classList.remove("pp");$("#paper").textContent=""});
+$("#print").addEventListener("click",()=>out(letter()));
+$("#sent").addEventListener("click",()=>{if(gaps()){$("#msg").textContent="Fill in the yellow spots first, so we know what you're tracking.";$("#letter mark").scrollIntoView({block:"center"});return}
+ R.unshift({id:Date.now().toString(36),who:D.who,agency:D.v.agency,t:ask().t,want:D.want,w:ask().w(human(D.v)).replace(/\.$/,""),sent:iso(today()),st:"sent",name:D.name,reach:D.reach});store.set("flo-asks",R);D.v={};D.by={};save();drawForm();$("#msg").textContent="";drawTrack();go("track",true)});
+
+// Tracking
+function state(r){
+ const l=LAWS[r.who],s=day(r.sent),t=today();
+ if(r.st==="got")return{k:"RELEASED",c:"st-ok",big:"You got them. Nice work.",p:"Read all of it, and look for pages that are missing or blacked out. You can still appeal those parts."};
+ if(r.st==="no"){const d=day(r.no),e=d&&l.ap?plus(d,l.ap):null,left=e?Math.round((e-t)/864e5):null;
+  return{k:"DENIED",big:e?(left>=0?`${r.who==="nj"?"File":"Appeal"} by ${nice(e)}. ${left===0?"That's today.":left===1?"1 day left.":left+" days left."}`:`The ${l.ap} days ended ${nice(e)}. Ask a lawyer, or send a new request.`):"Look up your state's appeal deadline today.",date:e,app:true,
+   p:r.who==="us"?"Your denial letter has the exact date. By law it's at least 90 days.":r.who==="nj"?"In New Jersey you don't appeal to the agency. You file a complaint with the state, or go to court.":r.who==="xx"?"It should be in the letter they sent you.":"Send the appeal below. The agency has 10 business days to answer it."}}
+ if(r.st==="date"){const d=day(r.due);if(!d||d>=t)return{k:"PENDING",c:"st-wait",big:d?`They said ${nice(d)}.`:"When did they say they'd answer?",p:"We'll mark it late if that day passes."};
+  return{k:"LATE",big:`They missed ${nice(d)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
+ if(!l.bd)return{k:"SENT",c:"st-wait",big:"Waiting on their answer.",p:"We don't have this state's deadline yet. Look it up so you know when they're late."};
+ const e=work(s,l.bd);if(e>=t)return{k:"SENT",c:"st-wait",big:`They should answer by about ${nice(e)}.`,date:e,p:"Counted from the day you sent it. Local holidays can add a day."};
+ return{k:"LATE",big:`Their answer was due about ${nice(e)}.`,late:true,app:r.who!=="xx",p:lateTxt(r)}}
+const lateTxt=r=>r.who==="us"?"Call the agency's FOIA contact and ask for a date. You can also get free help from the federal FOIA mediator. If they stay silent, the law lets you go to court without appealing first.":r.who==="nj"?"In New Jersey, no answer counts as a no. You have 45 days from the missed deadline to file with the state or in court.":r.who==="xx"?"Write back and ask for a date.":"In New York, no answer counts as a no, so you can appeal now. Do it within 30 days to be safe.";
+function appeal(r,late){
+ const l=LAWS[r.who],when=nice(day(r.sent),{month:"long",day:"numeric",year:"numeric"}),body=late?`${r.who==="us"?"The law gave the agency 20 business days":"The law gave the agency 5 business days"} to respond. I have not received ${r.who==="us"?"a decision":"the answer the law requires"}.`:"The agency denied my request in whole or in part.";
+ if(r.who==="us"&&late)return `${nice(today(),{month:"long",day:"numeric",year:"numeric"})}\n\nFOIA Public Liaison\n${r.agency}\n\nRe: FOIA request sent ${when}\n\nOn ${when}, I sent a FOIA request for: ${(r.w||r.t).replace(/^All /,"all ")}. ${body}\n\nPlease tell me the tracking number, where my request stands and the date I can expect a decision.\n\nThank you,\n${r.name}\n${r.reach}`;
+ return `${nice(today(),{month:"long",day:"numeric",year:"numeric"})}\n\n${r.who==="us"?"FOIA Appeals Officer":"Records Access Appeals Officer"}\n${r.agency}\n\nRe: ${l.k} appeal, request sent ${when}\n\nI am appealing under ${l.full}.\n\nOn ${when}, I requested: ${(r.w||r.t).replace(/^All /,"all ")}. ${body}\n\nGovernment records are presumed open. If the agency believes a rule lets it hold something back, please name the rule, explain how it applies to each record, and release everything else.\n\n${r.who==="us"?"Please decide this appeal within 20 business days.":"Please decide this appeal within 10 business days, as the law requires, and send a copy to the Committee on Open Government."}\n\nThank you,\n${r.name}\n${r.reach}`}
+function drawTrack(){
+ const n=R.filter(r=>["LATE","DENIED"].includes(state(r).k)).length;$("#t-track .n").textContent=R.length?` (${R.length})`:"";
+ $("#p-track").innerHTML=!R.length?'<div class="empty"><h2>Nothing on the clock yet</h2><p style="margin:6px 0 14px">Write a request and tap “I sent it.” We\'ll count the days and tell you when they\'re late.</p><button type="button" class="go" data-a="write">Write a request</button></div>'
+ :R.map(r=>{const s=state(r),l=LAWS[r.who],let_=s.app&&r.who!=="nj";
+  return `<article class="ask" data-id="${r.id}"><div><h3>${esc(r.t)}</h3><p class="note">${esc(r.agency)}. ${l.k==="STATE LAW"?"Request":l.k} sent ${nice(day(r.sent),{month:"short",day:"numeric",year:"numeric"})}</p><p class="big">${esc(s.big)}</p><p style="margin-top:4px;max-width:68ch">${esc(s.p)}</p></div><span class="stamp ${s.c||""}">${s.k}</span>
+  ${r.st==="date"||r.st==="no"?`<div class="full when"><span><label for="w-${r.id}">${r.st==="no"?"Date they said no":"Date they gave you"}</label><input type="date" id="w-${r.id}" data-f="${r.st==="no"?"no":"due"}" value="${(r.st==="no"?r.no:r.due)||""}"></span></div>`:""}
+  ${let_?`<details class="full"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">${r.who==="us"&&s.late?"Read the follow-up letter":"Read the appeal letter"}</summary><div class="paper"><pre>${show(appeal(r,s.late))}</pre></div></details>`:""}
+  <div class="full acts" style="margin-top:0">${let_?`<button type="button" class="go" data-a="copyapp">Copy the ${r.who==="us"&&s.late?"follow-up":"appeal"}</button>`:""}${let_&&/NYPD|Police Department/i.test(r.agency)&&r.who==="nyc"?'<a class="btn" data-a="mailapp">Email the NYPD appeals office</a>':""}${r.who==="nj"&&(s.app)?'<a class="go" href="https://www.nj.gov/grc/register">File with the state</a>':""}${r.who==="us"&&(s.app)?'<a class="btn" href="https://www.archives.gov/ogis">Get a federal mediator</a>':""}
+  ${s.date?'<button type="button" class="btn" data-a="ics">Add to my calendar</button>':""}${r.st!=="got"?`<button type="button" class="btn" data-a="got">I got records</button>${r.st!=="date"?'<button type="button" class="btn" data-a="date">They gave me a date</button>':""}${r.st!=="no"?'<button type="button" class="btn" data-a="no">They said no</button>':""}`:'<button type="button" class="btn" data-a="no">Part was held back</button>'}
+  <button type="button" class="link" data-a="del">Remove</button></div><p class="note full" role="status"></p></article>`}).join("")+'<button type="button" class="btn" data-a="write">Write another request</button>'}
+const keep=()=>{store.set("flo-asks",R);drawTrack()};
+$("#p-track").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a==="write")return go("write",true);
+ const box=b.closest(".ask"),r=R.find(x=>x.id===box.dataset.id),s=state(r);
+ if(a==="copyapp")return copy(appeal(r,s.late),box.querySelector("[role=status]"));
+ if(a==="mailapp"){location.href="mailto:FOILAPPEALS@nypd.org?subject="+encodeURIComponent("FOIL appeal, request sent "+r.sent)+"&body="+encodeURIComponent(appeal(r,s.late));return}
+ if(a==="ics"){const q=x=>iso(x).replace(/-/g,""),al=n=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Records request","TRIGGER:-P"+n+"D","END:VALARM"],t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Prologic Strategies//Flo FOIA//EN","BEGIN:VEVENT","UID:"+r.id+"@prologicstrategies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+q(s.date),"DTEND;VALUE=DATE:"+q(plus(s.date,1)),"SUMMARY:"+(r.st==="no"?"Last day to appeal records request":"Records request answer due"),...(r.st==="no"?[...al(14),...al(3)]:al(0)),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));x.download="records-request.ics";document.body.append(x);x.click();x.remove();return}
+ if(a==="del"){if(b.dataset.sure){R=R.filter(x=>x!==r);keep()}else{b.dataset.sure=1;b.textContent="Tap again to remove it"}return}
+ r.st=a;if(a==="no"&&!r.no)r.no=iso(today());keep();const st=document.querySelector(`[data-id="${r.id}"] .stamp`);st&&st.classList.add("thunk")});
+$("#p-track").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;R.find(x=>x.id===e.target.closest(".ask").dataset.id)[f]=e.target.value;keep()});
+
+// Sections
+const SECS=[["write","Write it","Write it"],["track","Track it","Track it"],["how","How it works","How it works"]];
+$("#secs").innerHTML=SECS.map(([k,f])=>`<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" data-k="${k}">${f}<span class="n"></span></button>`).join("");
+function go(k,focus){SECS.forEach(([x])=>{const on=x===k,b=$("#t-"+x);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$("#p-"+x).hidden=!on});try{history.replaceState(null,"",location.pathname+(k==="write"?"":"#"+k))}catch(e){}if(focus){$("#t-"+k).focus({preventScroll:true});$("#secs").scrollIntoView({block:"start"})}}
+$("#secs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)go(b.dataset.k)});
+$("#secs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=SECS.findIndex(x=>$("#t-"+x[0])===document.activeElement);if(i<0)return;e.preventDefault();const k=SECS[(i+d+3)%3][0];go(k);$("#t-"+k).focus()});
+$("#ck").textContent=CHECKED;drawForm();drawTrack();
+const h=location.hash.slice(1);go(SECS.some(x=>x[0]===h)?h:"write");
+}
+</script>
+<script src="/assets/questlog.js?v=1220b" defer></script>
+<script src="/assets/site-nav.js?v=1229a" defer></script>
+</body>
+</html>

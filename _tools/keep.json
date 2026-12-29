@@ -20,6 +20,8 @@
   {"what": "Ladder of Law: Request my state button", "file": "study/explainers/ladder-of-law/index.html", "text": "Request my state"},
   {"what": "Ladder of Law: where the states agree", "file": "study/explainers/ladder-of-law/index.html", "text": "Where the states agree"},
   {"what": "Ladder of Law: headline follows the topic", "file": "study/explainers/ladder-of-law/laws.js", "text": "Suing under state or local law"},
+  {"what": "Flo FOIA: letter writer", "file": "study/foia/laws.js", "text": "Open Public Records Act"},
+  {"what": "Flo FOIA: the clock", "file": "study/foia/index.html", "text": "Start the clock"},
   {"what": "The Letter of the Law: write it down", "file": "study/law/index.html", "text": "Write it down while you remember"},
   {"what": "The Letter of the Law: deadline helper", "file": "study/law/index.html", "text": "Don't miss the deadline"},
   {"what": "The Letter of the Law: police records lookup", "file": "study/law/help.js", "text": "50-a.org"},
