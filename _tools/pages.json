@@ -1178,8 +1178,22 @@
    "sitemap": true
   },
   {
+   "path": "/study/law/",
+   "name": "The Letter of the Law",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
    "path": "/study/explainers/ladder-of-law/",
    "name": "Ladder of Law: traffic stops",
+   "area": "archive",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/study/explainers/constitution/",
+   "name": "The Constitution in seven days",
    "area": "archive",
    "status": "live",
    "sitemap": true
@@ -1243,6 +1257,41 @@
   {
    "path": "/abilities/",
    "name": "short address -> /study/explainers/strategems-abilities/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/constitution/",
+   "name": "short address -> /study/explainers/constitution/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/law/",
+   "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/letterofthelaw/",
+   "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/letter/",
+   "name": "short address -> /study/law/",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/lol/",
+   "name": "short address -> /study/law/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false

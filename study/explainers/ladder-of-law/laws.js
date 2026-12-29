@@ -9,9 +9,26 @@
      g good practice: protects people, or makes police explain themselves or keep records
      y sketchy: leaves a loophole, is unsettled, or puts the work of proving it on the person
      r harmful: takes away a remedy, leaves the person with the cost, or lets nobody keep track
+   5. In TOPICS, add each new rule's id to every topic it belongs to. The topic dropdown filters by these lists.
    Comparison cell: [text, color], with "open" for still to confirm. Never guess: use "open".
    Rule flags (f): l = red | mid | ok, on = {question id: [answers that raise it]}, w = what to tell the person. */
 window.LADDER={
+// What the page is about. t: headline, d: the line under it, ids: rules it shows (recording rules named rec-* join "rec" by themselves).
+TOPICS:{
+ all:{t:"Traffic stops",d:"Every rule an officer works under at a traffic stop, stacked from department policy up to the U.S. Constitution. A higher rung overrules a lower one."},
+ pretext:{t:"Pretext stops",d:"A pretext stop is when an officer uses a small violation as cover to stop you for some other reason. The Supreme Court allows it, so any real protection has to come from your state or city.",
+  ids:["us4-stop","us14-ep","ny-a1s12","ia-brown","de-juliano","pa-chase","va-equip","fl-a1s12","ga-par13","nyc-14151"]},
+ ask:{t:"Searching your car",d:"When an officer can ask to search, when they need more than a hunch, and whether they have to tell you that you can say no.",
+  ids:["us4-consent","us4-frisk","wv-a3s6","nj-carty","nyc-consent","dc-consent","md-1211","pa-alexander","va-odor","ct-5433o","ct-5433p","fl-odor","ga-odor","ga-17530","ga-4087601"]},
+ widen:{t:"Dragging out a stop",d:"A traffic stop is supposed to end when the ticket is done. This covers extra questions, waiting on a dog, getting ordered out of the car, and being held after it should be over.",
+  ids:["us4-prolong","us4-out","us4-frisk","mn-sargent","mn-askerooth","de-caldwell","ct-jenkins","ct-5433o","ga-allen","nypd-21211"]},
+ rec:{t:"Right to record police",d:"Whether you can film officers doing their job in public, and what you can do if they stop you or take your phone.",
+  ids:["ny-79p","nyc-14189","md-2109","ct-52571j","fl-84331"]},
+ sue:{t:"Suing under state or local law",d:"Federal civil rights cases run into qualified immunity. This is about whether your state or city gives you another way to get paid back when an officer breaks the law.",
+  ids:["usc1983","usc242","usc12601","wv-a3s6","nj-ncra","ia-burnett","ny-79p","nyc-14151","nyc-14189","md-art26","pa-jones","va-1959","ct-52571k","ct-52571j","ct-sb397","fl-garcia","ga-par9"]},
+ data:{t:"Records of who gets stopped",d:"Whether officers have to write down why they stopped you and your race. Without records, nobody can prove a pattern.",
+  ids:["us14-ep","wv-17g","wv-149csr5","wvsp-manual","nyc-14174","nypd-212123","dc-stops","md-2109","md-25113","pa-6329","va-5230","ct-541m","fl-316614","ga-nodata"]}
+},
 CIRCUITS:{
  "1":{n:"1st Circuit",ok:true,c:"Glik v. Cunniffe (1st Cir. 2011)"},
  "2":{n:"2nd Circuit",ok:true,c:"Massimino v. Benoit (2d Cir. Aug. 2026)",
@@ -590,3 +607,12 @@ RULES:[
   f:[{l:"mid",on:{odor:["Yes"]},w:"In part of Florida the smell alone isn't enough for a search anymore. Find out which appeals district covers the county."}]}
 ]
 };
+
+// The answer for one place and one topic, as [text, color]. Used by the Ladder and by The Letter of the Law.
+window.LADDER.cell=(k,q)=>{
+ const L=window.LADDER,p=L.PLACES[k];if(p.cmp&&p.cmp[q])return p.cmp[q];
+ if(q==="rec"){const c=L.CIRCUITS[p.cir];return c.ok?[`Yes (${c.n}${c.c.match(/\d{4}/)?", "+c.c.match(/\d{4}/)[0]:""})`,"g"]:[`No clear ${c.n} ruling yet`,"y"]}
+ return ["Not researched yet; the federal floor applies","open"];
+};
+// Some cells only say "Federal rule". Spell out what that rule is when the cell stands alone.
+window.LADDER.full=(tx,ask)=>/^Federal rule\b/.test(tx)?"Same as the federal rule: "+ask.fed.charAt(0).toLowerCase()+ask.fed.slice(1)+tx.replace(/^Federal rule/,""):tx;

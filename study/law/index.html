@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter of the Law · Prologic Strategies</title>
+<meta name="description" content="Know the rule, what to say, and who can help. Pick what happened and where, get a straight answer, write it down, and see your deadline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the friend who knows this stuff and stays calm
+   IDEA: people come here because something happened, so the page is sorted by what they need, not by statute
+   PICTURE: a yellow card you could hold up. The words to say out loud are the only thing on yellow
+   COLOUR and TYPE: sister page to the Ladder of Law and the Constitution guide (same plum field, same marks)
+   LAYOUT: one place picker, four tabs, one thing on screen at a time, the two deeper tools underneath */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f8,#121019);--panel:light-dark(#ffffff,#1d1a27);--ink:light-dark(#17141f,#ece9f3);
+--soft:light-dark(#5b5568,#a9a3b8);--field:light-dark(#2b2440,#231d36);--fieldink:#f3f0fa;
+--line:light-dark(#dcd8e4,#34304a);--teal:light-dark(#0f766e,#4fd1c1);
+--h:#4cc38a;--hink:#06170f;--b:#ffd84d;--bink:#1f1800;--f:#c62843;--fink:#fff;--a:#8fb4ff;--aink:#0b1633}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:800}h2{font-size:clamp(23px,2.6vw,29px);font-weight:800}
+p{margin:0}a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto}.band{padding:clamp(20px,3vw,34px) max(5vw,16px)}
+.lead{background:var(--field);color:var(--fieldink)}.lede{margin:8px 0 0;color:#d9d3e8}
+.note{font-size:15px;color:var(--soft);max-width:104ch}.sub{max-width:96ch;margin-top:6px}
+button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:is(a,button,select,textarea,summary,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.lede{max-width:64ch;font-size:18px}
+.pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:16px}.pick label{font-weight:600}
+.pick select{min-height:46px;max-width:100%;padding:8px 12px;border-radius:8px;border:1px solid #57497c;background:#fff;color:#17141f}
+.secs{scroll-margin-top:76px;display:flex;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid var(--line)}
+.secs button{min-height:46px;padding:8px 2px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);font-weight:600;font-size:17px}
+.secs button:hover{color:var(--ink)}.secs button[aria-selected=true]{color:var(--ink);border-color:#fefc8f}
+.sm{display:none}.pane{padding-top:22px;outline-offset:6px}
+/* what happened */
+.sit{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);align-items:start}
+.list h3{font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--soft);padding:0 12px;margin:14px 0 2px}.list h3:first-child{margin-top:0}
+.list button{display:block;width:100%;text-align:start;min-height:44px;padding:8px 12px;border-radius:8px;border:0;background:none;color:var(--ink)}
+.list button:hover{background:var(--panel)}.list button[aria-selected=true]{background:#fefc8f;color:#17141f;font-weight:600}
+.sit>select{display:none;width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ans{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.ans h2{font-size:23px;padding-inline-end:40px}.ans h3{font-size:16px;font-weight:700;margin:16px 0 3px}.ans ul{margin:0;padding-inline-start:1.2em}.ans p+p{margin-top:6px}
+.short{font-size:20px;line-height:1.4;margin-top:8px;font-weight:600}.ans .mk{margin-inline-end:4px}
+.mk{display:inline-block;font-size:14px;font-weight:600;line-height:1.5;padding:1px 10px;border-radius:99px;white-space:nowrap}
+.mk.g{background:var(--h);color:var(--hink)}.mk.y{background:var(--b);color:var(--bink)}.mk.r{background:var(--f);color:var(--fink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.go,.btn{display:inline-flex;align-items:center;min-height:46px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.go{border-color:#fefc8f;background:#fefc8f;color:#17141f}
+.link{min-height:44px;padding:0;border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:16px}
+/* what to say */
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.picks button{min-height:46px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
+.picks button:hover{border-color:var(--ink)}.picks button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.say{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);align-items:start}
+.hold{background:#fefc8f;color:#17141f;border-radius:14px;padding:clamp(20px,3vw,34px)}
+.hold h2{font-size:17px;font-weight:700}.hold p{font:800 clamp(24px,2.9vw,34px)/1.18 Archivo,sans-serif;margin-top:16px;text-wrap:balance}
+.tips h3{font-size:17px;font-weight:700;margin:0 0 4px}.tips ul{margin:0 0 16px;padding-inline-start:1.2em}.tips li+li{margin-top:4px}
+/* write it down */
+.down{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,32px);align-items:start}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}.f .w{grid-column:1/-1}
+.f label{display:block;font-weight:600;margin-bottom:3px}.f small{font-size:15px;font-weight:400;color:var(--soft)}
+.f input,.f textarea{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);line-height:1.45}
+.f textarea{min-height:92px;resize:vertical}.f textarea.big{min-height:150px}
+.due{background:var(--field);color:var(--fieldink);border-radius:14px;padding:clamp(16px,2.2vw,24px)}
+.due h2{font-size:20px}.due p{margin-top:8px}.due .day{font:800 27px/1.15 Archivo,sans-serif;color:#fefc8f}.due .day small{display:block;font:600 16px/1.4 "Source Sans 3",sans-serif;color:#f3f0fa}
+.due a,.due .link{color:#7fe3d6}.due .btn{border-color:#8d7fb5;color:#f3f0fa;margin-top:12px}.due .btn:hover{border-color:#fff}.due .tiny{font-size:15px;color:#d9d3e8}
+/* get help */
+.help{list-style:none;margin:0;padding:0}.help li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.help b{font-family:Archivo,sans-serif;font-size:18px;line-height:1.25;display:block}.help .need{color:var(--soft);font-size:16px}
+.help .tel{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.tel a.go{min-height:44px;font-variant-numeric:tabular-nums}
+.where{font-size:20px;margin:22px 0 8px}.where:first-child{margin-top:0}
+/* the two tools */
+.deeper{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}.deeper h2{font-size:22px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.tools a{display:block;background:var(--field);color:var(--fieldink);border-radius:14px;padding:18px 22px;text-decoration:none}
+.tools a:hover b{text-decoration:underline;text-underline-offset:4px}.tools b{display:block;font:800 21px/1.2 Archivo,sans-serif;color:#fefc8f;margin-bottom:4px}
+#paper{display:none}
+@media(max-width:900px){.sit,.say,.down{grid-template-columns:minmax(0,1fr)}.list{display:none}.sit>select{display:block}.help li{grid-template-columns:minmax(0,1fr)}.help .tel{flex-direction:row;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}}
+@media(max-width:640px){.lg{display:none}.sm{display:inline}.secs{gap:0;justify-content:space-between}.secs button{font-size:16px;padding:8px 1px}.pane{padding-top:16px}
+ .tools,.f{grid-template-columns:minmax(0,1fr)}.picks{display:grid;grid-template-columns:1fr 1fr}.picks button{padding:8px 4px}.pick select{width:100%}.acts>*{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.in{animation:in .2s ease-out}@keyframes in{from{opacity:.3}}}
+@media print{body.pp>*:not(#paper){display:none!important}body.pp{background:#fff;color:#000}body.pp #paper{display:block;font-size:12pt}
+ #paper h1{font-size:20pt}#paper h2{font-size:14pt;margin:14pt 0 4pt}#paper p{white-space:pre-wrap}#paper .c{break-inside:avoid;border:1.5pt solid #000;border-radius:8pt;padding:10pt 14pt;margin-top:10pt}#paper .c h2{margin-top:0}#paper .c strong{display:block;font-size:14pt}#paper ul{margin:4pt 0 0;padding-inline-start:16pt}}
+</style>
+<link rel="canonical" href="https://prologicstrategies.com/study/law/">
+<meta property="og:url" content="https://prologicstrategies.com/study/law/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<meta property="og:title" content="The Letter of the Law · Prologic Strategies">
+<meta property="og:description" content="Know the rule, what to say, and who can help. Pick what happened and where, get a straight answer, write it down, and see your deadline.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<script src="/assets/stats.js?v=1212a" defer></script>
+<style>.xp-crumb{background:#000;padding:10px max(3vw,14px);font:400 16px/1.3 Oswald,'Arial Narrow',system-ui,sans-serif;letter-spacing:.04em}.xp-crumb a{display:inline-block;color:#fefc8f;padding:6px 0;text-underline-offset:3px}.xp-crumb a:focus-visible{outline:3px solid #51bf57;outline-offset:3px}</style>
+</head>
+<body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/">&larr; Study</a></nav>
+<header class="band lead">
+ <div class="wrap">
+  <h1>The Letter of the Law</h1>
+  <p class="lede">Know the rule, what to say, and who can help.</p>
+  <div class="pick"><label for="place">Where did it happen?</label><select id="place"></select></div>
+ </div>
+</header>
+
+<main id="main" class="band"><div class="wrap">
+ <div class="secs" id="secs" role="tablist" aria-label="The Letter of the Law sections"></div>
+
+ <section class="pane" id="p-ask" role="tabpanel" aria-labelledby="t-ask">
+  <div class="sit">
+   <div class="list" id="list" role="tablist" aria-label="What happened" aria-orientation="vertical"></div>
+   <select id="sitSel" aria-label="What happened?"></select>
+   <article class="ans" id="ans" role="tabpanel" aria-live="polite"></article>
+  </div>
+ </section>
+
+ <section class="pane" id="p-say" role="tabpanel" aria-labelledby="t-say" hidden>
+  <div class="picks" id="picks" role="tablist" aria-label="What's going on"></div>
+  <div class="say" id="say" role="tabpanel" aria-live="polite"></div>
+  <p class="note" style="margin-top:16px">Saying no may not stop them. It still matters, because it can help you in court. <button type="button" class="link" id="printSay">Print all four cards</button></p>
+ </section>
+
+ <section class="pane" id="p-notes" role="tabpanel" aria-labelledby="t-notes" hidden>
+  <div class="down">
+   <article class="ans">
+    <h2>Write it down while you remember</h2>
+    <p style="margin-top:4px">Skip anything you don't know. Show this to your lawyer before you post about it or send it to anyone.</p>
+    <form id="nf" data-calm onsubmit="return false"><div class="f" id="fields"></div></form>
+    <div class="acts"><button type="button" class="go" id="copy">Copy my notes</button><button type="button" class="btn" id="print">Print</button><button type="button" class="btn" id="clear">Clear everything</button></div>
+    <p class="note" id="nmsg" role="status" style="margin-top:8px"></p>
+    <p class="note">Your notes are saved in this browser only. We never see them. On a shared computer, copy or print them, then clear them before you leave.</p>
+   </article>
+   <aside class="due" id="due" aria-live="polite" aria-label="Your deadline"></aside>
+  </div>
+ </section>
+
+ <section class="pane" id="p-help" role="tabpanel" aria-labelledby="t-help" hidden></section>
+
+ <section class="deeper" aria-labelledby="h-deep">
+  <h2 id="h-deep">Go deeper</h2>
+  <div class="tools">
+   <a id="toLadder" href="/study/explainers/ladder-of-law/"><b>Ladder of Law</b>Every traffic stop rule, from department policy up to the Constitution. Compare states side by side.</a>
+   <a href="/study/explainers/constitution/"><b>The Constitution in seven days</b>The exact words, what courts did with them, and who got left out. The Bill of Rights is ready.</a>
+  </div>
+  <p class="note" style="margin-top:18px">This is general information, not legal advice, and we aren't lawyers. Phone numbers and deadlines were checked on <span id="ck"></span>. The green, yellow and red marks are our own reading of each state's rule. Something missing or wrong? <a href="/home/#pullup">Tell us</a>.</p>
+ </section>
+</div>
+<noscript><p>This page needs JavaScript. To find free legal help, go to <a href="https://www.lawhelp.org/">LawHelp.org</a>.</p></noscript>
+</main>
+<div id="paper"></div>
+
+<script src="/study/explainers/ladder-of-law/laws.js?v=1228g"></script>
+<script src="/study/explainers/constitution/days.js?v=1228a"></script>
+<script src="help.js?v=1228b"></script>
+<script>
+{
+const L=window.LAW,LD=window.LADDER,P=LD.PLACES,$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const RC={g:["●","Good practice"],y:["▲","Sketchy"],r:["■","Harmful"]};
+const mark=c=>RC[c]?`<span class="mk ${c}"><span aria-hidden="true">${RC[c][0]}</span> ${RC[c][1]}</span>`:"";
+const link=(u,t)=>`<a href="${esc(u)}">${esc(t)}</a>`;
+const SECS=[["ask","What happened?","Ask"],["say","What to say","Say"],["notes","Write it down","Notes"],["help","Get help","Help"]];
+const SITS=Object.fromEntries([...window.CONSTITUTION.SITUATIONS,...L.STOPS].map(x=>[x.id,x]));SITS.film={...SITS.film,topic:"rec",r:[["Nine federal appeals courts have said the First Amendment protects it. The Supreme Court hasn't ruled.","",""]]};
+const pname=k=>k==="NY"?"New York State":P[k].n;
+let J=store.get("lol-j");if(!P[J])J="";
+let sec="ask",sit=L.GROUPS[0][1][0],card="car";
+
+// Arrow keys and roving focus for a set of tabs
+function tabs(box,pick){
+ box.addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)pick(b.dataset.k)});
+ box.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;const t=[...box.querySelectorAll("[role=tab]")],i=t.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=t[(i+d+t.length)%t.length];pick(n.dataset.k);n.focus()});
+}
+const mark1=(box,k)=>box.querySelectorAll("[role=tab]").forEach(b=>{const on=b.dataset.k===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+const addr=()=>{const h=sec==="ask"?"ask-"+sit:sec==="say"?"say-"+card:sec;try{history.replaceState(null,"","#"+h)}catch(e){}};
+
+// The place picker
+{const ks=Object.keys(P).filter(k=>k!=="NYC"&&k!=="NY").sort((a,b)=>P[a].n<P[b].n?-1:1),o=k=>`<option value="${k}">${esc(pname(k)+(k==="NY"?" (outside New York City)":""))}</option>`;
+$("#place").innerHTML='<option value="">Pick a place</option>'+["NYC","NY",...ks].map(o).join("");$("#place").value=J}
+$("#place").addEventListener("change",e=>{J=e.target.value;J?store.set("lol-j",J):store.del("lol-j");drawAns();drawDue();drawHelp()});
+
+// What happened?
+$("#list").innerHTML=L.GROUPS.map(([g,ids])=>`<h3 role="presentation" aria-hidden="true">${g}</h3>`+ids.map(i=>`<button type="button" role="tab" aria-controls="ans" data-k="${i}">${esc(SITS[i].q)}</button>`).join("")).join("");
+$("#sitSel").innerHTML=L.GROUPS.map(([g,ids])=>`<optgroup label="${g}">`+ids.map(i=>`<option value="${i}">${esc(SITS[i].q)}</option>`).join("")+"</optgroup>").join("");
+function drawAns(){
+ const s=SITS[sit],t=s.topic,ask=t&&LD.ASK.find(q=>q.id===t);let local="";
+ if(t){
+  const [tx,c]=J?LD.cell(J,t):["","open"];
+  local=!J?'<p style="margin-top:8px">Pick a place at the top to see its own rule.</p>'
+   :`<h3>In ${esc(pname(J))}</h3>`+(c==="open"?"<p>We haven't confirmed a local rule yet, so go by the federal one below.</p>":`<p><b>${esc(ask.q)}</b><br>${mark(c)} ${esc(LD.full(tx,ask))}.</p>`);
+ }
+ const lad=t?`/study/explainers/ladder-of-law/?${J?"state="+J+"&":""}topic=${t}`:"";
+ $("#ans").innerHTML=`<h2>${esc(s.q)}</h2><p class="short">${esc(s.s)}</p>${local}
+  <h3>What to do</h3><p>${esc(s.d)}</p>
+  <h3>What can change the answer</h3><ul>${s.c.map(x=>`<li>${esc(x)}${/[.?]$/.test(x)?"":"."}</li>`).join("")}</ul>
+  <h3>${t?"The federal rule":"Where this comes from"}</h3>${s.r.map(r=>`<p>${esc(r[0])}${r[1]?" "+link(r[1],r[2]):""}</p>`).join("")}
+  <div class="acts">${L.FOR[sit]?`<button type="button" class="go" data-say="${L.FOR[sit]}">What to say</button>`:""}<button type="button" class="btn" data-sec="notes">Write it down</button><button type="button" class="btn" data-sec="help">Get help</button></div>
+  ${lad?`<p style="margin-top:12px">${link(lad,`See every rule on this${J?" in "+pname(J):""}`)}</p>`:""}`;
+ mark1($("#list"),sit);$("#sitSel").value=sit;
+ $("#toLadder").href="/study/explainers/ladder-of-law/"+(J?"?state="+J:"");
+}
+const pickSit=k=>{sit=k;drawAns();addr()};tabs($("#list"),pickSit);$("#sitSel").addEventListener("change",e=>pickSit(e.target.value));
+$("#ans").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.say){card=b.dataset.say;drawSay();go("say",true)}else if(b.dataset.sec)go(b.dataset.sec,true)});
+
+// What to say
+$("#picks").innerHTML=L.SAY.map(c=>`<button type="button" role="tab" aria-controls="say" data-k="${c.id}">${esc(c.sn)}</button>`).join("");
+function drawSay(){const c=L.SAY.find(x=>x.id===card),ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ $("#say").innerHTML=`<article class="hold"><h2>${esc(c.n)}. Say:</h2>${c.say.map(x=>`<p>“${esc(x)}”</p>`).join("")}</article><div class="tips"><h3>Do</h3>${ul(c.do)}<h3>Don't</h3>${ul(c.no)}<h3>Good to know</h3><p>${esc(c.know)}</p></div>`;mark1($("#picks"),card)}
+tabs($("#picks"),k=>{card=k;drawSay();addr()});
+
+// Write it down
+const F=[["date","Date","date"],["time","Time","time"],["where","Where","text","w"],["what","What happened, in order","big","w"],["said","What was said","area","w","Include whether you said no to a search or asked to leave."],["who","Officers","area","w","Names, badge numbers, car numbers, which department."],["wit","Witnesses and cameras","area","w","Names, phone numbers, nearby stores with cameras."],["hurt","Injuries, damage or missing property","area","w","Take photos today."]];
+let N=store.get("law-notes")||{};
+$("#fields").innerHTML=F.map(([k,l,t,w,h])=>`<div class="${w||""}"><label for="n-${k}">${l}</label>${h?`<small id="h-${k}">${h}</small>`:""}${t==="big"||t==="area"?`<textarea id="n-${k}" name="${k}"${t==="big"?' class="big"':""}${h?` aria-describedby="h-${k}"`:""}></textarea>`:`<input id="n-${k}" name="${k}" type="${t}" autocomplete="off">`}</div>`).join("");
+const fill=()=>F.forEach(([k])=>$("#n-"+k).value=N[k]||"");fill();
+$("#nf").addEventListener("input",e=>{N[e.target.name]=e.target.value;store.set("law-notes",N);$("#nmsg").textContent="";if(e.target.name==="date")drawDue()});
+const some=()=>F.some(([k])=>(N[k]||"").trim());
+const nice=(d,o={weekday:"long",month:"long",day:"numeric",year:"numeric"})=>new Intl.DateTimeFormat("en-US",{...o,timeZone:"UTC"}).format(d);
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m&&+m[1]>1900?new Date(Date.UTC(+m[1],m[2]-1,+m[3])):null};
+const rows=()=>[...F.filter(([k])=>(N[k]||"").trim()).map(([k,l])=>[l,k==="date"&&day(N[k])?nice(day(N[k])):N[k].trim()]),...(J?[["State or city",pname(J)]]:[])];
+$("#copy").addEventListener("click",async()=>{const m=$("#nmsg");if(!some()){m.textContent="Nothing to copy yet.";return}
+ const t="What happened\n\n"+rows().map(([l,v])=>l+":\n"+v).join("\n\n");
+ try{await navigator.clipboard.writeText(t);m.textContent="Copied. Paste it somewhere safe."}catch(e){m.textContent="Your browser blocked copying. Use Print instead, and you can save it as a PDF."}});
+let armed=0;$("#clear").addEventListener("click",()=>{const b=$("#clear"),m=$("#nmsg");
+ if(!some()){m.textContent="Nothing to clear.";return}
+ if(!armed){armed=setTimeout(()=>{armed=0;b.textContent="Clear everything"},6000);b.textContent="Yes, erase my notes";m.textContent="This can't be undone. Tap again to erase.";return}
+ clearTimeout(armed);armed=0;b.textContent="Clear everything";N={};store.del("law-notes");fill();drawDue();m.textContent="Your notes are gone from this browser."});
+
+// The deadline
+const plus=(d,n)=>new Date(d.getTime()+n*864e5);
+function drawDue(){
+ const c=L.CLAIMS[J],d=day(N.date),el=$("#due"),now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+ let h="<h2>Don't miss the deadline</h2>";
+ if(!c)h+=J?`<p>We haven't checked ${esc(pname(J))}'s deadline yet. Many places make you give the government written notice before you can sue, and the time can be short.</p><p>Call a lawyer or legal aid this week.</p><button type="button" class="btn" data-sec="help">Find legal aid</button>`
+  :"<p>Many places make you give the government written notice before you can sue, and the time can be short. Pick a place at the top. We have dates for New York and New Jersey so far.</p>";
+ else{
+  h+=`<p>${esc(c.t)}</p>`;
+  if(!d)h+="<p><b>Fill in the date it happened</b> and we'll count it for you.</p>";
+  else if(d>today)h+="<p><b>That date hasn't happened yet.</b> Check the year.</p>";
+  else{const e=plus(d,c.days),left=Math.round((e-today)/864e5);
+   h+=left>=0?`<p class="day"><small>Give notice by</small>${nice(e)}<small>${left===0?"That's today":left===1?"1 day left":left+" days left"}</small></p>`
+    :`<p class="day"><small>The 90 days ended</small>${nice(e)}</p><p>Call a lawyer today anyway. A judge can sometimes allow a late notice.</p>`;
+   if(c.sue){const y=new Date(Date.UTC(d.getUTCFullYear()+1,d.getUTCMonth(),d.getUTCDate()));h+=`<p>If they don't settle, the lawsuit against the city has to start by <b>${nice(plus(y,90),{month:"long",day:"numeric",year:"numeric"})}</b>.</p>`}
+   if(left>0)h+='<button type="button" class="btn" id="ics">Add it to my calendar</button>';
+   h+='<p class="tiny">Some cases count from a different day, and other claims have their own time limits. Plan around this one and let a lawyer confirm it.</p>'}
+  h+=`<p>${link(c.u,c.ul)}</p>`}
+ el.innerHTML=h}
+$("#due").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.sec)return go(b.dataset.sec,true);
+ const s=x=>x.toISOString().slice(0,10).replace(/-/g,""),e1=plus(day(N.date),L.CLAIMS[J].days);
+ const al=n=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Notice of claim deadline","TRIGGER:-P"+n+"D","END:VALARM"];
+ const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Prologic Strategies//Letter of the Law//EN","BEGIN:VEVENT","UID:"+Date.now()+"@prologicstrategies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+s(e1),"DTEND;VALUE=DATE:"+s(plus(e1,1)),"SUMMARY:Last day to give notice of claim",...al(30),...al(14),...al(3),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="notice-of-claim-deadline.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+
+// Get help
+function drawHelp(){
+ const at=J==="NYC"||J==="NJ"?[J,""]:J?[""]:["NYC","NJ",""],nm={NYC:"New York City",NJ:"New Jersey","":J?(at.length>1?"Anywhere in the U.S.":`In ${pname(J)} and anywhere else`):"Anywhere in the U.S."};
+ $("#p-help").innerHTML=(J&&at.length===1?`<p class="note" style="margin-bottom:12px">We've checked local numbers for New York City and New Jersey so far. These work in every state.</p>`:"")
+ +at.map(a=>`<h2 class="where">${esc(nm[a])}</h2><ul class="help">${L.HELP.filter(h=>h.at===a).map(h=>`<li><span class="need">${esc(h.need)}</span><span><b>${esc(h.n)}</b>${esc(h.w)}</span><span class="tel">${h.tel.map(([t])=>`<a class="go" href="tel:+${t.replace(/\D/g,"").replace(/^(?=\d{10}$)/,"1")}">${t}</a>`).join("")}${link(h.u,"Go to website").replace("<a ",`<a aria-label="${esc(h.n)} website" `)}</span></li>`).join("")}</ul>`).join("")
+ +'<p class="note" style="margin-top:14px">In danger right now? Call <a href="tel:911">911</a>.</p>'}
+
+// Sections
+$("#secs").innerHTML=SECS.map(([k,f,s])=>`<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-label="${f}" data-k="${k}"><span class="lg">${f}</span><span class="sm">${s}</span></button>`).join("");
+function go(k,focus){sec=k;SECS.forEach(([x])=>$("#p-"+x).hidden=x!==k);mark1($("#secs"),k);const p=$("#p-"+k);p.classList.remove("in");void p.offsetWidth;p.classList.add("in");addr();if(focus){$("#t-"+k).focus({preventScroll:true});if($("#secs").getBoundingClientRect().top<0)$("#secs").scrollIntoView({block:"start"})}}
+tabs($("#secs"),k=>go(k));
+
+// Paper: the four cards, or the notes
+const paper=$("#paper"),out=h=>{paper.innerHTML=h;document.body.classList.add("pp");window.print()};
+addEventListener("afterprint",()=>{document.body.classList.remove("pp");paper.innerHTML=""});
+$("#printSay").addEventListener("click",()=>out("<h1>What to say</h1>"+L.SAY.map(c=>`<div class="c"><h2>${esc(c.n)}</h2>${c.say.map(x=>`<strong>“${esc(x)}”</strong>`).join("")}<ul>${[...c.do,...c.no].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")+"<p>General information, not legal advice. prologicstrategies.com/law</p>"));
+$("#print").addEventListener("click",()=>{if(!some()){$("#nmsg").textContent="Nothing to print yet.";return}out("<h1>What happened</h1>"+rows().map(([l,v])=>`<h2>${esc(l)}</h2><p>${esc(v)}</p>`).join(""))});
+
+function fromHash(){const [k,x]=location.hash.slice(1).split("-");if(k==="ask"&&SITS[x]&&L.GROUPS.some(g=>g[1].includes(x)))sit=x;if(k==="say"&&L.SAY.some(c=>c.id===x))card=x;return SECS.some(s=>s[0]===k)?k:"ask"}
+const draw=()=>{const k=fromHash();drawAns();drawSay();go(k)};
+$("#ck").textContent=L.CHECKED;drawDue();drawHelp();draw();addEventListener("hashchange",draw);
+}
+</script>
+<script src="/assets/questlog.js?v=1220b" defer></script>
+<script src="/assets/site-nav.js?v=1228e" defer></script>
+</body>
+</html>

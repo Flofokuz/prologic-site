@@ -41,7 +41,7 @@
   /* Load the feedback card and panel. */
   if (!window.PrologicFeedback) {
     var fs = document.createElement("script");
-    fs.src = "/assets/site-feedback.js?v=1228b";
+    fs.src = "/assets/site-feedback.js?v=1228c";
     fs.defer = true;
     (document.head || document.documentElement).appendChild(fs);
   }
@@ -55,7 +55,9 @@
   function put(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   var st = get();
   var narrow = window.innerWidth < WIDE;
-  var hidden = st.hidden === true || (st.hidden === undefined && narrow);
+  /* Pages marked <body data-calm> (the law pages) start with the card tucked away. The Offers button still opens it. */
+  var calm = !!(document.body && document.body.hasAttribute("data-calm"));
+  var hidden = calm || st.hidden === true || (st.hidden === undefined && narrow);
   var paused = st.paused === true || reduce;
   /* Until the Site feedback pop-up has had its turn, start on the first offer, so nobody gets the same question twice at once. */
   var asked = (function () { try { return !!(JSON.parse(localStorage.getItem("prologic.feedback.v1") || "{}") || {}).choice; } catch (e) { return true; } })();
