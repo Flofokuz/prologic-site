@@ -22,6 +22,8 @@
   {"what": "Ladder of Law: headline follows the topic", "file": "study/explainers/ladder-of-law/laws.js", "text": "Suing under state or local law"},
   {"what": "The Letter of the Law: write it down", "file": "study/law/index.html", "text": "Write it down while you remember"},
   {"what": "The Letter of the Law: deadline helper", "file": "study/law/index.html", "text": "Don't miss the deadline"},
+  {"what": "The Letter of the Law: police records lookup", "file": "study/law/help.js", "text": "50-a.org"},
+  {"what": "The Letter of the Law: hands-up logo", "file": "study/law/index.html", "text": "/study/law/logo.svg"},
   {"what": "The Letter of the Law: phone numbers", "file": "study/law/help.js", "text": "1-800-341-2272"},
   {"what": "The Constitution in seven days: four marks", "file": "study/explainers/constitution/index.html", "text": "Did it hold?"},
   {"what": "The Constitution in seven days: the Bill of Rights", "file": "study/explainers/constitution/days.js", "text": "A well regulated Militia"},
