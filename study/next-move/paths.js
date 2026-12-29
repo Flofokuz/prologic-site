@@ -1,11 +1,13 @@
 /* What's My Next Move?: the paths. index.html only draws them. Add a path by adding to PATHS; every step uses the same boxes.
    k: id. pick: what the person would say about where they are. go: the move, as a headline. what: what this step is. right: your right here.
-   do: steps in order. say: words to use. no: [text, next step id] if it doesn't work. links: [text, address].
+   do: steps in order. say: words to use. no: [text, next step id, "jam" if this is the regroup move]. tool: [button, link]. links: [text, address].
    date: [label, [[days after the date, headline, color g|r], ...]] counts forward from a letter. back: business days before a hearing.
    lane "side" puts a step on the regroup lane, after the step named in "from". Re-check facts at the links before changing CHECKED. */
 window.MOVES={
 CHECKED:"December 29, 2026",
 PATHS:{ssi:{
+ ID:"nm",START:"no1",RIGHT:"Your right",SRC:"Straight from Social Security",
+ DOORS:[["Appeal","Best for most people. It keeps your place and any back pay.",""],["Fix it and send more","Do this along with the appeal. Answer the reason they gave you.",""],["Start over","Usually the last choice. It can cost you money.","j"]],
  n:"SSI and SSD (Social Security disability)",
  about:"SSD is for people who worked long enough and paid into Social Security. SSI is for people with a disability, or 65 and older, who have little money. You can apply for both. The appeal steps are the same.",
  STEPS:[
@@ -27,7 +29,7 @@ PATHS:{ssi:{
   date:["Date on your denial letter",[[65,"Ask by","r"]]],
   do:["Find the reason in your letter. That's what you have to answer.","File the appeal online, or with form SSA-561.","Send anything new: tests, visits, notes from your doctor about what you can't do.","Keep proof of the day you sent it."],
   say:["I disagree with this decision and I want to appeal. How do I file it today?"],
-  no:["If they say no again, ask for a hearing.","no2"],doors:true,
+  no:["If they say no again, ask for a hearing.","no2","jam"],doors:true,
   links:[["File the appeal online","https://www.ssa.gov/apply/appeal-decision-we-made"],["Forms","https://www.ssa.gov/forms/"]]},
  {k:"no2",pick:"They turned me down twice",go:"Ask for a hearing with a judge",
   what:"An administrative law judge who hasn't seen your case before listens to you and asks questions.",
@@ -43,7 +45,7 @@ PATHS:{ssi:{
   back:["Your hearing date",5,"Get all your evidence in by"],
   do:["Send in every record you have, or tell them in writing what's still coming.","Practice describing a bad day: what you can't do, how long you can sit, stand or focus.","Can't go? Write to the hearing office right away. If you just don't show, you can lose your appeal."],
   say:["On a bad day, I can't...","I have to stop and rest after..."],
-  no:["If the judge says no, go to the Appeals Council.","no3"],
+  no:["If the judge says no, go to the Appeals Council.","no3","jam"],
   links:[["What happens at a hearing","https://www.ssa.gov/appeals/hearing_process.html"]]},
  {k:"no3",pick:"The judge said no",go:"Ask the Appeals Council to look",
   what:"The Council checks whether the judge got it wrong. It can turn you down, decide the case itself, or send it back to a judge.",
@@ -51,7 +53,7 @@ PATHS:{ssi:{
   date:["Date on the judge's decision",[[65,"Ask by","r"]]],
   do:["File online, or with form HA-520.","Say exactly what the judge got wrong or left out.","Talk to a lawyer before you give this up for a new application."],
   say:["I want the Appeals Council to review this decision."],
-  no:["If the Council says no, the last level is federal court.","no4"],doors:true,
+  no:["If the Council says no, the last level is federal court.","no4","jam"],doors:true,
   links:[["Ask for a review","https://www.ssa.gov/appeals/appeals_process.html"]]},
  {k:"no4",pick:"The Appeals Council said no",go:"Talk to a lawyer about federal court",
   what:"You sue in federal district court. A federal judge looks at whether Social Security followed the law.",
@@ -59,7 +61,7 @@ PATHS:{ssi:{
   date:["Date on the Council's letter",[[65,"File by","r"]]],
   do:["Call a lawyer or legal aid this week. This step is hard to do alone.","Bring every letter and every date.","Ask whether you should file a new application too. At this level, the answer can be different."],
   say:["The Appeals Council turned me down. Do you take Social Security cases to federal court?"],
-  no:["If court doesn't work out, look at starting fresh.","fresh"],
+  no:["If court doesn't work out, look at starting fresh.","fresh","jam"],
   links:[["How federal court review works","https://www.ssa.gov/appeals/court_process.html"]]},
  {k:"yes",pick:"I got approved",go:"Read the letter before you celebrate",
   what:"The letter says how much you get and what date they say your disability started.",
@@ -73,7 +75,7 @@ PATHS:{ssi:{
   right:"You can ask for more time in writing.",
   do:["File the appeal now. Every day you wait makes it harder.","Add a letter saying what happened. Good reasons can include serious illness, a death or illness in your close family, never getting the letter, records lost in a fire, being told the wrong thing by Social Security, or not being able to understand the letter.","Send proof if you have it."],
   say:["I'm filing late because... I'm asking you to accept my appeal for good cause."],
-  no:["If they won't take it, look at starting fresh.","fresh"],
+  no:["If they won't take it, look at starting fresh.","fresh","jam"],
   links:[["The good cause rule","https://www.ssa.gov/OP_Home/cfr20/404/404-0911.htm"],["File the appeal online","https://www.ssa.gov/apply/appeal-decision-we-made"]]},
  {k:"stop",lane:"side",from:"yes",pick:"They want to stop or cut my checks",go:"Appeal fast to keep your checks coming",
   what:"Social Security reviewed your case and says you don't qualify anymore, or should get less.",
@@ -81,7 +83,7 @@ PATHS:{ssi:{
   date:["Date on the letter",[[15,"To keep your checks, ask by","r"],[65,"Last day to appeal","y"]]],
   do:["Ask for the appeal AND ask them in writing to keep paying you. If it's about your health, that second part has its own form, SSA-792.","If it's about your health, use form SSA-789. It isn't online, so download it or call.","Know the risk: if you lose, they may ask for some of that money back."],
   say:["I'm appealing, and I want my payments to continue while you decide."],
-  no:["If they say no, ask for a hearing.","no2"],
+  no:["If they say no, ask for a hearing.","no2","jam"],
   links:[["Forms","https://www.ssa.gov/forms/"],["How SSI appeals work","https://www.ssa.gov/ssi/text-appeals-ussi.htm"]]},
  {k:"fresh",lane:"side",from:"no4",pick:"I'm thinking about starting over",go:"Check with a professional first",
   what:"You can file a new application, but it isn't the same as an appeal.",
