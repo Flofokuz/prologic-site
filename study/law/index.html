@@ -79,13 +79,13 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 .where{font-size:20px;margin:22px 0 8px}.where:first-child{margin-top:0}
 /* the two tools */
 .deeper{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}.deeper h2{font-size:22px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
 .tools a{display:block;background:var(--field);color:var(--fieldink);border-radius:14px;padding:18px 22px;text-decoration:none}
 .tools a:hover b{text-decoration:underline;text-underline-offset:4px}.tools b{display:block;font:800 21px/1.2 Archivo,sans-serif;color:#fefc8f;margin-bottom:4px}
 #paper{display:none}
-@media(max-width:900px){.sit,.say,.down{grid-template-columns:minmax(0,1fr)}.list{display:none}.sit>select{display:block}.help li{grid-template-columns:minmax(0,1fr)}.help .tel{flex-direction:row;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}.sit,.say,.down{grid-template-columns:minmax(0,1fr)}.list{display:none}.sit>select{display:block}.help li{grid-template-columns:minmax(0,1fr)}.help .tel{flex-direction:row;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}}
 @media(max-width:640px){.lg{display:none}.sm{display:inline}.secs{gap:0;justify-content:space-between}.secs button{font-size:16px;padding:8px 1px}.pane{padding-top:16px}
- .tools,.f{grid-template-columns:minmax(0,1fr)}.picks{display:grid;grid-template-columns:1fr 1fr}.picks button{padding:8px 4px}.pick select{width:100%}.acts>*{flex:1 1 auto;justify-content:center}}
+ .f{grid-template-columns:minmax(0,1fr)}.picks{display:grid;grid-template-columns:1fr 1fr}.picks button{padding:8px 4px}.pick select{width:100%}.acts>*{flex:1 1 auto;justify-content:center}}
 @media(prefers-reduced-motion:no-preference){.in{animation:in .2s ease-out}@keyframes in{from{opacity:.3}}}
 @media print{body.pp>*:not(#paper){display:none!important}body.pp{background:#fff;color:#000}body.pp #paper{display:block;font-size:12pt}
  #paper h1{font-size:20pt}#paper h2{font-size:14pt;margin:14pt 0 4pt}#paper p{white-space:pre-wrap}#paper .c{break-inside:avoid;border:1.5pt solid #000;border-radius:8pt;padding:10pt 14pt;margin-top:10pt}#paper .c h2{margin-top:0}#paper .c strong{display:block;font-size:14pt}#paper ul{margin:4pt 0 0;padding-inline-start:16pt}}
@@ -136,6 +136,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
     <p style="margin-top:4px">Skip anything you don't know. Show this to your lawyer before you post about it or send it to anyone.</p>
     <form id="nf" data-calm onsubmit="return false"><div class="f" id="fields"></div></form>
     <div class="acts"><button type="button" class="go" id="copy">Copy my notes</button><button type="button" class="btn" id="print">Print</button><button type="button" class="btn" id="clear">Clear everything</button></div>
+    <p style="margin-top:14px">Was there a body camera? <a href="/study/foia/?want=video">Ask for the video</a>. Your date, time and place can carry over.</p>
     <p class="note" id="nmsg" role="status" style="margin-top:8px"></p>
     <p class="note">Your notes are saved in this browser only. We never see them. On a shared computer, copy or print them, then clear them before you leave.</p>
    </article>
@@ -151,6 +152,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
   <h2 id="h-deep">Go deeper</h2>
   <div class="tools">
    <a id="toLadder" href="/study/explainers/ladder-of-law/"><b>Ladder of Law</b>Every traffic stop rule, from department policy up to the Constitution. Compare states side by side.</a>
+   <a href="/study/foia/"><b>Flo FOIA</b>Ask the government for its records. We write the letter, count the days and help you appeal.</a>
    <a href="/study/explainers/constitution/"><b>The Constitution in seven days</b>The exact words, what courts did with them, and who got left out. The Bill of Rights is ready.</a>
   </div>
   <p class="note" style="margin-top:18px">This is general information, not legal advice, and we aren't lawyers. Phone numbers and deadlines were checked on <span id="ck"></span>. The green, yellow and red marks are our own reading of each state's rule. Something missing or wrong? <a href="/home/#pullup">Tell us</a>.</p>
@@ -268,7 +270,7 @@ const row=h=>`<li><span class="need">${esc(h.need)}</span><span><b>${esc(h.n)}</
 // Police records
 function drawRecords(){
  const sets=J==="NYC"||J==="NY"||J==="NJ"?[J,""]:J?[""]:["NYC","NJ",""];
- $("#p-records").innerHTML='<p style="max-width:76ch;margin-bottom:18px">See whether an officer or a department has a history. A complaint isn\'t proof, so check how each one ended. Use what you find in a complaint, in court or with a lawyer, never to go after someone at home.</p>'
+ $("#p-records").innerHTML='<p style="max-width:76ch;margin-bottom:18px">See whether an officer or a department has a history. A complaint isn\'t proof, so check how each one ended. Use what you find in a complaint, in court or with a lawyer, never to go after someone at home.</p><div class="acts" style="margin:0 0 22px"><a class="go" href="/study/foia/?want=complaints">Ask for an officer\'s records</a><a class="btn" href="/study/foia/?want=video">Ask for body camera video</a></div>'
   +sets.map(a=>`<h2 class="where">${a?esc(pname(a)):"Anywhere in the U.S."}</h2><ul class="help">${L.RECORDS.filter(r=>r.at.includes(a)).map(row).join("")}</ul>`).join("")
   +'<div class="acts"><button type="button" class="go" data-sec="notes">Write down what happened</button><button type="button" class="btn" data-sec="help">Report it or get help</button></div>'}
 $("#p-records").addEventListener("click",e=>{const b=e.target.closest("button[data-sec]");if(b)go(b.dataset.sec,true)});
@@ -297,6 +299,6 @@ $("#ck").textContent=L.CHECKED;drawDue();drawHelp();drawRecords();draw();addEven
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
-<script src="/assets/site-nav.js?v=1228e" defer></script>
+<script src="/assets/site-nav.js?v=1229a" defer></script>
 </body>
 </html>
