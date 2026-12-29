@@ -14,7 +14,7 @@ PATHS:{ssi:{
   right:"You can apply online, by phone or at an office. They'll help you get papers you can't find.",
   do:["Write down every doctor, clinic, hospital and medicine, with dates.","Write down your jobs and what your body or mind had to do in each one.","Apply. Don't wait until you have every paper.","Keep a copy of everything, and write down who you talked to and when."],
   say:["I want to apply for SSI and SSD. What's today's date on my application?"],
-  links:[["Apply for disability","https://www.ssa.gov/applyfordisability/"],["Checklist of what to gather","https://www.ssa.gov/disability/Documents/Adult%20Disability%20Starter%20Kit%20508%20English%209.25.23.pdf"]]},
+  links:[["Apply for disability","https://www.ssa.gov/disability"],["Checklist of what to gather","https://www.ssa.gov/disability/Documents/Adult%20Disability%20Starter%20Kit%20508%20English%209.25.23.pdf"]]},
  {k:"wait",pick:"I applied and I'm waiting",go:"Keep your case strong while you wait",
   what:"Social Security collects your medical records and decides. They'll mail you a letter.",
   right:"You can have a lawyer or another qualified person help you at any point.",
@@ -79,7 +79,7 @@ PATHS:{ssi:{
   what:"Social Security reviewed your case and says you don't qualify anymore, or should get less.",
   right:"If you ask in time, your payments can keep coming while you appeal.",
   date:["Date on the letter",[[15,"To keep your checks, ask by","r"],[65,"Last day to appeal","y"]]],
-  do:["Ask for the appeal AND ask them in writing to keep paying you.","If it's about your health, use form SSA-789. It isn't online, so download it or call.","Know the risk: if you lose, they may ask for some of that money back."],
+  do:["Ask for the appeal AND ask them in writing to keep paying you. If it's about your health, that second part has its own form, SSA-792.","If it's about your health, use form SSA-789. It isn't online, so download it or call.","Know the risk: if you lose, they may ask for some of that money back."],
   say:["I'm appealing, and I want my payments to continue while you decide."],
   no:["If they say no, ask for a hearing.","no2"],
   links:[["Forms","https://www.ssa.gov/forms/"],["How SSI appeals work","https://www.ssa.gov/ssi/text-appeals-ussi.htm"]]},
@@ -89,7 +89,7 @@ PATHS:{ssi:{
   do:["If you can still appeal, do that first. Starting over can cost you back pay or your benefits.","If you have an appeal open, you usually can't have a second application open for the same benefit. You'd have to choose.","If you do start over, fix what sank the last one: new records, a doctor who explains what you can't do, and every job listed."],
   say:["If I file a new application, what do I lose from the old one?"],
   no:["Ready to file again? Go back to the start.","apply"],
-  links:[["Social Security on appeal or new application","https://www.ssa.gov/pubs/EN-05-10090.pdf"]]}
+  links:[["What a new application can cost","https://secure.ssa.gov/poms.nsf/lnx/0504005020"],["The rule on two applications at once","https://www.ssa.gov/OP_Home/rulings/di/01/SSR2011-01-di-01.html"]]}
  ],
  HELP:[
   ["Social Security","Questions, forms and appeals.","1-800-772-1213","https://www.ssa.gov/"],
