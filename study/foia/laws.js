@@ -5,7 +5,7 @@ window.FLO={
 CHECKED:"December 29, 2026",
 LAWS:{
  nyc:{n:"New York City agency",ex:"NYPD, housing, schools, buildings",k:"FOIL",full:"New York's Freedom of Information Law (Public Officers Law, Article 6)",to:"Records Access Officer",bd:5,ap:30,apbd:10,
-  send:["https://a860-openrecords.nyc.gov/request/new","Open the city's request page"],how:"The city takes requests for all its agencies on one page. Pick the agency there and paste this in.",
+  send:["https://a860-openrecords.nyc.gov/","Open the city's request page"],how:"Copy the letter first. On the city's page, tap “Request a Record.” It asks you to log in, then you pick the agency and paste this in.",
   src:["https://www.nysenate.gov/legislation/laws/PBO/89","Public Officers Law § 89"]},
  ny:{n:"New York State or a local agency",ex:"State offices, counties, towns, schools outside the city",k:"FOIL",full:"New York's Freedom of Information Law (Public Officers Law, Article 6)",to:"Records Access Officer",bd:5,ap:30,apbd:10,
   send:["https://opengovernment.ny.gov/make-foil-request","How to send it"],how:"Email or mail it to that agency's records access officer. Every agency has to have one.",
