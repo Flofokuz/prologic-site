@@ -83,6 +83,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 .map button{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;background:transparent;border:1px solid #6a5f8a;color:#cfc8e0;font:600 clamp(11px,1.1vw,13px) Archivo,sans-serif}
 .map button{position:relative}.map button.g{background:#4cc38a;border-color:#4cc38a;color:#06170f}.map button.y{background:#ffd84d;border-color:#ffd84d;color:#1f1800}.map button.r{background:#c62843;border-color:#ff8a99;color:#fff}
 .map button::after{position:absolute;right:2px;bottom:1px;font-size:8px;line-height:1}.map button.g::after{content:"●"}.map button.y::after{content:"▲"}.map button.r::after{content:"■"}
+.map button.fed.g{background:none;color:#7fdcae}.map button.fed.y{background:none;color:#ffe07a}
 .map button.me{outline:3px solid #fff;outline-offset:1px;z-index:1}
 .map button:hover{border-color:#fff}
 .status{margin:0 0 12px;max-width:58ch;font-size:17px}.status b{display:block;font:800 22px/1.2 Archivo,sans-serif;margin-bottom:4px}
@@ -93,7 +94,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
 #askForm input::placeholder{color:#645d75}#askForm input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .askmsg{margin:8px 0 0;max-width:58ch;color:#fefc8f}.askmsg:empty{display:none}.askmsg a{color:inherit}
 .key{margin:0 0 6px;font-size:14px;color:#cfc8e0;max-width:62ch}
-.k{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #8c80ae;margin-inline-end:6px;vertical-align:-2px}.k.g{background:#4cc38a;border-color:#4cc38a}.k.y{background:#ffd84d;border-color:#ffd84d}.k.r{background:#c62843;border-color:#ff8a99}
+.k{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #8c80ae;margin-inline-end:6px;vertical-align:-2px}.k.g{background:#4cc38a;border-color:#4cc38a}.k.y{background:#ffd84d;border-color:#ffd84d}.k.r{background:#c62843;border-color:#ff8a99}.k.fed{border-width:2px;border-color:#4cc38a #ffd84d #ffd84d #4cc38a}
 .by{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}.by label{font-weight:600}.by select{max-width:100%}
 .mapkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.score:empty{display:none}
@@ -143,7 +144,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:680px;background:var(--p
   <div class="where">
    <div><div class="by"><label for="by">Color the map by</label><select id="by"></select></div>
     <div id="map" class="map" aria-hidden="true"></div>
-    <p class="key mapkey"><span><span class="k g"></span>Good practice</span><span><span class="k y"></span>Sketchy</span><span><span class="k r"></span>Harmful</span><span><span class="k"></span>Not confirmed</span></p></div>
+    <p class="key mapkey"><span><span class="k g"></span>Good practice</span><span><span class="k y"></span>Sketchy</span><span><span class="k r"></span>Harmful</span><span><span class="k"></span>Not confirmed</span><span id="fedKey"><span class="k fed"></span>Outline only: federal courts have ruled on it or left it open. We haven't checked that state's own law.</span></p></div>
    <div><p id="status" class="status" role="status"></p>
     <p id="score" class="score"></p>
     <div class="ask"><button type="button" class="go" id="askBtn" aria-expanded="false" aria-controls="askForm">Request my state</button>
@@ -287,7 +288,8 @@ function drawPick(){
 let Q=store.get("lol-q");if(!SHORT[Q])Q="rec";
 function drawMark(){
  $("#by").value=Q;
- document.querySelectorAll("#map button").forEach(b=>{const c=cell(b.dataset.k,Q)[1];b.classList.remove("g","y","r");if(RC[c])b.classList.add(c);b.title=`${name(b.dataset.k)}: ${RC[c]?RC[c].w:"not confirmed yet"}`});
+ document.querySelectorAll("#map button").forEach(b=>{const c=cell(b.dataset.k,Q)[1];const f=!!RC[c]&&!done(b.dataset.k);b.classList.remove("g","y","r");if(RC[c])b.classList.add(c);b.classList.toggle("fed",f);b.title=`${name(b.dataset.k)}: ${RC[c]?RC[c].w:"not confirmed yet"}${f?" (federal courts only, state law not checked)":""}`});
+ $("#fedKey").hidden=!document.querySelector("#map .fed");
  document.querySelectorAll("#map button").forEach(b=>b.classList.toggle("me",b.dataset.k===J||(J==="NYC"&&b.dataset.k==="NY")));
  const p=PLACES[J],c=CIRCUITS[p.cir];
  $("#status").className="status "+(done(J)?"in":"");
