@@ -6,7 +6,7 @@
    HELP   phone numbers and offices. "at" is a place key (NYC, NJ) or "" for anywhere. Re-check every number at its link before changing CHECKED.
    CLAIMS notice-of-claim deadlines, by place. */
 window.LAW={
-CHECKED:"December 28, 2026",
+CHECKED:"December 29, 2026",
 STOPS:[
  {id:"pretext",topic:"pretext",q:"I got pulled over for no real reason",s:"If there was any real traffic violation, even a tiny one, the stop is usually legal.",
   r:[["Police need a real reason to stop you. Any actual traffic violation counts, even if it's just an excuse.","https://www.law.cornell.edu/supremecourt/text/517/806","Whren v. United States (1996)"]],
@@ -63,6 +63,19 @@ HELP:[
  {at:"",need:"Get a free lawyer",n:"Find legal aid near you",w:"Type in an address and get the legal aid office that covers it. For civil cases, in every state.",tel:[],u:"https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"},
  {at:"",need:"Look up your rights and forms",n:"LawHelp",w:"Free guides, forms and referrals, sorted by state.",tel:[],u:"https://www.lawhelp.org/"},
  {at:"",need:"Report a civil rights violation",n:"U.S. Department of Justice",w:"For police misconduct or discrimination anywhere in the country.",tel:[],u:"https://civilrights.justice.gov/"}
+],
+// Places to look up police records. "at" lists the places a row is for; "" is anywhere.
+RECORDS:[
+ {at:["NYC"],need:"Look up an officer",n:"50-a.org",w:"Search NYPD officers by name, badge number or precinct. Shows complaints, how each one ended, and lawsuits.",u:"https://www.50-a.org/"},
+ {at:["NYC"],need:"Look up an officer",n:"Law Enforcement Lookup",w:"Legal Aid's search of lawsuits, complaints and discipline for the NYPD and city jail officers.",u:"https://legalaidnyc.org/law-enforcement-look-up/"},
+ {at:["NYC"],need:"Look up an officer",n:"The city's own complaint records",w:"The Civilian Complaint Review Board's history for each NYPD officer. Leaves out open cases and anything before 2000.",u:"https://www.nyc.gov/site/ccrb/policy/MOS-records.page"},
+ {at:["NYC","NY"],need:"Report a pattern",n:"New York Attorney General, police misconduct office",w:"Investigates more than 500 local police agencies across the state. They ask you to report it to that department first.",u:"https://ag.ny.gov/law-enforcement-misconduct-investigative-office"},
+ {at:["NYC","NY"],need:"Ask for records",n:"New York records requests (FOIL)",w:"How to ask any state or local agency for its records, not just the police. You write to the agency that has them.",u:"https://opengovernment.ny.gov/make-foil-request"},
+ {at:["NJ"],need:"Look up discipline",n:"New Jersey major discipline reports",w:"Officers who were fired, demoted or suspended for a serious stretch, by year since 2020. It's a report to read or download, not a search box.",u:"https://njoag.gov/majordiscipline"},
+ {at:[""],need:"Check where they worked before",n:"National Police Index",w:"Job history for officers in 24 states, so you can see who left one department for another. New York blocks this data and New Jersey isn't ready yet.",u:"https://invisible.institute/national-police-index"},
+ {at:[""],need:"Check a whole department",n:"Police Scorecard",w:"Scores more than 16,000 departments on force, arrests and complaints.",u:"https://policescorecard.org/"},
+ {at:[""],need:"See the national count",n:"Mapping Police Violence",w:"Tracks people killed by police across the country.",u:"https://mappingpoliceviolence.org/"},
+ {at:[""],need:"Ask for records",n:"MuckRock",w:"Send and track a public records request to agencies anywhere, or read what other people already got back.",u:"https://www.muckrock.com/"}
 ],
 CLAIMS:{
  NYC:{days:90,sue:true,t:"To claim money from the city, you have to give notice within 90 days.",u:"https://comptroller.nyc.gov/services/for-the-public/claims/file-a-claim/",ul:"File with the Comptroller"},

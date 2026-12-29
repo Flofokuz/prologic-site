@@ -32,6 +32,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 :is(a,button,select,textarea,summary,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+.brand{display:flex;gap:18px;align-items:center}.brand img{flex:none;border-radius:16px;box-shadow:0 0 0 2px #fefc8f}@media(max-width:640px){.brand{gap:12px}.brand img{width:60px;height:60px;border-radius:12px}}
 .lede{max-width:64ch;font-size:18px}
 .pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:16px}.pick label{font-weight:600}
 .pick select{min-height:46px;max-width:100%;padding:8px 12px;border-radius:8px;border:1px solid #57497c;background:#fff;color:#17141f}
@@ -95,7 +96,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 <meta property="og:site_name" content="Prologic Strategies">
 <meta property="og:title" content="The Letter of the Law · Prologic Strategies">
 <meta property="og:description" content="Know the rule, what to say, and who can help. Pick what happened and where, get a straight answer, write it down, and see your deadline.">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/study/law/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
@@ -105,8 +106,8 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 <body data-calm><nav class="xp-crumb" aria-label="Back"><a href="/study/">&larr; Study</a></nav>
 <header class="band lead">
  <div class="wrap">
-  <h1>The Letter of the Law</h1>
-  <p class="lede">Know the rule, what to say, and who can help.</p>
+  <div class="brand"><img src="/study/law/logo.svg" width="84" height="84" alt=""><div><h1>The Letter of the Law</h1>
+  <p class="lede">Know the rule, what to say, and who can help.</p></div></div>
   <div class="pick"><label for="place">Where did it happen?</label><select id="place"></select></div>
  </div>
 </header>
@@ -142,6 +143,8 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
   </div>
  </section>
 
+ <section class="pane" id="p-records" role="tabpanel" aria-labelledby="t-records" hidden></section>
+
  <section class="pane" id="p-help" role="tabpanel" aria-labelledby="t-help" hidden></section>
 
  <section class="deeper" aria-labelledby="h-deep">
@@ -159,7 +162,7 @@ button,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 
 <script src="/study/explainers/ladder-of-law/laws.js?v=1228g"></script>
 <script src="/study/explainers/constitution/days.js?v=1228a"></script>
-<script src="help.js?v=1228b"></script>
+<script src="help.js?v=1229a"></script>
 <script>
 {
 const L=window.LAW,LD=window.LADDER,P=LD.PLACES,$=s=>document.querySelector(s);
@@ -168,7 +171,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const RC={g:["●","Good practice"],y:["▲","Sketchy"],r:["■","Harmful"]};
 const mark=c=>RC[c]?`<span class="mk ${c}"><span aria-hidden="true">${RC[c][0]}</span> ${RC[c][1]}</span>`:"";
 const link=(u,t)=>`<a href="${esc(u)}">${esc(t)}</a>`;
-const SECS=[["ask","What happened?","Ask"],["say","What to say","Say"],["notes","Write it down","Notes"],["help","Get help","Help"]];
+const SECS=[["ask","What happened?","Ask"],["say","What to say","Say"],["notes","Write it down","Notes"],["records","Police records","Records"],["help","Get help","Help"]];
 const SITS=Object.fromEntries([...window.CONSTITUTION.SITUATIONS,...L.STOPS].map(x=>[x.id,x]));SITS.film={...SITS.film,topic:"rec",r:[["Nine federal appeals courts have said the First Amendment protects it. The Supreme Court hasn't ruled.","",""]]};
 const pname=k=>k==="NY"?"New York State":P[k].n;
 let J=store.get("lol-j");if(!P[J])J="";
@@ -185,7 +188,7 @@ const addr=()=>{const h=sec==="ask"?"ask-"+sit:sec==="say"?"say-"+card:sec;try{h
 // The place picker
 {const ks=Object.keys(P).filter(k=>k!=="NYC"&&k!=="NY").sort((a,b)=>P[a].n<P[b].n?-1:1),o=k=>`<option value="${k}">${esc(pname(k)+(k==="NY"?" (outside New York City)":""))}</option>`;
 $("#place").innerHTML='<option value="">Pick a place</option>'+["NYC","NY",...ks].map(o).join("");$("#place").value=J}
-$("#place").addEventListener("change",e=>{J=e.target.value;J?store.set("lol-j",J):store.del("lol-j");drawAns();drawDue();drawHelp()});
+$("#place").addEventListener("change",e=>{J=e.target.value;J?store.set("lol-j",J):store.del("lol-j");drawAns();drawDue();drawHelp();drawRecords()});
 
 // What happened?
 $("#list").innerHTML=L.GROUPS.map(([g,ids])=>`<h3 role="presentation" aria-hidden="true">${g}</h3>`+ids.map(i=>`<button type="button" role="tab" aria-controls="ans" data-k="${i}">${esc(SITS[i].q)}</button>`).join("")).join("");
@@ -202,7 +205,7 @@ function drawAns(){
   <h3>What to do</h3><p>${esc(s.d)}</p>
   <h3>What can change the answer</h3><ul>${s.c.map(x=>`<li>${esc(x)}${/[.?]$/.test(x)?"":"."}</li>`).join("")}</ul>
   <h3>${t?"The federal rule":"Where this comes from"}</h3>${s.r.map(r=>`<p>${esc(r[0])}${r[1]?" "+link(r[1],r[2]):""}</p>`).join("")}
-  <div class="acts">${L.FOR[sit]?`<button type="button" class="go" data-say="${L.FOR[sit]}">What to say</button>`:""}<button type="button" class="btn" data-sec="notes">Write it down</button><button type="button" class="btn" data-sec="help">Get help</button></div>
+  <div class="acts">${L.FOR[sit]?`<button type="button" class="go" data-say="${L.FOR[sit]}">What to say</button>`:""}<button type="button" class="btn" data-sec="notes">Write it down</button><button type="button" class="btn" data-sec="help">Get help</button>${L.FOR[sit]||s.topic?`<button type="button" class="btn" data-sec="records">Look up the officer</button>`:""}</div>
   ${lad?`<p style="margin-top:12px">${link(lad,`See every rule on this${J?" in "+pname(J):""}`)}</p>`:""}`;
  mark1($("#list"),sit);$("#sitSel").value=sit;
  $("#toLadder").href="/study/explainers/ladder-of-law/"+(J?"?state="+J:"");
@@ -259,11 +262,22 @@ $("#due").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Prologic Strategies//Letter of the Law//EN","BEGIN:VEVENT","UID:"+Date.now()+"@prologicstrategies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+s(e1),"DTEND;VALUE=DATE:"+s(plus(e1,1)),"SUMMARY:Last day to give notice of claim",...al(30),...al(14),...al(3),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="notice-of-claim-deadline.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
 
+// One row of a help or records list
+const row=h=>`<li><span class="need">${esc(h.need)}</span><span><b>${esc(h.n)}</b>${esc(h.w)}</span><span class="tel">${(h.tel||[]).map(([t])=>`<a class="go" href="tel:+${t.replace(/\D/g,"").replace(/^(?=\d{10}$)/,"1")}">${t}</a>`).join("")}${link(h.u,"Go to website").replace("<a ",`<a aria-label="${esc(h.n)} website" `)}</span></li>`;
+
+// Police records
+function drawRecords(){
+ const sets=J==="NYC"||J==="NY"||J==="NJ"?[J,""]:J?[""]:["NYC","NJ",""];
+ $("#p-records").innerHTML='<p style="max-width:76ch;margin-bottom:18px">See whether an officer or a department has a history. A complaint isn\'t proof, so check how each one ended. Use what you find in a complaint, in court or with a lawyer, never to go after someone at home.</p>'
+  +sets.map(a=>`<h2 class="where">${a?esc(pname(a)):"Anywhere in the U.S."}</h2><ul class="help">${L.RECORDS.filter(r=>r.at.includes(a)).map(row).join("")}</ul>`).join("")
+  +'<div class="acts"><button type="button" class="go" data-sec="notes">Write down what happened</button><button type="button" class="btn" data-sec="help">Report it or get help</button></div>'}
+$("#p-records").addEventListener("click",e=>{const b=e.target.closest("button[data-sec]");if(b)go(b.dataset.sec,true)});
+
 // Get help
 function drawHelp(){
  const at=J==="NYC"||J==="NJ"?[J,""]:J?[""]:["NYC","NJ",""],nm={NYC:"New York City",NJ:"New Jersey","":J?(at.length>1?"Anywhere in the U.S.":`In ${pname(J)} and anywhere else`):"Anywhere in the U.S."};
  $("#p-help").innerHTML=(J&&at.length===1?`<p class="note" style="margin-bottom:12px">We've checked local numbers for New York City and New Jersey so far. These work in every state.</p>`:"")
- +at.map(a=>`<h2 class="where">${esc(nm[a])}</h2><ul class="help">${L.HELP.filter(h=>h.at===a).map(h=>`<li><span class="need">${esc(h.need)}</span><span><b>${esc(h.n)}</b>${esc(h.w)}</span><span class="tel">${h.tel.map(([t])=>`<a class="go" href="tel:+${t.replace(/\D/g,"").replace(/^(?=\d{10}$)/,"1")}">${t}</a>`).join("")}${link(h.u,"Go to website").replace("<a ",`<a aria-label="${esc(h.n)} website" `)}</span></li>`).join("")}</ul>`).join("")
+ +at.map(a=>`<h2 class="where">${esc(nm[a])}</h2><ul class="help">${L.HELP.filter(h=>h.at===a).map(row).join("")}</ul>`).join("")
  +'<p class="note" style="margin-top:14px">In danger right now? Call <a href="tel:911">911</a>.</p>'}
 
 // Sections
@@ -279,7 +293,7 @@ $("#print").addEventListener("click",()=>{if(!some()){$("#nmsg").textContent="No
 
 function fromHash(){const [k,x]=location.hash.slice(1).split("-");if(k==="ask"&&SITS[x]&&L.GROUPS.some(g=>g[1].includes(x)))sit=x;if(k==="say"&&L.SAY.some(c=>c.id===x))card=x;return SECS.some(s=>s[0]===k)?k:"ask"}
 const draw=()=>{const k=fromHash();drawAns();drawSay();go(k)};
-$("#ck").textContent=L.CHECKED;drawDue();drawHelp();draw();addEventListener("hashchange",draw);
+$("#ck").textContent=L.CHECKED;drawDue();drawHelp();drawRecords();draw();addEventListener("hashchange",draw);
 }
 </script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
