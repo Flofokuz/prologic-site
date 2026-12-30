@@ -39,13 +39,13 @@
 <p>Your profile, your Town Map progress (rung, points and streak), your Quest Log, your free tools and game saves, and settings like sound cues are kept in your browser's own storage on your device. We can't see them. Clearing your browser's site data deletes them. The profile page lets you save a copy as a file and load it on another device.</p>
 
 <h2 id="siege-a-salt">Siege A Salt (the game)</h2>
-<p>Your level, unlocks, character and saved runs stay in your browser on your device. We can't see them.</p>
+<p>Your level, unlocks, character and saved runs stay in your browser on your device, and we can't see them, unless you sign in and press Save my game to this account. Then a copy of your game save, with your player name, your character and any picture you put on your card, is kept with your account in our database (Supabase), so your progress follows you to other browsers. You can stop at any time from Profile in the game, and you can ask us to delete the copy.</p>
 <ul>
 <li><b>Playing with friends:</b> when you host or join a room, the people in it get your player name, card, character and moves. Other players' photos and designs are off unless you turn them on. Only devices on the same Wi-Fi connect to each other directly. Over the internet, everything goes through a relay, so the people in your room can't see your IP address.</li>
 <li><b>Finding each other:</b> free public services help two devices connect: PeerJS for devices on the same Wi-Fi, and message relays run by EMQX and shiftr.io for everyone else. They see your IP address. The relays carry the game's messages, such as names and moves, but those are encrypted, so the relays can't read them. Photos and uploaded designs are never sent through the relays.</li>
 <li><b>Sending us a report:</b> nothing goes out until you press Send it. Your words go straight to our database, along with your device type, the map and round you were on, how many runs and rounds you've played, whether rooms connected, any errors, and a scrambled device number so we don't count you twice. No name goes with it unless you type one.</li>
 <li><b>Sending us a character:</b> the button opens your own email app, and you see everything before you send it.</li>
-<li><b>Kids:</b> the game doesn't ask for a real name, an email or an age to play. If you're under 13, don't use your real name, and ask a grown-up to send any email for you.</li>
+<li><b>Kids:</b> the game doesn't ask for a real name, an email or an age to play. Signing in to save your game is optional. If you're under 13, don't use your real name, and ask a grown-up to sign in or send any email for you.</li>
 </ul>
 <h2>Forms that come to our email</h2>
 <p>When you send one of these forms, what you type is emailed to our inbox:</p>
@@ -71,7 +71,7 @@
 <p><b>Request my state</b> (Ladder of Law): the state you picked and what you want to know, if you wrote anything. We save it in our database and send it to our email. It doesn't ask for your name.</p>
 
 <h2>Signing in</h2>
-<p>Signing in is optional, and the site works without it. You can sign in with one of the services shown in the sign-in box, such as Google or Discord, or, where offered, with a one-time link sent to your email. A service you sign in with tells us your email address and basic account details, such as your name and picture. Your account then keeps the public side of your profile (player tag, area, social handle, crew, how you heard about us, email), your two consent choices, your Town Map progress and your StrateGem count, so they follow you to other devices. The private side of your profile never leaves your device.</p>
+<p>Signing in is optional, and the site works without it. You can sign in with one of the services shown in the sign-in box, such as Google or Discord, or, where offered, with a one-time link sent to your email. A service you sign in with tells us your email address and basic account details, such as your name and picture. Your account then keeps the public side of your profile (player tag, area, social handle, crew, how you heard about us, email), your two consent choices, your Town Map progress, your StrateGem count and, if you turn it on in the game, your Siege A Salt save, so they follow you to other devices. The private side of your profile never leaves your device.</p>
 
 <h2>Counting visits</h2>
 <p>We count visits and a few key actions (like a form being sent, a sign-in, or a booking link being pressed) with GoatCounter. It uses no cookies, doesn't follow you to other sites, and never receives what you type into a form. We see totals, not who you are.</p>
