@@ -1,10 +1,13 @@
 /* Siege A Salt: what to test on stream. The checklist page and the overlay both read this list. Change it with every release. Ids never get reused. */
-window.SALT_TESTS={version:'0.8.61',groups:[
+window.SALT_TESTS={version:'0.8.70',groups:[
  {name:'Right away',tests:[
   {id:'open',t:'The opening plays',look:'You hear it, it looks smooth, and any button skips it'},
   {id:'title',t:'The title screen moves',look:'Salties sway and talk, and every sticker opens the right page'},
   {id:'run',t:'Rounds 1 to 5, no stops',look:'No freezes, no black screen, nobody stuck in a wall'}]},
  {name:'The new stuff',tests:[
+  {id:'flo',t:'Play as Flofokuz',look:'His new look holds up walking, shooting, going down and rolling, in 2D and 3D'},
+  {id:'paint',t:'The regular player, up close',look:'Hands stay on the gun, and every painted gun points the right way'},
+  {id:'photo',t:'Take a photo after a run',look:'Poses change, the camera moves, and the picture saves'},
   {id:'sight',t:'Surprises around corners',look:'Walls and doors hide salties, and it still feels fair'},
   {id:'wheel',t:'The pick wheel',look:'Hold Y or Gear: guns, throws, gear and bears all pick right'},
   {id:'cond',t:'The Conductor, round 5',look:'The train stops, the doors close, and you can trap him'},
