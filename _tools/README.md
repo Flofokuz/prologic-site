@@ -67,6 +67,8 @@ Sign-in runs on Supabase. It stays off, and the site says "Sign-in is coming soo
 
 What syncs: the public side of the profile, consent, Town progress and StrateGems forged. The private (local) side of the profile never leaves the browser.
 
+Shared computers: `prologic.acct` remembers which account the browser's copy belongs to. Progress made before signing in is never added to an account until the person answers "Is the progress on this browser yours?". Signing out saves, then clears that copy from the browser; anything that couldn't be saved waits in `prologic.aside` for the same account.
+
 ### 1. Supabase project (once)
 1. The site uses one Supabase project, **W.I.N. Database** (`https://bddktxzyrwjuvdpipktn.supabase.co`), for sign-in and for the W.I.N. Workforce Board. Its URL and **publishable key** are already in `assets/auth-config.js` (the publishable key goes in `anonKey`).
 2. SQL Editor > New query > paste all of `_tools/supabase-setup.sql` > Run. This makes the `players` table and its row rules.
