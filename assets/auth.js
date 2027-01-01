@@ -29,7 +29,7 @@
   "use strict";
   if (window.PrologicAuth) return;
   var C = window.PrologicAuthConfig || {};
-  var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+  var LIB = "/assets/lib/supabase-js-2.120.0.js";
   var TABLE = "players";
   var NAMES = { google: "Google", facebook: "Facebook", discord: "Discord", twitch: "Twitch", x: "X", twitter: "X", apple: "Apple" };
   var configured = !!(C.url && C.anonKey);
