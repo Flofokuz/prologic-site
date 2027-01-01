@@ -245,6 +245,18 @@
    "sitemap": true
   },
   {
+   "path": "/workshop/playtest/siege-a-salt/rooms/",
+   "name": "Siege A Salt rooms (only Flofokuz can open it)",
+   "area": "game",
+   "status": "unlisted",
+   "sitemap": false,
+   "without": {
+    "offers": "private page",
+    "top": "private page",
+    "menu": "private page"
+   }
+  },
+  {
    "path": "/workshop/playtest/siege-a-salt/play/",
    "name": "Play Siege A Salt",
    "area": "game",
