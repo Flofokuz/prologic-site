@@ -1148,6 +1148,18 @@
    "sitemap": false
   },
   {
+   "path": "/salt/overlay/",
+   "name": "Siege A Salt live rooms (stream overlay)",
+   "area": "overlay",
+   "status": "live",
+   "sitemap": false,
+   "without": {
+    "menu": "stream overlay",
+    "offers": "stream overlay",
+    "top": "stream overlay"
+   }
+  },
+  {
    "path": "/salt/",
    "name": "short address -> /workshop/playtest/siege-a-salt/",
    "area": "redirect",

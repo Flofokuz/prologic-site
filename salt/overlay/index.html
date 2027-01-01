@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Siege A Salt stream overlay · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/salt/overlay/">
+<meta property="og:url" content="https://prologicstrategies.com/salt/overlay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<link rel="icon" href="/favicon.ico">
+<!-- Hidden page: live rooms for the stream (Meld browser source). Open it plain to set it up.
+     On stream: #live  &pos=bl|br|tl|tr  &code=ABCDE (your own room code, only if viewers can jump in).
+     It reads public.salt_live() in Supabase: maps and player counts only, no names, codes or accounts. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffcf4a;--ice:#bfefff;--mint:#7fe0b0;--ink:#0c0e1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:transparent;font-family:Oswald,"Arial Narrow",sans-serif;color:#fff}
+/* ----- what goes on the stream: always drawn at 1920 x 1080, then scaled ----- */
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;pointer-events:none}
+#stack{position:absolute;width:600px;display:flex;flex-direction:column;gap:14px}
+#stage[data-pos=bl] #stack{left:40px;bottom:40px}#stage[data-pos=br] #stack{right:40px;bottom:40px}#stage[data-pos=tl] #stack{left:40px;top:40px}#stage[data-pos=tr] #stack{right:40px;top:40px}
+.sign{background:rgba(12,14,31,.93);border-top:7px solid #fff;padding:16px 24px 18px}
+#board table{width:100%;border-collapse:collapse;font-size:36px;line-height:1.2}
+#board th{text-align:left;font-weight:400;font-size:21px;color:#b8c1d8;padding:0 0 6px}#board td{padding:8px 0;border-top:2px solid #363d5c}
+#board td:first-child{font:400 36px/1.2 Anton,Impact,sans-serif}#board th:last-child,#board td:last-child{text-align:right}#board td:last-child{color:var(--gold)}
+#more,#quiet{margin:0;font-size:25px;line-height:1.3;color:var(--ice)}#more{padding-top:8px}#quiet b{display:block;font:400 38px/1.15 Anton,Impact,sans-serif;color:#fff}
+#jump{background:var(--gold);color:#14151d;padding:16px 24px 18px;border-top:7px solid #14151d}
+#jump b{display:block;font:400 38px/1.1 Anton,Impact,sans-serif}#jump span{display:block;font-size:27px;line-height:1.3;margin-top:4px}#jump i{font:400 68px/1.1 Anton,Impact,sans-serif;letter-spacing:.1em;display:block;margin-top:4px}
+#test{position:absolute;right:30px;top:30px;background:#ff5a4a;color:#fff;font:600 30px/1 Oswald,sans-serif;padding:12px 18px}
+/* ----- the setup page: only you see this ----- */
+body.setup{background:#12142a;min-height:100vh;font-size:19px;line-height:1.5}
+#setup{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:30px;padding:26px;max-width:1500px;margin:0 auto;align-items:start}
+#setup h1{font:400 42px/1.1 Anton,Impact,sans-serif;color:var(--gold);margin:0 0 8px}#setup p{margin:0 0 16px;color:#dfe3ef}
+#setup fieldset{border:0;padding:0;margin:0 0 20px}#setup legend,#setup .lb{display:block;font-weight:600;padding:0;margin:0 0 6px}
+#setup .ck{display:flex;gap:10px;align-items:center;min-height:38px}#setup .ck input{width:21px;height:21px;accent-color:var(--gold);margin:0;flex:none}
+#setup input[type=text],#setup select{width:100%;min-height:46px;padding:6px 12px;border:2px solid #7d86a5;border-radius:7px;background:var(--ink);color:#fff;font:400 19px Oswald,sans-serif}
+#setup button{min-height:50px;padding:5px 22px;border:0;border-radius:8px;background:var(--gold);color:#14151d;font:400 21px Anton,Impact,sans-serif;cursor:pointer;margin:0 8px 10px 0}#setup button.two{background:none;border:2px solid var(--ice);color:var(--ice)}
+#setup :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#state{padding:12px 15px;border-left:6px solid #7d86a5;background:#1b1f38;margin:0 0 20px;overflow-wrap:anywhere}#state.ok{border-color:var(--mint)}#state.bad{border-color:#ff7a6a}
+#frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(#39415f,#222742);border-radius:4px}
+@media(max-width:860px){#setup{grid-template-columns:minmax(0,1fr);padding:18px}}
+</style></head><body>
+<div id="setup" hidden>
+  <div><h1>Stream overlay</h1><p>It shows every room that is playing and how many people are in it. Copy the link into a browser layer in Meld, sized 1920 by 1080.</p>
+  <div id="state" role="status">Checking the counter...</div>
+  <label class="lb" for="code">Your own room code, if viewers can jump in</label><input type="text" id="code" maxlength="8" autocomplete="off" spellcheck="false">
+  <p style="margin-top:6px">Only put your own code here. Make a new one each run, and leave it blank when your room is full.</p>
+  <label class="lb" for="pos">Corner</label><select id="pos"><option value="bl">Bottom left</option><option value="br">Bottom right</option><option value="tl">Top left</option><option value="tr">Top right</option></select>
+  <p></p><button id="copy" type="button">Copy the link</button><button id="demo" class="two" type="button" aria-pressed="false">Try with test numbers</button><p id="said" role="status"></p></div>
+  <div><div id="frame"></div><p style="margin-top:12px" id="log"></p></div>
+</div>
+<div id="stage" data-pos="bl"><div id="test" hidden>TEST NUMBERS</div>
+  <div id="stack">
+    <div id="board" class="sign" hidden><table><thead><tr><th>Room</th><th>Players</th></tr></thead><tbody id="rows"></tbody></table><p id="more" hidden></p><p id="quiet" hidden><b>The block is quiet</b>Start a room: prologicstrategies.com/salt</p></div>
+    <div id="jump" hidden><b>Jump in with Flofokuz</b><span>prologicstrategies.com/salt</span><i id="jc"></i></div>
+  </div></div>
+<script src="/assets/auth-config.js"></script>
+<script>
+(function(){
+/* the same public key the game already ships with. it can only ask for the totals */
+var C=window.PrologicAuthConfig||{url:'https://bddktxzyrwjuvdpipktn.supabase.co',anonKey:'sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu'};
+var MAP={last:'Last Stop',lock:'Lockjaw Island',steep:'Steeple Hill'},EVERY=15000;
+var $=function(i){return document.getElementById(i)},H=new URLSearchParams(location.hash.slice(1)),LIVE=H.has('live'),st=$('stage'),demo=false,last=null,lastOk=0,step=0,turn=0;
+function opts(){return LIVE?{code:H.get('code')||'',pos:H.get('pos')||'bl'}:{code:$('code').value,pos:$('pos').value}}
+function clean(c){return String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
+function draw(){var o=opts(),d=last;st.dataset.pos=/^(bl|br|tl|tr)$/.test(o.pos)?o.pos:'bl';$('test').hidden=!demo;var c=clean(o.code);$('jump').hidden=!c;$('jc').textContent=c;
+ $('board').hidden=!d;if(!d)return;var R=d.rooms.slice(0,6),b=$('rows'),x=Math.max(0,(d.total|0)-R.length);b.textContent='';b.parentNode.hidden=!R.length;$('quiet').hidden=!!R.length;$('more').hidden=!x;$('more').textContent='and '+x+' more room'+(x===1?'':'s');
+ R.forEach(function(r){var tr=document.createElement('tr');[MAP[r.map]||'A new map',Math.max(1,Math.min(8,r.players|0))+' of 8'].forEach(function(x){var t=document.createElement('td');t.textContent=x;tr.appendChild(t)});b.appendChild(tr)})}
+function take(x){if(!x||typeof x!=='object'||!Array.isArray(x.rooms))throw Error('shape');last=x;draw()}
+function tell(c,t){if(LIVE)return;$('state').className=c;$('state').textContent=t}
+function fake(){var S=[[['last',2]],[['last',3],['steep',2]],[['last',8],['steep',5],['lock',4],['last',3],['last',2],['steep',1]],[]],s=S[step++%4];return{total:s.length===6?9:s.length,rooms:s.map(function(r){return{map:r[0],players:r[1]}})}}
+function poll(){var me=++turn;if(demo){take(fake());tell('ok','Showing test numbers. They change every 4 seconds.');setTimeout(function(){if(me===turn)poll()},4000);return}
+ var ab=new AbortController(),k=setTimeout(function(){ab.abort()},9000);
+ fetch(C.url.replace(/\/+$/,'')+'/rest/v1/rpc/salt_live',{method:'POST',signal:ab.signal,headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(r.status===404)throw Error('none');if(!r.ok)throw Error('http '+r.status);return r.json()})
+ .then(function(x){if(me!==turn)return;take(x);lastOk=Date.now();tell('ok','Connected. Real numbers, last checked at '+new Date().toLocaleTimeString()+'.')})
+ .catch(function(e){if(me!==turn)return;if(Date.now()-lastOk>120000){last=null;draw()}tell('bad',e.message==='none'?'The live counter is not in your database yet. Use test numbers to see how it looks.':'Could not reach the counter. Trying again in 15 seconds.')})
+ .then(function(){clearTimeout(k);if(me===turn)setTimeout(function(){if(me===turn)poll()},EVERY)})}
+function fit(){var w=LIVE?innerWidth:$('frame').clientWidth,h=LIVE?innerHeight:w*9/16;st.style.transform='scale('+Math.min(w/1920,h/1080)+')'}
+if(!LIVE){document.body.className='setup';$('setup').hidden=false;$('frame').appendChild(st);$('setup').addEventListener('input',draw);
+ $('demo').onclick=function(){demo=!demo;last=null;step=0;this.textContent=demo?'Back to real numbers':'Try with test numbers';this.setAttribute('aria-pressed',demo);draw();poll()};
+ $('copy').onclick=function(){var o=opts(),c=clean(o.code),u=location.href.split('#')[0]+'#live&pos='+o.pos+(c?'&code='+c:'');function ok(){$('said').textContent='Copied. Paste it into your browser layer.'}function no(){$('said').textContent='Copy this yourself: '+u}try{navigator.clipboard.writeText(u).then(ok,no)}catch(e){no()}}}
+else addEventListener('hashchange',function(){location.reload()});
+addEventListener('resize',fit);fit();draw();poll();
+})();
+</script></body></html>
