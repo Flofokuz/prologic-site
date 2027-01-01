@@ -101,7 +101,8 @@ Kinds of work: 20, set in `CATS` in `assets/win-core.js`, covering all 23 SOC ma
 1. In the W.I.N. Database project: SQL Editor > New query > paste all of `_tools/supabase-setup.sql` > Run (sign-in's `players` table, if you haven't already).
 2. New query > paste all of `_tools/win-setup.sql` > Run. This makes `win_admins`, `win_intake`, `win_listings`, `win_orders`, the `win_is_admin()` check, the private `win-resumes` bucket (5 MB, PDF and Word only) and all their row rules. Running it again is safe.
 3. Authentication > URL Configuration: make sure **Redirect URLs** has `https://prologicstrategies.com/**` (it covers /gameplan/win/desk/).
-4. Sign-in for the desk: switch on at least one provider from the Sign-in section above, or Authentication > Sign In / Providers > **Email** (the desk has an "Email me a link" box that uses it).
+4. New query > paste all of `_tools/junk-limits.sql` > Run. Caps how many sign-ups, orders, feedback entries and resumes come in per day, in total and per internet connection, far above a busy day. The desk shows a warning when a day is unusually busy. To change a number, edit the row in `guard.limits`; to undo it all, run the block at the bottom of the file.
+5. Sign-in for the desk: switch on at least one provider from the Sign-in section above, or Authentication > Sign In / Providers > **Email** (the desk has an "Email me a link" box that uses it).
 
 ### 2. Put yourself on the admin list (once)
 1. Open https://prologicstrategies.com/gameplan/win/desk/ and sign in.

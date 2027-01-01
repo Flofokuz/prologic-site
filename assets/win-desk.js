@@ -102,7 +102,21 @@
       var up = listings.filter(function (l) { return l.status === "live"; }).length;
       say("Desk loaded: " + waiting + " sign-up" + (waiting === 1 ? "" : "s") + " waiting, " + fresh + " new order" + (fresh === 1 ? "" : "s") + ", " +
         up + " card" + (up === 1 ? "" : "s") + " on the board.");
+      return junkWatch();
     }, function () { say("Part of the desk didn't load. Press Refresh the desk to try again.", false); });
+  }
+  /* A warning when a form is unusually busy today (_tools/junk-limits.sql). Quiet until that's been run. */
+  var FORMS = { win_intake: "sign-ups", win_orders: "orders", site_feedback: "feedback", win_resumes: "resume uploads" };
+  function junkWatch() {
+    return db.rpc("junk_watch").then(function (r) {
+      var hot = (r.data || []).filter(function (x) {
+        return x.today >= x.most / 4 || (x.per_connection && x.one_connection >= x.per_connection / 2);
+      });
+      if (!hot.length) return;
+      say($("#deskMsg").textContent + " Heads up, a lot came in today: " + hot.map(function (x) {
+        return x.today + " " + (FORMS[x.what] || x.what) + " (the day stops at " + x.most + ")";
+      }).join(", ") + ". Look for junk.", false);
+    }, function () {});
   }
   var links = {};
   function signResumes() {

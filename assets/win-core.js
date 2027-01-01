@@ -136,17 +136,21 @@
     return db.storage.from(BUCKET).upload(path, file, { contentType: TYPES[ext], upsert: false }).then(function (r) { check(r); return path; });
   }
 
-  /* Add a sign-up. row: the win_intake columns (no id); file: optional resume. Resolves to the new id. */
-  function addIntake(row, file) {
-    var id = uuid();
+  /* Add a sign-up. row: the win_intake columns (no id); file: optional resume. Resolves to the new id.
+     If the resume can't be stored, the sign-up still goes in without it and noFile() is called. */
+  function addIntake(row, file, noFile) {
+    var id = uuid(), lost = false;
     return anon().then(function (db) {
-      return uploadResume(db, id, file).then(function (path) {
+      return uploadResume(db, id, file).catch(function (e) {
+        if (e && e.message === "big") throw e;
+        lost = true; return "";
+      }).then(function (path) {
         var r = {}; for (var k in row) r[k] = row[k];
         r.id = id; r.status = "pending";
         if (path) { r.resume_path = path; r.resume_name = String(file.name || "").slice(0, 300); }
         return db.from("win_intake").insert(r).then(check);
       });
-    }).then(function () { return id; });
+    }).then(function () { if (lost && noFile) noFile(); return id; });
   }
   function addOrder(row) {
     var id = uuid();
