@@ -78,7 +78,7 @@
   .qr svg{display:block;width:80px;height:80px;background:#fff;border-radius:6px;padding:3px;box-sizing:border-box}
   /* Goal meter (Road to 500): only on cards that have goal and count in stream-cards.js */
   .meter{position:relative;height:14px;margin:4px 0 5px;border:2px solid var(--acc);border-radius:9px;background:#1a1a1a;overflow:hidden}
-  .meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--green) 70%,var(--yellow))}
+  .meter i{position:absolute;left:0;top:0;bottom:0;transition:width 1.2s ease-out;background:linear-gradient(90deg,var(--green) 70%,var(--yellow))}
   .meter b{position:absolute;top:0;bottom:0;width:2px;background:rgba(244,244,240,.35)}
   .fill .meter{height:calc(var(--u) * 30 * var(--k,1));margin:calc(var(--u) * 4) 0 calc(var(--u) * 10 * var(--k,1));border-width:calc(var(--u) * 3);border-radius:calc(var(--u) * 16)}
   .fill .meter b{width:calc(var(--u) * 2)}
@@ -129,7 +129,7 @@
 <body>
 <div id="stage"></div>
 <script src="/assets/lib/qrcode-generator-1.4.4.js"></script>
-<script src="/assets/stream-cards.js?v=0101c"></script>
+<script src="/assets/stream-cards.js?v=0101d"></script>
 <script>
 /* The cards live in /assets/stream-cards.js, shared with the site's corner showcase.
    Add or change a card there. Each card's QR code is made from its url. */
@@ -198,6 +198,21 @@ const els = CARDS.map((c0, k) => {
     '</div><div class="bar"></div>';
   stage.appendChild(a);
   return a;
+});
+
+/* Live count: a goal card with live: asks for the real number about once a minute and updates itself.
+   No answer, or a strange one: the last good number stays up. */
+CARDS.forEach((c0, k) => {
+  if (!c0.goal || !c0.live) return;
+  const ask = () => fetch(c0.live, { credentials: "omit", referrerPolicy: "no-referrer" }).then(r => r.ok ? r.json() : null).then(j => {
+    const n = j && j.count;
+    if (!Number.isInteger(n) || n < 0 || n === c0.count) return;
+    c0.count = n;
+    for (const w of ["tag", "head", "body"]) { const e = els[k].querySelector("." + w); if (e) e.innerHTML = GOAL(c0, c0[w]); }
+    const m = els[k].querySelector(".meter i"); if (m) m.style.width = Math.max(2, Math.min(100, n / c0.goal * 100)) + "%";
+    dispatchEvent(new Event("resize"));
+  }).catch(() => {});
+  ask(); setInterval(ask, 60000);
 });
 
 if (!all) {

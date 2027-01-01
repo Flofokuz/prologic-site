@@ -127,11 +127,14 @@ window.PROLOGIC_CARDS = [
     where: "stream"
   },
   {
-    /* ROAD TO 500: the subscriber goal card. To update it, change count: to the number in
-       YouTube Studio. {count}, {goal} and {left} fill themselves in, and the bar draws itself. */
+    /* ROAD TO 500: the subscriber goal card. The stream page asks live: for the real
+       number about once a minute, so the card counts by itself. count: is only what shows until
+       the first answer, or if YouTube doesn't answer. {count}, {goal} and {left} fill themselves in,
+       and the bar draws itself. */
     tag: "Road to {goal}",
     goal: 500,
     count: 58,
+    live: "https://bddktxzyrwjuvdpipktn.supabase.co/functions/v1/yt-count",
     head: "<em>{count}</em> / {goal} subscribers",
     body: "{left} more unlocks the YouTube Hype button. Give it that Xtra Hype: subscribe.",
     cta: "Scan to subscribe",
