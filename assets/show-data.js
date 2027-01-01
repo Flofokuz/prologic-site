@@ -113,7 +113,17 @@
         ["The Takeaway.", "What lesson or information from our show actually stuck with you and changed how you move?"],
         ["The Next Move.", "What big decision came with it that you're finally ready to make?"],
         ["The Proof.", "A year from now, what concrete result do you refuse to walk away without?"]
-      ] }
+      ] },
+    { date: "2027-01-01", show: "Cooler Talk",
+      title: "Be Part of the Solution",
+      blurb: "We're starting the new year by leaving continuous complaints behind. Tonight Marcus and FloFokuz put you in the hot seat with three real questions about trading the venting for real action. Don't just sit on your answers, discuss it live with us.",
+      short: "New year, less venting, more doing: the shift, the choice, and the first step you can take tonight.",
+      points: [
+        ["The Shift.", "What's one frustration you keep venting about, and what would it look like to actually do something about it?"],
+        ["The Choice.", "When things go sideways, are you choosing to stay stuck in the problem, or are you stepping up as part of the solution?"],
+        ["The First Step.", "What's one concrete move you can make tonight to trade complaining for real action?"]
+      ],
+      notes: "https://docs.google.com/document/d/19woW8MwrYfx2LcWqbozoBeasUGoLYHNFEyrvXjKGukM/edit?usp=drivesdk" }
   ];
 
   /* ---- clock helpers (Eastern time, daylight saving included) ---- */
