@@ -17,7 +17,7 @@
   "use strict";
   if (window.WIN) return;
 
-  var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+  var LIB = "/assets/lib/supabase-js-2.120.0.js";
   var BUCKET = "win-resumes";
 
   /* id, name, SOC groups, examples, pin color (a site palette variable).

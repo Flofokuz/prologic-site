@@ -15,9 +15,9 @@
 (function (root) {
   "use strict";
 
-  var PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs";
-  var PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs";
-  var MAMMOTH = "https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js";
+  var PDFJS = "/assets/lib/pdf-4.10.38.min.mjs";
+  var PDFJS_WORKER = "/assets/lib/pdf-4.10.38.worker.min.mjs";
+  var MAMMOTH = "/assets/lib/mammoth-1.13.1.min.js";
 
   /* Everyday job words -> the professional title clients search for, and its category. */
   /* The first match on a line wins, so the exact titles come before the general words.
