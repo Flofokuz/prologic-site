@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege A Salt rooms · Prologic Strategies</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Live games and run history for Siege A Salt. Private page.">
+<link rel="canonical" href="https://prologicstrategies.com/workshop/playtest/siege-a-salt/rooms/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--ink:#0e0f1c;--pan:#1c1a30;--line:#4a3f6b;--paper:#fbeccb;--dim:#cbbdb0;--amber:#ffb02e;--hot:#ff6a9d;--teal:#4fd0cb;--green:#7fe0b0}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.45 "Trebuchet MS","Segoe UI",Roboto,sans-serif}main{max-width:1100px;margin:auto;padding:18px clamp(14px,4vw,32px) 60px}
+h1,h2{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-weight:400;margin:0}h1{font-size:clamp(38px,8vw,64px);color:var(--amber);line-height:1}h2{font-size:28px;margin:36px 0 10px}
+p{margin:6px 0;max-width:65ch}.dim,small{color:var(--dim)}a{color:#bfefff}[hidden]{display:none!important}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0 0}#tiles div{background:var(--pan);border-radius:10px;padding:12px 14px}#tiles b{display:block;font:400 38px/1.05 Impact,sans-serif;color:var(--amber)}
+#live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}.card{background:var(--pan);border-radius:10px;padding:14px;border:2px solid var(--green)}.card b{font-size:20px}.card.old{border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;min-height:44px;padding:8px 15px;border-radius:9px;border:2px solid var(--line);background:var(--pan);color:var(--paper);cursor:pointer}button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1206}button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tw{overflow-x:auto;border-radius:10px;background:var(--pan)}table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #3a3358;vertical-align:top}th{color:var(--dim);font-weight:400}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.win{color:var(--green)}details summary{cursor:pointer;min-height:28px}details div{color:var(--dim);font-size:15px;max-width:46ch}
+.pl-auth{display:grid;gap:10px;margin:14px 0}
+</style>
+</head>
+<body>
+<main id="main">
+<p><a href="/workshop/playtest/siege-a-salt/">Siege A Salt</a></p>
+<h1>Rooms</h1>
+<p id="msg" role="status">Checking your sign-in.</p>
+<div id="auth" hidden><div data-auth-ui></div></div>
+<div id="all" hidden>
+<div id="tiles"></div>
+<h2>Live games</h2><div id="live"></div>
+<h2>Finished runs</h2><div class="row" id="flt"></div><div class="tw"><table><thead><tr><th>When</th><th>Who</th><th>Map</th><th>How it went</th><th class="n">Rounds</th><th class="n">Time</th><th class="n">Kills</th><th class="n">Players</th><th>What they did</th></tr></thead><tbody id="runs"></tbody></table></div><div class="row"><button id="more">Show more</button></div>
+<h2>Signed-in players</h2><p class="dim">One line for each account that has finished a run. Players who aren't signed in have no name here.</p><div class="tw"><table><thead><tr><th>Player</th><th>First run</th><th>Last run</th><th class="n">Runs</th><th class="n">Wins</th><th class="n">Best round</th><th class="n">Kills</th><th class="n">Bosses</th><th class="n">Time played</th></tr></thead><tbody id="ppl"></tbody></table></div>
+<h2>Maps</h2><div class="tw"><table><thead><tr><th>Map</th><th class="n">Runs</th><th class="n">Wins</th><th class="n">Average rounds</th><th class="n">Average time</th><th class="n">Left early</th></tr></thead><tbody id="maps"></tbody></table></div>
+</div>
+</main>
+<script>
+(function(){"use strict";
+var U='https://bddktxzyrwjuvdpipktn.supabase.co',K='sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu',SK='sb-bddktxzyrwjuvdpipktn-auth-token',OWN='db1cdff3-f4f1-4fc3-835e-99b301545b0d';
+var $=function(i){return document.getElementById(i)},E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})},N=function(v){return(+v||0).toLocaleString()};
+var MAP={last:'Last Stop',steep:'Steeple Hill',lock:'Lockjaw Island'},DIF=['Chill','Standard','Brutal'],MODE={mission:'Mission',endless:'Endless',daily:"Today's run"};
+var DID={boss:'bosses',b_conductor:'the Conductor',b_ratking:'the Rat King',b_supe:'the Super',b_dispatch:'the Dispatcher',b_ferry:'the Ferryman',b_stoker:'the Stoker',b_surgeon:'the Surgeon',b_keeper:'the Keeper',b_sexton:'the Sexton',boards:'boards fixed',roll:'clean dodges',bat:'bat kills',k_bomb:'bomb kills',rev:'people picked up',down:'times down',doors:'doors opened',snacks:'drinks',z_hat:'Hard Hats',z_bloat:'Bloaters',z_spit:'Spitters',z_scream:'Screamers',exfil:'escapes',shots:'shots',drop:'drops grabbed',selfup:'got up alone',saltE:'shards banked'};
+var runs=[],rooms=[],show=25,f='all',at=0,busy=false;
+var ago=function(t){var s=Math.max(0,(Date.now()-new Date(t))/1000);return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' hr ago':new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})+', '+new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+var dur=function(s){s=+s||0;return s<60?s+' sec':s<3600?Math.floor(s/60)+' min':Math.floor(s/3600)+' hr '+Math.floor(s%3600/60)+' min'};
+var who=function(r){var s=r.stats||{};return r.user_id?E(s.name||'No name')+' <small>#'+E(r.user_id.slice(0,4))+'</small>':'<span class="dim">Not signed in</span>'};
+function sess(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.access_token&&s.user?s:null}catch(e){return null}}
+function did(r){var d=(r.stats||{}).did||{},b=[],o=[];Object.keys(d).forEach(function(k){if(k.indexOf('b_')===0)b.push((DID[k]||k.slice(2))+(d[k]>1?' x'+N(d[k]):''));else if(DID[k]&&k!=='boss')o.push(N(d[k])+' '+DID[k])});return[b.length?'Beat '+b.join(', '):'',o.join(', ')].filter(Boolean)}
+function draw(){var now=Date.now(),L=rooms.filter(function(r){return r.phase!=='ended'&&now-new Date(r.last_seen)<100000}),day=new Date();day.setHours(0,0,0,0);var td=runs.filter(function(r){return new Date(r.created_at)>=day}),us={};runs.forEach(function(r){if(r.user_id)us[r.user_id]=1});
+ $('tiles').innerHTML=[[L.length,'games on now'],[L.reduce(function(a,r){return a+r.players},0),'people playing now'],[td.length,'runs today'],[runs.length>=1000?'1,000+':N(runs.length),'runs in all'],[N(Object.keys(us).length),'signed-in players'],[N(runs.filter(function(r){return r.won}).length),'wins']].map(function(t){return'<div><b>'+t[0]+'</b>'+t[1]+'</div>'}).join('');
+ $('live').innerHTML=L.length?L.map(function(r){return'<div class="card"><b>'+E(MAP[r.map]||r.map)+'</b><br>Round '+N(r.round)+', '+N(r.players)+(r.players===1?' player':' players')+(r.phase==='paused'?', paused':'')+'<br><small>'+E(MODE[r.mode]||r.mode||'')+', '+E(DIF[r.difficulty]||'')+'. '+(r.info&&r.info.host?'Hosted by '+E(r.info.host):'Host is not signed in')+'. On for '+dur(r.info&&r.info.sec)+'. Version '+E(r.version)+'</small></div>'}).join(''):'<p class="dim">Nobody is in a game right now. This checks again every 15 seconds.</p>';
+ var F=[['all','All'],['won','Wins'],['in','Signed in'],['co','Two or more players'],['left','Left early']];$('flt').innerHTML=F.map(function(x){return'<button data-f="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>'}).join('');
+ var R=runs.filter(function(r){return f==='all'||f==='won'&&r.won||f==='in'&&r.user_id||f==='co'&&r.players>1||f==='left'&&/left|closed/.test(r.ended||'')});
+ $('runs').innerHTML=R.slice(0,show).map(function(r){var d=did(r),s=r.stats||{};return'<tr><td>'+E(ago(r.created_at))+'</td><td>'+who(r)+'</td><td>'+E(MAP[r.map]||r.map)+'<br><small>'+E(MODE[r.mode]||'')+', '+E(DIF[r.difficulty]||'')+', '+E(s.view||'')+'</small></td><td'+(r.won?' class="win"':'')+'>'+(r.won?'Escaped':E((r.ended||'').replace(/^./,function(c){return c.toUpperCase()})))+'</td><td class="n">'+N(r.rounds)+(s.from?'<br><small>picked up at '+N(s.from)+'</small>':'')+'</td><td class="n">'+dur(r.seconds)+'</td><td class="n">'+N(r.kills)+'</td><td class="n">'+N(r.players)+'</td><td>'+(d.length?'<details><summary>'+E(d[0].length>34?d[0].slice(0,32)+'...':d[0])+'</summary><div>'+E(d.join('. '))+'. Level '+N(s.lv)+'. '+N(s.salt)+' salt at the end. Version '+E(r.version)+'</div></details>':'<small>Version '+E(r.version)+'</small>')+'</td></tr>'}).join('')||'<tr><td colspan="9" class="dim">No runs here yet.</td></tr>';$('more').hidden=R.length<=show;
+ var P={};runs.forEach(function(r){if(!r.user_id)return;var p=P[r.user_id]||(P[r.user_id]={id:r.user_id,n:(r.stats||{}).name,a:r.created_at,b:r.created_at,c:0,w:0,h:0,k:0,z:0,s:0});p.a=r.created_at;p.c++;p.w+=r.won?1:0;p.h=Math.max(p.h,r.rounds);p.k+=r.kills;p.s+=r.seconds;p.z+=(((r.stats||{}).did||{}).boss||0)});
+ $('ppl').innerHTML=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return new Date(b.b)-new Date(a.b)}).map(function(p){return'<tr><td>'+E(p.n||'No name')+' <small>#'+E(p.id.slice(0,4))+'</small></td><td>'+E(ago(p.a))+'</td><td>'+E(ago(p.b))+'</td><td class="n">'+N(p.c)+'</td><td class="n">'+N(p.w)+'</td><td class="n">'+N(p.h)+'</td><td class="n">'+N(p.k)+'</td><td class="n">'+N(p.z)+'</td><td class="n">'+dur(p.s)+'</td></tr>'}).join('')||'<tr><td colspan="9" class="dim">No signed-in players yet.</td></tr>';
+ var M={};runs.forEach(function(r){var m=M[r.map]||(M[r.map]={c:0,w:0,r:0,s:0,l:0});m.c++;m.w+=r.won?1:0;m.r+=r.rounds;m.s+=r.seconds;m.l+=/left|closed/.test(r.ended||'')?1:0});
+ $('maps').innerHTML=Object.keys(M).sort(function(a,b){return M[b].c-M[a].c}).map(function(k){var m=M[k];return'<tr><td>'+E(MAP[k]||k)+'</td><td class="n">'+N(m.c)+'</td><td class="n">'+N(m.w)+'</td><td class="n">'+(m.r/m.c).toFixed(1)+'</td><td class="n">'+dur(Math.round(m.s/m.c))+'</td><td class="n">'+Math.round(m.l/m.c*100)+'%</td></tr>'}).join('')||'<tr><td colspan="6" class="dim">No runs yet.</td></tr>'}
+function gate(t,a){$('msg').textContent=t;$('auth').hidden=!a;$('all').hidden=true}
+function get(p,s){return fetch(U+'/rest/v1/'+p,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{apikey:K,Authorization:'Bearer '+s.access_token}}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function load(){if(busy||document.hidden)return;if(window.ROOMS_SAMPLE){runs=ROOMS_SAMPLE.runs;rooms=ROOMS_SAMPLE.rooms;$('msg').textContent='Made-up games, so you can see how the page looks.';$('all').hidden=false;if(!at){at=1;draw()}return}
+ var s=sess();if(!s){gate('Sign in with your own account to open this page.',true);return}if(s.user.id!==OWN){gate('This page is only for Flofokuz. Sign out and use his account to open it.',true);return}
+ if((s.expires_at||0)*1000<Date.now()+3000)return;busy=true;Promise.all([get('game_runs?select=*&order=created_at.desc&limit=1000',s),get('game_rooms?select=id,started_at,last_seen,version,map,difficulty,mode,players,round,phase,info&order=last_seen.desc&limit=100',s)]).then(function(d){runs=d[0];rooms=d[1];at=Date.now();$('auth').hidden=true;$('all').hidden=false;$('msg').textContent='Updated at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+'. It refreshes by itself every 15 seconds.';var o=[].slice.call(document.querySelectorAll('#runs details[open] div')).length;if(!o)draw()}).catch(function(e){$('msg').textContent=e===401||e===403?'Your sign-in ran out. Reload the page, or sign in again.':'Could not reach the database. Trying again in 15 seconds.'}).then(function(){busy=false})}
+$('flt').onclick=function(e){var b=e.target.closest('button');if(b){f=b.dataset.f;show=25;draw()}};$('more').onclick=function(){show+=50;draw()};
+load();setInterval(load,15000);var n=0,q=setInterval(function(){if(at||n++>60)clearInterval(q);else load()},2000);document.addEventListener('visibilitychange',load)})();
+</script>
+<script src="/assets/auth-config.js?v=1212b"></script>
+<script src="/assets/auth.js?v=1212a"></script>
+</body>
+</html>
