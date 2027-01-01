@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Siege A Salt live test checklist · Prologic Strategies</title>
+<link rel="canonical" href="https://prologicstrategies.com/salt/checklist/">
+<meta property="og:url" content="https://prologicstrategies.com/salt/checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prologic Strategies">
+<link rel="icon" href="/favicon.ico">
+<!-- Hidden page: tick tests here, on a phone or a second screen, and the stream overlay follows.
+     Saved in this browser only. What goes to the overlay is test ids and results, never notes. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffcf4a;--ice:#bfefff;--mint:#7fe0b0;--red:#ff7a6a;--ink:#0c0e1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#12142a;color:#fff;font:400 19px/1.45 Oswald,"Arial Narrow",sans-serif}
+main{max-width:760px;margin:0 auto;padding:22px 16px 90px}
+h1{font:400 40px/1.1 Anton,Impact,sans-serif;color:var(--gold);margin:0 0 6px}h2{font:400 27px/1.2 Anton,Impact,sans-serif;margin:34px 0 4px}
+p{margin:0 0 12px;color:#dfe3ef}
+#sum{position:sticky;top:0;z-index:2;background:#12142a;padding:10px 0;margin:0 0 4px;border-bottom:2px solid #363d5c;color:#fff}
+#sum i{display:block;height:8px;background:#363d5c;margin-top:7px}#sum i b{display:block;height:8px;background:var(--gold);width:0;transition:width .3s}
+button{font:400 20px/1.1 Anton,Impact,sans-serif;min-height:50px;padding:6px 18px;border-radius:8px;border:2px solid var(--ice);background:none;color:var(--ice);cursor:pointer}
+button.go{background:var(--gold);border-color:var(--gold);color:#14151d}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.t{padding:14px 0 16px;border-top:2px solid #363d5c}.t.now{border-color:var(--gold);background:#1d2040;margin:0 -12px;padding-left:12px;padding-right:12px}
+.t h3{font:400 23px/1.2 Anton,Impact,sans-serif;margin:0}.t p{margin:3px 0 10px}.t .ok{color:var(--mint)}.t .bad{color:var(--red)}
+.b{display:flex;flex-wrap:wrap;gap:8px}.b button[aria-pressed=true][data-r=ok]{background:var(--mint);border-color:var(--mint);color:#0c0e1f}.b button[aria-pressed=true][data-r=bad]{background:var(--red);border-color:var(--red);color:#0c0e1f}.b button[aria-pressed=true][data-r=now]{background:var(--gold);border-color:var(--gold);color:#0c0e1f}
+.t textarea{width:100%;margin-top:10px;min-height:52px;padding:10px 12px;border:2px solid #7d86a5;border-radius:7px;background:var(--ink);color:#fff;font:400 19px/1.35 Oswald,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}label.c{display:flex;gap:10px;align-items:center;min-height:46px}label.c input{width:22px;height:22px;accent-color:var(--gold)}
+#say{min-height:1.5em;color:var(--mint);overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){#sum i b{transition:none}}
+</style></head><body><main>
+<h1>Live test checklist</h1>
+<p>Tap "Testing now" when you start one, then "Works" or "Broken". If your overlay is open with this page's link, the stream sees it change.</p>
+<div id="sum" role="status"><span id="sumt"></span><i aria-hidden="true"><b id="bar"></b></i></div>
+<div id="list"></div>
+<h2>Put it on stream</h2>
+<p>Copy the overlay link once and paste it into your browser layer, sized 1920 by 1080. It works as long as you keep using this page or its phone link.</p>
+<label class="c"><input type="checkbox" id="only"> Show only the checklist, without the rooms</label>
+<div class="row"><button class="go" id="cov">Copy the overlay link</button><button id="cph">Copy a link for my phone</button></div>
+<h2>When you're done</h2>
+<div class="row"><button class="go" id="cres">Copy the results</button><button id="clr">Start over</button></div>
+<p id="say" role="status"></p>
+</main>
+<script src="/assets/auth-config.js"></script>
+<script src="/salt/checklist/tests.js"></script>
+<script src="/salt/checklist/wire.js"></script>
+<script>
+(function(){
+var T=window.SALT_TESTS,$=function(i){return document.getElementById(i)},K='salt.checklist.'+T.version,S={now:'',r:{},n:{},t:0},all=[];
+T.groups.forEach(function(g){g.tests.forEach(function(x){all.push(x)})});
+try{var o=JSON.parse(localStorage.getItem(K));if(o&&o.r)S=o}catch(e){}
+var key=(location.hash.match(/^#k=([A-Za-z0-9]{16,40})$/)||[])[1];
+try{key=key||localStorage.getItem('salt.checklist.key')}catch(e){}
+if(!/^[A-Za-z0-9]{16,40}$/.test(key||'')){var u=crypto.getRandomValues(new Uint8Array(24));key=Array.from(u,function(b){return'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'[b%56]}).join('')}
+try{localStorage.setItem('salt.checklist.key',key)}catch(e){}
+if(location.hash)history.replaceState(null,'',location.pathname);
+var wire=SALT_WIRE(key,function(m){if(m.ask){send();return}/* the phone and the computer both tick the same list: the newest one wins */
+  if(m.v===T.version&&m.t>S.t){S.now=m.now;S.r=m.r;S.t=m.t;save();draw()}},function(){wire.send({ask:1});send()});
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function send(){if(S.t)wire.send({v:T.version,now:S.now,r:S.r,t:S.t})}
+function change(){S.t=Date.now();save();draw();send()}
+function say(t){$('say').textContent=t}
+function copy(x,done){function no(){say('Copy this yourself: '+x)}try{navigator.clipboard.writeText(x).then(function(){say(done)},no)}catch(e){no()}}
+function draw(){var d=0,b=0;all.forEach(function(x){var r=S.r[x.id];if(r)d++;if(r==='bad')b++;var e=x.el;e.className='t'+(S.now===x.id?' now':'');e.querySelectorAll('button').forEach(function(q){q.setAttribute('aria-pressed',q.dataset.r==='now'?S.now===x.id:r===q.dataset.r)});e.querySelector('textarea').hidden=r!=='bad'&&!S.n[x.id]});
+ $('sumt').textContent=d+' of '+all.length+' tested. '+(d-b)+' work, '+b+' broken.';$('bar').style.width=d/all.length*100+'%'}
+T.groups.forEach(function(g){var h=document.createElement('h2');h.textContent=g.name;$('list').appendChild(h);g.tests.forEach(function(x){var e=document.createElement('div');x.el=e;e.setAttribute('role','group');e.setAttribute('aria-label',x.t);
+ var a=document.createElement('h3');a.textContent=x.t;var p=document.createElement('p');p.textContent=x.look+(x.off?'. The overlay never shows this one.':'.');var b=document.createElement('div');b.className='b';
+ (x.off?[['ok','Works'],['bad','Broken']]:[['now','Testing now'],['ok','Works'],['bad','Broken']]).forEach(function(q){var k=document.createElement('button');k.type='button';k.dataset.r=q[0];k.textContent=q[1];k.onclick=function(){if(q[0]==='now')S.now=S.now===x.id?'':x.id;else{if(S.r[x.id]===q[0])delete S.r[x.id];else S.r[x.id]=q[0]}change()};b.appendChild(k)});
+ var n=document.createElement('textarea');n.placeholder='What happened? Only you see this.';n.setAttribute('aria-label','What happened with: '+x.t);n.value=S.n[x.id]||'';n.oninput=function(){S.n[x.id]=n.value;save()};e.append(a,p,b,n);$('list').appendChild(e)})});
+$('cov').onclick=function(){copy(location.origin+'/salt/overlay/#live&pos=bl&check='+key+($('only').checked?'&rooms=0':''),'Copied. Paste it into your browser layer.')};
+$('cph').onclick=function(){copy(location.origin+'/salt/checklist/#k='+key,'Copied. Send it to your own phone. Anybody with this link can change what your overlay says.')};
+$('cres').onclick=function(){copy('Siege A Salt '+T.version+' live test, '+new Date().toLocaleDateString()+'\n'+all.map(function(x){var r=S.r[x.id];return(r==='ok'?'WORKS':r==='bad'?'BROKEN':'not tested')+': '+x.t+(S.n[x.id]?' ('+S.n[x.id].trim()+')':'')}).join('\n'),'Copied. Paste it to Claude.')};
+var sure=0;$('clr').onclick=function(){if(Date.now()-sure>4000){sure=Date.now();say('Press Start over again to clear every answer and note.');return}sure=0;S.now='';S.r={};S.n={};document.querySelectorAll('textarea').forEach(function(t){t.value=''});change();say('Cleared.')};
+draw();
+})();
+</script></body></html>

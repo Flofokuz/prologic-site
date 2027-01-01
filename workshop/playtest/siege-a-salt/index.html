@@ -52,13 +52,13 @@
 <main id="main" class="sg"><div class="wrap">
   <h1>Siege A Salt</h1>
   <p class="say">Make your character. Save your friends.</p>
-  <img class="lu" src="/assets/siege/lineup.webp" width="1592" height="196" alt="Eight cartoon characters made in the game: a bun and hoodie, a cap and round glasses, an afro, Flofokuz in his fedora, green locs with shades, a head wrap, a zombie in a crown, and headphones with butterfly wings.">
+  <img class="lu" src="/assets/siege/lineup.webp" width="1592" height="196" alt="Eight cartoon characters made in the game: a bun and hoodie, a cap and round glasses, an afro, Flofokuz in his fedora, green locs with shades, a head wrap, a saltie in a crown, and headphones with butterfly wings.">
   <div class="cta"><a class="a1" href="/workshop/playtest/siege-a-salt/play/#maker" data-stat="Salt make a character">Make your character</a><a class="a2" href="/workshop/playtest/siege-a-salt/play/" data-stat="Salt play">Just play</a></div>
-  <p class="sm">Free, in your browser, on a phone or a computer. No sign-up needed, and no download. Early Access 0.8.50.</p>
+  <p class="sm">Free, in your browser, on a phone or a computer. No sign-up needed, and no download. Early Access 0.8.60. <a href="/workshop/playtest/siege-a-salt/patch-notes/">See what's new</a>.</p>
 
   <h2 id="h-vid">Flofokuz just needed salt</h2>
   <video controls preload="none" playsinline poster="/assets/siege/poster-side.jpg" aria-labelledby="h-vid" aria-describedby="vd"><source src="/assets/siege/side-by-side.mp4" type="video/mp4"></video>
-  <p class="sm" id="vd">55 seconds, with music, game sounds and words on screen. Every moment plays twice at once: 2D on the left, 3D on the right. Flofokuz walks in for salt, gets chased into a corner and texts his crew, and they jump in. Then it gets silly: a train, pigeons, frozen zombies and a conga line.</p>
+  <p class="sm" id="vd">55 seconds, with music, game sounds and words on screen. Every moment plays twice at once: 2D on the left, 3D on the right. Flofokuz walks in for salt, gets chased into a corner and texts his crew, and they jump in. Then it gets silly: a train, pigeons, frozen salties and a conga line.</p>
 
   <section class="cast" aria-labelledby="h-cast"><h2 id="h-cast">Your name could be next</h2>
   <p>Cosmic Otter, Salty Pigeon and Turbo Falcon are only filling in. Make your own character, share it, and email it to us from the same screen. We're picking characters for the next commercial.</p>
@@ -67,12 +67,169 @@
 
   <h2>What you do</h2>
   <ul class="ways">
-    <li><b>Hold the block</b>Zombies come in rounds. Board the windows, open the doors, build up your guns and run in circles laughing.</li>
-    <li><b>Grab the salt</b>Zombies burst into salt, and salt buys everything. Refine it into shards and bank them to take them home. Lose the run and what you didn't bank turns to dust.</li>
-    <li><b>Flip it to 3D</b>One switch takes the game from 2D to 3D, with cameras from straight overhead to through your own eyes. Friends can play together on either side. Last Stop has both today, and the other two maps are next.</li>
+    <li><b>Hold the block</b>Salties come in rounds. Board the windows, open the doors, build up your guns and run in circles laughing.</li>
+    <li><b>Grab the salt</b>Salties burst into salt, and salt buys everything. Refine it into shards and bank them to take them home. Lose the run and what you didn't bank turns to dust.</li>
+    <li><b>Flip it to 3D</b>One switch takes the game from 2D to 3D, with cameras from straight overhead to through your own eyes. Friends can play together on either side. All three maps work both ways.</li>
     <li><b>Call your life line</b>Go down for good and you get 60 seconds to pull a friend in. If they make it, everybody gets back up. Friends who drop in late earn the rounds you already cleared, as long as they survive.</li>
     <li><b>Take over the TV</b>Up to eight players. Friends join by link or a five-letter code, and phones work as controllers for the big screen.</li>
   </ul>
+
+  <!-- ROADMAP MODULE START: Siege A Salt road to 1.0 -->
+<section class="srm" id="roadmap" aria-labelledby="srm-h">
+<style>
+.srm{--gold:#ffcf4a;--ice:#bfefff;--mint:#7fe0b0;--salt:#dfe7f2;--slate:#8f9dbb;--deep:#0c0e1f;margin:54px 0 0;font-family:Oswald,"Arial Narrow",sans-serif;color:#e9e9ee}
+.srm *{box-sizing:border-box}
+.srm .srm-h{margin:0 0 6px}
+.srm .srm-now{margin:0 0 22px;max-width:60ch}
+.srm .srm-now b{color:var(--gold);font-weight:600}
+.srm .srm-stops{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
+.srm .srm-stop{appearance:none;background:none;border:0;padding:0 2px 12px;cursor:pointer;color:var(--salt);font:400 15px/1.2 Oswald,"Arial Narrow",sans-serif;text-align:center;position:relative}
+.srm .srm-stop svg{display:block;width:min(84px,92%);height:auto;margin:0 auto 6px;overflow:visible}
+.srm .srm-stop b{display:block;font:400 clamp(17px,3.4vw,27px)/1.1 Anton,Impact,sans-serif;color:#fff}
+.srm .srm-stop span{display:block;margin-top:3px;color:#c3c9da}
+.srm .srm-stop.later svg{opacity:.5}
+.srm .srm-stop:hover b,.srm .srm-stop[aria-selected=true] b{color:var(--gold)}
+.srm .srm-stop:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+.srm .srm-stop[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.srm .srm-trough{display:block;width:100%;height:46px;background:var(--deep);border:3px solid var(--slate);border-top:0;border-radius:0 0 9px 9px;position:relative;overflow:hidden}
+.srm .srm-fill{position:absolute;left:0;top:0;bottom:0;width:0}
+.srm .srm-fill canvas{display:block;width:100%;height:100%}
+.srm.go .srm-fill{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.srm .srm-tick{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #66718d}
+.srm .srm-panel{padding:24px 0 0}
+.srm .srm-panel:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.srm .srm-panel h3{font:400 clamp(25px,4vw,34px)/1.15 Anton,Impact,sans-serif;color:#fff;margin:0 0 6px;text-transform:none;letter-spacing:0}
+.srm .srm-panel p{margin:0 0 14px}
+.srm .srm-list{list-style:none;margin:0;padding:0}
+.srm .srm-list li{display:grid;grid-template-columns:26px 1fr auto;gap:4px 12px;align-items:baseline;max-width:none;padding:11px 0;border-top:1px solid #3a4160;font-size:19px;line-height:1.4}
+.srm .srm-list li:last-child{border-bottom:1px solid #3a4160}
+.srm .srm-list svg{width:20px;height:20px;align-self:start;margin-top:4px}
+.srm .srm-list em{font-style:normal;font-size:16px;white-space:nowrap;color:#c3c9da}
+.srm .srm-list .live em{color:var(--mint)}.srm .srm-list .test em{color:var(--ice)}.srm .srm-list .build em{color:var(--gold)}
+.srm .srm-list small{grid-column:2/-1;font-size:16px;line-height:1.45;color:var(--ice)}
+.srm .srm-idea{margin:38px 0 0;padding:24px clamp(16px,4vw,34px) 26px;background:#2b1f4a;border-radius:14px}
+.srm .srm-idea h3{font:400 clamp(27px,4.4vw,40px)/1.1 Anton,Impact,sans-serif;color:var(--gold);margin:0 0 8px;text-transform:none;letter-spacing:0}
+.srm .srm-idea p{margin:0 0 14px}
+.srm .srm-idea label{display:block;font-size:19px;font-weight:600;color:#fff;margin:0 0 8px}
+.srm .srm-idea textarea{display:block;width:100%;min-height:112px;padding:12px 14px;border:2px solid #9a8fc0;border-radius:8px;background:#171029;color:#fff;font:400 18px/1.5 Oswald,"Arial Narrow",sans-serif;resize:vertical}
+.srm .srm-idea textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.srm .srm-send{min-height:54px;margin:14px 0 0;padding:6px 28px;border:0;border-radius:10px;background:var(--gold);color:#14151d;font:400 23px/1.1 Anton,Impact,sans-serif;cursor:pointer}
+.srm .srm-send:hover{background:#fff}.srm .srm-send:focus-visible{outline:3px solid #fff;outline-offset:3px}.srm .srm-send[disabled]{opacity:.6;cursor:default}
+.srm .srm-idea .srm-msg{margin:12px 0 0;color:var(--gold)}
+.srm .srm-idea .srm-fine{margin:6px 0 0;font-size:16px;color:#d8d2ea}
+.srm .srm-idea a{color:var(--gold)}
+@media(max-width:560px){.srm .srm-stop{font-size:13px}.srm .srm-list li{grid-template-columns:22px 1fr}.srm .srm-list em{grid-column:2;grid-row:2}.srm .srm-list small{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.srm.go .srm-fill{transition:none}}
+</style>
+
+<h2 class="srm-h" id="srm-h">The road to 1.0</h2>
+<p class="srm-now" id="srm-now"></p>
+<div class="srm-stops" role="tablist" aria-label="Steps to version 1.0" id="srm-stops"></div>
+<div class="srm-trough" aria-hidden="true" id="srm-trough"><div class="srm-fill" id="srm-fill"><canvas id="srm-salt"></canvas></div></div>
+<div class="srm-panel" role="tabpanel" tabindex="0" id="srm-panel"></div>
+<noscript><p>Got an idea for the game? <a href="/workshop/playtest/feedback/#siege-a-salt">Tell us here</a>.</p></noscript>
+
+<form class="srm-idea" id="srm-idea" novalidate>
+  <h3 id="srm-ih"></h3>
+  <p id="srm-ip"></p>
+  <label for="srm-t">Your idea</label>
+  <textarea id="srm-t" maxlength="1500" aria-describedby="srm-fine srm-msg"></textarea>
+  <button class="srm-send" id="srm-b" type="submit" data-stat="Salt roadmap idea">Send my idea</button>
+  <p class="srm-msg" id="srm-msg" role="status"></p>
+  <p class="srm-fine" id="srm-fine">We read every one, but not every idea makes it in. Please leave out your name, phone and address. Under 13? Ask a grown-up to send it for you.</p>
+</form>
+
+<script>
+(function(){
+/* ===== UPDATE THIS PART ONLY =====
+   Item states: 'live' = players have it, 'test' = built, not live yet, 'build' = being made, 'open' = not done yet.
+   at = the step we have reached (0 dust, 1 salt, 2 crystals, 3 shards, 4 gem). The meter works itself out from there. */
+var ROAD={
+  version:'0.8.60',
+  at:1,
+  ideasClose:'2027-01-17T00:00:00-05:00', /* the end of January 16 in New York */
+  steps:[
+    {name:'Dust',ver:'0.7',title:'Dust: where it started',say:'The first version was called Last Stop. One block, one train and a lot of salties.',items:[
+      ['live','Rounds of salties on the Last Stop map'],['live','Play with friends by link or code'],['live','Phones work as controllers for the TV']]},
+    {name:'Salt',ver:'0.8',title:'Salt: you are here',say:'Early access. Anybody can play free, and it keeps changing.',items:[
+      ['live','Make your own character'],['live','Salt pays for everything, and shards go home with you'],['live','Last Stop in 2D and 3D, with a camera for everyone']]},
+    {name:'Crystals',ver:'0.9',title:'Crystals: everything is in',say:'When all of this is live, we stop adding and only fix.',items:[
+      ['live','New salties, drawn from every side'],['live','Nine bosses with their own look'],['live','Phone buttons you can move, resize and combine'],
+      ['live','Steeple Hill and Lockjaw Island in 3D'],['live','Real fights for the first four bosses'],['live','One wheel for guns, throws, gear and bears'],
+      ['live','Fairer salt, from round 1 to the late rounds'],['live','A new opening and moving title screens'],['build','The crew as playable characters']]},
+    {name:'Shards',ver:'Tests',title:'Shards: prove it works',say:'The game has to pass all eight tests with real players. You can help with these.',items:[
+      ['open','Two weeks with no freezes and no lost saves','Play, and tell us right away if something breaks.'],
+      ['open','A first-timer clears round 5 with nobody helping','Hand it to a friend who has never played, then just watch.'],
+      ['open','A full room of eight finishes a run online','Bring seven friends.'],
+      ['open','Start to finish on iPhone, Android, a controller, Xbox, and phones on a TV','Tell us what you played on.'],
+      ['open','Somebody besides Flofokuz beats every map','That could be you.'],
+      ['open','Late rounds stay fun, with something worth buying','Get past round 30 and tell us when it got boring.'],
+      ['open','The privacy page matches what the game saves'],
+      ['open','Our name is claimed on other sites, so you always find the real game']]},
+    {name:'Gem',ver:'1.0',title:'Gem: 1.0',say:'All eight tests passed. After that we are aiming for one new patch a month.',items:[
+      ['open','Spinning plates: keep the block running to earn boosts'],['open','A tenth boss with his own level'],['open','Arena, where players take on each other']]}
+  ]
+};
+/* ===== END OF THE PART TO UPDATE ===== */
+
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg',root=$('roadmap'),WORD={live:'Live now',test:'In testing',build:'Being made',open:'Not yet'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function svg(box,parts){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',box);s.setAttribute('aria-hidden','true');parts.forEach(function(p){var e=document.createElementNS(NS,p[0]);for(var k in p[1])e.setAttribute(k,p[1][k]);s.appendChild(e)});return s}
+function P(pts,f){return['polygon',{points:pts,fill:f,stroke:'#0c0e1f','stroke-width':2.5,'stroke-linejoin':'round'}]}
+/* the five forms of salt, each one more refined than the last */
+var ART=[
+ [['path',{d:'M8 72Q22 58 34 57Q42 46 50 56Q66 58 84 72z',fill:'#8f9dbb',stroke:'#0c0e1f','stroke-width':2.5}],['circle',{cx:30,cy:44,r:2.6,fill:'#aab6cf'}],['circle',{cx:58,cy:40,r:2,fill:'#aab6cf'}],['circle',{cx:45,cy:32,r:2.2,fill:'#8f9dbb'}],['circle',{cx:66,cy:50,r:2.4,fill:'#8f9dbb'}]],
+ [P('12,48 34,48 34,72 12,72','#c8d3e6'),P('12,48 19,41 41,41 34,48','#f3f7fd'),P('34,48 41,41 41,65 34,72','#93a2c0'),P('46,54 64,54 64,72 46,72','#c8d3e6'),P('46,54 52,48 70,48 64,54','#f3f7fd'),P('64,54 70,48 70,66 64,72','#93a2c0'),P('32,24 50,24 50,42 32,42','#d5def0'),P('32,24 38,18 56,18 50,24','#fff'),P('50,24 56,18 56,36 50,42','#a3b1cd')],
+ [P('14,72 20,40 30,32 36,44 34,72','#a9c9e4'),P('30,32 36,44 34,72 27,72','#7fa4c9'),P('56,72 60,44 68,36 78,48 76,72','#a9c9e4'),P('68,36 78,48 76,72 67,72','#7fa4c9'),P('30,72 34,22 45,8 58,22 60,72','#d9f3ff'),P('45,8 58,22 60,72 46,72','#9fc6e6')],
+ [P('44,4 66,30 58,76 30,70 24,34','#bfefff'),P('44,4 66,30 46,40','#fff'),P('44,4 46,40 24,34','#dff8ff'),P('46,40 66,30 58,76','#8fb4f0'),P('46,40 58,76 30,70','#c2a8f2')],
+ [P('22,20 68,20 84,40 45,78 6,40','#ffcf4a'),P('22,20 34,40 6,40','#ffe79a'),P('22,20 45,20 34,40','#fff6d2'),P('45,20 68,20 56,40','#ffd7ef'),P('45,20 56,40 34,40','#fff'),P('68,20 84,40 56,40','#ffb37a'),P('34,40 56,40 45,78','#bfefff'),P('6,40 34,40 45,78','#9fe8c6'),P('56,40 84,40 45,78','#c9a8ff')]
+];
+var ICON={live:[['path',{d:'M3 11l5 5L18 4',fill:'none',stroke:'#7fe0b0','stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'}]],
+ test:[['path',{d:'M10 2l7 8-7 8-7-8z',fill:'#bfefff'}]],build:[['path',{d:'M10 2l7 8-7 8-7-8z',fill:'none',stroke:'#ffcf4a','stroke-width':2.4}],['path',{d:'M3.5 10H16.5L10 17.5z',fill:'#ffcf4a'}]],
+ open:[['path',{d:'M10 2l7 8-7 8-7-8z',fill:'none',stroke:'#8f9dbb','stroke-width':2.4}]]};
+function live(s){return s.items.filter(function(i){return i[0]==='live'}).length}
+var tabs=[],S=ROAD.steps,nx=S[ROAD.at+1];
+
+/* the sentence above the meter */
+var now=$('srm-now');now.appendChild(el('b','',ROAD.version+' is live. '));
+now.appendChild(document.createTextNode(ROAD.at>=4?'We made it to 1.0.':ROAD.at>=3?live(S[3])+' of '+S[3].items.length+' tests passed on the way to 1.0.':live(S[2])+' of the '+S[2].items.length+' pieces for 0.9 are live, and '+live(S[3])+' of the '+S[3].items.length+' final tests are passed. Tap a step to see what is in it.'));
+
+/* steps */
+S.forEach(function(s,i){var b=el('button','srm-stop'+(i>ROAD.at?' later':''));b.type='button';b.id='srm-tab'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','srm-panel');
+ b.appendChild(svg('0 0 90 80',ART[i]));b.appendChild(el('b','',s.name));b.appendChild(el('span','',s.ver));
+ b.onclick=function(){pick(i)};b.onkeydown=function(e){var k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:S.length-1}[e.key];if(k===undefined)return;e.preventDefault();k=(k+S.length)%S.length;pick(k);tabs[k].focus()};
+ tabs.push(b);$('srm-stops').appendChild(b);var t=el('div','srm-tick');t.style.left=(i*20+10)+'%';$('srm-trough').appendChild(t)});
+function pick(n){tabs.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
+ var p=$('srm-panel'),s=S[n],u=el('ul','srm-list');p.textContent='';p.setAttribute('aria-labelledby','srm-tab'+n);p.appendChild(el('h3','',s.title));p.appendChild(el('p','',s.say));
+ s.items.forEach(function(i){var l=el('li',i[0]);l.appendChild(svg('0 0 20 20',ICON[i[0]]));l.appendChild(el('span','',i[1]));l.appendChild(el('em','',n===3&&i[0]==='live'?'Passed':n===4&&i[0]==='open'?'Planned':WORD[i[0]]));if(i[2]&&i[0]!=='live')l.appendChild(el('small','',i[2]));u.appendChild(l)});p.appendChild(u)}
+pick(Math.min(ROAD.at+1,4));
+
+/* the salt: poured up to where we really are */
+var pct=ROAD.at>=4?100:ROAD.at*20+10+20*(nx?live(nx)/nx.items.length:0);
+function pour(){var c=$('srm-salt'),w=Math.round($('srm-trough').clientWidth*pct/100),h=46,d=Math.min(2,window.devicePixelRatio||1);if(!w)return;c.width=w*d;c.height=h*d;var g=c.getContext('2d'),r=7,R=function(){r=(r*16807)%2147483647;return r/2147483647};g.scale(d,d);
+ var slope=pct>=100?0:Math.min(60,w*.4);g.beginPath();g.moveTo(0,8);for(var x=0;x<=w-slope;x+=9)g.lineTo(x,8+R()*4);g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fillStyle='#c5d0e4';g.fill();g.clip();
+ var C=['#fff','#f0f5fc','#93a2c0','#aebbd4','#dcd0f2','#cdeefa'];for(var n=0;n<w*2.6;n++){g.fillStyle=C[R()*C.length|0];var z=1+R()*2.6;g.fillRect(R()*w,R()*h,z,z)}}
+pour();var q;addEventListener('resize',function(){clearTimeout(q);q=setTimeout(pour,150)});
+function fill(){root.classList.add('go');$('srm-fill').style.width=pct+'%'}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){fill();o.disconnect()}},{threshold:.4});o.observe($('srm-trough'))}else fill();
+
+/* ideas: same table as the playtest feedback form */
+var left=Date.parse(ROAD.ideasClose)-Date.now(),days=Math.ceil(left/864e5),f=$('srm-idea'),t=$('srm-t'),m=$('srm-msg'),b=$('srm-b'),KEY='prologic.salt.idea';
+$('srm-ih').textContent=left>0?'What should we add?':'Got an idea for a patch?';
+$('srm-ip').textContent=left>0?'Ideas for 0.9 are open through January 16'+(days>1?', so you have '+days+' days.':'. Today is the last day.')+' After that, new ideas go on the list for the monthly patches.':'The list for 0.9 closed on January 16. New ideas go on the list for the monthly patches.';
+try{t.value=localStorage.getItem(KEY)||''}catch(e){}
+t.oninput=function(){try{localStorage.setItem(KEY,t.value)}catch(e){}};
+function miss(){m.textContent='That did not send, but your words are still here. Try again, or ';var a=el('a','','use the feedback page');a.href='/workshop/playtest/feedback/#siege-a-salt';m.appendChild(a);m.appendChild(document.createTextNode('.'))}
+f.onsubmit=function(e){e.preventDefault();var x=t.value.trim(),C=window.PrologicAuthConfig||{};
+ if(x.length<3){m.textContent='Type a few words first, then send.';t.focus();return}
+ if(!C.url||!C.anonKey){m.textContent='This is a preview, so nothing was sent. It works once it is on the site.';return}
+ b.disabled=true;m.textContent='Sending...';var c=new AbortController(),k=setTimeout(function(){c.abort()},12000);
+ fetch(C.url.replace(/\/+$/,'')+'/rest/v1/site_feedback',{method:'POST',signal:c.signal,headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page:'playtest/siege-a-salt',answers:{kind:'idea',from:'roadmap',version:ROAD.version,round:Date.now()<Date.parse(ROAD.ideasClose)?'0.9':'monthly',text:x}})})
+ .then(function(r){if(!r.ok)throw 0;t.value='';try{localStorage.removeItem(KEY)}catch(e){}m.textContent='Sent. Thank you, we got your idea.'}).catch(miss).then(function(){clearTimeout(k);b.disabled=false})};
+})();
+</script>
+</section>
+<!-- ROADMAP MODULE END -->
 
   <section id="account" aria-labelledby="h-acct"><h2 id="h-acct">Keep your progress everywhere</h2>
   <p>Sign in here, then open Profile in the game and press Save my game to this account. Do the same on your other phone or computer and it all adds up. You don't need an account to play, and if you're under 13, ask a grown-up first.</p>
@@ -83,7 +240,7 @@
   <p>Your level and unlocks can come with you. In the old game press Profile, then Save to file. Then open Siege A Salt, press Played before, and load that file.</p>
 
   <h2>For the grown-ups</h2>
-  <p>It's cartoon zombies with silly weapons, and they burst into salt, not blood. There are no ads, nothing to buy and no chat. Names go through a filter, other people's pictures start turned off, and whoever hosts a room can remove and block anyone. Rooms are by code only, so your kid plays with the people they give the code to. <a href="/privacy/#siege-a-salt">What the game keeps and shares</a>.</p>
+  <p>It's cartoon monsters called salties, with silly weapons, and they burst into salt, not blood. There are no ads, nothing to buy and no chat. Names go through a filter, other people's pictures start turned off, and whoever hosts a room can remove and block anyone. Rooms are by code only, so your kid plays with the people they give the code to. <a href="/privacy/#siege-a-salt">What the game keeps and shares</a>.</p>
 
   <h2>Tell us what broke</h2>
   <p>This is early access, and every report helps us get to 1.0. In the game, the button is on the menu, the pause screen and the end screen.</p>

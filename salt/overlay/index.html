@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.ico">
 <!-- Hidden page: live rooms for the stream (Meld browser source). Open it plain to set it up.
      On stream: #live  &pos=bl|br|tl|tr  &code=ABCDE (your own room code, only if viewers can jump in).
+     &check=KEY adds the live test checklist (get that link from /salt/checklist/), &rooms=0 hides the rooms.
      It reads public.salt_live() in Supabase: maps and player counts only, no names, codes or accounts. -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +26,8 @@ body{margin:0;background:transparent;font-family:Oswald,"Arial Narrow",sans-seri
 #more,#quiet{margin:0;font-size:25px;line-height:1.3;color:var(--ice)}#more{padding-top:8px}#quiet b{display:block;font:400 38px/1.15 Anton,Impact,sans-serif;color:#fff}
 #jump{background:var(--gold);color:#14151d;padding:16px 24px 18px;border-top:7px solid #14151d}
 #jump b{display:block;font:400 38px/1.1 Anton,Impact,sans-serif}#jump span{display:block;font-size:27px;line-height:1.3;margin-top:4px}#jump i{font:400 68px/1.1 Anton,Impact,sans-serif;letter-spacing:.1em;display:block;margin-top:4px}
+#chk{border-color:var(--gold)}#chk small{display:flex;justify-content:space-between;font-size:23px;color:#b8c1d8}#chk b{display:block;font:400 42px/1.12 Anton,Impact,sans-serif;color:var(--gold);margin-top:2px}#chk p{margin:5px 0 0;font-size:27px;line-height:1.28}
+#dots{display:flex;gap:7px;margin-top:15px}#dots i{flex:1;height:15px;background:#363d5c}#dots i.ok{background:var(--mint)}#dots i.bad{background:#ff7a6a}#dots i.now{background:var(--gold)}
 #test{position:absolute;right:30px;top:30px;background:#ff5a4a;color:#fff;font:600 30px/1 Oswald,sans-serif;padding:12px 18px}
 /* ----- the setup page: only you see this ----- */
 body.setup{background:#12142a;min-height:100vh;font-size:19px;line-height:1.5}
@@ -45,25 +48,35 @@ body.setup{background:#12142a;min-height:100vh;font-size:19px;line-height:1.5}
   <label class="lb" for="code">Your own room code, if viewers can jump in</label><input type="text" id="code" maxlength="8" autocomplete="off" spellcheck="false">
   <p style="margin-top:6px">Only put your own code here. Make a new one each run, and leave it blank when your room is full.</p>
   <label class="lb" for="pos">Corner</label><select id="pos"><option value="bl">Bottom left</option><option value="br">Bottom right</option><option value="tl">Top left</option><option value="tr">Top right</option></select>
-  <p></p><button id="copy" type="button">Copy the link</button><button id="demo" class="two" type="button" aria-pressed="false">Try with test numbers</button><p id="said" role="status"></p></div>
+  <p></p><button id="copy" type="button">Copy the link</button><button id="demo" class="two" type="button" aria-pressed="false">Try with test numbers</button><p id="said" role="status"></p><p>Testing live? The <a href="/salt/checklist/" style="color:var(--ice)">test checklist</a> has its own overlay link, and the overlay follows as you tick.</p></div>
   <div><div id="frame"></div><p style="margin-top:12px" id="log"></p></div>
 </div>
 <div id="stage" data-pos="bl"><div id="test" hidden>TEST NUMBERS</div>
   <div id="stack">
+    <div id="chk" class="sign" hidden><small><span id="ck0"></span><span id="ck1"></span></small><b id="ckt"></b><p id="ckl"></p><div id="dots"></div></div>
     <div id="board" class="sign" hidden><table><thead><tr><th>Room</th><th>Players</th></tr></thead><tbody id="rows"></tbody></table><p id="more" hidden></p><p id="quiet" hidden><b>The block is quiet</b>Start a room: prologicstrategies.com/salt</p></div>
     <div id="jump" hidden><b>Jump in with Flofokuz</b><span>prologicstrategies.com/salt</span><i id="jc"></i></div>
   </div></div>
 <script src="/assets/auth-config.js"></script>
+<script src="/salt/checklist/tests.js"></script>
+<script src="/salt/checklist/wire.js"></script>
 <script>
 (function(){
 /* the same public key the game already ships with. it can only ask for the totals */
 var C=window.PrologicAuthConfig||{url:'https://bddktxzyrwjuvdpipktn.supabase.co',anonKey:'sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu'};
 var MAP={last:'Last Stop',lock:'Lockjaw Island',steep:'Steeple Hill'},EVERY=15000;
 var $=function(i){return document.getElementById(i)},H=new URLSearchParams(location.hash.slice(1)),LIVE=H.has('live'),st=$('stage'),demo=false,last=null,lastOk=0,step=0,turn=0;
+/* the test checklist, sent live from /salt/checklist/ */
+var CK=(H.get('check')||'').match(/^[A-Za-z0-9]{16,40}$/),TS=[],cks=null;
+if(LIVE&&CK&&window.SALT_TESTS){SALT_TESTS.groups.forEach(function(g){g.tests.forEach(function(x){if(!x.off)TS.push(x)})});var wr=SALT_WIRE(CK[0],function(m){if(m.ask||cks&&m.t<cks.t)return;cks=m;check()},function(){wr.send({ask:1})});check()}
+function check(){var r=cks?cks.r:{},now=cks?cks.now:'',x=TS.filter(function(t){return t.id===now})[0],d=TS.filter(function(t){return r[t.id]}).length,b=TS.filter(function(t){return r[t.id]==='bad'}).length,res=x&&r[x.id];
+ $('chk').hidden=false;$('ck0').textContent=x?(res==='ok'?'It works':res==='bad'?'We broke it. On the list':'Testing now'):'Testing version '+SALT_TESTS.version;$('ck1').textContent=d+' of '+TS.length+' tested';
+ $('ckt').textContent=x?x.t:d===TS.length?'That is everything':'Siege A Salt, live test';$('ckl').textContent=x?x.look:d?(d-b)+' work, '+b+' to fix':'See something weird? Say so in the chat.';
+ $('dots').textContent='';TS.forEach(function(t){var i=document.createElement('i');i.className=r[t.id]||(t.id===now?'now':'');$('dots').appendChild(i)})}
 function opts(){return LIVE?{code:H.get('code')||'',pos:H.get('pos')||'bl'}:{code:$('code').value,pos:$('pos').value}}
 function clean(c){return String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
 function draw(){var o=opts(),d=last;st.dataset.pos=/^(bl|br|tl|tr)$/.test(o.pos)?o.pos:'bl';$('test').hidden=!demo;var c=clean(o.code);$('jump').hidden=!c;$('jc').textContent=c;
- $('board').hidden=!d;if(!d)return;var R=d.rooms.slice(0,6),b=$('rows'),x=Math.max(0,(d.total|0)-R.length);b.textContent='';b.parentNode.hidden=!R.length;$('quiet').hidden=!!R.length;$('more').hidden=!x;$('more').textContent='and '+x+' more room'+(x===1?'':'s');
+ $('board').hidden=!d||H.get('rooms')==='0';if(!d)return;var R=d.rooms.slice(0,6),b=$('rows'),x=Math.max(0,(d.total|0)-R.length);b.textContent='';b.parentNode.hidden=!R.length;$('quiet').hidden=!!R.length;$('more').hidden=!x;$('more').textContent='and '+x+' more room'+(x===1?'':'s');
  R.forEach(function(r){var tr=document.createElement('tr');[MAP[r.map]||'A new map',Math.max(1,Math.min(8,r.players|0))+' of 8'].forEach(function(x){var t=document.createElement('td');t.textContent=x;tr.appendChild(t)});b.appendChild(tr)})}
 function take(x){if(!x||typeof x!=='object'||!Array.isArray(x.rooms))throw Error('shape');last=x;draw()}
 function tell(c,t){if(LIVE)return;$('state').className=c;$('state').textContent=t}

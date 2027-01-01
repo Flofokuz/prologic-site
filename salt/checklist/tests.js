@@ -1,0 +1,23 @@
+/* Siege A Salt: what to test on stream. The checklist page and the overlay both read this list. Change it with every release. Ids never get reused. */
+window.SALT_TESTS={version:'0.8.60',groups:[
+ {name:'Right away',tests:[
+  {id:'open',t:'The opening plays',look:'You hear it, it looks smooth, and any button skips it'},
+  {id:'title',t:'The title screen moves',look:'Salties sway and talk, and every sticker opens the right page'},
+  {id:'run',t:'Rounds 1 to 5, no stops',look:'No freezes, no black screen, nobody stuck in a wall'}]},
+ {name:'The new stuff',tests:[
+  {id:'sight',t:'Surprises around corners',look:'Walls and doors hide salties, and it still feels fair'},
+  {id:'wheel',t:'The pick wheel',look:'Hold Y or Gear: guns, throws, gear and bears all pick right'},
+  {id:'cond',t:'The Conductor, round 5',look:'The train stops, the doors close, and you can trap him'},
+  {id:'hill',t:'Steeple Hill in 3D',look:'You can see where you are going, and doors and windows work'},
+  {id:'isle',t:'Lockjaw Island in 3D',look:'Same check, plus how fast it runs'},
+  {id:'salt',t:'Salt feels fair at round 10',look:'You can afford something good, but not everything'}]},
+ {name:'With friends',tests:[
+  {id:'join',t:'A friend joins by code',look:'They are in and moving in under a minute'},
+  {id:'down',t:'Going down and getting up',look:'Salties leave you alone, and a friend can pick you up'},
+  {id:'phone',t:'Somebody plays on a phone',look:'Buttons are easy to reach, and they stay where they were moved'},
+  {id:'tv',t:'A phone as the controller',look:'Scan, sit down, play on the big screen'}]},
+ {name:'Before you sign off',tests:[
+  {id:'save',t:'Progress is saved',look:'Refresh the page: same level, same unlocks'},
+  {id:'rat',t:'The Rat King, round 10',look:'He splits, and he piles back up if you wait'},
+  {id:'rooms',t:'Your private rooms page shows the run',look:'Check it off camera. It is only for you',off:1}]}
+]};

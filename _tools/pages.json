@@ -257,6 +257,25 @@
    }
   },
   {
+   "path": "/workshop/playtest/siege-a-salt/patch-notes/",
+   "name": "Siege A Salt patch notes",
+   "area": "game",
+   "status": "live",
+   "sitemap": true
+  },
+  {
+   "path": "/salt/checklist/",
+   "name": "Siege A Salt live test checklist (not linked)",
+   "area": "game",
+   "status": "unlisted",
+   "sitemap": false,
+   "without": {
+    "offers": "stream tool",
+    "top": "stream tool",
+    "menu": "stream tool"
+   }
+  },
+  {
    "path": "/workshop/playtest/siege-a-salt/play/",
    "name": "Play Siege A Salt",
    "area": "game",
