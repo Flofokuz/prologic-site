@@ -168,6 +168,8 @@
     var m = e && (e.message || "");
     if (m === "off") return "Sending isn't switched on yet. Please email us instead.";
     if (m === "big") return "That resume is over 5 MB. Try a smaller file, or send the form without it.";
+    if (m.indexOf("junk_limit: too big") > -1) return "That's more text than this form can take. Shorten it and press Send again.";
+    if (m.indexOf("junk_limit") > -1) return "We've had an unusual number of these today, so the form is resting. Email prologicstrategies@gmail.com and we'll add you by hand.";
     if (m === "lib" || m === "timeout") return "We couldn't reach W.I.N. just now. Check your connection and press Send again.";
     return "That didn't go through. Press Send again, or email us if it keeps happening.";
   }
@@ -263,10 +265,12 @@
       consent: true, consent_text: "OK to list my skills after Flofokuz reviews them."
     };
     busy(f, true); setMsg(m, file ? "Sending your details and resume…" : "Sending your details…", true);
-    W.withTimeout(W.addIntake(row, file), 45000).then(function (id) {
+    var lost = false;
+    W.withTimeout(W.addIntake(row, file, function () { lost = true; }), 45000).then(function (id) {
       busy(f, false); f.hidden = true; m.textContent = "";
       var d = $("#joinDone"); d.hidden = false;
       d.innerHTML = "<h3>Thanks, W.I.N. has it.</h3><p>Your reference is <b>" + esc(W.ref("R", id)) + "</b>. Flofokuz reviews every sign-up before anything is listed, and asks you before sharing your details with any client.</p>" +
+        (lost ? "<p><b>Your resume didn't upload.</b> The rest of your form is in. Email the resume to prologicstrategies@gmail.com with your reference.</p>" : "") +
         "<button class=\"wbtn\" type=\"button\" id=\"joinAgain\">Send another</button>";
       cue("forward"); d.focus();
     }, function (err) { busy(f, false); setMsg(m, trouble(err), false); cue("reverse"); });
