@@ -131,7 +131,7 @@ window.PROLOGIC_CARDS = [
        YouTube Studio. {count}, {goal} and {left} fill themselves in, and the bar draws itself. */
     tag: "Road to {goal}",
     goal: 500,
-    count: 56,
+    count: 58,
     head: "<em>{count}</em> / {goal} subscribers",
     body: "{left} more unlocks the YouTube Hype button. Give it that Xtra Hype: subscribe.",
     cta: "Scan to subscribe",
