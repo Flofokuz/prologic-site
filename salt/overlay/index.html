@@ -64,7 +64,7 @@ body.setup{background:#12142a;min-height:100vh;font-size:19px;line-height:1.5}
 (function(){
 /* the same public key the game already ships with. it can only ask for the totals */
 var C=window.PrologicAuthConfig||{url:'https://bddktxzyrwjuvdpipktn.supabase.co',anonKey:'sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu'};
-var MAP={last:'Last Stop',lock:'Lockjaw Island',steep:'Steeple Hill'},EVERY=15000;
+var MAP={last:'Last Stop',lock:'Lockjaw Island',steep:'Steeple Hill',weight:'A secret mission'},EVERY=15000;
 var $=function(i){return document.getElementById(i)},H=new URLSearchParams(location.hash.slice(1)),LIVE=H.has('live'),st=$('stage'),demo=false,last=null,lastOk=0,step=0,turn=0;
 /* the test checklist, sent live from /salt/checklist/ */
 var CK=(H.get('check')||'').match(/^[A-Za-z0-9]{16,40}$/),TS=[],cks=null;
