@@ -1,5 +1,5 @@
 /* Siege A Salt: what to test on stream. The checklist page and the overlay both read this list. Change it with every release. Ids never get reused. */
-window.SALT_TESTS={version:'0.8.72',groups:[
+window.SALT_TESTS={version:'0.8.73',groups:[
  {name:'Right away',tests:[
   {id:'open',t:'The opening plays',look:'You hear it, it looks smooth, and any button skips it'},
   {id:'title',t:'The title screen moves',look:'Salties sway and talk, and every sticker opens the right page'},

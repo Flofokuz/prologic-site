@@ -54,8 +54,17 @@
   <p class="say">Make your character. Save your friends.</p>
   <img class="lu" src="/assets/siege/lineup.webp" width="1592" height="196" alt="Eight cartoon characters made in the game: a bun and hoodie, a cap and round glasses, an afro, Flofokuz in his fedora, green locs with shades, a head wrap, a saltie in a crown, and headphones with butterfly wings.">
   <div class="cta"><a class="a1" href="/workshop/playtest/siege-a-salt/play/#maker" data-stat="Salt make a character">Make your character</a><a class="a2" href="/workshop/playtest/siege-a-salt/play/" data-stat="Salt play">Just play</a></div>
-  <p class="sm">Free, in your browser, on a phone or a computer. No sign-up needed, and no download. Early Access 0.8.72. <a href="/workshop/playtest/siege-a-salt/patch-notes/">See what's new</a>.</p>
+  <p class="sm">Free, in your browser, on a phone or a computer. No sign-up needed, and no download. Early Access 0.8.73. <a href="/workshop/playtest/siege-a-salt/patch-notes/">See what's new</a>.</p>
 
+  <!--BETA--><section aria-labelledby="h-beta"><h2 id="h-beta">Two ways to play right now</h2>
+  <ul class="ways">
+    <li><b>The regular game, 0.8.73</b>Everything that's finished, and the steadiest one for a night with friends. Your progress counts here.<div class="cta"><a class="a2" href="/workshop/playtest/siege-a-salt/play/" data-stat="Salt pick live">Play the regular game</a></div></li>
+    <li><b>The beta, 0.8.73</b>The same game with the shortcuts on. Start at any loop on any map, try everything from one list, and tell us how it felt. New things land here first.<div class="cta"><a class="a1" href="/workshop/playtest/siege-a-salt/beta/" data-stat="Salt pick beta">Try the beta</a></div></li>
+  </ul>
+  <p class="sm">The beta starts with a copy of your progress and never changes your real save. To play together, everybody opens the same one. Never played before? The beta has a <a href="/workshop/playtest/siege-a-salt/beta/#beta" data-stat="Salt beta see it all">See it all list</a> with the best of the game, one tap each.</p></section><!--/BETA-->
+  <!--CARD--><section aria-labelledby="h-card"><h2 id="h-card">Streaming it?</h2>
+  <p>Put your name, your character and your numbers on your stream. You pick what shows, and it starts off every time. You need to be signed in.</p>
+  <div class="cta"><a class="a2" href="/salt/card/" data-stat="Salt stream card">Make a stream card</a></div></section><!--/CARD-->
   <h2 id="h-vid">He just needed salt</h2>
   <video controls preload="none" playsinline poster="/assets/siege/poster-trailer-0860.jpg" aria-labelledby="h-vid" aria-describedby="vd"><source src="/assets/siege/trailer-0860.mp4" type="video/mp4"></video>
   <p class="sm" id="vd">The trailer. 65 seconds, with music, game sounds and words on screen. Flofokuz walks into a bodega for salt. You see the very first version of the game, then how far it has come: corners that hide salties, four bosses, three maps, the whole crew and a conga line. He still doesn't get the salt.</p>
@@ -149,7 +158,7 @@
    Item states: 'live' = players have it, 'test' = built, not live yet, 'build' = being made, 'open' = not done yet.
    at = the step we have reached (0 dust, 1 salt, 2 crystals, 3 shards, 4 gem). The meter works itself out from there. */
 var ROAD={
-  version:'0.8.72',
+  version:'0.8.73',
   at:1,
   ideasClose:'2027-01-17T00:00:00-05:00', /* the end of January 16 in New York */
   steps:[
@@ -160,7 +169,7 @@ var ROAD={
     {name:'Crystals',ver:'0.9',title:'Crystals: everything is in',say:'When all of this is live, we stop adding and only fix.',items:[
       ['live','New salties, drawn from every side'],['live','Nine bosses with their own look'],['live','Phone buttons you can move, resize and combine'],
       ['live','Steeple Hill and Lockjaw Island in 3D'],['live','Real fights for the first four bosses'],['live','One wheel for guns, throws, gear and bears'],
-      ['live','Fairer salt, from round 1 to the late rounds'],['live','A new opening and moving title screens'],['live','Photo mode after every run'],['live','Runs get checked, so scores can be fair'],['build','The crew as playable characters']]},
+      ['live','Fairer salt, from round 1 to the late rounds'],['live','A new opening and moving title screens'],['live','Photo mode after every run'],['live','Runs get checked, so scores can be fair'],['live','Missions in five loops, up to a finale'],['live','The crew as playable characters'],['live','A stream card with your own numbers'],['build','Watch a friend\'s game live']]},
     {name:'Shards',ver:'Tests',title:'Shards: prove it works',say:'The game has to pass all eight tests with real players. You can help with these.',items:[
       ['open','Two weeks with no freezes and no lost saves','Play, and tell us right away if something breaks.'],
       ['open','A first-timer clears round 5 with nobody helping','Hand it to a friend who has never played, then just watch.'],

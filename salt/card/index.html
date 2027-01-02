@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege A Salt stream card · Prologic Strategies</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Put your name, your character and your numbers from Siege A Salt on your stream.">
+<link rel="canonical" href="https://prologicstrategies.com/salt/card/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap">
+<style>
+:root{--gold:#ffcf4a;--ice:#bfefff;--mint:#7fe0b0;--ink:#0c0e1f}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}body{font:400 19px/1.5 Oswald,"Arial Narrow",sans-serif;color:#fff}[hidden]{display:none!important}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.grp{position:absolute;display:flex;max-width:1840px}.grp.stack{flex-direction:column}.grp.row{flex-direction:row;align-items:stretch}.grp.grid{display:grid;grid-template-columns:auto auto}
+.grp .it{padding:9px 26px 11px;min-width:0;display:flex;flex-direction:column;justify-content:center}.grp .it small{display:block;font:400 .5em/1.15 Oswald,sans-serif;opacity:.92;font-size:max(20px,.5em);color:#fff}.grp .it b{display:block;font:400 1em/1.14 Anton,Impact,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.grp.grid .wide{grid-column:1/-1}.grp.row .it+.it{border-left:2px solid #ffffff30}.grp.stack .it+.it,.grp.grid .it+.it{border-top:2px solid #ffffff24}
+.fig{position:relative;flex:none;align-self:center;justify-self:center;margin:10px 14px 0}.fig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+body.setup{background:#12142a;min-height:100vh}
+#setup{display:grid;grid-template-columns:minmax(320px,470px) minmax(0,1fr);gap:34px;padding:26px;max-width:1560px;margin:0 auto;align-items:start}
+#setup h1{font:400 44px/1.1 Anton,Impact,sans-serif;color:var(--gold);margin:0 0 8px}#setup h2{font:400 27px/1.2 Anton,Impact,sans-serif;margin:30px 0 8px}#setup p{margin:0 0 14px;color:#dfe3ef;max-width:62ch}#setup a{color:var(--ice)}
+#setup button{min-height:46px;padding:5px 18px;border:2px solid var(--ice);border-radius:8px;background:none;color:var(--ice);font:400 19px Oswald,sans-serif;cursor:pointer;margin:0 8px 10px 0}#setup button.go{background:var(--gold);border-color:var(--gold);color:#14151d;font:400 25px Anton,Impact,sans-serif;min-height:60px;padding:5px 30px}#setup button.go[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}#setup button.bad{border-color:#ff9a8c;color:#ff9a8c}#setup button:disabled{opacity:.5;cursor:default}
+#setup :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#setup label{display:block}#setup .ck{display:flex;gap:11px;align-items:center;min-height:44px}#setup input[type=checkbox]{width:23px;height:23px;accent-color:var(--gold);margin:0;flex:none}
+#setup select,#setup input[type=text]{width:100%;min-height:46px;padding:6px 11px;border:2px solid #7d86a5;border-radius:7px;background:var(--ink);color:#fff;font:400 18px Oswald,sans-serif}#setup input[type=color]{width:100%;height:46px;padding:4px;border:2px solid #7d86a5;border-radius:7px;background:var(--ink)}#setup input[type=range]{width:100%;height:46px;accent-color:var(--gold);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.two span,.lb{display:block;font-size:17px;color:#c9d0e4}
+#state,#gs{padding:11px 15px;border-left:6px solid #7d86a5;background:#1b1f38;margin:0 0 14px;overflow-wrap:anywhere}#state.ok,#gs.ok{border-color:var(--mint)}#state.bad,#gs.bad{border-color:#ff7a6a}
+#items{list-style:none;padding:0;margin:0}#items li{border-top:1px solid #363d5c;padding:3px 0}#items .hd{display:flex;align-items:center;gap:6px}#items .hd .ck{flex:1;min-width:0}#items .hd button{min-width:46px;padding:0 10px;margin:0;border-color:transparent}#items .ed{padding:4px 0 14px 34px}
+#side{position:sticky;top:20px}#frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(#4b5477,#232844)}
+#warn{border-left:6px solid var(--gold);padding:10px 15px;background:#2b2713;margin:0 0 12px}
+@media(max-width:900px){#setup{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}#side{order:-1;top:0;z-index:5;background:#12142a;padding:8px 0}#side p{font-size:16px;margin:6px 0 0}}
+</style>
+</head>
+<body>
+<main id="setup" hidden>
+ <div>
+  <p><a href="/workshop/playtest/siege-a-salt/">Siege A Salt</a></p>
+  <h1>Stream card</h1>
+  <p>Put your name, your character and your numbers on your stream. You pick what shows. It starts off every time, and it goes off when you close this page.</p>
+  <div id="state" role="status">Checking your sign-in.</div>
+  <div id="auth" hidden><div data-auth-ui></div></div>
+  <div id="all" hidden>
+   <div id="gs" role="status"></div>
+   <button type="button" class="go" id="on" aria-pressed="false">Turn my card on</button>
+   <button type="button" id="copy">Copy my card link</button>
+   <p id="said" role="status"></p>
+   <p>In your streaming software, add a browser layer, paste the link and set it to 1920 by 1080. Keep the link to yourself. Keep this page open while you stream.</p>
+   <h2>Room code</h2>
+   <label class="ck"><input type="checkbox" id="code"> Show my room code</label>
+   <p id="warn">Anyone watching can join your room with this code. It starts off every time and goes off with your card. You have to be the host.</p>
+   <h2>What shows</h2>
+   <p>Only what you check leaves this page. Use a nickname, not your real name.</p>
+   <ul id="items"></ul>
+   <h2>How it looks</h2>
+   <div class="two" id="look"></div>
+   <p style="margin-top:14px"><button type="button" data-pre="full">Full card</button><button type="button" data-pre="bar">Slim bar</button><button type="button" data-pre="nums">Just the numbers</button></p>
+   <h2>My link</h2>
+   <p>If your link gets out, swap it. The old one stops working right away.</p>
+   <button type="button" id="swap">Get a new link</button><button type="button" id="del" class="bad">Delete my card</button>
+   <p><a href="/privacy/#siege-a-salt">What we keep</a></p>
+  </div>
+ </div>
+ <div id="side"><div id="frame"></div><p id="note"></p></div>
+</main>
+<div id="stage"></div>
+<script>
+(function(){"use strict";
+var U='https://bddktxzyrwjuvdpipktn.supabase.co',K='sb_publishable_JvdgwkBN47ZTG2zJeohdug_1VEAitXu',SK='sb-bddktxzyrwjuvdpipktn-auth-token';
+var $=function(i){return document.getElementById(i)},st=$('stage'),LINK=(location.hash.match(/^#v=([0-9a-f]{64})$/)||[])[1],VIEW=/^#v=/.test(location.hash);
+/* every thing a card can show: key, its name here, the words above it, a sample */
+var IT=[['look','My character','',1],['name','My name','','Salty Pigeon'],['tag','My title','','Fresh off the train'],['level','Level','Level',24],['prestige','Prestige','Prestige',1],['best_round','Best round','Best round',31],['map','Map','Map','Last Stop'],['mode','Kind of game','Game','Mission'],['round','Round','Round',12],['kills','Kills','Kills',486],['salt','Salt','Salt',3250],['shards','Shards','Shards',14],['time','Time in this game','Time',1325],['players','Players','Players',4],['code','Room code','Jump in: prologicstrategies.com/salt','AB3DE']],
+ BY={};IT.forEach(function(x){BY[x[0]]=x});
+var CO=[['tl','Top left'],['tc','Top middle'],['tr','Top right'],['bl','Bottom left'],['bc','Bottom middle'],['br','Bottom right']],LAY=[['stack','Stacked up'],['row','Side by side'],['grid','Two across']],BG=[['dark','Dark'],['color','My color'],['none','No background']],
+ SC=[['none','None'],['stars','Stars'],['shoot','Shooting stars'],['galaxy','Galaxy'],['aurora','Northern lights'],['paint','Paint'],['party','Party'],['beat','Beat'],['train','Train'],['salt','Salt'],['gold','Gold'],['circuit','Circuit']],FR=[['none','None'],['bulbs','Light bulbs'],['neon','Neon'],['royal','Royal'],['gears','Gears'],['train','Train'],['rainbow','Rainbow'],['orbit','Orbit'],['chain','Chain'],['salt','Salt'],['zap','Lightning'],['fire','Fire']];
+function has(l,v,d){return l.some(function(x){return x[0]===v})?v:d}function hex(c,d){return/^#[0-9a-f]{6}$/i.test(c)?c:d}function num(v,a,b,d){return typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d}
+/* the layout is the only thing that is kept. anything odd in it turns into the normal look */
+function clean(d){d=d&&typeof d==='object'?d:{};var s={},out={v:1,lay:has(LAY,d.lay,'stack'),bg:has(BG,d.bg,'dark'),col:hex(d.col,'#0c0e1f'),edge:hex(d.edge,'#ffcf4a'),see:num(d.see,20,100,92),gap:num(d.gap,0,160,40),scene:has(SC,d.scene,'shoot'),frame:has(FR,d.frame,'bulbs'),i:[]};
+ (Array.isArray(d.i)?d.i.slice(0,30):[]).forEach(function(x){if(x&&typeof x==='object'&&Object.prototype.hasOwnProperty.call(BY,x.k)&&!s[x.k]){s[x.k]=1;out.i.push(x)}});IT.forEach(function(x){if(!s[x[0]])out.i.push({k:x[0],on:!Array.isArray(d.i)&&/^(look|name|level|round|kills)$/.test(x[0])})});
+ out.i=out.i.map(function(x){var b=BY[x.k];return{k:x.k,on:x.on===true&&x.k!=='code',t:typeof x.t==='string'?x.t.slice(0,40):b[2],s:x.k==='look'?num(x.s,140,620,300):num(x.s,24,120,x.k==='name'?64:46),c:hex(x.c,x.k==='name'||x.k==='code'?'#ffcf4a':'#ffffff'),p:has(CO,x.p,'bl')}});return out}
+function say(k,v){if(k==='time'){var h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=Math.floor(v%60);return(h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s}return typeof v==='number'?v.toLocaleString():String(v)}
+/* ----- one picture of the card, used by the stream and by the preview ----- every value goes in as plain text */
+var fg=null,ready=false,figMsg='';
+function figTell(m){figMsg=JSON.stringify(m);if(ready&&fg&&fg.contentWindow)fg.contentWindow.postMessage(m,location.origin)}
+addEventListener('message',function(e){if(e.origin===location.origin&&fg&&e.source===fg.contentWindow&&e.data&&e.data.k==='figok'){ready=true;if(figMsg)figTell(JSON.parse(figMsg))}});
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+var boxes={},figBox=null;CO.forEach(function(c){var g=el('div','grp');g.hidden=true;st.appendChild(g);boxes[c[0]]=g});
+function paint(d,show,code){d=clean(d);show=show&&typeof show==='object'?show:{};var by={},need=false;CO.forEach(function(c){by[c[0]]=[]});
+ d.i.forEach(function(x){var v=x.k==='code'?code:show[x.k];if(x.k==='look'&&!v&&show.char==='flofokuz')v={};if(v===undefined||v===null||v==='')return;if(x.k==='look'){if(typeof v!=='object'&&show.char!=='flofokuz')return;need=true}else if(typeof v!=='string'&&typeof v!=='number')return;by[x.p].push([x,v])});
+ if(!need&&figBox){figBox.remove();figBox=null;fg=null;ready=false}
+ CO.forEach(function(c){var g=boxes[c[0]],L=by[c[0]],p=c[0];g.hidden=!L.length;var m=d.gap+'px';g.style.cssText='left:'+(p[1]==='l'?m:p[1]==='c'?'50%':'auto')+';right:'+(p[1]==='r'?m:'auto')+';top:'+(p[0]==='t'?m:'auto')+';bottom:'+(p[0]==='b'?m:'auto')+';transform:'+(p[1]==='c'?'translateX(-50%)':'none')+';'+(d.bg==='none'?'text-shadow:0 0 6px #000,0 3px 5px #000,0 0 2px #000':'border-top:7px solid '+d.edge+';background:'+(d.bg==='dark'?'#0c0e1f':d.col)+Math.round(d.see*2.55).toString(16).padStart(2,'0'));g.className='grp '+d.lay;
+  var seen=[];L.forEach(function(q){var x=q[0],v=q[1],e;if(x.k==='look'){if(!figBox){figBox=el('div','fig');figBox.dataset.k='look';fg=el('iframe');fg.title='Character';fg.setAttribute('aria-hidden','true');fg.tabIndex=-1;fg.setAttribute('allowtransparency','true');fg.src='/salt/card/figure.html';figBox.appendChild(fg)}e=figBox;e.style.width=x.s+'px';e.style.height=Math.round(x.s*.86)+'px';e.classList.add('wide');var f={k:'fig',char:show.char==='flofokuz'?'flofokuz':'',look:typeof v==='object'?v:{},scene:d.scene,frame:d.frame};if(JSON.stringify(f)!==figMsg)figTell(f)}
+   else{e=g.querySelector(':scope>[data-k="'+x.k+'"]');if(!e){e=el('div','it');e.dataset.k=x.k;e.appendChild(el('small'));e.appendChild(el('b'))}e.style.fontSize=x.s+'px';e.classList.toggle('wide',/^(name|tag|map|code)$/.test(x.k));var a=e.firstChild,b=e.lastChild,t=say(x.k,v);a.hidden=!x.t;if(a.textContent!==x.t)a.textContent=x.t;if(b.textContent!==t)b.textContent=t;b.style.color=x.c}seen.push(e)});
+  [].slice.call(g.children).forEach(function(e){if(seen.indexOf(e)<0)e.remove()});/* moving the picture would load it again, so it only moves when its place really changed */seen.forEach(function(e,i){if(g.children[i]!==e)g.insertBefore(e,g.children[i]||null)});if(figBox&&figBox.parentNode===g&&!figBox.fg0){figBox.fg0=1}})}
+function fit(){var w=VIEW?innerWidth:$('frame').clientWidth,h=VIEW?innerHeight:w*9/16;st.style.transform='scale('+Math.min(w/1920,h/1080)+')'}addEventListener('resize',fit);
+/* a page in the back gets its clock slowed down by the browser. a worker's clock keeps going */
+function clock(ms,f){var t=0;try{var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},'+ms+')'],{type:'text/javascript'})));w.onmessage=f;w.onerror=function(){if(!t)t=setInterval(f,ms)}}catch(e){t=setInterval(f,ms)}}
+function rpc(n,b,tok,live){var ab=new AbortController(),k=setTimeout(function(){ab.abort()},9000);return fetch(U+'/rest/v1/rpc/'+n,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:!!live,signal:ab.signal,headers:{apikey:K,Authorization:'Bearer '+(tok||K),'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw r.status;return r.json()}).finally(function(){clearTimeout(k)})}
+
+/* ========== what the stream sees ========== */
+if(VIEW){var good=0,asking=false,next=0;fit();clock(1000,look);look();addEventListener('hashchange',function(){location.reload()});return}
+function look(){var n=Date.now();if(good&&n-good>42000){good=0;paint({},{},null)}if(!LINK||asking||n<next)return;asking=true;next=n+10000;rpc('salt_card_view',{p_link:LINK}).then(function(x){if(x&&x.show){good=Date.now();paint(x.design,x.show,typeof x.code==='string'&&/^[A-Za-z0-9]{5}$/.test(x.code)?x.code.toUpperCase():null)}else{good=0;paint({},{},null)}}).catch(function(){}).then(function(){asking=false})}
+
+/* ========== the page you set it up on ========== */
+document.body.className='setup';$('setup').hidden=false;$('frame').appendChild(st);['/assets/auth-config.js?v=1212b','/assets/auth.js?v=0101b'].forEach(function(u){var s=el('script');s.src=u;s.async=false;document.body.appendChild(s)});
+var D=clean(),link='',me='',on=false,wantCode=false,game=null,heard=0,busy=Promise.resolve(),lastOn=0,sending=false,saveT=0,dirty=false,held=null,open_='',fails=0,loading=false;
+function sess(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.access_token&&s.user&&s.user.id?s:null}catch(e){return null}}
+function tok(){var s=sess();if(!s||s.user.id!==me)throw 401;return s.access_token}
+function tell(c,t){var e=$('state');e.className=c;if(e.textContent!==t)e.textContent=t}
+/* one call at a time, so a late "still on" can never land after an "off" */
+function line(f){var p=busy.then(f);busy=p.catch(function(){});return p}
+function why(e){return e===429?'That was a lot of changes at once. Wait a minute and try again.':e===401||e===403?'Your sign-in ran out. Reload this page.':'Could not reach the database. Try again.'}
+function fresh(){return game&&Date.now()-heard<15000}
+/* only what is checked gets sent. nothing else from the game goes out */
+function picks(){var o={};if(!fresh())return o;D.i.forEach(function(x){if(!x.on||x.k==='code')return;if(x.k==='look'){if(game.show.look)o.look=game.show.look;if(game.show.char==='flofokuz')o.char='flofokuz'}else if(game.show[x.k]!==undefined)o[x.k]=game.show[x.k]});return o}
+function code(){return wantCode&&fresh()&&game.code?game.code:null}
+function preview(){var s=picks(),c=code(),sample=!Object.keys(s).length||!game||!game.on,o={};D.i.forEach(function(x){if(x.k==='code')return;if(!x.on)return;if(s[x.k]!==undefined)o[x.k]=s[x.k];else if(sample)o[x.k]=x.k==='look'?{}:BY[x.k][3]});if(s.char)o.char=s.char;paint(D,o,wantCode?c||'AB3DE':null);$('note').textContent=sample?'Preview. Anything the game isn\'t sending yet shows a sample number.':'Preview, with your real numbers.';
+ var g=$('gs');g.className=fresh()?'ok':'bad';var t=fresh()?(game.on?'Your game is connected and a run is going.':'Your game is connected. Run numbers show once you start a run.')+(wantCode&&!game.code?' No room code yet: host a room first.':''):'Open the game in another tab of this same browser. The card gets its numbers from there.';if(g.textContent!==t)g.textContent=t}
+function push(){if(!on||sending)return;sending=true;lastOn=Date.now();line(function(){if(!on)return;return rpc('salt_card_on',{p_show:picks(),p_code:code()},tok()).then(function(r){fails=0;if(!on)return;if(!r.on){drop();tell('bad','Your card was deleted, so it\'s off. Reload this page to make a new one.');return}tell('ok','Your card is on.'+(r.code?' Your room code is showing.':'')+(fresh()?'':' It\'s blank until the game is open.'))})}).catch(function(e){fails++;if(e===401||e===403){drop();tell('bad','Your sign-in ran out, so your card is off. Reload this page.')}else if(on)tell('bad',e===429?'Too many changes at once. Trying again in a few seconds.':'Could not reach the database. Your card goes dark in under a minute if this keeps up. Trying again.')}).then(function(){sending=false})}
+function drop(){on=false;wantCode=false;$('code').checked=false;var b=$('on');b.setAttribute('aria-pressed','false');b.textContent='Turn my card on';if(held){held();held=null}}
+function off(){drop();return line(function(){return rpc('salt_card_off',{},tok())})}
+function lock(){return new Promise(function(y){if(!navigator.locks){y(true);return}navigator.locks.request('salt-card-on',{ifAvailable:true},function(l){if(!l){y(false);return}y(true);return new Promise(function(r){held=r})}).catch(function(){y(true)})})}
+$('on').onclick=function(){var b=this;if(on){tell('','Turning it off.');off().then(function(){tell('','Your card is off.')}).catch(function(){tell('bad','Could not reach the database. Your card goes dark by itself in under a minute.')});return}b.disabled=true;lock().then(function(ok){b.disabled=false;if(!ok){tell('bad','Your card is already on in another tab. Use that one, or close it.');return}on=true;b.setAttribute('aria-pressed','true');b.textContent='Turn my card off';tell('','Turning it on.');push()})};
+$('code').onchange=function(){wantCode=this.checked;preview();if(on)push();lastOn=on?Math.min(lastOn,Date.now()-11000):0};
+addEventListener('pagehide',function(){if(!on)return;try{rpc('salt_card_off',{},tok(),true).catch(function(){})}catch(e){}drop()});
+addEventListener('pageshow',function(e){if(e.persisted)tell('','Your card is off.')});
+function addr(){return location.origin+'/salt/card/#v='+link}
+$('copy').onclick=function(){function no(){$('said').textContent='Your browser blocked the copy. Here is the link: '+addr()}try{navigator.clipboard.writeText(addr()).then(function(){$('said').textContent='Copied. Anyone with this link can see your card while it\'s on.'},no)}catch(e){no()}};
+/* big changes ask twice */
+function twice(b,ask,f){var t=b.textContent,k=0;b.onclick=function(){if(!k){b.textContent=ask;k=setTimeout(function(){k=0;b.textContent=t},6000);return}clearTimeout(k);k=0;b.textContent=t;b.disabled=true;f().catch(function(e){tell('bad',why(e))}).then(function(){b.disabled=false})}}
+twice($('swap'),'Press again to swap it',function(){drop();return line(function(){return rpc('salt_card_new_link',{},tok())}).then(function(r){if(!r.link)throw 0;link=r.link;$('said').textContent='';tell('ok','You have a new link, and your card is off. Copy the new one into your streaming software.')})});
+twice($('del'),'Press again to delete it for good',function(){drop();clearTimeout(saveT);saveT=0;dirty=false;return line(function(){return rpc('salt_card_delete',{},tok())}).then(function(){link='';D=clean();me='';$('all').hidden=true;tell('ok','Your card, its link and its layout are deleted. Reload this page if you want a new one.');stop_=true})});var stop_=false;
+function save(){dirty=true;preview();clearTimeout(saveT);saveT=setTimeout(function(){line(function(){return rpc('salt_card_save',{p_design:D},tok())}).then(function(r){dirty=false;if(!on)tell(r.saved?'ok':'bad',r.saved?'Your layout is saved. Your card is off.':'Your card was deleted. Reload this page to make a new one.')}).catch(function(e){tell('bad','Your layout did not save. '+why(e))});if(on)push()},2500)}
+/* ----- the list ----- */
+function field(t,e){var l=el('label'),s=el('span');s.textContent=t;l.appendChild(s);l.appendChild(e);return l}
+function pick(L,v,f){var s=el('select');L.forEach(function(x){var o=el('option');o.value=x[0];o.textContent=x[1];s.appendChild(o)});s.value=v;s.onchange=function(){f(s.value)};return s}
+function inp(t,v,f,a,b){var i=el('input');i.type=t;if(a!==undefined){i.min=a;i.max=b}if(t==='text'){i.maxLength=40;i.autocomplete='off'}i.value=v;i.oninput=function(){f(t==='range'?+i.value:i.value)};return i}
+function list(){var u=$('items');u.textContent='';D.i.forEach(function(x,n){var b=BY[x.k],li=el('li'),h=el('div','hd'),l=el('label','ck');if(x.k==='code'){var s=el('span');s.textContent='Room code (switch is above)';l.appendChild(s)}else{var c=el('input');c.type='checkbox';c.checked=x.on;c.onchange=function(){x.on=c.checked;save()};l.appendChild(c);l.appendChild(document.createTextNode(b[1]))}h.appendChild(l);
+  [[-1,'\u2191','up'],[1,'\u2193','down']].forEach(function(m){var k=el('button');k.type='button';k.textContent=m[1];k.setAttribute('aria-label','Move '+b[1]+' '+m[2]);k.disabled=!D.i[n+m[0]];k.onclick=function(){D.i.splice(n,1);D.i.splice(n+m[0],0,x);list();var q=$('items').children[n+m[0]].querySelectorAll('.hd button')[m[0]<0?0:1];(q.disabled?$('items').children[n+m[0]].querySelectorAll('.hd button')[m[0]<0?1:0]:q).focus();save()};h.appendChild(k)});
+  var e=el('button');e.type='button';e.textContent='Edit';e.setAttribute('aria-label','Edit '+b[1]);e.setAttribute('aria-expanded',open_===x.k);h.appendChild(e);li.appendChild(h);var d=el('div','ed two');d.hidden=open_!==x.k;e.onclick=function(){d.hidden=!d.hidden;open_=d.hidden?'':x.k;e.setAttribute('aria-expanded',!d.hidden)};
+  if(x.k!=='look')d.appendChild(field('Words above it',inp('text',x.t,function(v){x.t=v;save()})));d.appendChild(field('Where',pick(CO,x.p,function(v){x.p=v;save()})));d.appendChild(field('Size',x.k==='look'?inp('range',x.s,function(v){x.s=v;save()},140,620):inp('range',x.s,function(v){x.s=v;save()},24,120)));if(x.k!=='look')d.appendChild(field('Color',inp('color',x.c,function(v){x.c=v;save()})));
+  else{d.appendChild(field('Scene behind',pick(SC,D.scene,function(v){D.scene=v;save()})));d.appendChild(field('Frame',pick(FR,D.frame,function(v){D.frame=v;save()})))}li.appendChild(d);u.appendChild(li)});
+ var k=$('look');k.textContent='';k.appendChild(field('Layout',pick(LAY,D.lay,function(v){D.lay=v;save()})));k.appendChild(field('Background',pick(BG,D.bg,function(v){D.bg=v;save()})));k.appendChild(field('My background color',inp('color',D.col,function(v){D.col=v;if(D.bg!=='color'){D.bg='color';list()}save()})));k.appendChild(field('Stripe color',inp('color',D.edge,function(v){D.edge=v;save()})));k.appendChild(field('How solid it is',inp('range',D.see,function(v){D.see=v;save()},20,100)));k.appendChild(field('Space from the edge',inp('range',D.gap,function(v){D.gap=v;save()},0,160)))}
+var PRE={full:{lay:'grid',on:'look name tag level best_round round kills salt time',p:'bl'},bar:{lay:'row',on:'name round kills time',p:'bc'},nums:{lay:'stack',on:'round kills salt',p:'tr'}};
+document.querySelectorAll('[data-pre]').forEach(function(b){b.onclick=function(){var p=PRE[b.dataset.pre],o=p.on.split(' ');D=clean({lay:p.lay,bg:D.bg,col:D.col,edge:D.edge,see:D.see,gap:D.gap,scene:D.scene,frame:D.frame,i:IT.map(function(x){return{k:x[0],on:o.indexOf(x[0])>=0,p:p.p}})});list();save()}});
+/* ----- the game, in this browser ----- */
+var ch=null;try{ch=new BroadcastChannel('salt-card');ch.onmessage=function(e){var d=e.data;if(d&&d.k==='st'&&d.show&&typeof d.show==='object'){/* two games open: the one with a run going wins */if(game&&game.on&&!d.on&&Date.now()-heard<5000)return;game=d;heard=Date.now()}}}catch(e){}
+function enter(){var s=sess();if(stop_)return;if(!s){if(me){drop();me=''}$('all').hidden=true;$('auth').hidden=false;tell('','Sign in to make your card.');paint(D,{look:{},name:'Salty Pigeon',level:24,round:12,kills:486},null);return}if(me&&me!==s.user.id){drop();me=''}if(me||loading||(s.expires_at||0)*1000<Date.now()+3000)return;loading=true;me=s.user.id;rpc('salt_card_get',{},s.access_token).then(function(r){link=r.link;D=clean(Array.isArray(r.design&&r.design.i)?r.design:{});$('auth').hidden=true;$('all').hidden=false;list();preview();tell('','Your card is off.')}).catch(function(e){me='';tell('bad',why(e));retry=Date.now()+15000}).then(function(){loading=false})}
+var retry=0;clock(1000,function(){if(Date.now()>retry)enter();if(!me||$('all').hidden)return;if(ch)ch.postMessage({k:'hi'});if(!document.hidden)preview();if(on&&Date.now()-lastOn>=14500)push()});fit();enter();if(ch)ch.postMessage({k:'hi'});
+})();
+</script>
+</body>
+</html>
