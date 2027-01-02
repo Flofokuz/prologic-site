@@ -22,6 +22,7 @@
   "services": "/gameplan/services/",
   "games": "/workshop/playtest/",
   "salt": "/workshop/playtest/siege-a-salt/",
+  "saltbeta": "/workshop/playtest/siege-a-salt/beta/",
   "siege": "/workshop/playtest/siege-a-salt/",
   "siegeasalt": "/workshop/playtest/siege-a-salt/",
   "seigeasalt": "/workshop/playtest/siege-a-salt/",

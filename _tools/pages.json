@@ -276,6 +276,42 @@
    }
   },
   {
+   "path": "/workshop/playtest/siege-a-salt/beta/",
+   "name": "Siege A Salt beta",
+   "area": "game",
+   "status": "live",
+   "sitemap": false,
+   "without": {
+    "offers": "full-screen game",
+    "top": "full-screen game",
+    "menu": "full-screen game"
+   }
+  },
+  {
+   "path": "/salt/card/",
+   "name": "Siege A Salt stream card",
+   "area": "game",
+   "status": "unlisted",
+   "sitemap": false,
+   "without": {
+    "offers": "stream tool",
+    "top": "stream tool",
+    "menu": "stream tool"
+   }
+  },
+  {
+   "path": "/salt/card/figure.html",
+   "name": "Siege A Salt stream card character",
+   "area": "game",
+   "status": "unlisted",
+   "sitemap": false,
+   "without": {
+    "offers": "stream tool",
+    "top": "stream tool",
+    "menu": "stream tool"
+   }
+  },
+  {
    "path": "/workshop/playtest/siege-a-salt/play/",
    "name": "Play Siege A Salt",
    "area": "game",
@@ -1440,6 +1476,13 @@
   {
    "path": "/ladders/",
    "name": "short address -> /study/how-far/#ladders",
+   "area": "redirect",
+   "status": "redirect",
+   "sitemap": false
+  },
+  {
+   "path": "/saltbeta/",
+   "name": "short address -> /workshop/playtest/siege-a-salt/beta/",
    "area": "redirect",
    "status": "redirect",
    "sitemap": false
