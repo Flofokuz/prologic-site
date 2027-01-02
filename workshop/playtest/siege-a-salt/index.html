@@ -44,6 +44,8 @@
 .sg h2{font:400 clamp(32px,5vw,50px)/1.1 Anton,Impact,sans-serif;color:#fff;margin:54px 0 10px;text-transform:none;letter-spacing:0}
 .sg p,.sg li{font:400 20px/1.55 Oswald,"Arial Narrow",sans-serif;color:#e9e9ee;max-width:64ch}
 .sg video{display:block;width:100%;aspect-ratio:16/9;background:var(--night);border-radius:12px}
+.sg .turn{position:relative}.sg .turn.tall video,.sg .turn.tall canvas{aspect-ratio:9/16;width:min(100%,calc(86vh*9/16));margin:0 auto}.sg .turn.wide video,.sg .turn.wide canvas{width:min(100%,calc(90vh*16/9));margin:0 auto}.sg .turn canvas{display:none;position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;border-radius:12px;pointer-events:none;object-fit:contain}.sg .turn canvas.on{display:block}
+.sg .turn button{min-height:44px;margin:10px 0 0;padding:6px 18px;border:2px solid var(--ice);border-radius:8px;background:none;color:var(--ice);font:400 18px/1.2 Oswald,"Arial Narrow",sans-serif;cursor:pointer}.sg .turn button:hover{background:var(--ice);color:#14151d}
 .sg .ways{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .sg .ways li{background:#171a2c;border-top:5px solid var(--gold);padding:16px 18px}.sg .ways li:nth-child(2){border-color:var(--ice)}.sg .ways li:nth-child(3){border-color:#7fe0b0}.sg .ways li:nth-child(4){border-color:#ff7a6a}
 .sg .ways b{display:block;font:400 25px/1.2 Anton,Impact,sans-serif;color:#fff;margin-bottom:5px}
@@ -66,8 +68,8 @@
   <p>Put your name, your character and your numbers on your stream. You pick what shows, and it starts off every time. You need to be signed in.</p>
   <div class="cta"><a class="a2" href="/salt/card/" data-stat="Salt stream card">Make a stream card</a></div></section><!--/CARD-->
   <h2 id="h-vid">He just needed salt</h2>
-  <video controls preload="none" playsinline poster="/assets/siege/poster-trailer-0860.jpg" aria-labelledby="h-vid" aria-describedby="vd"><source src="/assets/siege/trailer-0860.mp4" type="video/mp4"></video>
-  <p class="sm" id="vd">The trailer. 65 seconds, with music, game sounds and words on screen. Flofokuz walks into a bodega for salt. You see the very first version of the game, then how far it has come: corners that hide salties, four bosses, three maps, the whole crew and a conga line. He still doesn't get the salt.</p>
+  <div class="turn"><video controls preload="none" playsinline poster="/assets/siege/poster-trailer-3-wide.jpg" data-poster-wide="/assets/siege/poster-trailer-3-wide.jpg" data-poster-tall="/assets/siege/poster-trailer-3-tall.jpg" data-wide="/assets/siege/trailer-3-wide.mp4" data-tall="/assets/siege/trailer-3-tall.mp4" aria-labelledby="h-vid" aria-describedby="vd"><source src="/assets/siege/trailer-3-wide.mp4" type="video/mp4"></video><button type="button" hidden>Watch it tall</button></div>
+  <p class="sm" id="vd">The trailer. 71 seconds, with music, game sounds and words on screen. Turn your phone and it switches between tall and wide without losing its place. Flofokuz is alone in a bodega, doing fine, until the shutter opens and his gun runs dry. He pauses and adds a player. Then two more, and the whole crew comes down swinging. Contains flashing lights.</p>
 
   <h2 id="h-com">Is it right for you?</h2>
   <video controls preload="none" playsinline poster="/assets/siege/poster-commercial-0860.jpg" aria-labelledby="h-com" aria-describedby="cd"><source src="/assets/siege/commercial-0860.mp4" type="video/mp4"></video>
@@ -260,6 +262,7 @@ f.onsubmit=function(e){e.preventDefault();var x=t.value.trim(),C=window.Prologic
   <div class="cta"><a class="a1" href="/workshop/playtest/feedback/#siege-a-salt" data-stat="Salt feedback">Tell us now</a></div>
   <footer>&copy; 2026 Prologic Strategies LLC &middot; Bronx, New York</footer>
 </div></main>
+<script src="/assets/siege/turn.js?v=0102a" defer></script>
 <script src="/assets/auth-config.js?v=1212b"></script>
 <script src="/assets/auth.js?v=1212a"></script>
 <script src="/assets/questlog.js?v=1220b" defer></script>
